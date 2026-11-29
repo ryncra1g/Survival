@@ -61,7 +61,7 @@ async function run(i: number): Promise<R> {
     // Count pages with pdf-lib (works on Windows too; no pdfinfo needed).
     const pages = (await PDFDocument.load(buf, { updateMetadata: false })).getPageCount();
     res.info[`${kind}Pages`] = pages;
-    if (kind === "checklist" && pages !== 1) fail(`fridge checklist is ${pages} pages`);
+    if (kind === "checklist" && pages !== 2) fail(`fridge checklist is ${pages} pages (expected 2: front and back)`);
   }
   // À la carte: tick an item, switch water to Premium, and check the rebuilt plan kept the tick and shows the level
   r = await req("tick", `/api/plans/${pid}/checks`, { method: "PUT", headers: { ...O, "content-type": "application/json" }, body: JSON.stringify({ checks: { "week-1": true } }) });
