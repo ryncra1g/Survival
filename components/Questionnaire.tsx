@@ -354,14 +354,6 @@ const SCREENS: Screen[] = [
             <Choice selected={a.waterSource === "well"} onClick={() => set({ waterSource: "well" })} sub="Pump needs electricity">Private well</Choice>
           </Grid>
         </Group>
-        <Group label="Do you already have a water filter for emergencies?" hint="Not a fridge or pitcher filter.">
-          <Grid>
-            <Choice selected={a.waterFilter === "household"} onClick={() => set({ waterFilter: "household" })} sub="Gravity or pump, fills containers">Household filter</Choice>
-            <Choice selected={a.waterFilter === "personal"} onClick={() => set({ waterFilter: "personal" })} sub="Straw or bottle, like LifeStraw">Personal filter</Choice>
-            <Choice selected={a.waterFilter === "both"} onClick={() => set({ waterFilter: "both" })}>Both</Choice>
-            <Choice selected={a.waterFilter === "none"} onClick={() => set({ waterFilter: "none" })}>None</Choice>
-          </Grid>
-        </Group>
       </>
     ),
   },

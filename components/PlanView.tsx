@@ -5,7 +5,8 @@ import { CompareOptions } from "./CompareOptions";
 import { SectionNav } from "./SectionNav";
 import { BuyIfNeeded } from "./BuyIfNeeded";
 import { Dashboard, PlanOverview, type PriorityStep } from "./Dashboard";
-import type { LiveState } from "./useLiveOwned";
+import { LiveProvider, type LiveState } from "./useLiveOwned";
+import { WaterFilterControl } from "./WaterFilterControl";
 import { CHAPTER_ICON, Icon, SECTION_ICON } from "./Icon";
 import { Chevron } from "./Chevron";
 import { groupIntoChapters } from "@/lib/plan/chapters";
@@ -240,6 +241,7 @@ export function PlanView({
   const ctx: Ctx = { products: productIndex(doc), href: (id) => (buyHref ? buyHref(id) : `/go/${encodeURIComponent(id)}?p=${planId}&src=web`), affiliate: !!doc.affiliateDisclosure, budget: doc.overview?.budget, diyTips, inventoryHref: inventoryBase ? (id) => `${inventoryBase}#${id}` : undefined, ownedNames };
   return (
     <ChecksProvider planId={planId} initial={checks} sync={sync}>
+    <LiveProvider planId={planId} live={live}>
       <article>
         {/* Visual calm pass: the first screen is the reassurance and 3 steps; everything else starts below it. */}
         <Dashboard priority={prioritySteps(doc, ctx)} affiliate={ctx.affiliate} top={top} />
@@ -281,6 +283,7 @@ export function PlanView({
                   {s.id === "evacuation" && isId(planId) && (
                     <p className="mt-3 no-print"><a href={`/plan/${planId}/places`} className="btn-ghost border border-line text-sm px-3 min-h-[44px] inline-flex items-center">Add your backup destination (printable)</a></p>
                   )}
+                  {s.id === "water" && live && <WaterFilterControl planId={planId} live={live} />}
                   {(() => {
                     // The dashboard's shopping list replaces the compact shopping list inside the Priority list on the web
                     // (email and PDF keep it).
@@ -319,6 +322,7 @@ export function PlanView({
           <p className="mt-2"><a href="/sources" className="tap underline">Sources &amp; safety</a>: where this guidance comes from.</p>
         </section>
       </article>
+    </LiveProvider>
     </ChecksProvider>
   );
 }

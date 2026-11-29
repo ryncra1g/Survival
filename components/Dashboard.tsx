@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import type { Overview } from "@/lib/plan/document";
 import { gotId } from "./BuyIfNeeded";
 import { useChecks } from "./ChecksContext";
-import { useLiveOwned, type LiveState } from "./useLiveOwned";
+import { useLive, type LiveState } from "./useLiveOwned";
 import { Chevron } from "./Chevron";
 import { Notice } from "./Notice";
 import { ReadyMark } from "./Illustration";
@@ -169,7 +169,7 @@ function HaveAmount({ name, need, value, onAmount }: { name: string; need: numbe
 export function PlanOverview({ overview, buyHref, affiliate = false, planId = "", live }: { overview?: Overview; buyHref: Record<string, string>; affiliate?: boolean; planId?: string; live?: LiveState }) {
   const { checks, toggle } = useChecks();
   // Live plan: "I have this" is an answer to the rules engine (the plan is rebuilt). Without it (the demo), it is a tick.
-  const lv = useLiveOwned(planId, live);
+  const lv = useLive(planId, live);
   // Stage filter: 3 days, 2 weeks, and the optional Go further. Each stage is a whole shopping list for that horizon.
   const stages = overview?.stages ?? [];
   // The plan's own horizon is 2 weeks, or the Go further horizon. Marking what you have is done on that list only: amounts

@@ -138,3 +138,12 @@ Each gear "slot" has up to three levels. The budget sets the default, and people
 - Questionnaire: the duration and budget questions are gone (31 to 29 prompts, 11 screens). The last screen is now "Skills".
 - Print: the PDF, fridge checklist and email still show the plan's own horizon. Showing only the default stages there, with a
   "the full plan is online" line, is PR 7 (print and email).
+
+## PR 3: the water filter is a Water-card control
+
+- The "Do you already have a water filter?" question is gone from the questionnaire (29 to 28 prompts, 11 screens). The
+  Water card has the control (None, Household, Personal, Both), starting at **None**. Choosing what you have rebuilds the
+  plan through `POST /api/plans/<id>/recompute` (same version check), so a household filter you own is never sold and a
+  personal filter never stands in for the household one. Old answers keep their value.
+- Pathway map: the four values run as real inputs ("Water filter (Water card)"). Tests: `tests/live.test.ts` (route),
+  `e2e/flow.spec.ts` (control, reload, question gone), and the existing filter rules in `tests/pathways.test.ts` and `tests/water.test.ts`.
