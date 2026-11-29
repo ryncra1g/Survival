@@ -562,7 +562,9 @@
           "phase": 1,
           "priority": 2,
           "qty": "water_jugs",
-          "tags": [],
+          "tags": [
+            "!short_on_space"
+          ],
           "group": "water",
           "level": "standard",
           "affiliateUrl": null,

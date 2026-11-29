@@ -15,16 +15,16 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 | Inputs mapped (questionnaire answers and controls, built or closest-today) | 75 |
 | Per-slot gear choices mapped | 28 |
 | Planned inputs with no equivalent in the code yet | 13 |
-| Catalog items | 69 (reached: 69) |
-| Reference links seen | 30 (without a FACTCHECK row: 18) |
-| **Flags** | **18** |
+| Catalog items | 71 (reached: 71) |
+| Reference links seen | 32 (without a FACTCHECK row: 0) |
+| **Flags** | **0** |
 | – input values that change nothing | 0 |
 | – catalog items no input reaches | 0 |
 | – supplies offered to someone who has them | 0 |
 | – two items in one slot | 0 |
-| – links without a FACTCHECK row | 18 |
+| – links without a FACTCHECK row | 0 |
 | – safety-linter violations | 0 |
-| Gaps (realistic households the catalog serves poorly) | 6 |
+| Gaps (realistic households the catalog serves poorly) | 0 |
 
 ## Part 1: questionnaire answers
 
@@ -34,7 +34,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Your area's biggest risks are wildfire and winter storms. This week, know your evacuation zone and route, and… · + Buy the rest of your Phase 1 (life safety) gear: 15 items, about $697–$1,373. · + Check your go-bag against the go-bag list (see the Evacuation section). · + When the budget allows: 11 items set aside in your shopping list, about $725–$1,595. · + Strap the water heater and anchor tall furniture and TVs. · + …and 12 more · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − Pack a go-bag for each person (see the Evacuation section). · − Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait). · − Pre-cut and label window protection. · − …and 9 more
 - **Other plan text:** +41 / −34 lines (e.g. + 2 people · Montana · 2 weeks · $500–1,500 · + This plan covers 2 people in the Montana area for a 2-week disruption. Every qu… · + …and 39 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 32 more)
-- **References:** + Wildfires (Ready.gov) (https://www.ready.gov/wildfires) · FACTCHECK HZ-1 · + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · **no FACTCHECK row** · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State)
+- **References:** + Wildfires (Ready.gov) (https://www.ready.gov/wildfires) · FACTCHECK HZ-1 · + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · FACTCHECK LINK-10 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State)
 - **Supplies to buy:** + `quake-kit` [-] ×1 (quantity: fixed 1; phase 1) · + `quake-bedside` [-] ×2 (quantity: engine `adults`; phase 1) · + `smoke-masks` [-] ×1 (quantity: fixed 1; phase 1) · − `flood-kit` (no longer relevant to this household) · − `window-protection` (no longer relevant to this household) · Δ `propane-1lb` ×1→×1, included→deferred · Δ `sleep-system` ×2→×2, included→deferred · Δ `pipe-insulation` ×1→×1, included→deferred
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Get ready for wildfire and winter storms; − Get ready for hurricanes and flooding; front: + Get ready for wildfire and winter storms; − Get ready for hurricanes and flooding
 
@@ -42,7 +42,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + When the budget allows: 8 items set aside in your shopping list, about $595–$1,315. · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait). · − Pre-cut and label window protection. · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − If a hurricane watch is issued: Do the Day 0 checklist; put up window protection; decide stay vs. go before t… · − …and 7 more
 - **Other plan text:** +8 / −29 lines (e.g. + 2 people · Massachusetts · 2 weeks · $500–1,500 · + This plan covers 2 people in the Massachusetts area for a 2-week disruption. Ev… · + …and 6 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 27 more)
-- **References:** + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · **no FACTCHECK row** · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State)
+- **References:** + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · FACTCHECK LINK-10 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State)
 - **Supplies to buy:** − `flood-kit` (no longer relevant to this household) · − `window-protection` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Turn on emergency alerts; − Get ready for hurricanes and flooding; front: + Turn on emergency alerts; − Get ready for hurricanes and flooding
 
@@ -50,7 +50,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + When the budget allows: 8 items set aside in your shopping list, about $595–$1,315. · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait). · − Pre-cut and label window protection. · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − If a hurricane watch is issued: Do the Day 0 checklist; put up window protection; decide stay vs. go before t… · − …and 7 more
 - **Other plan text:** +8 / −29 lines (e.g. + 2 people · Massachusetts · 2 weeks · $500–1,500 · + This plan covers 2 people in the Massachusetts area for a 2-week disruption. Ev… · + …and 6 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 27 more)
-- **References:** + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · **no FACTCHECK row** · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State)
+- **References:** + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · FACTCHECK LINK-10 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State)
 - **Supplies to buy:** − `flood-kit` (no longer relevant to this household) · − `window-protection` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Turn on emergency alerts; − Get ready for hurricanes and flooding; front: + Turn on emergency alerts; − Get ready for hurricanes and flooding
 
@@ -59,7 +59,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 - **Recommendations:** + Your area's biggest risks are tornadoes and extreme heat. This week, pick your tornado shelter spot; decide w… · + Look up your hurricane evacuation zone and the route out, and decide where you'd go. · + Buy the rest of your Phase 1 (life safety) gear: 11 items, about $417–$793. · + Buy your Phase 2 (power & comfort) gear: 3 items, about $95–$220. · + Buy your Phase 3 upgrades: 2 items, about $45–$105. · + …and 10 more · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines). · − Review your shopping list and tick what you already have, so it stops suggesting it. · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − …and 9 more
 - **Other plan text:** +46 / −75 lines (e.g. + 2 people · Alabama · 2 weeks · $500–1,500 · + This plan covers 2 people in the Alabama area for a 2-week disruption. Every qu… · + …and 44 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 73 more)
 - **Required safety text:** − required text `INDOOR_HEATER_RULE`
-- **References:** + Severe weather and tornadoes (Ready.gov) (https://www.ready.gov/severe-weather) · **no FACTCHECK row** · + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · **no FACTCHECK row** · + Extreme heat (Ready.gov) (https://www.ready.gov/heat) · FACTCHECK HZ-3 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State) · − Winter weather (Ready.gov)
+- **References:** + Severe weather and tornadoes (Ready.gov) (https://www.ready.gov/severe-weather) · FACTCHECK LINK-17 · + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · FACTCHECK LINK-10 · + Extreme heat (Ready.gov) (https://www.ready.gov/heat) · FACTCHECK HZ-3 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State) · − Winter weather (Ready.gov)
 - **Supplies to buy:** + `fans-cooling` [-] ×1 (quantity: fixed 1; phase 2) · − `buddy-heater` (no longer relevant to this household) · − `propane-1lb` (no longer relevant to this household) · − `sleep-system` (no longer relevant to this household) · − `pipe-insulation` (no longer relevant to this household) · − `flood-kit` (no longer relevant to this household) · Δ `coolers` ×1→×1, deferred→included · Δ `toilet-kit` ×1→×1, deferred→included · Δ `frs-radios` ×1→×1, deferred→included · Δ `docs-pouch` ×1→×1, deferred→included
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Get ready for tornadoes and extreme heat; − Get ready for hurricanes and flooding; front: + Get ready for tornadoes and extreme heat; − Get ready for hurricanes and flooding; storm list: + Check on elderly or disabled neighbors.; − Set up your warm room before the cold arrives (see Heat & w…; if/then: + Sewage backs up or toilets can't flush; + A hurricane watch is issued; − Indoor temperature drops below 55°F; − Indoor temperature drops below 45°F with no safe heat source; − Outdoor temperature forecast below 20°F during an outage
 
@@ -68,7 +68,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 - **Recommendations:** + Your area's biggest risks are tornadoes, earthquakes and extreme heat. This week, pick your tornado shelter s… · + Buy the rest of your Phase 1 (life safety) gear: 13 items, about $477–$923. · + Buy your Phase 2 (power & comfort) gear: 2 items, about $65–$140. · + Buy your Phase 3 upgrades: 1 item, about $25–$45. · + When the budget allows: 6 items set aside in your shopping list, about $535–$1,210. · + …and 16 more · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines). · − Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait). · − Pre-cut and label window protection. · − …and 19 more
 - **Other plan text:** +56 / −87 lines (e.g. + 2 people · Memphis (New Madrid zone) · 2 weeks · $500–1,500 · + This plan covers 2 people in the Memphis (New Madrid zone) area for a 2-week di… · + …and 54 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 85 more)
 - **Required safety text:** − required text `INDOOR_HEATER_RULE`
-- **References:** + Severe weather and tornadoes (Ready.gov) (https://www.ready.gov/severe-weather) · **no FACTCHECK row** · + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · **no FACTCHECK row** · + Extreme heat (Ready.gov) (https://www.ready.gov/heat) · FACTCHECK HZ-3 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State) · − Winter weather (Ready.gov)
+- **References:** + Severe weather and tornadoes (Ready.gov) (https://www.ready.gov/severe-weather) · FACTCHECK LINK-17 · + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · FACTCHECK LINK-10 · + Extreme heat (Ready.gov) (https://www.ready.gov/heat) · FACTCHECK HZ-3 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State) · − Winter weather (Ready.gov)
 - **Supplies to buy:** + `quake-kit` [-] ×1 (quantity: fixed 1; phase 1) · + `quake-bedside` [-] ×2 (quantity: engine `adults`; phase 1) · + `fans-cooling` [-] ×1 (quantity: fixed 1; phase 2, deferred) · − `buddy-heater` (no longer relevant to this household) · − `propane-1lb` (no longer relevant to this household) · − `sleep-system` (no longer relevant to this household) · − `pipe-insulation` (no longer relevant to this household) · − `flood-kit` (no longer relevant to this household) · − `window-protection` (no longer relevant to this household) · Δ `coolers` ×1→×1, deferred→included · Δ `toilet-kit` ×1→×1, deferred→included · Δ `frs-radios` ×1→×1, deferred→included
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Get ready for your area's biggest risks; − Get ready for hurricanes and flooding; front: + Get ready for your area's biggest risks; − Get ready for hurricanes and flooding; storm list: + Check on elderly or disabled neighbors.; − Set up your warm room before the cold arrives (see Heat & w…; if/then: + Sewage backs up or toilets can't flush; − Indoor temperature drops below 55°F; − Indoor temperature drops below 45°F with no safe heat source; − Outdoor temperature forecast below 20°F during an outage
 
@@ -77,7 +77,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 - **Recommendations:** + Your area's biggest risks are hurricanes, flooding and extreme heat. This week, look up your hurricane evacua… · + Buy the rest of your Phase 1 (life safety) gear: 13 items, about $477–$923. · + Buy your Phase 2 (power & comfort) gear: 2 items, about $75–$200. · + When the budget allows: 9 items set aside in your shopping list, about $750–$1,945. · + Strap the water heater and anchor tall furniture and TVs. · + …and 11 more · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines). · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − Set up your warm room before the cold arrives (see Heat & warmth). · − …and 8 more
 - **Other plan text:** +49 / −71 lines (e.g. + 2 people · Puerto Rico / USVI · 2 weeks · $500–1,500 · + This plan covers 2 people in the Puerto Rico / USVI area for a 2-week disruptio… · + …and 47 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 69 more)
 - **Required safety text:** − required text `INDOOR_HEATER_RULE`
-- **References:** + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · **no FACTCHECK row** · + Extreme heat (Ready.gov) (https://www.ready.gov/heat) · FACTCHECK HZ-3 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State) · − Winter weather (Ready.gov)
+- **References:** + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · FACTCHECK LINK-10 · + Extreme heat (Ready.gov) (https://www.ready.gov/heat) · FACTCHECK HZ-3 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State) · − Winter weather (Ready.gov)
 - **Supplies to buy:** + `quake-kit` [-] ×1 (quantity: fixed 1; phase 1) · + `quake-bedside` [-] ×2 (quantity: engine `adults`; phase 1) · + `fans-cooling` [-] ×1 (quantity: fixed 1; phase 2, deferred) · − `buddy-heater` (no longer relevant to this household) · − `propane-1lb` (no longer relevant to this household) · − `sleep-system` (no longer relevant to this household) · − `pipe-insulation` (no longer relevant to this household) · Δ `flood-kit` ×1→×1, deferred→included · Δ `toilet-kit` ×1→×1, deferred→included
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Get ready for your area's biggest risks; − Get ready for hurricanes and flooding; front: + Get ready for your area's biggest risks; − Get ready for hurricanes and flooding; storm list: + Check on elderly or disabled neighbors.; − Set up your warm room before the cold arrives (see Heat & w…; if/then: + Sewage backs up or toilets can't flush; + A hurricane watch is issued; − Indoor temperature drops below 55°F; − Indoor temperature drops below 45°F with no safe heat source; − Outdoor temperature forecast below 20°F during an outage
 
@@ -85,7 +85,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Your area's biggest risk is winter storms. This week, choose a warm room and a safe way to heat it if the pow… · + When the budget allows: 8 items set aside in your shopping list, about $595–$1,315. · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait). · − Pre-cut and label window protection. · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − If a hurricane watch is issued: Do the Day 0 checklist; put up window protection; decide stay vs. go before t… · − …and 7 more
 - **Other plan text:** +8 / −27 lines (e.g. + 2 people · New Hampshire · 2 weeks · $500–1,500 · + This plan covers 2 people in the New Hampshire area for a 2-week disruption. Ev… · + …and 6 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 25 more)
-- **References:** + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · **no FACTCHECK row** · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State)
+- **References:** + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · FACTCHECK LINK-10 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State)
 - **Supplies to buy:** − `flood-kit` (no longer relevant to this household) · − `window-protection` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Get ready for winter storms; − Get ready for hurricanes and flooding; front: + Get ready for winter storms; − Get ready for hurricanes and flooding
 
@@ -109,7 +109,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 9 gallons. · + Finish stored water: 39 gallons (6 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $622–$1,193. · + Build a 2-week pantry from the food list (about 76 thousand calories). · + When the budget allows: 12 items set aside in your shopping list, about $935–$2,385. · + …and 11 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − Build a 2-week pantry from the food list (about 65 thousand calories). · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − …and 1 more
 - **Other plan text:** +57 / −44 lines (e.g. + 3 people · Long Island · 2 weeks · $500–1,500 · + This plan covers 3 people in the Long Island area for a 2-week disruption. Ever… · + …and 55 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 42 more)
-- **References:** + Planning with kids (Ready.gov) (https://www.ready.gov/kids/family-emergency-planning) · **no FACTCHECK row**
+- **References:** + Planning with kids (Ready.gov) (https://www.ready.gov/kids/family-emergency-planning) · FACTCHECK LINK-12
 - **Supplies to buy:** + `morale-kit` [-] ×1 (quantity: fixed 1; phase 3, deferred) · Δ `water-jug` ×4→×6 · Δ `lights` ×2→×3 · Δ `sleep-system` ×2→×3, included→deferred
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 9 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 9 gallons; − Store 3 days of water: 6 gallons; key amounts: + 39 gal water to store; + 75,600 calories of food; − 28 gal water to store; − 64,400 calories of food; amounts: + 39 gal water to store; + 75,600 calories of food; − 28 gal water to store; − 64,400 calories of food
 
@@ -117,7 +117,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 9 gallons. · + Finish stored water: 39 gallons (6 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $622–$1,193. · + Build a 2-week pantry from the food list (about 79 thousand calories). · + When the budget allows: 12 items set aside in your shopping list, about $935–$2,385. · + …and 11 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − Build a 2-week pantry from the food list (about 65 thousand calories). · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − …and 1 more
 - **Other plan text:** +57 / −44 lines (e.g. + 3 people · Long Island · 2 weeks · $500–1,500 · + This plan covers 3 people in the Long Island area for a 2-week disruption. Ever… · + …and 55 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 42 more)
-- **References:** + Planning with kids (Ready.gov) (https://www.ready.gov/kids/family-emergency-planning) · **no FACTCHECK row**
+- **References:** + Planning with kids (Ready.gov) (https://www.ready.gov/kids/family-emergency-planning) · FACTCHECK LINK-12
 - **Supplies to buy:** + `morale-kit` [-] ×1 (quantity: fixed 1; phase 3, deferred) · Δ `water-jug` ×4→×6 · Δ `lights` ×2→×3 · Δ `sleep-system` ×2→×3, included→deferred
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 9 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 9 gallons; − Store 3 days of water: 6 gallons; key amounts: + 39 gal water to store; + 78,400 calories of food; − 28 gal water to store; − 64,400 calories of food; amounts: + 39 gal water to store; + 78,400 calories of food; − 28 gal water to store; − 64,400 calories of food
 
@@ -125,7 +125,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 9 gallons. · + Finish stored water: 39 gallons (6 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $622–$1,193. · + Build a 2-week pantry from the food list (about 84 thousand calories). · + When the budget allows: 12 items set aside in your shopping list, about $935–$2,385. · + …and 10 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − Build a 2-week pantry from the food list (about 65 thousand calories). · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − …and 1 more
 - **Other plan text:** +57 / −45 lines (e.g. + 3 people · Long Island · 2 weeks · $500–1,500 · + This plan covers 3 people in the Long Island area for a 2-week disruption. Ever… · + …and 55 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 43 more)
-- **References:** + Planning with kids (Ready.gov) (https://www.ready.gov/kids/family-emergency-planning) · **no FACTCHECK row**
+- **References:** + Planning with kids (Ready.gov) (https://www.ready.gov/kids/family-emergency-planning) · FACTCHECK LINK-12
 - **Supplies to buy:** + `morale-kit` [-] ×1 (quantity: fixed 1; phase 3, deferred) · Δ `water-jug` ×4→×6 · Δ `lights` ×2→×3 · Δ `sleep-system` ×2→×3, included→deferred
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 9 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 9 gallons; − Store 3 days of water: 6 gallons; key amounts: + 39 gal water to store; + 84,000 calories of food; − 28 gal water to store; − 64,400 calories of food; amounts: + 39 gal water to store; + 84,000 calories of food; − 28 gal water to store; − 64,400 calories of food
 
@@ -133,14 +133,15 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 9 gallons. · + Finish stored water: 39 gallons (6 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $622–$1,193. · + Build a 2-week pantry from the food list (about 96 thousand calories). · + When the budget allows: 12 items set aside in your shopping list, about $935–$2,385. · + …and 10 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − Build a 2-week pantry from the food list (about 65 thousand calories). · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − …and 1 more
 - **Other plan text:** +58 / −46 lines (e.g. + 3 people · Long Island · 2 weeks · $500–1,500 · + This plan covers 3 people in the Long Island area for a 2-week disruption. Ever… · + …and 56 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 44 more)
-- **References:** + Planning with kids (Ready.gov) (https://www.ready.gov/kids/family-emergency-planning) · **no FACTCHECK row**
+- **References:** + Planning with kids (Ready.gov) (https://www.ready.gov/kids/family-emergency-planning) · FACTCHECK LINK-12
 - **Supplies to buy:** + `morale-kit` [-] ×1 (quantity: fixed 1; phase 3, deferred) · Δ `water-jug` ×4→×6 · Δ `lights` ×2→×3 · Δ `sleep-system` ×2→×3, included→deferred
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 9 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 9 gallons; − Store 3 days of water: 6 gallons; key amounts: + 39 gal water to store; + 95,200 calories of food; − 28 gal water to store; − 64,400 calories of food; amounts: + 39 gal water to store; + 95,200 calories of food; − 28 gal water to store; − 64,400 calories of food
 
 #### someone elderly or with limited mobility
 
 - **Recommendations:** + Register anyone with mobility or medical needs with your county's special-needs (access & functional needs) r… · + Finish stored water: 28 gallons in 1-gallon jugs or cases (about 9 lb each). Keep water where you won't need… · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $625–$1,325. · + A way to pour: 1-gallon jugs pour by hand; keep a clean pitcher nearby. · + Closets: 1-gallon jugs on the floor or a low shelf, food in labelled bins at waist height, go-bags by the doo… · + …and 1 more · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − A way to get water out: the spigot on each jug, or a clean pitcher. · − Closets: water bricks or 7-gallon jugs on the floor, food in labelled bins on the top shelf, go-bags by the d…
-- **Other plan text:** +19 / −12 lines (e.g. + 2 adults, no children; someone elderly or with limited mobility · + Register for help if you must leave · + …and 17 more · − 2 adults, no children · − Food-grade HDPE (#2), BPA-free, with spigot; stack no more than 2 high · − …and 10 more)
+- **Other plan text:** +20 / −12 lines (e.g. + 2 adults, no children; someone elderly or with limited mobility · + Register for help if you must leave · + …and 18 more · − 2 adults, no children · − Food-grade HDPE (#2), BPA-free, with spigot; stack no more than 2 high · − …and 10 more)
+- **References:** + People with disabilities (Ready.gov) (https://www.ready.gov/disability) · FACTCHECK GAP-2a, GAP-2b, GAP-5a, GAP-5b, GAP-5c
 - **Supplies to buy:** + `water-gallons` [water/essential] ×28 (quantity: engine `water_gallons`; phase 1); replaces `water-jug` (same slot) · + `mobility-kit` [-] ×1 (quantity: fixed 1; phase 1) · − `water-jug` (replaced by `water-gallons`)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Register for help if you must leave; − Store 3 days of water: 6 gallons; front: + Register for help if you must leave; − Store 3 days of water: 6 gallons
 
@@ -150,15 +151,15 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 9 gallons. · + Buy 2 weeks of diapers (84) and wipes. · + Finish stored water: 39 gallons (6 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $622–$1,193. · + Build a 2-week pantry from the food list (about 79 thousand calories). · + …and 12 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − Build a 2-week pantry from the food list (about 65 thousand calories). · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − …and 1 more
 - **Other plan text:** +63 / −44 lines (e.g. + 3 people · Long Island · 2 weeks · $500–1,500 · + This plan covers 3 people in the Long Island area for a 2-week disruption. Ever… · + …and 61 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 42 more)
-- **References:** + Planning with kids (Ready.gov) (https://www.ready.gov/kids/family-emergency-planning) · **no FACTCHECK row**
+- **References:** + Planning with kids (Ready.gov) (https://www.ready.gov/kids/family-emergency-planning) · FACTCHECK LINK-12
 - **Supplies to buy:** + `morale-kit` [-] ×1 (quantity: fixed 1; phase 3, deferred) · Δ `water-jug` ×4→×6 · Δ `lights` ×2→×3 · Δ `sleep-system` ×2→×3, included→deferred
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 9 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 9 gallons; − Store 3 days of water: 6 gallons; key amounts: + 39 gal water to store; + 78,400 calories of food; − 28 gal water to store; − 64,400 calories of food; amounts: + 39 gal water to store; + 78,400 calories of food; − 28 gal water to store; − 64,400 calories of food
 
 #### infant formula
 
-- **Recommendations:** + Store your first 3 days of water: 9 gallons. · + Finish stored water: 39 gallons (6 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 13 items, about $602–$1,143. · + Build a 2-week pantry from the food list (about 76 thousand calories). · + When the budget allows: 13 items set aside in your shopping list, about $955–$2,435. · + …and 11 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − Build a 2-week pantry from the food list (about 65 thousand calories). · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − …and 1 more
-- **Other plan text:** +60 / −45 lines (e.g. + 3 people · Long Island · 2 weeks · $500–1,500 · + This plan covers 3 people in the Long Island area for a 2-week disruption. Ever… · + …and 58 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 43 more)
-- **References:** + Planning with kids (Ready.gov) (https://www.ready.gov/kids/family-emergency-planning) · **no FACTCHECK row**
+- **Recommendations:** + Store your first 3 days of water: 9 gallons. · + Finish stored water: 39 gallons (6 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 13 items, about $602–$1,143. · + Build a 2-week pantry from the food list (about 76 thousand calories). · + When the budget allows: 13 items set aside in your shopping list, about $955–$2,435. · + …and 12 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − Build a 2-week pantry from the food list (about 65 thousand calories). · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − …and 1 more
+- **Other plan text:** +61 / −45 lines (e.g. + 3 people · Long Island · 2 weeks · $500–1,500 · + This plan covers 3 people in the Long Island area for a 2-week disruption. Ever… · + …and 59 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 43 more)
+- **References:** + Planning with kids (Ready.gov) (https://www.ready.gov/kids/family-emergency-planning) · FACTCHECK LINK-12 · + Infant formula in an emergency (CDC) (https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/powdered-infant-formula.html) · FACTCHECK GAP-6a
 - **Supplies to buy:** + `morale-kit` [-] ×1 (quantity: fixed 1; phase 3, deferred) · Δ `water-jug` ×4→×6 · Δ `lights` ×2→×3 · Δ `sleep-system` ×2→×3, included→deferred · Δ `pipe-insulation` ×1→×1, included→deferred
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 9 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 9 gallons; − Store 3 days of water: 6 gallons; key amounts: + 39 gal water to store; + 75,600 calories of food; − 28 gal water to store; − 64,400 calories of food; amounts: + 39 gal water to store; + 75,600 calories of food; − 28 gal water to store; − 64,400 calories of food
 
@@ -166,7 +167,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 9 gallons. · + Finish stored water: 39 gallons (6 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $622–$1,193. · + Build a 2-week pantry from the food list (about 79 thousand calories). · + When the budget allows: 12 items set aside in your shopping list, about $935–$2,385. · + …and 11 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − Build a 2-week pantry from the food list (about 65 thousand calories). · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − …and 1 more
 - **Other plan text:** +58 / −44 lines (e.g. + 3 people · Long Island · 2 weeks · $500–1,500 · + This plan covers 3 people in the Long Island area for a 2-week disruption. Ever… · + …and 56 more · − 2 people · Long Island · 2 weeks · $500–1,500 · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 42 more)
-- **References:** + Planning with kids (Ready.gov) (https://www.ready.gov/kids/family-emergency-planning) · **no FACTCHECK row**
+- **References:** + Planning with kids (Ready.gov) (https://www.ready.gov/kids/family-emergency-planning) · FACTCHECK LINK-12
 - **Supplies to buy:** + `morale-kit` [-] ×1 (quantity: fixed 1; phase 3, deferred) · Δ `water-jug` ×4→×6 · Δ `lights` ×2→×3 · Δ `sleep-system` ×2→×3, included→deferred
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 9 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 9 gallons; − Store 3 days of water: 6 gallons; key amounts: + 39 gal water to store; + 78,400 calories of food; − 28 gal water to store; − 64,400 calories of food; amounts: + 39 gal water to store; + 78,400 calories of food; − 28 gal water to store; − 64,400 calories of food
 
@@ -176,7 +177,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 37 gallons (6 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 15 items, about $687–$1,343. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + When the budget allows: 11 items set aside in your shopping list, about $825–$2,165. · + …and 8 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +29 / −12 lines (e.g. + 1 large dog · + Store 3 days of water: 8 gallons · + …and 27 more · − no pets · − Store 3 days of water: 6 gallons · − …and 10 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · **no FACTCHECK row**
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2, deferred) · Δ `water-jug` ×4→×6
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; key amounts: + 37 gal water to store; − 28 gal water to store; amounts: + 37 gal water to store; − 28 gal water to store
 
@@ -184,7 +185,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 30 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 15 items, about $667–$1,308. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + When the budget allows: 11 items set aside in your shopping list, about $825–$2,165. · + …and 8 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +29 / −12 lines (e.g. + 1 small cat · + Store 3 days of water: 7 gallons · + …and 27 more · − no pets · − Store 3 days of water: 6 gallons · − …and 10 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · **no FACTCHECK row**
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2, deferred) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; key amounts: + 30 gal water to store; − 28 gal water to store; amounts: + 30 gal water to store; − 28 gal water to store
 
@@ -192,7 +193,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 29 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 15 items, about $667–$1,308. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + When the budget allows: 11 items set aside in your shopping list, about $825–$2,165. · + …and 8 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +29 / −12 lines (e.g. + 1 small other · + Store 3 days of water: 7 gallons · + …and 27 more · − no pets · − Store 3 days of water: 6 gallons · − …and 10 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · **no FACTCHECK row**
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2, deferred) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; key amounts: + 29 gal water to store; − 28 gal water to store; amounts: + 29 gal water to store; − 28 gal water to store
 
@@ -200,7 +201,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 33 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 15 items, about $667–$1,308. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + When the budget allows: 11 items set aside in your shopping list, about $825–$2,165. · + …and 8 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +28 / −12 lines (e.g. + 1 medium dog · + Store 3 days of water: 8 gallons · + …and 26 more · − no pets · − Store 3 days of water: 6 gallons · − …and 10 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · **no FACTCHECK row**
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2, deferred) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; key amounts: + 33 gal water to store; − 28 gal water to store; amounts: + 33 gal water to store; − 28 gal water to store
 
@@ -208,7 +209,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 31 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 15 items, about $667–$1,308. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + When the budget allows: 11 items set aside in your shopping list, about $825–$2,165. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +29 / −12 lines (e.g. + 1 small dog · + Store 3 days of water: 7 gallons · + …and 27 more · − no pets · − Store 3 days of water: 6 gallons · − …and 10 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · **no FACTCHECK row**
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2, deferred) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; key amounts: + 31 gal water to store; − 28 gal water to store; amounts: + 31 gal water to store; − 28 gal water to store
 
@@ -216,7 +217,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 31 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 15 items, about $667–$1,308. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + When the budget allows: 11 items set aside in your shopping list, about $825–$2,165. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +28 / −12 lines (e.g. + 1 small dog · + Store 3 days of water: 7 gallons · + …and 26 more · − no pets · − Store 3 days of water: 6 gallons · − …and 10 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · **no FACTCHECK row**
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2, deferred) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; key amounts: + 31 gal water to store; − 28 gal water to store; amounts: + 31 gal water to store; − 28 gal water to store
 
@@ -646,16 +647,18 @@ Each level on the first household in which the slot is offered; compared with th
 
 *Planned in PR 5. Closest today: storage: very limited space.* The storage question goes away; the switch swaps to compact options and shows the 3-day kit first.
 
-- **Recommendations:** + Limited space: start with what fits; use under-bed bins, stackable water bricks and the back of closets, and… · − Closets: water bricks or 7-gallon jugs on the floor, food in labelled bins on the top shelf, go-bags by the d…
-- **Other plan text:** +1 / −1 lines (e.g. + Very limited space · − Closets)
+- **Recommendations:** + Finish stored water: 28 gallons (8 3.5-gal water bricks). · + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $707–$1,323. · + When the budget allows: 11 items set aside in your shopping list, about $815–$2,115. · + Limited space: start with what fits; use under-bed bins, stackable water bricks and the back of closets, and… · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − Closets: water bricks or 7-gallon jugs on the floor, food in labelled bins on the top shelf, go-bags by the d…
+- **Other plan text:** +14 / −15 lines (e.g. + Very limited space · + Stackable water bricks with spigot (compact) · + …and 12 more · − Closets · − 7-gallon water container · − …and 13 more)
+- **Supplies to buy:** + `water-compact-brick` [water/standard] ×8 (quantity: engine `water_bricks`; phase 1); replaces `water-jug` (same slot) · − `water-jug` (replaced by `water-compact-brick`) · Δ `pipe-insulation` ×1→×1, included→deferred
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 #### on: no suitable storage
 
 *Planned in PR 5. Closest today: storage: no suitable storage.*
 
-- **Recommendations:** + No suitable storage: keep the first 3 days of water and a go-bag, and buy the rest as soon as a storm or shor… · − Closets: water bricks or 7-gallon jugs on the floor, food in labelled bins on the top shelf, go-bags by the d…
-- **Other plan text:** +1 / −1 lines (e.g. + No suitable storage · − Closets)
+- **Recommendations:** + Finish stored water: 28 gallons (8 3.5-gal water bricks). · + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $707–$1,323. · + When the budget allows: 11 items set aside in your shopping list, about $815–$2,115. · + No suitable storage: keep the first 3 days of water and a go-bag, and buy the rest as soon as a storm or shor… · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065. · − Closets: water bricks or 7-gallon jugs on the floor, food in labelled bins on the top shelf, go-bags by the d…
+- **Other plan text:** +14 / −15 lines (e.g. + No suitable storage · + Stackable water bricks with spigot (compact) · + …and 12 more · − Closets · − 7-gallon water container · − …and 13 more)
+- **Supplies to buy:** + `water-compact-brick` [water/standard] ×8 (quantity: engine `water_bricks`; phase 1); replaces `water-jug` (same slot) · − `water-jug` (replaced by `water-compact-brick`) · Δ `pipe-insulation` ×1→×1, included→deferred
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 ### Raw-land add-on
@@ -696,7 +699,7 @@ Each level on the first household in which the slot is offered; compared with th
 |---|---|---|---|---|
 | `co-alarm` | – | 1 | `co_alarms` | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `water-jug` | water/standard | 1 | `water_jugs` | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
-| `water-gallons` | water/essential | 1 | `water_gallons` | 2. Who lives with you: someone elderly or with…; Spending level (sets every gear slot at once):…; gear choice water = essential; gear choice battery-apt = essential |
+| `water-gallons` | water/essential | 1 | `water_gallons` | 2. Who lives with you: someone elderly or with…; Spending level (sets every gear slot at once):…; gear choice water = essential; persona Ray & June |
 | `water-drum` | – | 1 | `water_drums` | combination: 6 adults, garage storage (more tha… |
 | `tub-bladder` | – | 1 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `bleach` | – | 1 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
@@ -738,6 +741,8 @@ Each level on the first household in which the slot is offered; compared with th
 | `firewood` | – | 2 | fixed 1 | 7. Heat, cooking and water: heat: wood; gear choice filter = essential; gear choice filter = standard; gear choice filter = premium |
 | `fans-cooling` | – | 2 | fixed 1 | 1. Where is home: tornado rated high (ZIP 35001…; 1. Where is home: earthquake rated high (ZIP 38…; 1. Where is home: heat rated high (ZIP 00601, P…; persona Ray & June |
 | `water-bricks` | water/premium | 1 | `water_bricks` | Spending level (sets every gear slot at once):…; gear choice water = premium; gear choice filter = essential; gear choice filter = standard |
+| `water-compact-brick-basic` | water/essential | 1 | `water_bricks` | gear choice battery-apt = essential; gear choice battery-apt = standard; gear choice battery-apt = premium; persona Priya |
+| `water-compact-brick` | water/standard | 1 | `water_bricks` | Short on space (switch): on: very limited space; Short on space (switch): on: no suitable storage |
 | `generator-standby` | generator/premium | 2 | fixed 1 | gear choice generator = premium |
 | `power-station-small` | battery-apt/essential | 2 | fixed 1 | 6. Your home: apartment; gear choice battery-apt = essential; persona Priya |
 | `power-station-large` | battery-apt/premium | 2 | fixed 1 | gear choice battery-apt = premium |
@@ -785,93 +790,15 @@ No household is offered two items from the same slot at once.
 
 ### Reference links without a FACTCHECK.md row
 
-18 of 30 links have no row naming them as a source in docs/FACTCHECK.md. They are official pages (Ready.gov, FEMA, CDC, EPA, state and county emergency management); the rows in FACTCHECK.md were added for new sentences, not for every link.
+0 of 32 links have no row naming them as a source in docs/FACTCHECK.md. They are official pages (Ready.gov, FEMA, CDC, EPA, state and county emergency management); the rows in FACTCHECK.md were added for new sentences, not for every link.
 
 | Site | Links without a row |
 |---|---|
-| alert.ny.gov | 1 |
-| floridadisaster.org | 1 |
-| foodsafety.gov | 1 |
-| knowyourzone.nc.gov | 1 |
-| mass.gov | 1 |
-| msc.fema.gov | 1 |
-| nyc.gov | 1 |
-| ready.gov | 8 |
-| redcross.org | 1 |
-| suffolkcountyny.gov | 1 |
-| vaemergency.gov | 1 |
 
 <details><summary>Every link without a row</summary>
-
-- Sign up for NY-Alert (New York State): https://alert.ny.gov/sign-up-ny-alert
-- Know Your Zone (North Carolina Emergency Management): https://knowyourzone.nc.gov/
-- Look up your flood zone (FEMA Flood Map Service Center): https://msc.fema.gov/portal/search
-- Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM): https://suffolkcountyny.gov/Departments/FRES/Office-of-Emergency-Management/Storm-Surge-Zone-Interactive-Map
-- Hurricane evacuation zone lookup (Virginia Dept. of Emergency Management): https://vaemergency.gov/hurricane-evacuation-zone-lookup/
-- Know Your Zone (Florida Division of Emergency Management): https://www.floridadisaster.org/knowyourzone/
-- Food safety in a power outage (FoodSafety.gov): https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage
-- Hurricane evacuation zones (Massachusetts): https://www.mass.gov/knowyourzone
-- Hurricane evacuation zones (NYC Emergency Management): https://www.nyc.gov/site/em/ready/hurricane-evacuation.page
-- How to get emergency alerts (Ready.gov): https://www.ready.gov/alerts
-- Hazard-by-hazard guides (Ready.gov): https://www.ready.gov/be-informed
-- Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning
-- Low- and no-cost preparedness (Ready.gov): https://www.ready.gov/low-and-no-cost
-- Older adults and people with disabilities (Ready.gov): https://www.ready.gov/older-adults
-- Prepare your pets (Ready.gov): https://www.ready.gov/pets
-- Make a plan (Ready.gov): https://www.ready.gov/plan
-- Severe weather and tornadoes (Ready.gov): https://www.ready.gov/severe-weather
-- Find a First Aid/CPR class (American Red Cross): https://www.redcross.org/take-a-class
 
 </details>
 
 ### Gaps: realistic households the catalog doesn't serve well
 
-Each gap shows what the plan offers today (generated) and a proposal. **Proposals are not in the plan.** Each needs an owner fact-check and approval before it's added.
-
-#### G1. No vehicle, with pets
-
-- **Household:** 2 adults, pets (1 dog), house, no vehicle, storage: closets
-- **What the plan offers today:** `pet-kit` ×1, `go-bag-basic` ×2; not offered: `go-bag`, `vehicle-kit`
-- **Related tasks today:** "Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any." · "Confirm your ride to your friends/family and a backup ride; save your county's evacuation-assistance number." · "Pets: practice getting each pet into its carrier or on a leash in under 2 minutes." · "Bring pets inside and stage their food, meds and carrier." · "…and 4 more"
-- **Gap:** The plan has the ride step ("Confirm your ride to your friends/family and a backup ride; save your county's evacuation-assistance number"), a pet go-kit (bowls, leash, crate or carrier) and a carrier practice task. It says nothing about taking a pet on a ride or on transit, where animals are often restricted, and nothing asks the household to check that the place they will go accepts pets.
-- **Proposal (needs owner fact-check; not added to the plan):** A short "Pets on the move" step for households with pets and no vehicle: ask whoever is giving the ride, or the transit service, about animal rules before you need them; keep the carrier by the door; ask each place you might go whether it takes pets and name a backup for the animals. (The per-place pet check is already approved for PR 6; the ride and transit line is new.) To source: Ready.gov pets page and county emergency management pages.
-
-#### G2. Apartment, with a powered medical device
-
-- **Household:** 2 adults, powered device (oxygen), apartment, vehicles: gas, storage: closets
-- **What the plan offers today:** `med-battery` ×1, `power-station-small` ×1, `power-bank` ×2; not offered: `power-station`, `power-station-large`, `generator-small`
-- **Related tasks today:** "Most important: Call your medical-device supplier about battery backup, and register with your electric utility's medical-needs / life-supp…" · "Medical device: switch it to battery power and time how long the battery lasts." · "Charge every phone, power bank and power station." · "If power is out more than 4 hours: Discard refrigerated perishables that rose above 40°F. Keep the freezer closed (a full freezer holds abo…" · "…and 4 more"
-- **Gap:** An apartment household with an oxygen concentrator is offered the device-maker battery, a small power station (300–700 Wh, described for phones, lights, router and a fan "for a day or two") and power banks, and no generator (apartments don't get one). The plan covers registering with the utility, timing the battery, and going to a hospital or shelter if the battery drops below half. It says nothing about staying in or leaving a multi-floor building if elevators stop, or about telling building management.
-- **Proposal (needs owner fact-check; not added to the plan):** Advice: tell building management and your utility that you rely on powered medical equipment, ask how the building helps residents if elevators stop, and know the nearest place with power. To source: Ready.gov (older adults and people with disabilities; power outages) and the device maker. The plan should not state battery run times it can't source.
-
-#### G3. Short on space, large household
-
-- **Household:** 4 adults, 3 children, house, vehicles: gas, storage: limited
-- **What the plan offers today:** `water-jug` ×13, `coolers` ×1; not offered: `water-gallons`, `water-bricks`, `water-drum`, `storage-kit`, `food-freeze-dried`
-- **Related tasks today:** "Store your first 3 days of water: 19 gallons." · "Finish stored water: 88 gallons (13 7-gal jugs)." · "Rotate the first stored water and check expiration dates." · "Set fridge to its coldest setting; fill empty freezer space with water bottles." · "…and 7 more"
-- **Gap:** For 4 adults and 3 children with "very limited space" the plan offers 13 seven-gallon jugs (88 gallons for 14 days) and a cooler. Its own text says to use "under-bed bins, stackable water bricks and the back of closets", but stackable bricks are a Premium item and aren't offered at the default level, and compact freeze-dried food is Premium-only too. Nothing says how much room the supplies need.
-- **Proposal (needs owner fact-check; not added to the plan):** PR 5: the Short on space switch swaps to compact options (stackable bricks, compact food) at any Spending level and shows the 3-day kit first, with a plain "space needed" line computed from engine quantities and container sizes. Container sizes (jug, brick, drum, bucket) must come from catalog specs or manufacturer data.
-
-#### G4. Plug-in hybrid (EV rules) with well water
-
-- **Household:** 2 adults, house, vehicles: ev, gas, well water, storage: closets
-- **What the plan offers today:** `well-switch` ×1, `generator-small` ×1, `power-station-house` ×1; not offered: `generator-dual`, `power-station-house-large`
-- **Related tasks today:** "Most important: Your well pump needs power. Find out its voltage and starting watts (label or well contractor) so you can size a generator…" · "Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and the route out; check your floo…" · "Test or install CO alarms: 3 (one per level plus outside sleeping areas)." · "Gas vehicles: Keep every gas vehicle at least half full." · "…and 20 more"
-- **Gap:** A plug-in hybrid entered as "EV" plus "gas" counts as two vehicles and prints separate "Gas vehicles:" and "EVs:" lines. With well water the plan does offer the well transfer switch, a small generator (the home has a yard) and a power station.
-- **Proposal (needs owner fact-check; not added to the plan):** Already approved for PR 4: plug-in hybrid as its own vehicle type that counts toward gas fuel advice and gets the charging advice once ("Charging may be out during an outage"). No new items.
-
-#### G5. No vehicle, limited mobility, in an apartment
-
-- **Household:** 2 adults, limited mobility, apartment, no vehicle, storage: closets
-- **What the plan offers today:** `mobility-kit` ×1, `go-bag-basic` ×2, `power-station-small` ×1; not offered: `go-bag`
-- **Related tasks today:** "Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and the route out; check your floo…" · "Register anyone with mobility or medical needs with your county's special-needs (access & functional needs) registry or shelter program, an…" · "Pack a go-bag for each person (see the Evacuation section)." · "Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait)." · "…and 7 more"
-- **Gap:** The plan has the mobility kit, two basic go-bags, the registry step ("arrange who will help them evacuate"), the ride step and the county evacuation-assistance number. It says nothing about getting out of a multi-floor building if elevators stop, or about accessible transportation such as paratransit.
-- **Proposal (needs owner fact-check; not added to the plan):** For the no-vehicle "plan your ride now" card (PR 6), when someone has mobility needs: ask the county whether accessible evacuation transportation exists and register before an emergency; agree who helps you down the stairs if elevators stop. To source: Ready.gov (older adults, people with disabilities) and county emergency management pages.
-
-#### G6. Short on space, with an infant on formula
-
-- **Household:** 2 adults, 1 child, house, vehicles: gas, storage: limited
-- **What the plan offers today:** `water-jug` ×6, `coolers` ×1; not offered: `water-bricks`, `storage-kit`, `pet-kit`
-- **Related tasks today:** "Set fridge to its coldest setting; fill empty freezer space with water bottles." · "Limited space: start with what fits; use under-bed bins, stackable water bricks and the back of closets, and count the tub bladder as your…" · "Toddlers: baby gates and covers near any heater or stove; extra outfits and sleep sacks for cold nights."
-- **Gap:** With an infant on formula and "very limited space" the plan offers 6 jugs and a cooler. Its own text suggests "stackable water bricks", which aren't offered at the default level, and says nothing about where the formula, diapers and extra water will fit.
-- **Proposal (needs owner fact-check; not added to the plan):** Same switch as G3, plus a line on the Short on space card that lists formula and diapers with the room they take (quantities from the engine). No storage times unless sourced from the formula label or CDC guidance.
+None open. The six gaps from the first map (no vehicle with pets; apartment with a powered device; short on space; plug-in hybrid with a well; no vehicle with limited mobility; infant with short on space) were approved on 2026-11-29 and are in the plan, with `needs owner fact-check` rows GAP-1 to GAP-6 in docs/FACTCHECK.md. The plug-in hybrid (G4) arrives in PR 4.
