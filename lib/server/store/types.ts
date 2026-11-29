@@ -39,6 +39,8 @@ export interface PlanRow {
   writer: string;
   /** Checklist ticks: { "<checklist item id>": true }. Not sensitive (ids only), stored unencrypted. */
   checks?: Record<string, boolean>;
+  /** How many times the plan has been rebuilt in place (migration 0011). With expectedVersion, replacePlan saves only if it still matches. */
+  version?: number;
   /** Terms version + timestamps agreed before this plan was built (clickwrap + health-data consent). */
   consent?: PlanConsent | null;
   /** D2 (accounts track): the household's inventory for this plan. Decrypted; stored encrypted. */
@@ -105,7 +107,7 @@ export interface Store {
   createPlan(p: Omit<PlanRow, "id" | "created_at">): Promise<PlanRow>;
   getPlan(id: string): Promise<PlanRow | null>;
   /** Replace what a plan says (live plan: the household changed what it owns). Ticks, consent, owner and email state stay. */
-  replacePlan(id: string, next: { computed_quantities: unknown; plan: unknown; writer: string }): Promise<void>;
+  replacePlan(id: string, next: { computed_quantities: unknown; plan: unknown; writer: string }, expectedVersion?: number): Promise<boolean>;
   updatePlan(id: string, patch: Partial<Pick<PlanRow, "pdf_url" | "emailed_at" | "user_id" | "checks" | "inventory">>): Promise<void>;
 
   /** D4 (accounts track): My places, encrypted per user. */

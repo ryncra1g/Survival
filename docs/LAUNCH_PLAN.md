@@ -6,7 +6,7 @@ https://claude.ai/artifact/2PhkwQEyQ45Wa3TNAKGS7k
 
 ## Technical go-live checklist (summary)
 
-1. Supabase: create the project, run `supabase/migrations/0001`–`0003` in order, then `npm run seed`.
+1. Supabase: create the project, run every file in `supabase/migrations` in order (`0001` to `0011`), then `npm run seed`. **Apply `0011_plan_version.sql`** (a `version` column on plans) before launch: the live plan's "I have this" saves use it so two quick changes, even on two servers, never overwrite each other. The build does not apply it; the CI job `store-postgres` runs it on a local Postgres.
 2. Resend: verify the sending domain (SPF, DKIM, DMARC) and add the webhook (`/api/webhooks/resend`).
 3. Cloudflare Turnstile: create a widget for the domain.
 4. Vercel (Pro plan for commercial use): import the repo, set every variable in `.env.example`, deploy, attach the domain.

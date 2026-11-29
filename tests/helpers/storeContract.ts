@@ -65,6 +65,27 @@ export function storeContract(name: string, load: () => Promise<Store>) {
       expect(await s.getQuestionnaire(NO_ID)).toBeNull();
     });
 
+    it("plans: replacePlan saves only if the version still matches (the live plan's version check), and counts up", async () => {
+      const u = await user();
+      const q = await s.createQuestionnaire({ user_id: u.id, session_nonce: `n-${uniq()}`, answers: { zip: "11746" }, complete: true, version: 2 });
+      const p = await s.createPlan({ questionnaire_id: q.id, user_id: u.id, computed_quantities: computed, plan: planDoc, pdf_url: null, emailed_at: null, writer: "template", consent, checks: { "week-1": true } });
+      expect(p.version ?? 0).toBe(0);
+      const next = (n: string) => ({ computed_quantities: { ...(computed as object), n }, plan: planDoc, writer: "template" });
+      // two requests holding version 0: exactly one is saved
+      const [a, b] = await Promise.all([s.replacePlan(p.id, next("a"), 0), s.replacePlan(p.id, next("b"), 0)]);
+      expect([a, b].sort()).toEqual([false, true]);
+      const after = (await s.getPlan(p.id))!;
+      expect(after.version).toBe(1);
+      expect((after.computed_quantities as { n: string }).n).toBe(a ? "a" : "b");
+      expect(after.checks).toEqual({ "week-1": true }); // ticks, owner and consent are untouched
+      expect(after.consent).toEqual(consent);
+      // the right version works, the old one doesn't, and a missing plan is false
+      expect(await s.replacePlan(p.id, next("c"), 0)).toBe(false);
+      expect(await s.replacePlan(p.id, next("c"), 1)).toBe(true);
+      expect((await s.getPlan(p.id))!.version).toBe(2);
+      expect(await s.replacePlan(NO_ID, next("x"), 0)).toBe(false);
+    });
+
     it("plans: create with consent, checks and inventory; read back; update every patchable field; list newest first", async () => {
       const u = await user();
       const q = await s.createQuestionnaire({ user_id: u.id, session_nonce: `n-${uniq()}`, answers: { zip: "11746" }, complete: true, version: 2 });

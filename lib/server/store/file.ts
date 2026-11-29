@@ -160,7 +160,7 @@ export const fileStore: Store = {
     return tx((db) => {
       // inventory is sealed like in Supabase (it was stored unencrypted under "inventory" and then read back as null).
       const { computed_quantities, plan, consent, inventory, ...rest } = p;
-      const row: StoredP = { ...rest, computed_quantities_json: seal(computed_quantities), plan_json: seal(plan), consent_json: consent ? seal(consent) : null, inventory_json: inventory ? seal(inventory) : null, id: newId(), created_at: now() };
+      const row: StoredP = { ...rest, computed_quantities_json: seal(computed_quantities), plan_json: seal(plan), consent_json: consent ? seal(consent) : null, inventory_json: inventory ? seal(inventory) : null, id: newId(), created_at: now(), version: 0 };
       db.plans.push(row);
       return pOut(row);
     });
@@ -169,13 +169,17 @@ export const fileStore: Store = {
     const p = load().plans.find((x) => x.id === id);
     return p ? pOut(p) : null;
   },
-  async replacePlan(id, next) {
-    tx((db) => {
+  async replacePlan(id, next, expectedVersion) {
+    // One transaction on the file: the check and the write can't be split by another request.
+    return tx((db) => {
       const p = db.plans.find((x) => x.id === id);
-      if (!p) return;
+      if (!p) return false;
+      if (expectedVersion !== undefined && (p.version ?? 0) !== expectedVersion) return false;
       p.computed_quantities_json = seal(next.computed_quantities);
       p.plan_json = seal(next.plan);
       p.writer = next.writer;
+      p.version = (p.version ?? 0) + 1;
+      return true;
     });
   },
   async updatePlan(id, patch) {

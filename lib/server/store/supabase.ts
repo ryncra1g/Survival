@@ -114,8 +114,13 @@ export const supabaseStore: Store = {
     const r = must(await db().from("plans").select("*").eq("id", id).maybeSingle()) as PDb | null;
     return r ? pOut(r) : null;
   },
-  async replacePlan(id, next) {
-    must(await db().from("plans").update({ computed_quantities_json: seal(next.computed_quantities), plan_json: seal(next.plan), writer: next.writer }).eq("id", id));
+  async replacePlan(id, next, expectedVersion) {
+    // Conditional update: Postgres applies "version = n" and the write together, so a second request holding the same
+    // version matches no row and saves nothing (works across server instances).
+    let q = db().from("plans").update({ computed_quantities_json: seal(next.computed_quantities), plan_json: seal(next.plan), writer: next.writer, version: (expectedVersion ?? 0) + 1 }).eq("id", id);
+    if (expectedVersion !== undefined) q = q.eq("version", expectedVersion);
+    const rows = must(await q.select("id")) as { id: string }[];
+    return rows.length === 1;
   },
   async updatePlan(id, { inventory, ...patch }) {
     const row: Record<string, unknown> = { ...patch };

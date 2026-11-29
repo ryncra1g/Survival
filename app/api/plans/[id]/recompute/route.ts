@@ -46,7 +46,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     // Re-read under the lock: the plan may have changed while this request waited.
     const plan = await loadPlanFor(session, id);
     if (!plan) return err("Not found", 404);
-    const current = revOf(plan.computed_quantities);
+    const current = revOf(plan);
     const source = await store.getQuestionnaire(plan.questionnaire_id);
     const prev = AnswersSchema.safeParse(source?.answers);
     if (!source || !prev.success) return err("This plan can't be updated. Use Change my answers.", 409);
@@ -64,15 +64,18 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     const answers = { ...prev.data, ownedItems };
     // The model only rewords section summaries; a tap shouldn't wait for it, so a live rebuild uses the template wording.
     const r = await generatePlan(answers, constants, catalog, { useLlm: false });
-    const rev = current + 1;
-    // Answers first, then the plan; if the plan write fails, put the answers back so the two never disagree.
-    await store.updateQuestionnaire(source.id, { answers });
-    try {
-      await store.replacePlan(plan.id, { computed_quantities: { ...r.computed, constantsVersion: version, rev }, plan: r.document, writer: r.document.writer });
-    } catch (e) {
-      await store.updateQuestionnaire(source.id, { answers: source.answers });
-      throw e;
+    // Conditional save: only if the plan is still at the version the client saw (a column in Postgres, one transaction in
+    // the file store). Another request that got there first makes this one a stale 409, whichever server handled it.
+    const saved = await store.replacePlan(plan.id, { computed_quantities: { ...r.computed, constantsVersion: version }, plan: r.document, writer: r.document.writer }, current);
+    if (!saved) {
+      const latest = await store.getPlan(plan.id);
+      const src = await store.getQuestionnaire(plan.questionnaire_id);
+      const a2 = AnswersSchema.safeParse(src?.answers);
+      return json({ error: "stale", rev: revOf(latest), ownedItems: a2.success ? (a2.data.ownedItems ?? []) : [] }, 409);
     }
+    // The plan is the source of truth for what the household sees; the questionnaire keeps the answers for the next rebuild.
+    await store.updateQuestionnaire(source.id, { answers });
+    const rev = current + 1;
     return json({ ok: true, rev, ownedItems });
   });
 }
