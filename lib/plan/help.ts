@@ -13,7 +13,7 @@ type See = { label: string; anchor: string };
 type Help = { buy?: string[]; link?: OfficialLink; see?: See };
 type Rule = [RegExp, (p: ZipProfile) => Help];
 
-const WATER = ["water-jug", "water-bricks", "water-gallons", "water-drum"];
+const WATER = ["water-jug", "water-compact-brick", "water-bricks", "water-compact-brick-basic", "water-gallons", "water-drum"];
 const FILTERS = ["filter-gravity", "filter-gravity-bag", "filter-basic"];
 const GENS = ["generator-dual", "generator-small", "power-station-large", "power-station", "power-station-small"];
 const GO_BAG = ["go-bag", "go-bag-kit", "go-bag-basic"];

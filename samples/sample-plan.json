@@ -180,7 +180,9 @@
               "why": "Taps can stop or become unsafe in an outage, and water is the one supply you can't go without for 3 days.",
               "buy": [
                 "water-jug",
+                "water-compact-brick",
                 "water-bricks",
+                "water-compact-brick-basic",
                 "water-gallons",
                 "water-drum",
                 "filter-gravity",
@@ -576,7 +578,9 @@
               "buy": [
                 "water-drum",
                 "water-jug",
+                "water-compact-brick",
                 "water-bricks",
+                "water-compact-brick-basic",
                 "water-gallons",
                 "filter-gravity",
                 "filter-gravity-bag",
@@ -734,7 +738,9 @@
                 "filter-gravity-bag",
                 "filter-basic",
                 "water-jug",
+                "water-compact-brick",
                 "water-bricks",
+                "water-compact-brick-basic",
                 "water-gallons",
                 "water-drum"
               ],
@@ -1011,7 +1017,9 @@
               "buy": [
                 "tub-bladder",
                 "water-jug",
+                "water-compact-brick",
                 "water-bricks",
+                "water-compact-brick-basic",
                 "water-gallons",
                 "water-drum"
               ],
@@ -1509,7 +1517,9 @@
               "text": "Containers for 54 gallons, filled and sealed.",
               "buy": [
                 "water-jug",
+                "water-compact-brick",
                 "water-bricks",
+                "water-compact-brick-basic",
                 "water-gallons",
                 "water-drum"
               ],
@@ -1603,7 +1613,9 @@
           "type": "help",
           "buy": [
             "water-jug",
+            "water-compact-brick",
             "water-bricks",
+            "water-compact-brick-basic",
             "water-gallons",
             "water-drum",
             "tub-bladder",
@@ -3253,7 +3265,9 @@
               "text": "Water (1 L) and filter bottle",
               "buy": [
                 "water-jug",
+                "water-compact-brick",
                 "water-bricks",
+                "water-compact-brick-basic",
                 "water-gallons",
                 "water-drum",
                 "filter-gravity",

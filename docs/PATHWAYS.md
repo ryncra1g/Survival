@@ -9,6 +9,11 @@ Every answer changes the plan. Three kinds of change: **products** (what's recom
 - **Pairwise:** 80 generated households covering all 2,419 pairs of answers. Each must pass
   the rules below and the safety linter.
 
+**The detailed map is generated:** [PATHWAY_MAP.md](PATHWAY_MAP.md) lists, for every input value, the recommendations,
+required safety text, references (with their FACTCHECK row), supplies and print changes it leads to, and a coverage
+section with flags and gaps. Regenerate it with `npm run pathway-map`; `tests/pathwaymap.test.ts` keeps it in step with
+the code. This page is the short version.
+
 Answers are version 2 (owner brief D4, D5, D6). Saved version 1 answers are migrated on every parse
 (`migrateAnswers` in lib/answers/schema.ts; tests/migrate.test.ts).
 
@@ -90,3 +95,17 @@ Each gear "slot" has up to three levels. The budget sets the default, and people
 **Luxury track:** households with $5,000+ and raw land also see a small cabin or insulated shed (no Buy link).
 
 **Tested by:** `tests/levels.test.ts` (each of the 10 households × every slot × every level, 138 rebuilds) and `npm run smoke`, which switches water to Premium on a live server for each household.
+
+## Gap fixes (approved 2026-11-29; docs/FACTCHECK.md GAP-1 to GAP-6)
+
+- **Short on space** (storage "very limited" or "none"): the water slot offers a compact, stackable option at **every** level
+  (Essential: stackable cubes, Standard: bricks with a spigot, Premium: bricks), and the 7-gallon and 1-gallon containers are
+  not offered. Households with limited mobility keep the light 1-gallon containers (a full brick is 30 lb, PR #16).
+  `tests/levels.test.ts`.
+- **No vehicle + pets:** carrier or leash by the door, tell whoever gives you a ride, check your transit system's pet rules.
+- **Apartment + powered device:** tell building management; plan for elevators being out; the utility's medical-priority list
+  when the first step doesn't already cover it. No dosing.
+- **No vehicle + limited mobility:** a personal support network, paratransit and the local registry (Ready.gov's disability
+  guidance).
+- **Infant on formula:** ready-to-feed formula when you can (CDC); short on space, where formula, bottles and diapers fit.
+- `tests/gaps.test.ts` covers each one, and checks every new line and link has a FACTCHECK row.

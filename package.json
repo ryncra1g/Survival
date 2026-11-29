@@ -12,7 +12,8 @@
     "sample": "tsx scripts/generate-sample.ts",
     "seed": "tsx scripts/seed.ts",
     "demo": "node demo/build.mjs",
-    "smoke": "tsx scripts/smoke-loop.ts"
+    "smoke": "tsx scripts/smoke-loop.ts",
+    "pathway-map": "tsx scripts/pathway-map.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.10.0",

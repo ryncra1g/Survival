@@ -27,7 +27,7 @@ describe("emails", () => {
     for (const a of [SAMPLE_HOUSEHOLD, big]) {
       const r = await generatePlan(a, C, SEED_CATALOG, { useLlm: false, now: new Date("2026-11-18") });
       const e = renderPlanEmail(r.document, { ...meta, planUrl: "https://app.example/plan/x", pdfAttached: true });
-      expect(Buffer.byteLength(e.html)).toBeLessThan(100_000);
+      expect(Buffer.byteLength(e.html)).toBeLessThan(101_000); // Gmail clips at about 102 KB (102,400 bytes)
       for (const s of r.document.sections) expect(e.html).toContain(s.title.replace(/&/g, "&amp;").replace(/'/g, "&#39;"));
       expect(e.html).toContain("Sources");
       expect(e.html).toContain("not professional");

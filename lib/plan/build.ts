@@ -1,3 +1,4 @@
+import { GAP_TEXT } from "./gapText";
 import type { ZipProfile } from "@/lib/zip/profile";
 import { hasHouseholdFilter, hasPersonalFilter, LABELS, type Answers } from "@/lib/answers/schema";
 import { STAGE, WEEK_MAX } from "./priority";
@@ -424,7 +425,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   const hazardStep = highHazardStep(prof, h.people === 1);
   if (hazardStep) week.push(hazardStep);
   if (h.elderlyOrMobility)
-    week.push({ title: "Register for help if you must leave", text: "Register anyone with mobility or medical needs with your county's special-needs (access & functional needs) registry or shelter program, and arrange who will help them evacuate." });
+    week.push({ title: "Register for help if you must leave", text: "Register anyone with mobility or medical needs with your county's special-needs (access & functional needs) registry or shelter program, and arrange who will help them evacuate.", link: HOWTO.disability });
   // One expression for the title and the text, so a rule change can't make them disagree (code review).
   const coAlarms = n(a.floors + (a.hasBasement ? 1 : 0) + 1);
   week.push({
@@ -437,7 +438,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
     title: `Store 3 days of water: ${n(w.threeDayGal)} gallons`,
     text: `Store your first 3 days of water: ${n(w.threeDayGal)} gallons.`, // same n(w.threeDayGal); tests/nextSteps.test.ts checks title numbers are in the text
     why: "Taps can stop or become unsafe in an outage, and water is the one supply you can't go without for 3 days.",
-    buy: ["water-jug", "water-bricks", "water-gallons", "water-drum"],
+    buy: ["water-jug", "water-compact-brick", "water-bricks", "water-compact-brick-basic", "water-gallons", "water-drum"],
   });
   // A moderate hurricane risk still gets the zone lookup; a high one has it in the combined step above.
   const zone = evacZoneLink(prof);
@@ -468,7 +469,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   if (cp.diapers) week.push(`Buy 2 weeks of diapers (${n(cp.diapers.perDay * 14)}) and wipes.`);
   week.push(...vehicleFuelSteps(a.vehicleFuels));
 
-  month.push({ text: lightWater ? `Finish stored water: ${n(w.storedGal)} gallons in ${liftable(c)} jugs or cases (about ${liftableLb(c)} lb each). ${KEEP_WATER_CLOSE}` : `Finish stored water: ${n(w.storedGal)} gallons (${w.drums ? `${plural(w.drums, "55-gal drum")} + ` : ""}${bigContainers}).`, buy: ["water-drum", "water-jug", "water-bricks", "water-gallons"] });
+  month.push({ text: lightWater ? `Finish stored water: ${n(w.storedGal)} gallons in ${liftable(c)} jugs or cases (about ${liftableLb(c)} lb each). ${KEEP_WATER_CLOSE}` : `Finish stored water: ${n(w.storedGal)} gallons (${w.drums ? `${plural(w.drums, "55-gal drum")} + ` : ""}${bigContainers}).`, buy: ["water-drum", "water-jug", "water-compact-brick", "water-bricks", "water-compact-brick-basic", "water-gallons"] });
   month.push(phaseStep(1, "Buy the rest of your Phase 1 (life safety) gear"));
   month.push(`Build a 2-week pantry from the food list (about ${n(Math.ceil((cp.food.dailyKcal * 14) / 1000))} thousand calories).`);
   if (a.homeType === "townhouse")
@@ -687,23 +688,23 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   if (a.storage.includes("shed"))
     storeTips.push({ id: "store-shed", text: "Shed: the right place for gas cans and propane cylinders (detached from the house); too hot or cold for food, water and medicine.", buy: ["gas-cans", "propane-20"], link: HOWTO.powerOutages });
   if (a.storage.includes("closets"))
-    storeTips.push({ id: "store-closets", text: lightWater ? `Closets: ${liftable(c)} jugs on the floor or a low shelf, food in labelled bins at waist height, go-bags by the door. ${KEEP_WATER_CLOSE}` : "Closets: water bricks or 7-gallon jugs on the floor, food in labelled bins on the top shelf, go-bags by the door.", buy: ["water-bricks", "water-jug", "storage-kit"], link: HOWTO.kit });
+    storeTips.push({ id: "store-closets", text: lightWater ? `Closets: ${liftable(c)} jugs on the floor or a low shelf, food in labelled bins at waist height, go-bags by the door. ${KEEP_WATER_CLOSE}` : "Closets: water bricks or 7-gallon jugs on the floor, food in labelled bins on the top shelf, go-bags by the door.", buy: ["water-compact-brick", "water-bricks", "water-compact-brick-basic", "water-jug", "storage-kit"], link: HOWTO.kit });
   if (a.storage.includes("other_indoor"))
-    storeTips.push({ id: "store-other-indoor", text: lightWater ? `Other indoor space (a spare room, under the stairs or beds): ${liftable(c)} jugs and labelled bins at waist height, away from heaters and direct sun.` : "Other indoor space (a spare room, under the stairs or beds): water bricks and labelled bins, away from heaters and direct sun.", buy: ["water-bricks", "storage-kit", "water-jug"], link: HOWTO.kit });
+    storeTips.push({ id: "store-other-indoor", text: lightWater ? `Other indoor space (a spare room, under the stairs or beds): ${liftable(c)} jugs and labelled bins at waist height, away from heaters and direct sun.` : "Other indoor space (a spare room, under the stairs or beds): water bricks and labelled bins, away from heaters and direct sun.", buy: ["water-compact-brick", "water-bricks", "water-compact-brick-basic", "storage-kit", "water-jug"], link: HOWTO.kit });
   if (a.hasShed && !a.storage.includes("shed"))
     storeTips.push({ id: "store-shed-fuel", text: "Shed: even if it isn't right for supplies, it's the place for gas cans and propane cylinders, away from the house.", buy: ["gas-cans", "propane-20"], link: HOWTO.powerOutages });
   if (a.storage.includes("none"))
     storeTips.push({
       id: "store-none",
       text: "No suitable storage: keep the first 3 days of water and a go-bag, and buy the rest as soon as a storm or shortage is forecast, before stores sell out.",
-      buy: ["water-bricks", "go-bag-basic"],
+      buy: ["water-compact-brick", "water-bricks", "go-bag-basic"],
       link: HOWTO.kit,
     });
   if (a.storage.includes("limited"))
     storeTips.push({
       id: "store-limited",
       text: `Limited space: start with ${a.scenarioDays > 14 ? "the first 2 weeks and add as space allows" : "what fits"}; use under-bed bins, stackable water bricks and the back of closets, and count the tub bladder as your flushing water.`,
-      buy: ["water-bricks", "tub-bladder", "water-jug"],
+      buy: ["water-compact-brick", "water-bricks", "tub-bladder", "water-jug"],
       link: HOWTO.lowCost,
     });
 
@@ -773,7 +774,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       { type: "paragraph", text: "This plan never gives treatment amounts: follow the product label and CDC/EPA guidance." },
       { type: "subheading", text: "Your water kit" },
       check("water", [
-        { id: "water-kit-containers", text: `Containers for ${n(w.storedGal)} gallons, filled and sealed.`, buy: ["water-jug", "water-bricks", "water-gallons", "water-drum"], link: HOWTO.cdcWater },
+        { id: "water-kit-containers", text: `Containers for ${n(w.storedGal)} gallons, filled and sealed.`, buy: ["water-jug", "water-compact-brick", "water-bricks", "water-compact-brick-basic", "water-gallons", "water-drum"], link: HOWTO.cdcWater },
         { id: "water-kit-dispense", text: lightWater ? `A way to pour: ${liftable(c)} jugs pour by hand; keep a clean pitcher nearby.` : w.drums ? "A way to get water out: the drum pump or siphon, and the spigot on each jug." : "A way to get water out: the spigot on each jug, or a clean pitcher.", link: HOWTO.kit },
         { id: "water-kit-labels", text: "Rotation labels: write the fill date on every container.", link: HOWTO.kit },
         ...(hasHouseholdFilter(a) || w.filterDays > 0 ? [{ id: "water-kit-spares", text: "Spare filter elements or a backflush kit for your household filter.", buy: ["filter-spare"] }] : []),
@@ -896,6 +897,13 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       title: "Powered medical devices come first",
       text: `${deviceSentence(a.poweredDevices)} battery backup that covers at least 2 nights. Ask the device provider which batteries are approved, ask your utility about its medical-needs registry, and know which nearby hospital or shelter has power.`,
     });
+  // Gap G2 (FACTCHECK GAP-2): an apartment household that relies on powered medical equipment. No dosing.
+  if (a.homeType === "apartment" && a.poweredDevices.length)
+    powerBlocks.push(
+      // The utility's medical-priority list is the first Priority-list step for every household with a powered device
+      // ("register with your electric utility's medical-needs / life-support registry"), so it isn't repeated here.
+      check("aptdevice", [GAP_TEXT.building]),
+    );
   powerBlocks.push({
     type: "ifthen",
     rows: [
@@ -1164,6 +1172,11 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           "Practice the plan as a game: 'lights-out dinner', a family meeting-place walk.",
           "Talk simply and honestly; limit news exposure; ask how they're feeling.",
           ...(h.childrenAges.some((x) => x <= 3) ? ["Toddlers: baby gates and covers near any heater or stove; extra outfits and sleep sacks for cold nights."] : []),
+          // Gap G6 (FACTCHECK GAP-6): formula households and tight space.
+          ...(h.infants ? [{ text: GAP_TEXT.formula, link: HOWTO.infantFormula }] : []),
+          ...(h.infants && (a.storage.includes("limited") || a.storage.includes("none"))
+            ? [{ text: GAP_TEXT.kitBin, link: HOWTO.kit }]
+            : []),
         ]),
       ],
     });
@@ -1186,6 +1199,14 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           ...(pets.groups.some((g) => g.medications) ? ["Ask your vet how to keep an extra supply of your pet's medication."] : []),
           ...(pets.groups.some((g) => g.specialDiet) ? ["Stock the special diet separately; rotate before it expires."] : []),
           "Know which shelters and hotels on your route accept pets.",
+          // Gap G1 (FACTCHECK GAP-1): no car, so the pet's ride and carrier matter.
+          ...(a.vehicleFuels.length === 0
+            ? [
+                { text: GAP_TEXT.petCarrier, link: HOWTO.pets },
+                GAP_TEXT.petRide,
+                GAP_TEXT.petTransit,
+              ]
+            : []),
         ]),
         { type: "callout", tone: "info", title: "Pet medications", text: MED_RULE },
       ],
@@ -1194,6 +1215,18 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
 
   // 15. When you must leave (D4) -----------------------------------------------------
   const ORDERS_OVERRIDE: Block = { type: "callout", tone: "danger", title: "Official evacuation orders override this plan", text: "Official evacuation orders override this plan. If officials tell you to leave, go, using the routes they give." };
+  // Gaps G2 and G5 (FACTCHECK GAP-2, GAP-5): leaving without a car, with limited mobility, or from an apartment.
+  const leaveSupport: Step[] = [
+    ...(a.homeType === "apartment" && (h.elderlyOrMobility || a.poweredDevices.length)
+      ? [GAP_TEXT.elevators]
+      : []),
+    ...(h.elderlyOrMobility && a.vehicleFuels.length === 0
+      ? [
+          { text: GAP_TEXT.support, link: HOWTO.disability },
+          { text: GAP_TEXT.paratransit, link: HOWTO.disability },
+        ]
+      : []),
+  ];
   const destinationTodo: Step = { id: "evac-destination", text: "Add your backup destination: name, address and how to get there, printed for each go-bag.", link: HOWTO.evacuation };
   if (cp.evacuation) {
     const ev = cp.evacuation;
@@ -1231,7 +1264,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       facts: rawLand ? ["The raw land has no shelter or utilities, so everything has to come with them"] : [],
       blocks: [
         ORDERS_OVERRIDE,
-        check("evac", [destinationTodo]),
+        check("evac", [destinationTodo, ...leaveSupport]),
         {
           type: "ifthen",
           rows: [
@@ -1282,7 +1315,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       facts: [],
       blocks: [
         ORDERS_OVERRIDE,
-        check("evac", [destinationTodo]),
+        check("evac", [destinationTodo, ...leaveSupport]),
         {
           type: "ifthen",
           rows: [
