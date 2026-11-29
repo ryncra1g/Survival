@@ -79,7 +79,7 @@ The **confirm link is the double opt-in**. Plan emails (which carry an attachmen
 2. `/q/[id]`: 11 screens (the toddler screen only appears when a child is 3 or under), with a progress bar, a time-left hint and a Back button. Answers autosave to localStorage and to `PUT /api/questionnaire/[id]` after 700 ms. Answers travel only in request bodies, never in URLs.
 3. On the last screen, a preview of their real numbers (gallons of water, pounds of food).
 4. `POST /api/questionnaire/[id]/generate` validates the answers, applies rate limits, runs the engine and optional LLM, and saves the plan encrypted.
-5. `/plan/[id]`: "Start here: your first 3 steps", the optional **"Email me my plan"** box (shown again at the end of the plan), then the full plan with a Phase 1 shopping list, a PDF download, a one-page fridge checklist and print.
+5. `/plan/[id]`: "Start here: your first 3 steps", the optional **"Email me my plan"** box (shown again at the end of the plan), then the full plan with a Phase 1 shopping list, a PDF download, a two-sided fridge checklist and print.
    - Submitting an email (`POST /api/plans/[id]/claim`) links the plan to it. It has a typo check, Turnstile and a honeypot.
    - The optional, **unticked** "Also send me seasonal reminders…" box is the only marketing consent.
    - An address that's already confirmed gets the plan right away. Otherwise the double opt-in link is sent, with one "Your plan is waiting" reminder after a day.

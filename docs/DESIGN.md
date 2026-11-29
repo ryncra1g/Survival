@@ -101,7 +101,7 @@ A calm, knowledgeable neighbor.
 |---|---|---|
 | O1 | The plan PDF's page 1 mirrors the web's first screen: the reassurance, "Start with these 3" (short titles with how-to), then the rest of This week. Chapters and icons as on the web. Body text 11–12pt; page numbers on every page. | `tests/offsite.test.ts` (page 1 text) |
 | O2 | Everything printed works in black and white: dark ink, light tints only, safety callouts marked by a thick rule and a "SAFETY" label, never by color alone. No hyphenation. | review of `docs/review/design-3/` |
-| O3 | The fridge checklist is exactly one page, readable from arm's length (12pt and up, 15pt for the first 3): the first 3 steps, the key amounts, contacts with blanks, Day 0 essentials, the CO rule. | `tests/offsite.test.ts` (every persona) |
+| O3 | The fridge checklist is exactly two pages (one sheet, printed double-sided), readable from arm's length (12pt and up, 16pt for the first 3). Front: the first 3 steps, key amounts, contacts with blanks, and "Print double-sided" in small text. Back: the If… then… rules, "When a storm or outage is coming", the CO rule. | `tests/offsite.test.ts` (every persona) |
 | O4 | Emails: calm subjects (no urgency words, no "now" or "today", no exclamation marks), exactly one amber button, the first 3 steps near the top of the plan email, a matching plain-text version, no Amazon links, the mailing address and unsubscribe in HTML and text. | `tests/offsite.test.ts` |
 | O5 | Emails render at 375px and in dark mode: `color-scheme: light dark`, a dark palette for clients that support it, a 600px max width, and no sideways scroll. | `tests/offsite.test.ts`, `scripts/email-shot.ts` |
 
