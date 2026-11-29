@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import type { Overview } from "@/lib/plan/document";
 import { gotId } from "./BuyIfNeeded";
 import { useChecks } from "./ChecksContext";
+import { spaceLine } from "@/lib/plan/spaceLine";
 import { useLive, type LiveState } from "./useLiveOwned";
 import { Chevron } from "./Chevron";
 import { Notice } from "./Notice";
@@ -269,14 +270,12 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
               </span>
             </button>
             {overview.space && (
-              <p className="mt-2 text-sm tabular" data-testid="space-line">
-                Your water and food buckets need about {overview.space.fullCuFt} cubic feet in all. Your 3-day kit needs about {overview.space.kitCuFt}.
-              </p>
+              <p className="mt-2 text-sm tabular" data-testid="space-line">{spaceLine(overview.space)}</p>
             )}
             {short && kitStage && (
               <div className="mt-3 rounded-xl bg-bg p-3" data-testid="kit-first">
                 <h3 className="font-semibold">Start with your 3-day kit</h3>
-                <p className="text-sm text-muted">Buy these first and keep them together by the door. The rest can wait.</p>
+                <p className="text-sm text-muted">Buy these first and keep them together in one place everyone in your household knows. The rest can wait.</p>
                 <ul className="mt-2 list-disc pl-5 text-sm">
                   {kitStage.gear.filter((g) => !g.later).map((g) => (
                     <li key={g.itemId}>{g.name}{g.qty > 1 ? ` × ${g.qty}` : ""}</li>

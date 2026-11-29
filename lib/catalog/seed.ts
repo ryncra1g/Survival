@@ -274,7 +274,7 @@ const seed: Seed[] = [
   // PR 5: the home kit container. Price and models are estimates; FACTCHECK SPACE-3.
   {
     id: "home-kit-tote", category: "Comfort", name: "Home kit tote (3-day kit)",
-    spec: "A lidded tote or bin, about 20 to 30 gallons, that holds your first 3 days (water, food, first aid, light, radio) in one place by the door",
+    spec: "A lidded tote or bin, about 20 to 30 gallons, that holds your first 3 days (water, food, first aid, light, radio) together in one place everyone in your household knows",
     models: ["Any sturdy lidded storage tote", "A rolling tote if you will need to move it"], priceLow: 15, priceHigh: 40, tier: 1, phase: 1, priority: 12,
     qty: 1, tags: [],
   },

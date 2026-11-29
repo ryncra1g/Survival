@@ -620,15 +620,20 @@ export function resolveQty(item: CatalogItem, ctx: { water: WaterResult; power: 
  * water (catalog qty key → gallons × lbPerGallon). Null for anything that isn't a water container.
  */
 export function containerFullLb(it: Pick<CatalogItem, "qty">, c: Pick<RuleConstants, "water">): number | null {
+  const gal = containerGallons(it, c);
+  // Rounded up, so a lifting warning never understates the weight.
+  return gal === null ? null : Math.ceil(gal * c.water.lbPerGallon);
+}
+
+/** How many gallons one water container holds, from the constants (catalog qty key). Null for anything that isn't a water container. */
+export function containerGallons(it: Pick<CatalogItem, "qty">, c: Pick<RuleConstants, "water">): number | null {
   const sizes = new Map<string, number>([
     ["water_gallons", c.water.liftableGallons],
     ["water_jugs", c.water.jugGallons],
     ["water_bricks", c.water.brickGallons],
     ["water_drums", c.water.drumGallons],
   ]);
-  const gal = sizes.get(String(it.qty));
-  // Rounded up, so a lifting warning never understates the weight.
-  return gal === undefined ? null : Math.ceil(gal * c.water.lbPerGallon);
+  return sizes.get(String(it.qty)) ?? null;
 }
 
 function tagsMatch(item: CatalogItem, tags: Set<string>): boolean {
@@ -877,16 +882,20 @@ export interface ComputedPlan {
 
 export interface SpaceResult {
   waterGal: number;
+  /** The household's own water containers: how many, and how many gallons each holds (the plan's chosen container). */
+  containers: number;
+  containerGal: number;
   buckets: number;
   waterCuFt: number;
   bucketCuFt: number;
   totalCuFt: number;
 }
 /** Water gallons and food buckets are the two things whose size the rules know; canned goods and gear are not counted. */
-export function computeSpace(waterGal: number, buckets: number, c: RuleConstants): SpaceResult {
+export function computeSpace(waterGal: number, buckets: number, c: RuleConstants, containerGal: number | null = c.water.jugGallons): SpaceResult {
   const waterCuFt = round(waterGal * c.space.cuFtPerGallon, 1);
   const bucketCuFt = round(buckets * c.space.bucketGallons * c.space.cuFtPerGallon, 1);
-  return { waterGal, buckets, waterCuFt, bucketCuFt, totalCuFt: round(waterCuFt + bucketCuFt, 1) };
+  // No container size (the household owns its water storage): the line gives no count it can't back up.
+  return { waterGal, containers: waterGal > 0 && containerGal ? Math.ceil(waterGal / containerGal) : 0, containerGal: containerGal ?? 0, buckets, waterCuFt, bucketCuFt, totalCuFt: round(waterCuFt + bucketCuFt, 1) };
 }
 
 export function computePlan(a: Answers, c: RuleConstants, catalog: CatalogItem[], now = new Date()): ComputedPlan {
@@ -983,7 +992,13 @@ export function computePlan(a: Answers, c: RuleConstants, catalog: CatalogItem[]
     cash: { perAdult, total: perAdult * a.adults },
     evacuation,
     budget,
-    space: computeSpace(water.storedGal, foodMix.bulk.buckets, c),
+    space: computeSpace(
+      water.storedGal,
+      foodMix.bulk.buckets,
+      c,
+      // the plan's chosen water container (its own size); none when the household owns its water storage
+      containerGallons(budget.picks.find((p) => p.item.group === "water")?.item ?? { qty: 0 }, c),
+    ),
   };
 }
 

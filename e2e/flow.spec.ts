@@ -221,7 +221,7 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
 
   // PR 5: Short on space is a switch on the dashboard; the space line comes from the rules.
   const sp = page.getByTestId("spending");
-  await expect(sp.getByTestId("space-line")).toContainText(/cubic feet in all\. Your 3-day kit needs about/);
+  await expect(sp.getByTestId("space-line")).toContainText(/^About .*water containers? .*\(about [\d.]+ cubic feet\)\. Your 3-day kit: /);
   await expect(sp.getByRole("switch", { name: /Short on space/ })).toHaveAttribute("aria-checked", "false");
   await expect(sp.getByTestId("kit-first")).toHaveCount(0);
   await sp.getByRole("switch", { name: /Short on space/ }).click();

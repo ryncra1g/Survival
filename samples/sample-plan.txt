@@ -49,7 +49,7 @@ Phase 1 shopping list (life safety)
 - USB power bank × 2 (Typical $25–$45 each): 20,000 mAh or larger, USB-C PD; keeps a phone running 3–4 days (one per adult is ideal)
 - Fire extinguisher × 3 (Typical $30–$60 each): ABC-rated, 2-A:10-B:C or larger, rechargeable metal valve; one per floor + kitchen
 - Fridge/freezer thermometers  (Typical $8–$15 each): Appliance thermometers to check the 40°F / 0°F food-safety lines
-- Home kit tote (3-day kit)  (Typical $15–$40 each): A lidded tote or bin, about 20 to 30 gallons, that holds your first 3 days (water, food, first aid, light, radio) in one place by the door
+- Home kit tote (3-day kit)  (Typical $15–$40 each): A lidded tote or bin, about 20 to 30 gallons, that holds your first 3 days (water, food, first aid, light, radio) together in one place everyone in your household knows
 - Indoor-rated portable propane heater  (Typical $100–$200 each): Rated for indoor use, with oxygen depletion sensor (ODS) and tip-over shutoff; use only with a working CO alarm and the ventilation the manual requires
 - 1-lb propane cylinders (heater fuel)  (Typical $30–$50 each): DOT-approved 1-lb cylinders; store outdoors or in a detached shed, never in living space
 - Cold-rated sleeping bags × 4 (Typical $40–$90 each): Rated 0–20°F (EN/ISO comfort rating where listed), one per person
@@ -289,7 +289,7 @@ Buy to the spec, not the brand. The example models are just a starting point for
 - USB power bank × 2 (Typical $25–$45 each): 20,000 mAh or larger, USB-C PD; keeps a phone running 3–4 days (one per adult is ideal)
 - Fire extinguisher × 3 (Typical $30–$60 each): ABC-rated, 2-A:10-B:C or larger, rechargeable metal valve; one per floor + kitchen
 - Fridge/freezer thermometers  (Typical $8–$15 each): Appliance thermometers to check the 40°F / 0°F food-safety lines
-- Home kit tote (3-day kit)  (Typical $15–$40 each): A lidded tote or bin, about 20 to 30 gallons, that holds your first 3 days (water, food, first aid, light, radio) in one place by the door
+- Home kit tote (3-day kit)  (Typical $15–$40 each): A lidded tote or bin, about 20 to 30 gallons, that holds your first 3 days (water, food, first aid, light, radio) together in one place everyone in your household knows
 - Indoor-rated portable propane heater  (Typical $100–$200 each): Rated for indoor use, with oxygen depletion sensor (ODS) and tip-over shutoff; use only with a working CO alarm and the ventilation the manual requires
 - 1-lb propane cylinders (heater fuel)  (Typical $30–$50 each): DOT-approved 1-lb cylinders; store outdoors or in a detached shed, never in living space
 - Cold-rated sleeping bags × 4 (Typical $40–$90 each): Rated 0–20°F (EN/ISO comfort rating where listed), one per person

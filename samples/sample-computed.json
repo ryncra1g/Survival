@@ -906,7 +906,7 @@
           "id": "home-kit-tote",
           "category": "Comfort",
           "name": "Home kit tote (3-day kit)",
-          "spec": "A lidded tote or bin, about 20 to 30 gallons, that holds your first 3 days (water, food, first aid, light, radio) in one place by the door",
+          "spec": "A lidded tote or bin, about 20 to 30 gallons, that holds your first 3 days (water, food, first aid, light, radio) together in one place everyone in your household knows",
           "models": [
             "Any sturdy lidded storage tote",
             "A rolling tote if you will need to move it"
@@ -2132,6 +2132,8 @@
   },
   "space": {
     "waterGal": 54,
+    "containers": 8,
+    "containerGal": 7,
     "buckets": 8,
     "waterCuFt": 7.2,
     "bucketCuFt": 5.3,
