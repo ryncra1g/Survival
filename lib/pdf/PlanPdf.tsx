@@ -6,7 +6,7 @@ import { BRAND } from "@/lib/brand";
 import { KIND_LABEL, kindLabelsAt } from "@/lib/plan/kinds";
 import { CHAPTER_ICON, ICON_PATHS, SECTION_ICON, type IconName } from "@/lib/icons";
 import { groupIntoChapters } from "@/lib/plan/chapters";
-import { firstScreen, REASSURANCE } from "@/lib/plan/nextSteps";
+import { firstScreen, howToText, REASSURANCE } from "@/lib/plan/nextSteps";
 import { STAGE } from "@/lib/plan/priority";
 
 /**
@@ -23,6 +23,9 @@ const line = "#cfd5dc";
 const brand = "#1e3a5c";
 const tint = "#eef2f6";
 const tone = { danger: "#7a1d14", warning: "#5c3a00", info: "#1e3a5c" };
+/** The number of the Recommended gear section, for the one-line pointer that replaces the repeated shopping list. */
+const GEAR_NUMBER = { value: "" };
+const GEAR_IDS = new Set<string>();
 
 const s = StyleSheet.create({
   page: { paddingTop: 48, paddingBottom: 60, paddingHorizontal: 54, fontSize: 11, fontFamily: "Helvetica", color: ink, lineHeight: 1.5 },
@@ -60,6 +63,25 @@ const s = StyleSheet.create({
   footer: { position: "absolute", bottom: 24, left: 54, right: 54, fontSize: 8.5, color: muted, textAlign: "center" },
 });
 
+/** Where a URL may wrap: after each "/", "?", "&", "=", "#" or "-" (an existing hyphen). Joined, the pieces are the URL, unchanged. */
+export const urlParts = (url: string): string[] => url.split(/(?<=[/?&=#-])/);
+
+/**
+ * A source line whose long URL wraps cleanly: the URL is cut after each "/", "?", "&", "=" or "#" and each piece is its
+ * own flex item, so it breaks between pieces (no hyphen added inside the address, none run off the page).
+ */
+function SourceLine({ label, url, style }: { label: string; url: string; style?: { marginTop?: number } }) {
+  const parts = urlParts(url);
+  return (
+    <View style={{ flexDirection: "row", flexWrap: "wrap", ...(style ?? {}) }} wrap={false}>
+      <Text style={s.link}>{`${pdfSafe(label)}: `}</Text>
+      {parts.map((p, i) => (
+        <Text key={i} style={s.link}>{p}</Text>
+      ))}
+    </View>
+  );
+}
+
 /** Helvetica only covers WinAnsi; map the few symbols we use that it lacks. */
 export const pdfSafe = (t: string) => t.replace(/≤/g, "<=").replace(/≥/g, ">=").replace(/→/g, "->").replace(/☐/g, "[ ]").replace(/[  ]/g, " ");
 
@@ -83,7 +105,9 @@ function Table({ columns, rows, widths }: { columns: string[]; rows: string[][];
   );
 }
 
-function BlockView({ b }: { b: Block }) {
+/** Each official link prints once per section (like the email), so a link repeated in 9 steps doesn't fill pages. */
+function BlockView({ b, seen, sectionId }: { b: Block; seen: Set<string>; sectionId: string }) {
+  const first = (url: string) => (seen.has(url) ? false : (seen.add(url), true));
   switch (b.type) {
     case "paragraph":
       return <Text style={s.p}>{pdfSafe(b.text)}</Text>;
@@ -106,10 +130,10 @@ function BlockView({ b }: { b: Block }) {
           {b.items.map((it) => (
             <View key={it.id} style={s.checkRow} wrap={false}>
               <View style={s.box} />
-              <Text style={{ flex: 1 }}>
-                {pdfSafe(it.text)}
-                {it.link ? <Text style={s.link}>{`\n${pdfSafe(it.link.label)}: ${it.link.url}`}</Text> : null}
-              </Text>
+              <View style={{ flex: 1 }}>
+                <Text>{pdfSafe(it.text)}</Text>
+                {it.link && first(it.link.url) ? <SourceLine label={it.link.label} url={it.link.url} /> : null}
+              </View>
             </View>
           ))}
         </View>
@@ -126,6 +150,14 @@ function BlockView({ b }: { b: Block }) {
     case "ifthen":
       return <Table columns={["If…", "Then…"]} rows={b.rows.map((r) => [r.if, r.then])} widths={[4, 5]} />;
     case "products":
+      // The compact shopping list in the Priority list repeats "Recommended gear" (the web does the same): one line.
+      if (b.compact) return <Text style={s.p}>Your shopping list, with prices, is under Recommended gear in section {GEAR_NUMBER.value}.</Text>;
+      // Items already listed in Recommended gear (with their levels and prices) aren't printed a second time elsewhere.
+      if (sectionId !== "gear") {
+        const rest = b.items.filter((i) => !GEAR_IDS.has(i.itemId));
+        if (rest.length === 0) return <Text style={s.p}>{b.caption ? `${pdfSafe(b.caption)}: ` : ""}these are in Recommended gear, section {GEAR_NUMBER.value}.</Text>;
+        if (rest.length < b.items.length) b = { ...b, items: rest };
+      }
       return (
         <View>
           {b.caption ? <Text style={s.caption} minPresenceAhead={60}>{pdfSafe(b.caption)}</Text> : null}
@@ -142,15 +174,18 @@ function BlockView({ b }: { b: Block }) {
         </View>
       );
     case "help":
-      return b.links.length || b.note ? (
+    {
+      const links = b.links.filter((l) => first(l.url));
+      return links.length || b.note ? (
         <View wrap={false} style={{ marginTop: 6 }}>
           <Text style={s.caption}>What you need</Text>
           {b.note ? <Text style={s.p}>{pdfSafe(b.note)}</Text> : null}
-          {b.links.map((l) => (
-            <Text key={l.url} style={s.link}>{`${pdfSafe(l.label)}: ${l.url}`}</Text>
+          {links.map((l) => (
+            <SourceLine key={l.url} label={l.label} url={l.url} />
           ))}
         </View>
       ) : null;
+    }
     case "levelchoice":
       return (
         <View>
@@ -217,12 +252,12 @@ function FirstPage({ doc }: { doc: PlanDocument }) {
             <Text style={[s.cardTitle, { flex: 1 }]}>{pdfSafe(it.title ?? it.text)}</Text>
           </View>
           {/* "HOW TO DO IT" only when there is something under it (code review). */}
-          {(it.title && it.title !== it.text) || it.why || it.link ? (
+          {howToText(it) || it.why || it.link ? (
           <View style={{ marginLeft: 20 }}>
             <Text style={s.howLabel}>HOW TO DO IT</Text>
-            {it.title && it.title !== it.text ? <Text style={s.how}>{pdfSafe(it.text)}</Text> : null}
+            {howToText(it) ? <Text style={s.how}>{pdfSafe(howToText(it)!)}</Text> : null}
             {it.why ? <Text style={[s.how, { color: muted }]}>{pdfSafe(it.why)}</Text> : null}
-            {it.link ? <Text style={[s.link, { marginTop: 3 }]}>{`${pdfSafe(it.link.label)}: ${it.link.url}`}</Text> : null}
+            {it.link ? <SourceLine label={it.link.label} url={it.link.url} style={{ marginTop: 3 }} /> : null}
           </View>
           ) : null}
         </View>
@@ -233,10 +268,10 @@ function FirstPage({ doc }: { doc: PlanDocument }) {
           {rest.map((it) => (
             <View key={it.id} style={s.checkRow} wrap={false}>
               <View style={s.box} />
-              <Text style={{ flex: 1 }}>
-                {pdfSafe(it.text)}
-                {it.link ? <Text style={s.link}>{`\n${pdfSafe(it.link.label)}: ${it.link.url}`}</Text> : null}
-              </Text>
+              <View style={{ flex: 1 }}>
+                <Text>{pdfSafe(it.text)}</Text>
+                {it.link ? <SourceLine label={it.link.label} url={it.link.url} /> : null}
+              </View>
             </View>
           ))}
         </View>
@@ -257,6 +292,10 @@ function withoutWeek(blocks: Block[], onPage1: boolean): Block[] {
 }
 
 export function PlanPdf({ doc, diyTips = false }: { doc: PlanDocument; diyTips?: boolean }) {
+  const gear = doc.sections.find((x) => x.id === "gear");
+  GEAR_NUMBER.value = String(gear?.number ?? "");
+  GEAR_IDS.clear();
+  for (const b of gear?.blocks ?? []) if (b.type === "products") for (const i of b.items) GEAR_IDS.add(i.itemId);
   return (
     <Document title={doc.title} author={BRAND.name} subject="Emergency preparedness plan">
       <Page size="LETTER" style={s.page} wrap>
@@ -274,6 +313,7 @@ export function PlanPdf({ doc, diyTips = false }: { doc: PlanDocument; diyTips?:
             </View>
             {ch.items.map((sec) => {
               const blocks = sec.id === "priorities" ? withoutWeek(sec.blocks, firstScreen(doc).items.length > 0) : sec.blocks;
+              const seen = new Set<string>();
               const labels = kindLabelsAt(blocks);
               return (
                 <View key={sec.id}>
@@ -287,7 +327,7 @@ export function PlanPdf({ doc, diyTips = false }: { doc: PlanDocument; diyTips?:
                   {blocks.map((b, i) => (
                     <View key={i}>
                       {labels[i] ? <Text style={s.kind}>{KIND_LABEL[labels[i]].toUpperCase()}</Text> : null}
-                      {b.type === "tips" ? diyTips && <TipsPdf b={b} /> : <BlockView b={b} />}
+                      {b.type === "tips" ? diyTips && <TipsPdf b={b} /> : <BlockView b={b} seen={seen} sectionId={sec.id} />}
                     </View>
                   ))}
                 </View>
