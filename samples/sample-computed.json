@@ -453,13 +453,13 @@
     "vehicles": 2
   },
   "budget": {
-    "totalMid": 7632,
+    "totalMid": 7660,
     "phases": [
       {
         "phase": 1,
-        "includedMid": 1660,
-        "includedLow": 1201,
-        "includedHigh": 2117
+        "includedMid": 1688,
+        "includedLow": 1216,
+        "includedHigh": 2157
       },
       {
         "phase": 2,
@@ -895,6 +895,38 @@
         "low": 8,
         "high": 15,
         "mid": 12,
+        "phase": 1,
+        "status": "included"
+      },
+      {
+        "item": {
+          "essential": false,
+          "notes": "",
+          "reviewedAt": "2026-11-01",
+          "id": "home-kit-tote",
+          "category": "Comfort",
+          "name": "Home kit tote (3-day kit)",
+          "spec": "A lidded tote or bin, about 20 to 30 gallons, that holds your first 3 days (water, food, first aid, light, radio) in one place by the door",
+          "models": [
+            "Any sturdy lidded storage tote",
+            "A rolling tote if you will need to move it"
+          ],
+          "priceLow": 15,
+          "priceHigh": 40,
+          "tier": 1,
+          "phase": 1,
+          "priority": 12,
+          "qty": 1,
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "low": 15,
+        "high": 40,
+        "mid": 28,
         "phase": 1,
         "status": "included"
       },
@@ -2097,5 +2129,12 @@
       }
     ],
     "owned": []
+  },
+  "space": {
+    "waterGal": 54,
+    "buckets": 8,
+    "waterCuFt": 7.2,
+    "bucketCuFt": 5.3,
+    "totalCuFt": 12.5
   }
 }

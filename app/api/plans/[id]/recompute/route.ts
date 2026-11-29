@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { AnswersSchema, Spending, spendingOf, WaterFilter } from "@/lib/answers/schema";
+import { AnswersSchema, deriveStorage, isShortOnSpace, Spending, spendingOf, WaterFilter } from "@/lib/answers/schema";
 import { isId } from "@/lib/ids";
 import { consentStillValid } from "@/lib/legal";
 import { generatePlan } from "@/lib/plan/generate";
@@ -23,6 +23,8 @@ const Body = z.object({
   spending: Spending.optional(),
   /** The water filter the household already has (set from the Water card). */
   waterFilter: WaterFilter.optional(),
+  /** The Short on space switch (replaces the storage question). */
+  shortOnSpace: z.boolean().optional(),
   scenarioDays: z.union([z.literal(14), z.literal(30), z.literal(90)]).optional(),
   /** "I have some of it": units per line (and "food" = days). Optional; omitted keeps what is stored. */
   haveAmounts: z.record(z.string().regex(/^[a-z0-9-]{1,40}$/), z.number().int().min(0).max(10_000)).refine((o) => Object.keys(o).length <= 100).optional(),
@@ -57,7 +59,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     const source = await store.getQuestionnaire(plan.questionnaire_id);
     const prev = AnswersSchema.safeParse(source?.answers);
     if (!source || !prev.success) return err("This plan can't be updated. Use Change my answers.", 409);
-    if (body.data.rev !== current) return json({ error: "stale", rev: current, ownedItems: prev.data.ownedItems ?? [], haveAmounts: prev.data.haveAmounts ?? {}, spending: spendingOf(prev.data), scenarioDays: Math.max(14, prev.data.scenarioDays), waterFilter: prev.data.waterFilter }, 409);
+    if (body.data.rev !== current) return json({ error: "stale", rev: current, ownedItems: prev.data.ownedItems ?? [], haveAmounts: prev.data.haveAmounts ?? {}, spending: spendingOf(prev.data), scenarioDays: Math.max(14, prev.data.scenarioDays), waterFilter: prev.data.waterFilter, shortOnSpace: isShortOnSpace(prev.data) }, 409);
     // Consent stays as it was; if the Terms changed since, the household re-confirms through Change my answers.
     if (!consentStillValid(prev.data, plan.consent)) return json({ error: "consent" }, 409);
 
@@ -75,7 +77,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     // The duration question is gone: plans cover 2 weeks unless the household chose Go further (30 or 90 days). An old
     // 3-day answer becomes 2 weeks; old 30 and 90-day answers keep their Go further horizon.
     const scenarioDays = body.data.scenarioDays ?? (Math.max(14, prev.data.scenarioDays) as 14 | 30 | 90);
-    const answers = { ...prev.data, ownedItems, haveAmounts, scenarioDays, ...(body.data.spending ? { spending: body.data.spending } : {}), ...(body.data.waterFilter ? { waterFilter: body.data.waterFilter } : {}), horizonMoved: prev.data.scenarioDays < 14 || prev.data.horizonMoved ? (true as const) : undefined };
+    const answers = { ...prev.data, ownedItems, haveAmounts, scenarioDays, ...(body.data.spending ? { spending: body.data.spending } : {}), ...(body.data.waterFilter ? { waterFilter: body.data.waterFilter } : {}),
+      // The switch: on is one flag; off also clears an old "very limited" or "none" storage answer, so it really turns off.
+      ...(body.data.shortOnSpace === undefined
+        ? {}
+        : { shortOnSpace: body.data.shortOnSpace, ...(body.data.shortOnSpace || !(prev.data.storage.includes("limited") || prev.data.storage.includes("none")) ? {} : { storage: deriveStorage(prev.data) }) }), horizonMoved: prev.data.scenarioDays < 14 || prev.data.horizonMoved ? (true as const) : undefined };
     // The model only rewords section summaries; a tap shouldn't wait for it, so a live rebuild uses the template wording.
     const r = await generatePlan(answers, constants, catalog, { useLlm: false });
     // Conditional save: only if the plan is still at the version the client saw (a column in Postgres, one transaction in
@@ -85,11 +91,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       const latest = await store.getPlan(plan.id);
       const src = await store.getQuestionnaire(plan.questionnaire_id);
       const a2 = AnswersSchema.safeParse(src?.answers);
-      return json({ error: "stale", rev: revOf(latest), ownedItems: a2.success ? (a2.data.ownedItems ?? []) : [], haveAmounts: a2.success ? (a2.data.haveAmounts ?? {}) : {}, ...(a2.success ? { spending: spendingOf(a2.data), scenarioDays: Math.max(14, a2.data.scenarioDays), waterFilter: a2.data.waterFilter } : {}) }, 409);
+      return json({ error: "stale", rev: revOf(latest), ownedItems: a2.success ? (a2.data.ownedItems ?? []) : [], haveAmounts: a2.success ? (a2.data.haveAmounts ?? {}) : {}, ...(a2.success ? { spending: spendingOf(a2.data), scenarioDays: Math.max(14, a2.data.scenarioDays), waterFilter: a2.data.waterFilter, shortOnSpace: isShortOnSpace(a2.data) } : {}) }, 409);
     }
     // The plan is the source of truth for what the household sees; the questionnaire keeps the answers for the next rebuild.
     await store.updateQuestionnaire(source.id, { answers });
     const rev = current + 1;
-    return json({ ok: true, rev, ownedItems, haveAmounts, spending: spendingOf(answers), scenarioDays, waterFilter: answers.waterFilter, horizonMoved: answers.horizonMoved === true });
+    return json({ ok: true, rev, ownedItems, haveAmounts, spending: spendingOf(answers), scenarioDays, waterFilter: answers.waterFilter, shortOnSpace: isShortOnSpace(answers), horizonMoved: answers.horizonMoved === true });
   });
 }

@@ -43,7 +43,7 @@
               "House, 2 floors, basement, garage, yard"
             ],
             [
-              "Storage",
+              "Space for supplies",
               "Garage, Basement / lower level"
             ],
             [
@@ -504,6 +504,21 @@
               "later": false
             },
             {
+              "itemId": "home-kit-tote",
+              "name": "Home kit tote (3-day kit)",
+              "category": "Comfort",
+              "spec": "A lidded tote or bin, about 20 to 30 gallons, that holds your first 3 days (water, food, first aid, light, radio) in one place by the door",
+              "models": [
+                "Any sturdy lidded storage tote",
+                "A rolling tote if you will need to move it"
+              ],
+              "price": "Typical $15–$40 each",
+              "qty": "",
+              "buyable": true,
+              "emailSafe": false,
+              "later": false
+            },
+            {
               "itemId": "buddy-heater",
               "name": "Indoor-rated portable propane heater",
               "category": "Heat",
@@ -593,7 +608,7 @@
             },
             {
               "id": "month-10",
-              "text": "Buy the rest of your Phase 1 (life safety) gear: 16 items, about $977–$1,893.",
+              "text": "Buy the rest of your Phase 1 (life safety) gear: 17 items, about $992–$1,933.",
               "buy": [
                 "co-alarm",
                 "water-jug",
@@ -607,6 +622,7 @@
                 "power-bank",
                 "extinguisher",
                 "thermometers",
+                "home-kit-tote",
                 "buddy-heater",
                 "propane-1lb",
                 "sleep-system",
@@ -3421,9 +3437,9 @@
       "id": "budget",
       "number": 17,
       "title": "Cost by phase",
-      "summary": "At the Standard spending level, the whole list comes to about $7,632. Phase 1 buys life safety first.",
+      "summary": "At the Standard spending level, the whole list comes to about $7,660. Phase 1 buys life safety first.",
       "key": {
-        "value": "$6,002–$11,093",
+        "value": "$6,017–$11,133",
         "label": "whole gear list"
       },
       "blocks": [
@@ -3527,6 +3543,12 @@
               ""
             ],
             [
+              "  Home kit tote (3-day kit)",
+              "",
+              "$15–$40",
+              ""
+            ],
+            [
               "  Indoor-rated portable propane heater",
               "",
               "$100–$200",
@@ -3553,7 +3575,7 @@
             [
               "  Phase 1 subtotal",
               "",
-              "~$1,660",
+              "~$1,688",
               ""
             ],
             [
@@ -3733,7 +3755,7 @@
             [
               "Total (midpoint estimate)",
               "",
-              "~$7,632",
+              "~$7,660",
               ""
             ],
             [
@@ -3778,7 +3800,7 @@
       "title": "Recommended gear",
       "summary": "Buy to the spec, not the brand. The example models are just a starting point for comparing.",
       "key": {
-        "value": "38",
+        "value": "39",
         "label": "items"
       },
       "blocks": [
@@ -4011,6 +4033,21 @@
                 "Rubbermaid appliance thermometer"
               ],
               "price": "Typical $8–$15 each",
+              "qty": "",
+              "buyable": true,
+              "emailSafe": false,
+              "later": false
+            },
+            {
+              "itemId": "home-kit-tote",
+              "name": "Home kit tote (3-day kit)",
+              "category": "Comfort",
+              "spec": "A lidded tote or bin, about 20 to 30 gallons, that holds your first 3 days (water, food, first aid, light, radio) in one place by the door",
+              "models": [
+                "Any sturdy lidded storage tote",
+                "A rolling tote if you will need to move it"
+              ],
+              "price": "Typical $15–$40 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4635,8 +4672,8 @@
   "overview": {
     "budget": {
       "label": "Standard",
-      "totalLow": 6002,
-      "totalHigh": 11093
+      "totalLow": 6017,
+      "totalHigh": 11133
     },
     "stats": [
       {
@@ -4799,6 +4836,17 @@
         "phase": 1,
         "low": 8,
         "high": 15,
+        "later": false
+      },
+      {
+        "itemId": "home-kit-tote",
+        "name": "Home kit tote (3-day kit)",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 1,
+        "low": 15,
+        "high": 40,
         "later": false
       },
       {
@@ -5217,6 +5265,17 @@
             "later": false
           },
           {
+            "itemId": "home-kit-tote",
+            "name": "Home kit tote (3-day kit)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 15,
+            "high": 40,
+            "later": false
+          },
+          {
             "itemId": "buddy-heater",
             "name": "Indoor-rated portable propane heater",
             "qty": 1,
@@ -5481,8 +5540,8 @@
             "later": false
           }
         ],
-        "totalLow": 3893,
-        "totalHigh": 8624
+        "totalLow": 3908,
+        "totalHigh": 8664
       },
       {
         "key": "w2",
@@ -5608,6 +5667,17 @@
             "phase": 1,
             "low": 8,
             "high": 15,
+            "later": false
+          },
+          {
+            "itemId": "home-kit-tote",
+            "name": "Home kit tote (3-day kit)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 15,
+            "high": 40,
             "later": false
           },
           {
@@ -5875,8 +5945,8 @@
             "later": false
           }
         ],
-        "totalLow": 4351,
-        "totalHigh": 9202
+        "totalLow": 4366,
+        "totalHigh": 9242
       },
       {
         "key": "far",
@@ -6013,6 +6083,17 @@
             "phase": 1,
             "low": 8,
             "high": 15,
+            "later": false
+          },
+          {
+            "itemId": "home-kit-tote",
+            "name": "Home kit tote (3-day kit)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 15,
+            "high": 40,
             "later": false
           },
           {
@@ -6302,10 +6383,14 @@
             "later": false
           }
         ],
-        "totalLow": 6002,
-        "totalHigh": 11093
+        "totalLow": 6017,
+        "totalHigh": 11133
       }
-    ]
+    ],
+    "space": {
+      "fullCuFt": 12.5,
+      "kitCuFt": 1.6
+    }
   },
   "sources": [
     {

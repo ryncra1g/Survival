@@ -1,4 +1,4 @@
-import { hasHouseholdFilter, hasPersonalFilter, isDrive, spendingOf, type Answers, type DriveDestination } from "@/lib/answers/schema";
+import { hasHouseholdFilter, hasPersonalFilter, isDrive, isShortOnSpace, spendingOf, type Answers, type DriveDestination } from "@/lib/answers/schema";
 import type { CatalogItem } from "@/lib/catalog/types";
 import { atLeast, lookupZip, type ZipProfile } from "@/lib/zip/profile";
 import { DEFAULT_BUCKET_LBS, type RuleConstants } from "./constants";
@@ -504,7 +504,7 @@ export function computeTags(a: Answers, profile: ZipProfile, power: PowerResult,
   if (a.storage.includes("none")) t.add("no_storage");
   // Short on space (gap G3): compact, stackable water is offered at every level. Not for households with limited
   // mobility: a full stackable brick is 30 lb, and their light 1-gallon containers stay the default (PR #16).
-  if ((a.storage.includes("limited") || a.storage.includes("none")) && !a.elderlyOrMobility) t.add("short_on_space");
+  if (isShortOnSpace(a) && !a.elderlyOrMobility) t.add("short_on_space");
   if (a.vehicleFuels.length) t.add("vehicles");
   if (a.vehicleFuels.includes("ev")) t.add("ev");
   if (a.bike) t.add("bike");
@@ -871,6 +871,22 @@ export interface ComputedPlan {
   cash: { perAdult: number; total: number };
   evacuation: EvacResult | null;
   budget: BudgetResult;
+  /** Space the stored water and the food buckets take, from the rules' amounts and the container sizes (cubic feet). */
+  space: SpaceResult;
+}
+
+export interface SpaceResult {
+  waterGal: number;
+  buckets: number;
+  waterCuFt: number;
+  bucketCuFt: number;
+  totalCuFt: number;
+}
+/** Water gallons and food buckets are the two things whose size the rules know; canned goods and gear are not counted. */
+export function computeSpace(waterGal: number, buckets: number, c: RuleConstants): SpaceResult {
+  const waterCuFt = round(waterGal * c.space.cuFtPerGallon, 1);
+  const bucketCuFt = round(buckets * c.space.bucketGallons * c.space.cuFtPerGallon, 1);
+  return { waterGal, buckets, waterCuFt, bucketCuFt, totalCuFt: round(waterCuFt + bucketCuFt, 1) };
 }
 
 export function computePlan(a: Answers, c: RuleConstants, catalog: CatalogItem[], now = new Date()): ComputedPlan {
@@ -967,6 +983,7 @@ export function computePlan(a: Answers, c: RuleConstants, catalog: CatalogItem[]
     cash: { perAdult, total: perAdult * a.adults },
     evacuation,
     budget,
+    space: computeSpace(water.storedGal, foodMix.bulk.buckets, c),
   };
 }
 

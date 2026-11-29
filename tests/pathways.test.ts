@@ -65,7 +65,7 @@ const FIELDS: Field[] = [
   { key: "water", values: [{ waterSource: "municipal", waterFilter: "none" }, { waterSource: "municipal", waterFilter: "household" }, { waterSource: "well", waterFilter: "personal" }, { waterSource: "well", waterFilter: "both" }] },
   { key: "power", values: (["none", "portable_generator", "standby_generator", "solar_battery"] as const).map((backupPower) => ({ backupPower })) },
   { key: "vehicles", values: [[], ["gas"], ["diesel", "ev"], ["hybrid"], ["phev", "gas"]].map((vehicleFuels) => ({ vehicleFuels }) as Partial<Answers>) },
-  { key: "storage", values: [["limited"], ["closets"], ["garage", "basement"], ["shed"], ["closets", "other_indoor"], ["none"]].map((storage) => ({ storage }) as Partial<Answers>) },
+  { key: "storage", values: [["limited"], ["closets"], ["garage", "basement"], ["shed"], ["closets", "other_indoor"], ["none"]].map((storage) => ({ storage }) as Partial<Answers>).concat([{ shortOnSpace: true }, { storage: ["garage"], shortOnSpace: true }]) },
   { key: "approach", values: (["stay_home", "family_friends", "another_property", "hotel_shelter", "not_sure"] as const).map((approach) => ({ approach })) },
   { key: "evac", values: [{ evacuation: { destination: "not_sure" } }, { evacuation: { destination: "public_shelter" } }, { evacuation: { destination: "friends_family", distanceMiles: 50 } }, { evacuation: { destination: "second_property", distanceMiles: 250 } }, { evacuation: { destination: "raw_land", distanceMiles: 120 } }, { evacuation: { destination: "hotel", distanceMiles: 25 } }] as Partial<Answers>[] },
   { key: "budget", values: (["under_500", "500_1500", "1500_5000", "5000_plus"] as const).map((budget) => ({ budget })) },

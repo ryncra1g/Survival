@@ -80,6 +80,11 @@ const AnswersObject = z
      * true = "No vehicle". Older saved answers leave it out, and an empty vehicle list there means no vehicle.
      */
     noVehicle: z.boolean().optional(),
+    /**
+     * The dashboard's "Short on space" switch (PR 5). It replaces the storage question: on = compact water and a 3-day kit
+     * first. Answers saved with storage "very limited" or "none" count as on.
+     */
+    shortOnSpace: z.boolean().optional(),
     /** An optional bike: adds the "Getting around" card (short trips, never the evacuation plan). */
     bike: z.boolean().optional(),
     /** Which spaces they can realistically use (usability), separate from what the home has (presence). */
@@ -177,6 +182,15 @@ export const DEFAULT_ANSWERS: Answers = {
  * start at Essential and the household raises it on the dashboard). Saved answers are never touched: an old plan keeps the
  * level its budget answer maps to.
  */
+/** Short on space: the switch, or an old storage answer of "very limited" or "none". */
+export const isShortOnSpace = (a: Pick<Answers, "storage" | "shortOnSpace">) => !!a.shortOnSpace || a.storage.includes("limited") || a.storage.includes("none");
+/** Spaces a household can use, from what the home has (the storage question is gone): closets, plus basement, garage and shed. */
+export const deriveStorage = (a: Pick<Answers, "hasBasement" | "hasGarage" | "hasShed">): Answers["storage"] => [
+  "closets",
+  ...(a.hasBasement ? (["basement"] as const) : []),
+  ...(a.hasGarage ? (["garage"] as const) : []),
+  ...(a.hasShed ? (["shed"] as const) : []),
+];
 export const NEW_ANSWERS: Answers = { ...DEFAULT_ANSWERS, spending: "essential", vehicleFuels: [], noVehicle: false };
 
 /** Has the vehicle question been answered? A count above zero, or "No vehicle". Older answers (no flag) count as answered. */

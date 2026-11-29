@@ -54,11 +54,14 @@ export async function generatePlan(
   // the optional Go further horizon when the plan has one. Each stage includes everything in the one before it.
   if (document.overview) {
     const horizons: [string, string, number][] = [["d3", "3 days", 3], ["w2", "2 weeks", 14], ...(answers.scenarioDays > 14 ? ([["far", `${answers.scenarioDays} days`, answers.scenarioDays]] as [string, string, number][]) : [])];
+    let kitCuFt = computed.space.totalCuFt;
     document.overview.stages = horizons.map(([key, label, days]) => {
       const cp = days === answers.scenarioDays ? computed : computePlan({ ...answers, scenarioDays: days as Answers["scenarioDays"] }, constants, catalog, opts.now);
+      if (key === "d3") kitCuFt = cp.space.totalCuFt;
       const gear = gearLines(cp);
       return { key, label, days, gear, ...planTotals(cp) };
     });
+    document.overview.space = { fullCuFt: computed.space.totalCuFt, kitCuFt };
   }
   const violations = lintDocument(document);
   if (violations.length) throw new Error(`Safety lint failed on template output: ${JSON.stringify(violations.slice(0, 3))}`);

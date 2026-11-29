@@ -138,7 +138,7 @@ describe("POST /api/plans/[id]/recompute", () => {
     const planBefore = JSON.stringify((await store.getPlan(planId))!.plan);
     const res = await post(planId, { rev: rev - 1, ownedItems: ["radio"] });
     expect(res.status).toBe(409);
-    expect(await res.json()).toEqual({ error: "stale", rev, ownedItems: owned, haveAmounts: {}, spending: "standard", scenarioDays: 14, waterFilter: "none" });
+    expect(await res.json()).toEqual({ error: "stale", rev, ownedItems: owned, haveAmounts: {}, spending: "standard", scenarioDays: 14, waterFilter: "none", shortOnSpace: false });
     expect(JSON.stringify((await store.getPlan(planId))!.plan)).toBe(planBefore);
     expect(await revNow()).toBe(rev);
   });
@@ -277,6 +277,31 @@ describe("POST /api/plans/[id]/recompute", () => {
     expect((await store.getQuestionnaire(qId))!.answers).toMatchObject({ waterFilter: "personal" });
     rev++;
     await post(planId, { rev, ownedItems: [], waterFilter: "none", scenarioDays: 14 });
+  });
+
+  it("Short on space (replaces the storage question): saved with the version check; off also clears an old 'very limited' answer", async () => {
+    as(NONCE);
+    let rev = await revNow();
+    const before = (await store.getQuestionnaire(qId))!.answers as Answers;
+    await store.updateQuestionnaire(qId, { answers: { ...before, storage: ["limited"], shortOnSpace: undefined } }); // an old answer
+    const ids = async () => [...((await store.getPlan(planId))!.computed_quantities as { budget: { picks: { item: { id: string } }[] } }).budget.picks].map((p) => p.item.id);
+    let res = await post(planId, { rev, ownedItems: [] });
+    expect(await res.json()).toMatchObject({ shortOnSpace: true }); // old answers count as on
+    expect(await ids()).toContain("water-compact-brick");
+    rev++;
+    res = await post(planId, { rev, ownedItems: [], shortOnSpace: false });
+    expect(await res.json()).toMatchObject({ shortOnSpace: false });
+    expect((await store.getQuestionnaire(qId))!.answers).toMatchObject({ shortOnSpace: false, storage: expect.not.arrayContaining(["limited"]) });
+    expect(await ids()).not.toContain("water-compact-brick");
+    rev++;
+    res = await post(planId, { rev, ownedItems: [], shortOnSpace: true });
+    expect(await res.json()).toMatchObject({ shortOnSpace: true });
+    expect(await ids()).toContain("water-compact-brick");
+    rev++;
+    const stale = await post(planId, { rev: rev - 1, ownedItems: [], shortOnSpace: false });
+    expect(await stale.json()).toMatchObject({ error: "stale", shortOnSpace: true });
+    expect((await post(planId, { rev, ownedItems: [], shortOnSpace: "yes" })).status).toBe(400);
+    await post(planId, { rev, ownedItems: [], shortOnSpace: false });
   });
 
   it("does not rebuild under a consent that no longer covers the plan", async () => {

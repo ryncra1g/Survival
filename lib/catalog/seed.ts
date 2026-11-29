@@ -271,6 +271,13 @@ const seed: Seed[] = [
     models: ["WaterBrick 3.5 gal", "Augason Farms stackable"], priceLow: 25, priceHigh: 35, tier: 3, phase: 1, priority: 2,
     qty: "water_bricks", tags: [], group: "water", level: "premium",
   },
+  // PR 5: the home kit container. Price and models are estimates; FACTCHECK SPACE-3.
+  {
+    id: "home-kit-tote", category: "Comfort", name: "Home kit tote (3-day kit)",
+    spec: "A lidded tote or bin, about 20 to 30 gallons, that holds your first 3 days (water, food, first aid, light, radio) in one place by the door",
+    models: ["Any sturdy lidded storage tote", "A rolling tote if you will need to move it"], priceLow: 15, priceHigh: 40, tier: 1, phase: 1, priority: 12,
+    qty: 1, tags: [],
+  },
   // PR 4: the optional bike. Price and models are estimates; FACTCHECK BIKE-1.
   {
     id: "bike-kit", category: "Comfort", name: "Bike repair and light kit",

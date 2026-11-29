@@ -9,7 +9,6 @@ const LINKS: [string, string][] = [
   ["home", "Home"],
   ["heat", "Heat, cooking & water"],
   ["power", "Power & vehicles"],
-  ["storage", "Storage"],
   ["evacuation", "If you have to leave"],
   ["skills", "Skills"],
 ];
