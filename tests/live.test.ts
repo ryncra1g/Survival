@@ -228,12 +228,12 @@ describe("POST /api/plans/[id]/recompute", () => {
     await store.updateQuestionnaire(qId, { answers: { ...base, scenarioDays: 3 } }); // an old 3-day answer
     let res = await post(planId, { rev, ownedItems: [], spending: "premium" });
     expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ spending: "premium", scenarioDays: 14 });
+    expect(await res.json()).toMatchObject({ spending: "premium", scenarioDays: 14, horizonMoved: true }); // the one-time note
     expect((await doc()).overview!.budget!.label).toBe("Premium");
     expect((await doc()).overview!.stages!.map((x) => x.key)).toEqual(["d3", "w2"]);
     rev++;
     res = await post(planId, { rev, ownedItems: [], scenarioDays: 90 });
-    expect(await res.json()).toMatchObject({ spending: "premium", scenarioDays: 90 });
+    expect(await res.json()).toMatchObject({ spending: "premium", scenarioDays: 90, horizonMoved: true }); // stays set; the household dismisses the note
     expect((await doc()).overview!.stages!.map((x) => x.key)).toEqual(["d3", "w2", "far"]);
     rev++;
     // omitting both keeps what is stored; a stale request is told what is stored

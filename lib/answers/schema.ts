@@ -84,6 +84,8 @@ const AnswersObject = z
     budget: Budget.default("500_1500"),
     /** Set from the dashboard (Spending level). When absent, the old budget answer decides. */
     spending: Spending.optional(),
+    /** Set when an old 3-day plan moved to 2 weeks, so the dashboard can say so once (the household dismisses it). Not copied into new questionnaires. */
+    horizonMoved: z.literal(true).optional(),
     skills: z.array(Skill).max(3),
     /** À la carte overrides, e.g. { generator: "premium", water: "essential" }. Optional. */
     gearChoices: z.partialRecord(z.enum(GEAR_SLOTS), GearLevel).optional(),
@@ -161,6 +163,13 @@ export const DEFAULT_ANSWERS: Answers = {
   budget: "500_1500",
   skills: [],
 };
+
+/**
+ * The starting answers for a NEW questionnaire: the defaults above, at the Essential spending level (approved: new plans
+ * start at Essential and the household raises it on the dashboard). Saved answers are never touched: an old plan keeps the
+ * level its budget answer maps to.
+ */
+export const NEW_ANSWERS: Answers = { ...DEFAULT_ANSWERS, spending: "essential" };
 
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => !!v && typeof v === "object" && !Array.isArray(v);

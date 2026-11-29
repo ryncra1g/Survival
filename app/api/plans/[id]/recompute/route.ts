@@ -73,7 +73,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     // The duration question is gone: plans cover 2 weeks unless the household chose Go further (30 or 90 days). An old
     // 3-day answer becomes 2 weeks; old 30 and 90-day answers keep their Go further horizon.
     const scenarioDays = body.data.scenarioDays ?? (Math.max(14, prev.data.scenarioDays) as 14 | 30 | 90);
-    const answers = { ...prev.data, ownedItems, haveAmounts, scenarioDays, ...(body.data.spending ? { spending: body.data.spending } : {}) };
+    const answers = { ...prev.data, ownedItems, haveAmounts, scenarioDays, ...(body.data.spending ? { spending: body.data.spending } : {}), horizonMoved: prev.data.scenarioDays < 14 || prev.data.horizonMoved ? (true as const) : undefined };
     // The model only rewords section summaries; a tap shouldn't wait for it, so a live rebuild uses the template wording.
     const r = await generatePlan(answers, constants, catalog, { useLlm: false });
     // Conditional save: only if the plan is still at the version the client saw (a column in Postgres, one transaction in
@@ -88,6 +88,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     // The plan is the source of truth for what the household sees; the questionnaire keeps the answers for the next rebuild.
     await store.updateQuestionnaire(source.id, { answers });
     const rev = current + 1;
-    return json({ ok: true, rev, ownedItems, haveAmounts, spending: spendingOf(answers), scenarioDays });
+    return json({ ok: true, rev, ownedItems, haveAmounts, spending: spendingOf(answers), scenarioDays, horizonMoved: answers.horizonMoved === true });
   });
 }

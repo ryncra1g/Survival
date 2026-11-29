@@ -181,6 +181,22 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
   const editable = !stage || stage.days === horizonDays;
   const gear = stage?.gear ?? overview?.gear ?? [];
   const spending = lv.settings.spending ?? "standard";
+  // The one-time "now covers 2 weeks" note: shown until dismissed (remembered in this browser).
+  const noteKey = `rp_2w_${planId}`;
+  const [noteGone, setNoteGone] = useState(true);
+  useEffect(() => {
+    try {
+      setNoteGone(localStorage.getItem(noteKey) === "1");
+    } catch {
+      setNoteGone(false);
+    }
+  }, [noteKey]);
+  const dismissNote = () => {
+    setNoteGone(true);
+    try {
+      localStorage.setItem(noteKey, "1");
+    } catch {}
+  };
   const farDays = (lv.settings.scenarioDays ?? 14) > 14 ? (lv.settings.scenarioDays as number) : 0;
   // Plans from before the live plan keep their old "I have this" ticks: the first change sends them along as owned.
   const isHave = (id: string) => (lv.enabled ? lv.owned.has(id) || (!!checks[gotId(id)] && !lv.touched.has(id)) : !!checks[gotId(id)]);
@@ -226,6 +242,11 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
       {/* Spending level and stages. The Spending level sets every gear slot at once; there is no budget to go over. */}
       {overview && lv.enabled && (
         <div className="card p-4" data-testid="spending">
+          {live?.horizonMoved && !noteGone && (
+            <Notice tone="info" live={false} className="mb-3" testId="horizon-moved" action={{ label: "Got it", onClick: dismissNote }}>
+              Your plan now covers 2 weeks. You can filter to 3 days anytime.
+            </Notice>
+          )}
           <h2 className="font-bold">Spending level</h2>
           <p className="text-sm text-muted">Sets every item at once. Change any item on its own in Recommended gear.</p>
           <div role="group" aria-label="Spending level" className="mt-2 grid grid-cols-3 gap-2">

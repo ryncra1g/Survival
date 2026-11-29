@@ -177,7 +177,7 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
 
   // PR 2: Spending level, stages and Go further are dashboard controls; the plan is rebuilt and the choice survives a reload.
   const spend = page.getByTestId("spending");
-  await expect(spend.getByRole("button", { name: "Standard" })).toHaveAttribute("aria-pressed", "true");
+  await expect(spend.getByRole("button", { name: "Essential" })).toHaveAttribute("aria-pressed", "true"); // new plans start at Essential
   const before = await spend.getByTestId("running-total").innerText();
   await spend.getByRole("button", { name: "Premium" }).click();
   await expect(spend.getByRole("button", { name: "Premium" })).toHaveAttribute("aria-pressed", "true");
@@ -195,8 +195,8 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await expect(page.getByTestId("spending").getByRole("button", { name: "Go further: 30 days" })).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/over your budget|when budget allows/i);
   await page.getByTestId("spending").getByRole("button", { name: "Back to 2 weeks" }).click();
-  await page.getByTestId("spending").getByRole("button", { name: "Standard" }).click();
-  await expect(page.getByTestId("spending").getByRole("button", { name: "Standard" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByTestId("spending").getByRole("button", { name: "Essential" }).click();
+  await expect(page.getByTestId("spending").getByRole("button", { name: "Essential" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByTestId("spending").getByRole("button", { name: "Go further: plan for 30 days" })).toBeVisible();
 
   // D10: the plan below is a card grid per chapter (2 across on a phone), each card with its key number

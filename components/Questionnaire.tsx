@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { areaName } from "@/lib/zip/states";
 import { ERR, errorFromThrown, friendlyError } from "@/lib/errors";
-import { AnswersSchema, APPROACH_PLACE, DEFAULT_ANSWERS, destinationForApproach, isDrive, LABELS, migrateAnswers, storageOptions, type Answers, type PetGroupT } from "@/lib/answers/schema";
+import { AnswersSchema, APPROACH_PLACE, NEW_ANSWERS, spendingOf, destinationForApproach, isDrive, LABELS, migrateAnswers, storageOptions, type Answers, type PetGroupT } from "@/lib/answers/schema";
 import { DEFAULT_CONSTANTS } from "@/lib/rules/constants";
 import { computeFood, computeWater } from "@/lib/rules/engine";
 import { atLeast, lookupZip, type Level, type ZipProfile } from "@/lib/zip/profile";
@@ -514,7 +514,12 @@ function Teaser({ a }: { a: Answers }) {
 /** `onGenerate` replaces the server round-trip (standalone demo build): the caller builds the plan. */
 export function Questionnaire({ id, initial, onGenerate }: { id: string; initial: Record<string, unknown>; onGenerate?: (answers: Answers, onStage: OnStage) => Promise<void> }) {
   const router = useRouter();
-  const [a, setA] = useState<Draft>(() => ({ ...DEFAULT_ANSWERS, ...(migrateAnswers(initial) as Partial<Draft>) }) as Draft);
+  const [a, setA] = useState<Draft>(() => {
+    const init = migrateAnswers(initial) as Partial<Draft>;
+    // New questionnaires start at Essential. Answers saved before the Spending level keep the level their budget maps to.
+    const spending = init.spending ?? (init.budget ? spendingOf(init) : NEW_ANSWERS.spending);
+    return { ...NEW_ANSWERS, ...init, spending, horizonMoved: undefined } as Draft;
+  });
   const visible = useMemo(() => SCREENS.filter((s) => !s.show || s.show(a)), [a]);
   // "Change an answer" from a plan opens straight on that screen and offers "Update my plan".
   const editOne = typeof (initial as Draft)._screen === "string";

@@ -3,7 +3,7 @@ import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 
 export type LiveSpending = "essential" | "standard" | "premium";
-export type LiveState = { rev: number; ownedItems: string[]; haveAmounts?: Record<string, number>; spending?: LiveSpending; scenarioDays?: number };
+export type LiveState = { rev: number; ownedItems: string[]; haveAmounts?: Record<string, number>; spending?: LiveSpending; scenarioDays?: number; horizonMoved?: boolean };
 type Settings = { spending?: LiveSpending; scenarioDays?: number };
 type Server = { owned: Set<string>; amounts: Record<string, number> };
 

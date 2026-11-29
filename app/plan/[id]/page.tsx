@@ -88,7 +88,7 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
         diyTips={flags().diyTips}
         inventoryBase={accounts ? `/plan/${plan.id}/inventory` : undefined}
         ownedNames={ownedNames}
-        live={{ rev: revOf(plan), ownedItems: (plan.computed_quantities as ComputedPlan).answers.ownedItems ?? [], haveAmounts: (plan.computed_quantities as ComputedPlan).answers.haveAmounts ?? {}, spending: spendingOf((plan.computed_quantities as ComputedPlan).answers), scenarioDays: Math.max(14, (plan.computed_quantities as ComputedPlan).answers.scenarioDays) }}
+        live={{ rev: revOf(plan), ownedItems: (plan.computed_quantities as ComputedPlan).answers.ownedItems ?? [], haveAmounts: (plan.computed_quantities as ComputedPlan).answers.haveAmounts ?? {}, spending: spendingOf((plan.computed_quantities as ComputedPlan).answers), horizonMoved: (plan.computed_quantities as ComputedPlan).answers.horizonMoved === true, scenarioDays: Math.max(14, (plan.computed_quantities as ComputedPlan).answers.scenarioDays) }}
         afterDashboard={
           <div className="no-print mt-10 space-y-6">
             <div className="flex flex-wrap gap-2">
