@@ -45,7 +45,7 @@ const post = (id: string, body: unknown, origin = ORIGIN) =>
   recompute.POST(new Request(`${ORIGIN}/x`, { method: "POST", headers: { "content-type": "application/json", host: "test.local", ...(origin ? { origin } : {}) }, body: JSON.stringify(body) }), { params: Promise.resolve({ id }) });
 const doc = async () => (await store.getPlan(planId))!.plan as PlanDocument;
 const gearIds = async () => (await doc()).overview!.gear.map((g) => g.itemId);
-const revNow = async () => ((await store.getPlan(planId))!.computed_quantities as { rev?: number }).rev ?? 0;
+const revNow = async () => (await store.getPlan(planId))!.version ?? 0;
 
 beforeAll(async () => {
   ({ fileStore: store } = await import("@/lib/server/store/file"));
@@ -207,7 +207,7 @@ describe("POST /api/plans/[id]/recompute", () => {
     // an older Terms version on the record
     const q = await fileStore.createQuestionnaire({ user_id: null, session_nonce: NONCE, answers: (await store.getQuestionnaire(qId))!.answers, complete: true, version: 2 });
     const old = await fileStore.createPlan({ questionnaire_id: q.id, user_id: null, computed_quantities: plan.computed_quantities, plan: plan.plan, pdf_url: null, emailed_at: null, writer: "template", consent: { termsVersion: "1999-01-01", termsAcceptedAt: "1999-01-01T00:00:00.000Z", healthDataConsentAt: null } });
-    const res = await post(old.id, { rev, ownedItems: [] });
+    const res = await post(old.id, { rev: 0, ownedItems: [] });
     expect(res.status).toBe(409);
     expect(await res.json()).toEqual({ error: "consent" });
   });
