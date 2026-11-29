@@ -3,7 +3,9 @@ import { useEffect, useState } from "react";
 import type { Overview } from "@/lib/plan/document";
 import { gotId } from "./BuyIfNeeded";
 import { useChecks } from "./ChecksContext";
+import { useLiveOwned, type LiveState } from "./useLiveOwned";
 import { Chevron } from "./Chevron";
+import { Notice } from "./Notice";
 import { ReadyMark } from "./Illustration";
 import { BuyNote, StepExtras, type StepView } from "./StepExtras";
 import { budgetStatus } from "@/lib/plan/compare";
@@ -136,11 +138,24 @@ export function Dashboard({ priority, affiliate = false, top }: { priority: Prio
  * Below the first screen: the Day 0 link, the key numbers (each with its math) and the shopping list. The gear count
  * shows only once something is ticked or marked owned (item 2: one count on the first screen).
  */
-export function PlanOverview({ overview, buyHref, affiliate = false }: { overview?: Overview; buyHref: Record<string, string>; affiliate?: boolean }) {
+export function PlanOverview({ overview, buyHref, affiliate = false, planId = "", live }: { overview?: Overview; buyHref: Record<string, string>; affiliate?: boolean; planId?: string; live?: LiveState }) {
   const { checks, toggle } = useChecks();
+  // Live plan: "I have this" is an answer to the rules engine (the plan is rebuilt). Without it (the demo), it is a tick.
+  const lv = useLiveOwned(planId, live);
   const gear = overview?.gear ?? [];
-  const got = gear.filter((g) => checks[gotId(g.itemId)]);
-  const left = gear.filter((g) => !checks[gotId(g.itemId)] && !g.later);
+  // Plans from before the live plan keep their old "I have this" ticks: the first change sends them along as owned.
+  const isHave = (id: string) => (lv.enabled ? lv.owned.has(id) || (!!checks[gotId(id)] && !lv.touched.has(id)) : !!checks[gotId(id)]);
+  const legacyTicks = gear.filter((g) => checks[gotId(g.itemId)]).map((g) => g.itemId);
+  const setHave = (id: string, want: boolean) => {
+    if (!lv.enabled) return toggle(gotId(id));
+    // An old tick must not come back after a reload: clear it when the person un-ticks.
+    if (!want && checks[gotId(id)]) toggle(gotId(id));
+    lv.toggle(id, want, legacyTicks);
+  };
+  const ownedRows = (overview?.owned ?? []).filter((o) => !gear.some((g) => g.itemId === o.itemId));
+  const got = gear.filter((g) => isHave(g.itemId));
+  const ownedHave = ownedRows.filter((o) => lv.owned.has(o.itemId));
+  const left = gear.filter((g) => !isHave(g.itemId) && !g.later);
   const leftLow = left.reduce((t, g) => t + g.low, 0);
   const leftHigh = left.reduce((t, g) => t + g.high, 0);
   return (
@@ -176,7 +191,7 @@ export function PlanOverview({ overview, buyHref, affiliate = false }: { overvie
             <span>
               <span className="font-bold">Shopping list</span>
               <span className="block text-sm text-muted tabular">{left.length ? `${left.length} items to buy now or next · about ${usdRange(leftLow, leftHigh)}` : "You have everything planned for now"}</span>
-              {got.length > 0 && <span className="block text-sm text-muted tabular" data-testid="overall-progress">You have {got.length} of {gear.length} gear items</span>}
+              {got.length + ownedHave.length > 0 && <span className="block text-sm text-muted tabular" data-testid="overall-progress">You have {got.length + ownedHave.length} of {gear.length + ownedRows.length} gear items</span>}
             </span>
             <Chevron />
           </summary>
@@ -193,11 +208,11 @@ export function PlanOverview({ overview, buyHref, affiliate = false }: { overvie
                   <h3 className="text-sm font-semibold">{PHASE[ph]}</h3>
                   <ul className="mt-1 divide-y divide-line">
                     {rows.map((g) => {
-                      const have = !!checks[gotId(g.itemId)];
+                      const have = isHave(g.itemId);
                       return (
                         <li key={g.itemId} className="flex items-center gap-3 py-2">
                           <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
-                            <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[var(--brand)]" checked={have} onChange={() => toggle(gotId(g.itemId))} aria-label={`I have: ${g.name}`} />
+                            <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[var(--brand)]" checked={have} onChange={() => setHave(g.itemId, !have)} aria-label={`I have: ${g.name}`} />
                             <span className={`min-w-0 ${have ? "text-muted line-through" : ""}`}>
                               <span className="block">{g.name}</span>
                               <span className="block text-sm text-muted tabular">
@@ -216,6 +231,23 @@ export function PlanOverview({ overview, buyHref, affiliate = false }: { overvie
                 </div>
               );
             })}
+            {ownedRows.length > 0 && (
+              <div className="mt-4" data-testid="owned-list">
+                <h3 className="text-sm font-semibold">You already have</h3>
+                <ul className="mt-1 divide-y divide-line">
+                  {ownedRows.map((o) => (
+                    <li key={o.itemId} className="py-2">
+                      <label className="flex min-w-0 cursor-pointer items-start gap-3">
+                        <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[var(--brand)]" checked={lv.owned.has(o.itemId)} onChange={() => setHave(o.itemId, !lv.owned.has(o.itemId))} aria-label={`I have: ${o.name}`} />
+                        <span className="min-w-0">{o.name}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {lv.error && <Notice tone="error" size="sm" className="mt-3" testId="live-error">{lv.error}</Notice>}
+            {lv.busy && <p className="sr-only" role="status">Updating your plan</p>}
           </div>
         </details>
       )}
