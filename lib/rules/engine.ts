@@ -1,4 +1,4 @@
-import { hasHouseholdFilter, hasPersonalFilter, isDrive, isShortOnSpace, spendingOf, type Answers, type DriveDestination } from "@/lib/answers/schema";
+import { hasHouseholdFilter, hasPersonalFilter, isDrive, isShortOnSpace, spendingOf, usesRawLand, type Answers, type DriveDestination } from "@/lib/answers/schema";
 import type { CatalogItem } from "@/lib/catalog/types";
 import { atLeast, lookupZip, type ZipProfile } from "@/lib/zip/profile";
 import { DEFAULT_BUCKET_LBS, type RuleConstants } from "./constants";
@@ -495,7 +495,7 @@ export function computeTags(a: Answers, profile: ZipProfile, power: PowerResult,
   if (h.children) t.add("children");
   if (a.pets.length) t.add("pets");
   if (isDrive(a.evacuation.destination) && a.evacuation.distanceMiles) t.add("evacuation");
-  if (a.evacuation.destination === "raw_land") t.add("raw_land");
+  if (usesRawLand(a)) t.add("raw_land");
   if (a.evacuation.destination === "hotel") t.add("evac_hotel");
   if (a.evacuation.destination === "public_shelter") t.add("evac_shelter");
   if (hasPersonalFilter(a)) t.add("has_personal_filter");

@@ -83,7 +83,7 @@ describe("plug-in hybrid: gas fuel advice plus charging advice", () => {
 });
 
 describe("the optional bike and the 'Getting around' card", () => {
-  it("adds one card with the bike kit; no bike, no card; it sits in People & plans", async () => {
+  it("adds one card with the bike kit; no bike, no card; it sits in Leaving home", async () => {
     const r = await buildPlan(A({ bike: true }));
     const s = r.document.sections.find((x) => x.id === "getting-around")!;
     expect(s).toBeTruthy();
@@ -95,7 +95,7 @@ describe("the optional bike and the 'Getting around' card", () => {
     expect(list[2].link?.url).toBe("https://www.ready.gov/floods");
     expect(r.computed.budget.picks.some((p) => p.item.id === "bike-kit") || r.computed.budget.deferred.some((p) => p.item.id === "bike-kit")).toBe(true);
     expect(JSON.stringify(s.blocks)).toContain("official evacuation orders override this plan");
-    expect(groupIntoChapters(r.document.sections).find((c) => c.id === "people-plans")!.items.map((x) => x.id)).toContain("getting-around");
+    expect(groupIntoChapters(r.document.sections).find((c) => c.id === "leaving")!.items.map((x) => x.id)).toContain("getting-around");
     expect(lintDocument(r.document)).toEqual([]);
     const none = await buildPlan(A({ bike: false }));
     expect(none.document.sections.some((x) => x.id === "getting-around")).toBe(false);

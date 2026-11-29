@@ -4,7 +4,7 @@ Every answer changes the plan. Three kinds of change: **products** (what's recom
 **skills to practice**, and **considerations** (guidance, decisions, warnings). Enforced by
 `tests/pathways.test.ts`:
 
-- **Every answer matters:** 77 single-answer changes, each must change the plan and trace to a product,
+- **Every answer matters:** 87 single-answer changes, each must change the plan and trace to a product,
   a quantity, or a step with a Buy option or official link.
 - **Pairwise:** 96 generated households covering all 2,921 pairs of answers. Each must pass
   the rules below and the safety linter.
@@ -174,3 +174,22 @@ Each gear "slot" has up to three levels. The budget sets the default, and people
 - **Kit container:** the home kit tote (catalog item `home-kit-tote`), never offered to someone who owns it or has all of it
   (the go-bag was already a gear slot).
 - Tests: `tests/space.test.ts`, route test in `tests/live.test.ts`, variants and pairwise values, pathway map inputs, e2e.
+
+## PR 6: Leaving home, places you could go, raw land
+
+- **The "If you have to leave" screen** now asks: where could you go (pick all: a friend or relative, another home you own, a
+  hotel or motel, not sure yet); which would you try first (when more than one); about how far (~10 / ~25 / ~50 / ~120 / 250+ mi,
+  with "Most people go tens of miles, not hundreds"); and, with no vehicle, how you would get there (a ride from family or friends,
+  public transit, not sure). **A public shelter is never a choice**: it is the backup in every plan. A hotel is its own place and
+  is never grouped with a shelter (tested: no sentence puts them together).
+- **The first choice sets the fuel math:** the places set the older fields the rules read (`approach`, `evacuation.destination`,
+  `distanceMiles`) with `syncEvac`, so the first place and its distance drive the trip fuel. Older answers (approach and destination
+  only) still work and are mapped: an old destination becomes a place in the chapter.
+- **Leaving home** is a chapter for every household (`leaving-home`, with When you must leave and Getting around): car list
+  (with a vehicle), the no-vehicle ride step, a per-person list, documents and medicine reminders (no doses), a step for each
+  place picked, **pets checked at each place** (a friend, each hotel, and your county's shelters), the **not sure yet starter list**, and
+  **finding an open public shelter** (Red Cross finder). Wording is in `lib/plan/leaveText.ts`; FACTCHECK LEAVE-1 to LEAVE-15.
+- **Raw land** moves to a dashboard add-on (`rawLand` plus a separate `rawLandPermission` tick): land you own or have the owner's
+  permission to use. The route refuses it without the tick; public land is never offered. An older "raw land" answer still counts.
+  No weapons, tactical or bug-out content (tested).
+- Tests: `tests/leaving.test.ts` (11), route test, 10 new variants, map inputs, e2e (places, first choice, distance, raw-land add-on).

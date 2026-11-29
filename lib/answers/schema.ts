@@ -32,6 +32,14 @@ export const BackupPower = z.enum(["none", "portable_generator", "standby_genera
 export const Approach = z.enum(["stay_home", "family_friends", "another_property", "hotel_shelter", "not_sure"]);
 /** D4 Q2: "If your home becomes unsafe or officials order an evacuation, where could you go?" */
 export const Destination = z.enum(["friends_family", "second_property", "raw_land", "hotel", "public_shelter", "not_sure"]);
+/**
+ * PR 6: where you could go, pick all that apply. A public shelter is never a choice: every plan has it as the backup.
+ * A hotel is its own place and is never grouped with a shelter. "not_sure" is exclusive.
+ */
+export const Place = z.enum(["friends_family", "second_property", "hotel", "not_sure"]);
+export type Place = z.infer<typeof Place>;
+/** No vehicle: how would you get there? */
+export const RideWithoutCar = z.enum(["family_friends", "transit", "not_sure"]);
 /** Destinations reached by car, so the plan works out the distance and fuel. */
 export const DRIVE_DESTINATIONS = ["friends_family", "second_property", "raw_land", "hotel"] as const;
 export type DriveDestination = (typeof DRIVE_DESTINATIONS)[number];
@@ -90,6 +98,18 @@ const AnswersObject = z
     /** Which spaces they can realistically use (usability), separate from what the home has (presence). */
     storage: z.array(Storage).min(1).max(6),
     approach: Approach,
+    /** Places you could go (PR 6). Older answers have only approach and evacuation, which still work. */
+    places: z.array(Place).max(3).optional(),
+    /** Which of the places you would try first: its distance sets the fuel math. */
+    firstPlace: Place.optional(),
+    /** With no vehicle: who or what gets you there. */
+    rideWithoutCar: RideWithoutCar.optional(),
+    /**
+     * Raw-land add-on (dashboard): land you own or have the owner's permission to use. Never public land.
+     * Both flags are needed; the confirmation is a separate tick.
+     */
+    rawLand: z.boolean().optional(),
+    rawLandPermission: z.boolean().optional(),
     evacuation: z.object({
       destination: Destination,
       distanceMiles: z.number().int().min(1).max(2000).optional(),
@@ -120,7 +140,7 @@ const AnswersObject = z
   });
 
 /** Every parse migrates older saved answers first, so v1 plans, drafts and fixtures keep working. */
-export const AnswersSchema = z.preprocess((raw) => normalizePresence(migrateAnswers(raw)), AnswersObject);
+export const AnswersSchema = z.preprocess((raw) => normalizeEvac(normalizePresence(migrateAnswers(raw))), AnswersObject);
 
 export type Answers = z.infer<typeof AnswersObject>;
 export type PetGroupT = z.infer<typeof PetGroup>;
@@ -235,6 +255,26 @@ export function migrateAnswers(raw: unknown): unknown {
   return a;
 }
 
+const APPROACH_FOR_PLACE: Record<Place, z.infer<typeof Approach>> = { friends_family: "family_friends", second_property: "another_property", hotel: "hotel_shelter", not_sure: "not_sure" };
+/** The place you would try first: the one you picked as first, else the first one you picked. */
+export const firstPlaceOf = (a: { places?: Place[]; firstPlace?: Place }): Place | undefined => (a.firstPlace && a.places?.includes(a.firstPlace) ? a.firstPlace : a.places?.[0]);
+/**
+ * PR 6: the places you could go set the older fields the rules read (approach, destination, distance), so the first
+ * choice drives the fuel math and older code keeps working. Answers with no places are left alone. Idempotent.
+ */
+export function syncEvac<T extends { places?: Place[]; firstPlace?: Place; approach: z.infer<typeof Approach>; evacuation: { destination: z.infer<typeof Destination>; distanceMiles?: number } }>(a: T): T {
+  const first = firstPlaceOf(a);
+  if (!first) return a;
+  const drive = isDrive(first);
+  return { ...a, firstPlace: first, approach: APPROACH_FOR_PLACE[first], evacuation: drive ? { destination: first, ...(a.evacuation.distanceMiles ? { distanceMiles: a.evacuation.distanceMiles } : {}) } : { destination: "not_sure" } };
+}
+function normalizeEvac(raw: unknown): unknown {
+  if (!isObj(raw) || !Array.isArray(raw.places) || !raw.places.length || !isObj(raw.evacuation)) return raw;
+  return syncEvac(raw as unknown as Parameters<typeof syncEvac>[0]);
+}
+/** Raw land counts only for land the household owns or has permission to use (never public land), or an older "raw land" answer. */
+export const usesRawLand = (a: Pick<Answers, "rawLand" | "rawLandPermission" | "evacuation">) => a.evacuation.destination === "raw_land" || (a.rawLand === true && a.rawLandPermission === true);
+
 /** Presence follows usability: someone who can store supplies in their garage has a garage (D5). */
 function normalizePresence(raw: unknown): unknown {
   if (!isObj(raw) || !Array.isArray(raw.storage)) return raw;
@@ -297,7 +337,7 @@ export const LABELS = {
     stay_home: "Stay home when it's safe",
     family_friends: "Family or friends",
     another_property: "Another property",
-    hotel_shelter: "Hotel or public shelter",
+    hotel_shelter: "Hotel or motel",
     not_sure: "Not sure yet",
   } as Record<string, string>,
   storage: {

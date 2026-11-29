@@ -134,6 +134,33 @@ export function Dashboard({ priority, affiliate = false, top }: { priority: Prio
   );
 }
 
+/**
+ * The raw-land add-on (PR 6). Offered on purpose, not in the questionnaire. It is for land the household owns or has the
+ * owner's permission to use; the tick has to be made before it can be added, and public land is never offered.
+ */
+function RawLandAddOn({ on, legacy, onChange }: { on: boolean; legacy: boolean; onChange: (v: boolean) => void }) {
+  const [ok, setOk] = useState(false);
+  return (
+    <details className="card p-4" data-testid="raw-land-addon">
+      <summary className="min-h-[44px] cursor-pointer font-bold">Land of your own to stay on (optional)</summary>
+      <p className="mt-2 text-sm text-muted">Adds a shelter and supplies plan for land you own or have the owner's permission to use. It is never for public land.</p>
+      {legacy ? (
+        <p className="mt-2 text-sm" data-testid="raw-land-legacy">Land is already in your plan from an earlier answer.</p>
+      ) : on ? (
+        <button type="button" className="btn-ghost mt-2 min-h-[44px] border border-line px-3 text-sm" onClick={() => onChange(false)}>Remove land from my plan</button>
+      ) : (
+        <>
+          <label className="mt-3 flex min-h-[44px] cursor-pointer items-start gap-3">
+            <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[var(--brand)]" checked={ok} onChange={(e) => setOk(e.target.checked)} />
+            <span>This is land I own, or the owner has said I can use it. It is not public land.</span>
+          </label>
+          <button type="button" disabled={!ok} className="btn-ghost mt-2 min-h-[44px] border border-line px-3 text-sm disabled:opacity-40" onClick={() => onChange(true)}>Add land to my plan</button>
+        </>
+      )}
+    </details>
+  );
+}
+
 /** "I have some of it": how many of this line the household already has. The need doesn't change, only what is left to buy. */
 function HaveAmount({ name, need, value, onAmount }: { name: string; need: number; value: number; onAmount: (n: number) => void }) {
   const [draft, setDraft] = useState(String(value));
@@ -310,6 +337,9 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
           )}
         </div>
       )}
+
+      {/* Raw-land add-on: only land you own or have permission to use. Never public land. */}
+      {overview && lv.enabled && <RawLandAddOn on={lv.settings.rawLand === true} legacy={live?.rawLandLegacy === true} onChange={(v) => lv.setSetting({ rawLand: v })} />}
 
       {/* Shopping list: everything the plan recommends, with "I have this" ticks */}
       {gear.length > 0 && (

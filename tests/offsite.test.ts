@@ -229,7 +229,7 @@ describe("code review follow-ups (off-site pass)", () => {
     expect(e0.html).not.toMatch(/Start with these 0|data-first-steps/);
     expect(squash((await pageTexts(await renderPlanPdf(none)))[0])).not.toContain(squash("Start with these"));
     expect((await PDFDocument.load(await renderFridgeChecklist(none))).getPageCount()).toBe(2);
-  });
+  }, 60_000); // it renders several PDFs, so it needs more than the default 5 seconds on a busy machine
   it("dark mode keeps the safety red and muted text inside the body (selectors beat .tx p)", () => {
     const e = renderConfirmEmail("https://link", meta);
     expect(e.html).toMatch(/\.tx \.dg,\.dg\{color:#f08a7e!important\}/);

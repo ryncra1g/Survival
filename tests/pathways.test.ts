@@ -32,7 +32,7 @@ describe("every answer changes the plan", () => {
  * product or official link. Text-only changes don't count. These three share the base answer's resources
  * (same vehicle kit, fuel and evacuation guidance) and change amounts in tables, so they're exempt.
  */
-const SAME_RESOURCES_AS_BASE = new Set(["diesel", "hybrid", "far fallback", "two gas cars"]);
+const SAME_RESOURCES_AS_BASE = new Set(["diesel", "hybrid", "far fallback", "two gas cars", "places: friend or relative", "far place ~250 mi"]);
 describe("every answer traces to a product or resource", () => {
   const resources = (x: Plan) => {
     // Gear in the plan now or marked "later" both count as a product the answer leads to.

@@ -17,7 +17,7 @@ import { PlanView } from "@/components/PlanView";
 import { ResendConfirm } from "@/components/ResendConfirm";
 import type { PlanDocument } from "@/lib/plan/document";
 import { isId } from "@/lib/ids";
-import { isShortOnSpace, spendingOf } from "@/lib/answers/schema";
+import { isShortOnSpace, spendingOf, usesRawLand } from "@/lib/answers/schema";
 import { revOf } from "@/lib/plan/rev";
 import { loadPlanFor } from "@/lib/server/access";
 import { getSession } from "@/lib/server/session";
@@ -88,7 +88,7 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
         diyTips={flags().diyTips}
         inventoryBase={accounts ? `/plan/${plan.id}/inventory` : undefined}
         ownedNames={ownedNames}
-        live={{ rev: revOf(plan), ownedItems: (plan.computed_quantities as ComputedPlan).answers.ownedItems ?? [], haveAmounts: (plan.computed_quantities as ComputedPlan).answers.haveAmounts ?? {}, spending: spendingOf((plan.computed_quantities as ComputedPlan).answers), horizonMoved: (plan.computed_quantities as ComputedPlan).answers.horizonMoved === true, waterFilter: (plan.computed_quantities as ComputedPlan).answers.waterFilter, shortOnSpace: isShortOnSpace((plan.computed_quantities as ComputedPlan).answers), scenarioDays: Math.max(14, (plan.computed_quantities as ComputedPlan).answers.scenarioDays) }}
+        live={{ rev: revOf(plan), ownedItems: (plan.computed_quantities as ComputedPlan).answers.ownedItems ?? [], haveAmounts: (plan.computed_quantities as ComputedPlan).answers.haveAmounts ?? {}, spending: spendingOf((plan.computed_quantities as ComputedPlan).answers), horizonMoved: (plan.computed_quantities as ComputedPlan).answers.horizonMoved === true, waterFilter: (plan.computed_quantities as ComputedPlan).answers.waterFilter, shortOnSpace: isShortOnSpace((plan.computed_quantities as ComputedPlan).answers), rawLand: usesRawLand((plan.computed_quantities as ComputedPlan).answers), rawLandLegacy: (plan.computed_quantities as ComputedPlan).answers.evacuation.destination === "raw_land", scenarioDays: Math.max(14, (plan.computed_quantities as ComputedPlan).answers.scenarioDays) }}
         afterDashboard={
           <div className="no-print mt-10 space-y-6">
             <div className="flex flex-wrap gap-2">

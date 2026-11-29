@@ -198,6 +198,7 @@ const SHORT: Record<string, string> = {
   comms: "Comms & cash",
   security: "Security",
   kids: "Kids",
+  "leaving-home": "Leaving home",
   "getting-around": "Getting around",
   evacuation: "Evacuation",
   budget: "Budget",

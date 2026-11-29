@@ -123,6 +123,7 @@ export function sectionHelp(id: string, p: ZipProfile): { buy: string[]; links: 
     case "security": return { buy: ["lights", "frs-radios"], links: [HOWTO.plan] };
     case "kids": return { buy: ["morale-kit"], links: [HOWTO.kids] };
     case "pets": return { buy: ["pet-kit"], links: [HOWTO.pets] };
+    case "leaving-home": return { buy: [], links: [READY_EVACUATION, HOWTO.findShelter, HOWTO.kit] };
     case "evacuation": return { buy: [...GO_BAG, ...VEHICLE, "docs-pouch", "tent", "tarp-shelter", "canvas-tent"], links: [evacZoneLink(p) ?? READY_EVACUATION, READY_EVACUATION].filter((l, i, a) => a.findIndex((x) => x.url === l.url) === i) };
     case "budget": return { buy: [], links: [HOWTO.lowCost] };
     case "maintenance": return { buy: ["batteries"], links: [HOWTO.kit] };

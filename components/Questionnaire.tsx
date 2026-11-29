@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { areaName } from "@/lib/zip/states";
 import { ERR, errorFromThrown, friendlyError } from "@/lib/errors";
-import { AnswersSchema, APPROACH_PLACE, deriveStorage, NEW_ANSWERS, spendingOf, vehiclesAnswered, vehicleCounts, fuelsFromCounts, VEHICLE_ORDER, destinationForApproach, isDrive, LABELS, migrateAnswers, storageOptions, type Answers, type PetGroupT } from "@/lib/answers/schema";
+import { AnswersSchema, APPROACH_PLACE, deriveStorage, firstPlaceOf, syncEvac, type Place, NEW_ANSWERS, spendingOf, vehiclesAnswered, vehicleCounts, fuelsFromCounts, VEHICLE_ORDER, destinationForApproach, isDrive, LABELS, migrateAnswers, storageOptions, type Answers, type PetGroupT } from "@/lib/answers/schema";
 import { DEFAULT_CONSTANTS } from "@/lib/rules/constants";
 import { computeFood, computeWater } from "@/lib/rules/engine";
 import { atLeast, lookupZip, type Level, type ZipProfile } from "@/lib/zip/profile";
@@ -196,6 +196,18 @@ const DESTINATION_UI: Record<Answers["evacuation"]["destination"], string> = {
 const DESTINATION_HINT: Partial<Record<Answers["evacuation"]["destination"], string>> = {
   raw_land: "Land you can use, but no house",
   public_shelter: "Opened by officials",
+};
+/** PR 6: the places you could go, in plain words. A public shelter is the backup in every plan, never a choice. */
+const PLACE_UI: Record<Place, string> = {
+  friends_family: "A friend's or relative's home",
+  second_property: "Another home I own",
+  hotel: "A hotel or motel",
+  not_sure: "Not sure yet",
+};
+const RIDE_UI: Record<NonNullable<Answers["rideWithoutCar"]>, string> = {
+  family_friends: "A ride from family or friends",
+  transit: "Public transit",
+  not_sure: "Not sure yet",
 };
 /** DA-6: say what's wrong and what to type, with an example. Never "invalid". */
 export function zipMessage(zip: string): string | null {
@@ -417,57 +429,60 @@ const SCREENS: Screen[] = [
   {
     id: "evacuation",
     title: "If you have to leave",
-    valid: (a) => (isDrive(a.evacuation.destination) && !a.evacuation.distanceMiles ? "Pick about how far away it is." : null),
+    valid: (a) => {
+      const places = a.places ?? [];
+      if (!places.length) return "Pick where you could go, or Not sure yet.";
+      const first = firstPlaceOf(a);
+      if (first && isDrive(first) && !a.evacuation.distanceMiles) return "Pick about how far away it is.";
+      if (!a.vehicleFuels.length && !a.rideWithoutCar) return "Pick how you would get there, or Not sure yet.";
+      return null;
+    },
     render: ({ a, set }) => {
-      // A saved answer whose destination doesn't fit the approach (older plans) gets the full question.
-      const p0 = APPROACH_PLACE[a.approach];
-      const place = p0 && (a.evacuation.destination === p0.main || a.evacuation.destination === p0.alt) ? p0 : undefined;
-      const pick = (d: Answers["evacuation"]["destination"]) => set({ evacuation: isDrive(d) ? { destination: d, distanceMiles: a.evacuation.distanceMiles ?? 50 } : { destination: d } });
+      const places = a.places ?? [];
+      const real = places.filter((p) => p !== "not_sure");
+      const first = firstPlaceOf(a);
+      // The places you pick set the older fields the rules read (approach, destination), so the first choice drives the fuel math.
+      const update = (next: Partial<Draft>) => set(syncEvac({ ...a, ...next }) as Partial<Draft>);
+      const togglePlace = (p: Place) => {
+        if (p === "not_sure") return update({ places: places.includes("not_sure") ? [] : ["not_sure"], firstPlace: undefined, evacuation: { destination: "not_sure" } });
+        const without: Place[] = places.filter((x) => x !== "not_sure");
+        const next = without.includes(p) ? without.filter((x) => x !== p) : [...without, p];
+        return update({ places: next, firstPlace: next.includes(a.firstPlace as Place) ? a.firstPlace : next[0], evacuation: next.length ? a.evacuation : { destination: "not_sure" } });
+      };
       return (
         <>
-          <Group label="In an emergency, what would you rather do?">
+          <Group label="If officials told you to leave, where could you go? (select all)" hint="A public shelter is always your backup. Your plan shows how to find one that's open.">
             <Grid cols={1}>
-              {(["stay_home", "family_friends", "another_property", "hotel_shelter", "not_sure"] as const).map((p) => (
-                <Choice
-                  key={p}
-                  selected={a.approach === p}
-                  onClick={() => {
-                    // UX-5: a place answer fills in where you'd go; only the distance is left to ask.
-                    const d = destinationForApproach(p, a.evacuation.destination);
-                    set(d ? { approach: p, evacuation: isDrive(d) ? { destination: d, distanceMiles: a.evacuation.distanceMiles ?? 50 } : { destination: d } } : { approach: p });
-                  }}
-                >
-                  {APPROACH_UI[p]}
-                </Choice>
+              {(["friends_family", "second_property", "hotel", "not_sure"] as const).map((p) => (
+                <Choice key={p} selected={places.includes(p)} onClick={() => togglePlace(p)}>{PLACE_UI[p]}</Choice>
               ))}
             </Grid>
           </Group>
-          {place ? (
-            place.alt && (
-              <Group label="Which one?">
-                <Grid>
-                  {[place.main, place.alt].map((d) => (
-                    <Choice key={d} selected={a.evacuation.destination === d} onClick={() => pick(d)} sub={DESTINATION_HINT[d]}>{DESTINATION_UI[d]}</Choice>
-                  ))}
-                </Grid>
-              </Group>
-            )
-          ) : (
-            <Group label="If officials told you to leave, where could you go?">
-              <Grid>
-                {(["friends_family", "second_property", "raw_land", "hotel", "public_shelter", "not_sure"] as const).map((d) => (
-                  <Choice key={d} selected={a.evacuation.destination === d} onClick={() => pick(d)} sub={DESTINATION_HINT[d]}>{DESTINATION_UI[d]}</Choice>
+          {real.length > 1 && (
+            <Group label="Which would you try first?">
+              <Grid cols={1}>
+                {real.map((p) => (
+                  <Choice key={p} selected={first === p} onClick={() => update({ firstPlace: p })}>{PLACE_UI[p]}</Choice>
                 ))}
               </Grid>
             </Group>
           )}
-          {isDrive(a.evacuation.destination) && (
-            <Group label="About how far away is it?">
+          {first && isDrive(first) && (
+            <Group label="About how far away is it?" hint="Most people go tens of miles, not hundreds. Pick the closest.">
               <div className="grid grid-cols-3 gap-2">
-                {[25, 50, 120, 250, 500, 1000].map((d) => (
-                  <Choice key={d} selected={a.evacuation.distanceMiles === d} onClick={() => set({ evacuation: { ...a.evacuation, distanceMiles: d } })}>{d === 1000 ? "500+ mi" : `~${d} mi`}</Choice>
+                {[10, 25, 50, 120, 250, ...(a.evacuation.distanceMiles && ![10, 25, 50, 120, 250].includes(a.evacuation.distanceMiles) ? [a.evacuation.distanceMiles] : [])].map((d) => (
+                  <Choice key={d} selected={a.evacuation.distanceMiles === d} onClick={() => update({ evacuation: { ...a.evacuation, distanceMiles: d } })}>{d === 250 ? "250+ mi" : `~${d} mi`}</Choice>
                 ))}
               </div>
+            </Group>
+          )}
+          {a.vehicleFuels.length === 0 && (
+            <Group label="You don't have a vehicle. How would you get there?">
+              <Grid cols={1}>
+                {(["family_friends", "transit", "not_sure"] as const).map((r) => (
+                  <Choice key={r} selected={a.rideWithoutCar === r} onClick={() => set({ rideWithoutCar: r })}>{RIDE_UI[r]}</Choice>
+                ))}
+              </Grid>
             </Group>
           )}
         </>
@@ -514,7 +529,16 @@ export function Questionnaire({ id, initial, onGenerate }: { id: string; initial
     const init = migrateAnswers(initial) as Partial<Draft>;
     // New questionnaires start at Essential. Answers saved before the Spending level keep the level their budget maps to.
     const spending = init.spending ?? (init.budget ? spendingOf(init) : NEW_ANSWERS.spending);
-    return { ...NEW_ANSWERS, ...init, spending, horizonMoved: undefined } as Draft;
+    const merged = { ...NEW_ANSWERS, ...init, spending, horizonMoved: undefined } as Draft;
+    // An older plan has no places: its destination becomes the place, with its distance. Older "raw land" and "public shelter"
+    // answers become "not sure yet" (a public shelter is the backup in every plan); raw land stays, as the add-on.
+    if (!merged.places?.length && merged.evacuation) {
+      const d = merged.evacuation.destination;
+      if (d === "not_sure") return merged; // a new questionnaire (or an older "not sure"): nothing is chosen for you
+      if (d === "friends_family" || d === "second_property" || d === "hotel") return { ...merged, places: [d], firstPlace: d };
+      return { ...merged, places: ["not_sure"], ...(d === "raw_land" ? { rawLand: true, rawLandPermission: true } : {}) };
+    }
+    return merged;
   });
   const visible = useMemo(() => SCREENS.filter((s) => !s.show || s.show(a)), [a]);
   // "Change an answer" from a plan opens straight on that screen and offers "Update my plan".
