@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PDFDocument } from "pdf-lib";
 import { renderFridgeChecklist, fridgeContent } from "@/lib/pdf/FridgeChecklist";
-import { renderPlanPdf, weekItems } from "@/lib/pdf/PlanPdf";
+import { pdfSafe as _unused, renderPlanPdf, weekItems } from "@/lib/pdf/PlanPdf";
 import {
   FOLLOWUP_COPY,
   firstStepItems,
@@ -12,7 +12,7 @@ import {
   renderPlanEmail,
   renderReminderEmail,
 } from "@/lib/email/render";
-import { REASSURANCE } from "@/lib/plan/nextSteps";
+import { howToText, REASSURANCE } from "@/lib/plan/nextSteps";
 import { PERSONAS } from "./fixtures/personas";
 import { buildPlan } from "./helpers/build";
 import { EXACT, EXCLAIM, URGENCY } from "./helpers/copyRules";
@@ -37,8 +37,11 @@ describe("plan PDF", () => {
     const at = titles.map((title) => t.indexOf(squash(pdfSafe(title))));
     for (const [i, pos] of at.entries()) expect(pos, titles[i]).toBeGreaterThan(-1);
     expect([...at].sort((x, y) => x - y)).toEqual(at);
-    // …with their "how to" details: each step's full text sits under its title.
-    for (const it of weekItems(doc).slice(0, 3)) expect(t).toContain(squash(pdfSafe(it.text)).slice(0, 40));
+    // …with their "how to" details under each title (never the title again: tests below).
+    for (const it of weekItems(doc).slice(0, 3)) {
+      const how = howToText(it);
+      if (how) expect(t, it.title).toContain(squash(pdfSafe(how)).slice(0, 40));
+    }
   });
   it("keeps page numbers", async () => {
     const pages = await pageTexts(await renderPlanPdf((await buildPlan()).document));
@@ -47,20 +50,80 @@ describe("plan PDF", () => {
 });
 
 describe("fridge checklist", () => {
-  it.each(PERSONAS.map((p) => [p.name, p.a] as const))("%s: exactly one page, with the first 3, key amounts, contacts and Day 0", async (_n, a) => {
+  it.each(PERSONAS.map((p) => [p.name, p.a] as const))("%s: exactly two pages (one sheet, double-sided), front and back as designed", async (_n, a) => {
     const { document: doc } = await buildPlan(a);
     const pdf = await renderFridgeChecklist(doc);
-    expect((await PDFDocument.load(pdf)).getPageCount()).toBe(1);
-    const [page] = await pageTexts(pdf);
-    const t = squash(page);
+    expect((await PDFDocument.load(pdf)).getPageCount()).toBe(2);
+    const [front, back] = (await pageTexts(pdf)).map(squash);
     const c = fridgeContent(doc);
     expect(c.first).toEqual(firstStepItems(doc));
-    for (const s of c.first) expect(t).toContain(squash(pdfSafe(s)));
+    // Front: the first 3 steps, key amounts, contacts with blanks, and "Print double-sided" in small text.
+    expect(front).toContain(squash("Print double-sided"));
+    for (const s of c.first) expect(front).toContain(squash(pdfSafe(s)));
     expect(c.amounts.map((x) => x.label)).toEqual(expect.arrayContaining(["water to store", "calories of food", "cash on hand"]));
-    for (const x of c.amounts) expect(t).toContain(squash(pdfSafe(x.value)));
-    for (const l of c.contacts) expect(t).toContain(squash(l));
+    for (const x of c.amounts) expect(front).toContain(squash(pdfSafe(x.value)));
+    for (const l of c.contacts) expect(front).toContain(squash(l));
+    expect(front).not.toContain(squash("Carbon monoxide:"));
+    // Back: If… then…, "When a storm or outage is coming", the carbon monoxide rule.
+    expect(c.ifThen.length).toBeGreaterThan(0);
     expect(c.day0.length).toBeGreaterThan(0);
-    expect(t).toContain(squash("Carbon monoxide:"));
+    expect(back).toContain("Ifthen"); // the heading "If… then…" (WinAnsi writes the ellipsis as byte 0x85)
+    expect(back).toContain(squash("When a storm or outage is coming"));
+    expect(back).toContain(squash("Carbon monoxide:"));
+    for (const r of c.ifThen) expect(back).toContain(squash(pdfSafe(r.then)).slice(0, 30));
+    for (const t of c.day0) expect(back).toContain(squash(pdfSafe(t)).slice(0, 30));
+  });
+});
+
+describe("the how-to never repeats the step title (web, PDF, email)", () => {
+  it.each(PERSONAS.map((p) => [p.name, p.a] as const))("%s", async (_n, a) => {
+    const { document: doc } = await buildPlan(a);
+    const steps = weekItems(doc).filter((i) => i.title);
+    expect(steps.length).toBeGreaterThan(0);
+    for (const it of steps) {
+      const how = howToText(it);
+      if (how) expect(how.toLowerCase(), it.title).not.toContain(it.title!.toLowerCase());
+    }
+    // In the rendered PDF page 1 and the email, each of the first 3 titles appears once.
+    const t = squash((await pageTexts(await renderPlanPdf(doc)))[0]);
+    const e = renderPlanEmail(doc, { ...meta, planUrl: "p", pdfAttached: false });
+    const before = e.html.slice(0, e.html.indexOf("data-button"));
+    for (const title of firstStepItems(doc)) {
+      expect(t.split(squash(pdfSafe(title))).length - 1, `PDF: ${title}`).toBe(1);
+      const esc = title.replace(/&/g, "&amp;").replace(/'/g, "&#39;");
+      expect(before.split(esc).length - 1, `email: ${title}`).toBe(1);
+    }
+  });
+  it("examples: a text that starts with the title keeps only what follows; a restatement is dropped; extra detail stays", () => {
+    expect(howToText({ title: "Test or install CO alarms: 4", text: "Test or install CO alarms: 4 (one per level plus outside sleeping areas)." })).toBe("One per level plus outside sleeping areas.");
+    expect(howToText({ title: "Store 3 days of water: 12 gallons", text: "Store your first 3 days of water: 12 gallons." })).toBeNull();
+    expect(howToText({ title: "Turn on emergency alerts", text: "Turn on Wireless Emergency Alerts and sign up for your county's alert system." })).toMatch(/sign up for your county/);
+    expect(howToText({ title: "Same", text: "Same" })).toBeNull();
+    expect(howToText({ text: "No title" })).toBeNull();
+  });
+});
+
+describe("long URLs wrap", () => {
+  it("every source URL in every plan breaks into short pieces that join back to the URL, and prints whole in the PDF", async () => {
+    const { urlParts } = await import("@/lib/pdf/PlanPdf");
+    for (const p of PERSONAS) {
+      const { document: doc } = await buildPlan(p.a);
+      const urls = new Set<string>();
+      for (const s of doc.sections) for (const b of s.blocks) {
+        if (b.type === "checklist") for (const i of b.items) if (i.link) urls.add(i.link.url);
+        if (b.type === "help") for (const l of b.links) urls.add(l.url);
+      }
+      for (const u of urls) {
+        const parts = urlParts(u);
+        expect(parts.join(""), u).toBe(u);
+        for (const part of parts) expect(part.length, `${u}: ${part}`).toBeLessThanOrEqual(48);
+      }
+    }
+    // The longest URL in the sample prints in full on page 1, no hyphens added.
+    const { document: doc } = await buildPlan(PERSONAS[0].a);
+    const text = squash((await pageTexts(await renderPlanPdf(doc)))[0]);
+    expect(text).toContain(squash("Storm-Surge-Zone-Interactive-Map"));
+    expect(text).not.toMatch(/suf-|Depart-|Emer-/);
   });
 });
 
@@ -164,7 +227,7 @@ describe("code review follow-ups (off-site pass)", () => {
     const e0 = renderPlanEmail(none, { ...meta, planUrl: "p", pdfAttached: false });
     expect(e0.html).not.toMatch(/Start with these 0|data-first-steps/);
     expect(squash((await pageTexts(await renderPlanPdf(none)))[0])).not.toContain(squash("Start with these"));
-    expect((await PDFDocument.load(await renderFridgeChecklist(none))).getPageCount()).toBe(1);
+    expect((await PDFDocument.load(await renderFridgeChecklist(none))).getPageCount()).toBe(2);
   });
   it("dark mode keeps the safety red and muted text inside the body (selectors beat .tx p)", () => {
     const e = renderConfirmEmail("https://link", meta);
