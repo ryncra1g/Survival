@@ -10,11 +10,10 @@ Everything else can wait.
     These are rated high for your ZIP. Doing this now means you can act fast when a warning comes.
     Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM): https://suffolkcountyny.gov/Departments/FRES/Office-of-Emergency-Management/Storm-Surge-Zone-Interactive-Map
 [ ] Test or install CO alarms: 4
-    Test or install CO alarms: 4 (one per level plus outside sleeping areas).
+    One per level plus outside sleeping areas.
     Carbon monoxide from generators, heaters and grills is one of the most common ways people die after storms and outages, and an alarm is the cheapest life-saver in this plan.
     Carbon monoxide safety (CDC): https://www.cdc.gov/carbon-monoxide/about/index.html
 [ ] Store 3 days of water: 12 gallons
-    Store your first 3 days of water: 12 gallons.
     Taps can stop or become unsafe in an outage, and water is the one supply you can't go without for 3 days.
     Make water safe to drink (EPA): https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water
 
