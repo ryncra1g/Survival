@@ -137,6 +137,8 @@ export const OverviewSchema = z.object({
       later: z.boolean(),
     }),
   ),
+  /** Items the household said it already owns (not in the shopping list). Optional: older plans don't have it. */
+  owned: z.array(z.object({ itemId: z.string(), name: z.string() })).optional(),
 });
 export type Overview = z.infer<typeof OverviewSchema>;
 

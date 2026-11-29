@@ -168,6 +168,14 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await page.reload();
   await expect(page.getByTestId("plan-overview").getByTestId("overall-progress")).toContainText(`You have 1 of ${gearTotal} gear items`);
   await expect(page.getByTestId("dashboard").getByTestId("stage-progress")).toHaveText(/^1 of \d+ done$/);
+  // PR 1, the live plan: the plan was rebuilt without the alarm (it sits under "You already have"), and un-ticking brings it back.
+  await page.getByTestId("plan-overview").getByText("Shopping list").click();
+  await expect(page.getByTestId("owned-list")).toContainText("Carbon monoxide alarm");
+  await page.getByTestId("owned-list").getByRole("checkbox", { name: "I have: Carbon monoxide alarm" }).uncheck();
+  await expect(page.getByTestId("owned-list")).toHaveCount(0);
+  await expect(page.getByTestId("plan-overview").getByTestId("overall-progress")).toHaveCount(0);
+  await expect(page.getByTestId("plan-overview").locator("#shopping").getByRole("checkbox", { name: "I have: Carbon monoxide alarm" })).not.toBeChecked();
+  await expect(page.getByTestId("dashboard").getByTestId("stage-progress")).toHaveText(/^1 of \d+ done$/);
 
   // D10: the plan below is a card grid per chapter (2 across on a phone), each card with its key number
   await expect(page.locator("details[data-section][open]")).toHaveCount(0);

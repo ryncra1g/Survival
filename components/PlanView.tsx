@@ -5,6 +5,7 @@ import { CompareOptions } from "./CompareOptions";
 import { SectionNav } from "./SectionNav";
 import { BuyIfNeeded } from "./BuyIfNeeded";
 import { Dashboard, PlanOverview, type PriorityStep } from "./Dashboard";
+import type { LiveState } from "./useLiveOwned";
 import { CHAPTER_ICON, Icon, SECTION_ICON } from "./Icon";
 import { Chevron } from "./Chevron";
 import { groupIntoChapters } from "@/lib/plan/chapters";
@@ -214,7 +215,10 @@ export function PlanView({
   diyTips = false,
   inventoryBase,
   ownedNames,
+  live,
 }: {
+  /** Live plan: the plan's version and what the household owns. "I have this" rebuilds the plan on the server. */
+  live?: LiveState;
   /** Accounts track (ACCOUNTS_ENABLED): link "To have" items to the inventory, and match tip materials. */
   inventoryBase?: string;
   ownedNames?: string[];
@@ -239,7 +243,7 @@ export function PlanView({
       <article>
         {/* Visual calm pass: the first screen is the reassurance and 3 steps; everything else starts below it. */}
         <Dashboard priority={prioritySteps(doc, ctx)} affiliate={ctx.affiliate} top={top} />
-        <PlanOverview overview={doc.overview} affiliate={ctx.affiliate} buyHref={Object.fromEntries([...ctx.products.keys()].map((id) => [id, ctx.href(id)]))} />
+        <PlanOverview overview={doc.overview} planId={planId} live={live} affiliate={ctx.affiliate} buyHref={Object.fromEntries([...ctx.products.keys()].map((id) => [id, ctx.href(id)]))} />
         {afterDashboard}
         <SectionNav chapters={chapters.map((ch) => ({ id: ch.id, title: ch.title, short: ch.short, sections: ch.items.map((x) => ({ id: x.id, title: SHORT[x.id] ?? x.title })) }))} />
         {chapters.map((ch) => (

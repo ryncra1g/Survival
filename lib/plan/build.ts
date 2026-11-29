@@ -1416,6 +1416,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       { key: "cash", value: usd(cp.cash.total), label: "cash on hand", math: `${usd(cp.cash.perAdult)} × ${plural(a.adults, "adult")}`, anchor: "comms" },
     ],
     gear: [...cp.budget.picks, ...cp.budget.deferred].map((p) => ({ itemId: p.item.id, name: p.item.name, qty: p.qty, phase: p.phase, low: p.low, high: p.high, later: p.status === "deferred" })),
+    owned: cp.budget.owned,
   };
   return {
     overview,

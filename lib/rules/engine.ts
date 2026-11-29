@@ -573,6 +573,8 @@ export interface BudgetResult {
   staleHidden: string[];
   cutFirst: string[];
   slots: Slot[];
+  /** Items the household said it already owns (answers.ownedItems), shown on the dashboard so they can be un-ticked. */
+  owned: { itemId: string; name: string }[];
 }
 
 export function isStale(item: CatalogItem, now: Date, c: RuleConstants): boolean {
@@ -657,8 +659,14 @@ export function computeBudget(
   const staleHidden: string[] = [];
   // Life-safety (phase 1) items above the budget tier still show under "next purchases" instead of vanishing.
   const aboveTier: CatalogItem[] = [];
+  // Owned items are never offered again. Owning one item of a slot (a water container, a generator…) means the slot is covered.
+  const ownedIds = new Set(a.ownedItems ?? []);
+  const ownedItems = catalog.filter((it) => it.active && ownedIds.has(it.id) && tagsMatch(it, tags));
+  const ownedGroups = new Set(ownedItems.flatMap((it) => (it.group ? [it.group] : [])));
+  for (const it of ownedItems) for (const ex of it.excludes ?? []) excluded.add(ex);
   const candidates = catalog.filter((it) => {
     if (!it.active || !tagsMatch(it, tags)) return false;
+    if (ownedIds.has(it.id) || (it.group && ownedGroups.has(it.group))) return false;
     if (isStale(it, now, c)) {
       staleHidden.push(it.id);
       return false;
@@ -689,7 +697,7 @@ export function computeBudget(
 
   let spent = 0;
   // Households that already own a portable generator get its accessories (cans, cord, inlet) without buying one.
-  const includedGroups = new Set<string>(tags.has("owns_generator") ? ["generator"] : []);
+  const includedGroups = new Set<string>([...(tags.has("owns_generator") ? ["generator"] : []), ...ownedGroups]);
   const bundled = new Set<string>();
   const deferredGroups = new Set<string>();
   const picks: GearPick[] = [];
@@ -803,7 +811,7 @@ export function computeBudget(
   // D3: safety items always come first (CO alarms, then water, then first aid). The sort is stable and uses
   // only the item's role, never price or commission, so everything else keeps the engine's order.
   const ordered = [...picks].sort((x, y) => safetyRank(x) - safetyRank(y));
-  return { planningAmount, totalMid: round(spent, 0), phases, consumables, ongoingCost, picks: ordered.filter(keep), deferred: deferred.filter(keep), staleHidden, cutFirst, slots };
+  return { planningAmount, totalMid: round(spent, 0), phases, consumables, ongoingCost, picks: ordered.filter(keep), deferred: deferred.filter(keep), staleHidden, cutFirst, slots, owned: ownedItems.map((it) => ({ itemId: it.id, name: it.name })) };
 }
 
 /** D3: CO alarms, water and first aid lead the shopping list. Everything else ranks after them, unchanged. */

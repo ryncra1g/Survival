@@ -79,6 +79,8 @@ const AnswersObject = z
     skills: z.array(Skill).max(3),
     /** À la carte overrides, e.g. { generator: "premium", water: "essential" }. Optional. */
     gearChoices: z.partialRecord(z.enum(GEAR_SLOTS), GearLevel).optional(),
+    /** Catalog items the household already owns (the dashboard's "I have this"). The plan never offers them again. */
+    ownedItems: z.array(z.string().regex(/^[a-z0-9-]{1,40}$/)).max(100).optional(),
   })
   .superRefine((a, ctx) => {
     if (isDrive(a.evacuation.destination) && !a.evacuation.distanceMiles) {

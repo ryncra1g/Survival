@@ -104,6 +104,8 @@ export interface Store {
 
   createPlan(p: Omit<PlanRow, "id" | "created_at">): Promise<PlanRow>;
   getPlan(id: string): Promise<PlanRow | null>;
+  /** Replace what a plan says (live plan: the household changed what it owns). Ticks, consent, owner and email state stay. */
+  replacePlan(id: string, next: { computed_quantities: unknown; plan: unknown; writer: string }): Promise<void>;
   updatePlan(id: string, patch: Partial<Pick<PlanRow, "pdf_url" | "emailed_at" | "user_id" | "checks" | "inventory">>): Promise<void>;
 
   /** D4 (accounts track): My places, encrypted per user. */
