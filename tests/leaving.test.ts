@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { AnswersSchema, firstPlaceOf, syncEvac, usesRawLand, type Answers } from "@/lib/answers/schema";
+import { AnswersSchema, firstPlaceOf, rawLandUnconfirmed, syncEvac, usesRawLand, type Answers } from "@/lib/answers/schema";
 import { LEAVE_TEXT } from "@/lib/plan/leaveText";
 import type { Block, PlanDocument } from "@/lib/plan/document";
 import { documentStrings, lintDocument } from "@/lib/safety/linter";
@@ -106,10 +106,12 @@ describe("places you could go", () => {
     expect(steps(oldShelter.document, "leaving-home")).toContain(LEAVE_TEXT.shelter);
   });
 
-  it("older raw-land and public-shelter answers give no empty list and no 'not sure' starter", async () => {
+  it("older raw-land and public-shelter answers give no empty list; raw land is not assumed", async () => {
     const land = (await buildPlan(A({ approach: "another_property", evacuation: { destination: "raw_land", distanceMiles: 120 } }))).document;
     for (const sec of land.sections) for (const b of sec.blocks) if (b.type === "checklist") expect(b.items.length, sec.id).toBeGreaterThan(0);
-    expect(steps(land, "leaving-home")).toContain(LEAVE_TEXT.land);
+    expect(steps(land, "leaving-home")).not.toContain(LEAVE_TEXT.land); // not confirmed: no land plan
+    expect(steps(land, "leaving-home")).toContain(LEAVE_TEXT.notSure); // it reads as "not sure yet" until confirmed
+    expect(JSON.stringify(land)).not.toMatch(/your raw land|Raw-land gear/);
     const shelter = (await buildPlan(A({ approach: "hotel_shelter", evacuation: { destination: "public_shelter" } }))).document;
     expect(steps(shelter, "leaving-home")).not.toContain(LEAVE_TEXT.notSure);
     expect(steps(shelter, "leaving-home")).toContain(LEAVE_TEXT.shelter);
@@ -124,21 +126,44 @@ describe("places you could go", () => {
 });
 
 describe("raw land: only land you own or have permission to use", () => {
-  it("needs both ticks; public land is never offered; older 'raw land' answers still work", async () => {
+  const legacy = { approach: "another_property" as const, evacuation: { destination: "raw_land" as const, distanceMiles: 120 } };
+
+  it("needs both ticks; an older 'raw land' answer is not permission, so the add-on stays off until it is ticked", async () => {
     expect(usesRawLand(A({ rawLand: true }))).toBe(false); // no permission tick
     expect(usesRawLand(A({ rawLand: true, rawLandPermission: true }))).toBe(true);
     expect(usesRawLand(A({ rawLandPermission: true }))).toBe(false);
-    expect(usesRawLand(A({ evacuation: { destination: "raw_land", distanceMiles: 120 } }))).toBe(true);
+    // path 1: an older answer, not confirmed: off, and the dashboard is told to ask
+    expect(usesRawLand(A({ ...legacy }))).toBe(false);
+    expect(rawLandUnconfirmed(A({ ...legacy }))).toBe(true);
+    const old = await buildPlan(A({ ...legacy }));
+    expect(old.computed.tags).not.toContain("raw_land");
+    expect(old.computed.budget.slots.some((s) => s.group === "shelter")).toBe(false);
+    expect(steps(old.document, "leaving-home")).not.toContain(LEAVE_TEXT.land);
+    // path 2: the same household ticks the box: on
+    expect(rawLandUnconfirmed(A({ ...legacy, rawLand: true, rawLandPermission: true }))).toBe(false);
+    const confirmed = await buildPlan(A({ ...legacy, rawLand: true, rawLandPermission: true }));
+    expect(confirmed.computed.tags).toContain("raw_land");
+    expect(confirmed.computed.budget.slots.some((s) => s.group === "shelter")).toBe(true);
+    expect(steps(confirmed.document, "leaving-home")).toContain(LEAVE_TEXT.land);
+    // the add-on's own plan is in Leaving home: a household whose fallback is a friend's home gets no raw-land gear table there
+    const friend = await buildPlan(A({ rawLand: true, rawLandPermission: true, places: ["friends_family"], evacuation: { destination: "friends_family", distanceMiles: 25 } }));
+    expect(JSON.stringify(friend.document)).not.toMatch(/Raw-land gear|The raw land has no shelter/);
+    expect(steps(friend.document, "leaving-home")).toContain(LEAVE_TEXT.land);
+    // a new household that never mentioned land
     const without = await buildPlan(A({ rawLand: true }));
-    const withLand = await buildPlan(A({ rawLand: true, rawLandPermission: true }));
     expect(without.computed.tags).not.toContain("raw_land");
-    expect(withLand.computed.tags).toContain("raw_land");
-    expect(withLand.computed.budget.slots.some((s) => s.group === "shelter")).toBe(true);
-    expect(steps(withLand.document, "leaving-home")).toContain(LEAVE_TEXT.land);
-    expect(steps(without.document, "leaving-home")).not.toContain(LEAVE_TEXT.land);
-    const text = documentStrings(withLand.document).join("\n");
-    expect(text).not.toMatch(/public land (is|are) (fine|ok|free|open)|camp on public|national forest|BLM|squat/i);
-    expect(lintDocument(withLand.document)).toEqual([]);
+    expect(lintDocument(confirmed.document)).toEqual([]);
+  });
+
+  it("the add-on never mentions public land: not in the wording, not in the card, not in any plan", async () => {
+    expect(Object.values(LEAVE_TEXT).join(" ")).not.toMatch(/public land/i);
+    const dash = fs.readFileSync("components/Dashboard.tsx", "utf8");
+    const card = dash.slice(dash.indexOf("function RawLandAddOn"), dash.indexOf('/** "I have some of it":'));
+    expect(card.length).toBeGreaterThan(500);
+    expect(card).not.toMatch(/public land/i);
+    expect(card).toContain("You mentioned land with no buildings.");
+    const text = documentStrings((await buildPlan(A({ rawLand: true, rawLandPermission: true }))).document).join(" ");
+    expect(text).not.toMatch(/public land|camp on public|national forest|BLM|squat/i);
   });
 });
 
@@ -150,7 +175,8 @@ describe("no weapons or tactical content, no doses, and every line has a FACTCHE
     for (const v of Object.values(LEAVE_TEXT)) {
       const row = FACTCHECK.split("\n").find((l) => /^\| LEAVE-/.test(l) && l.includes(v));
       expect(row, v).toBeTruthy();
-      expect(row, v).toContain("needs owner fact-check");
+      // rows with a source the owner named say "sourced, needs owner review"; the land line has none
+      expect(row, v).toContain(v === LEAVE_TEXT.land ? "needs owner fact-check" : "sourced, needs owner review");
     }
   });
 });

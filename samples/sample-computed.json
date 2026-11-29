@@ -47,6 +47,8 @@
       "basement"
     ],
     "approach": "another_property",
+    "rawLand": true,
+    "rawLandPermission": true,
     "evacuation": {
       "destination": "raw_land",
       "distanceMiles": 120

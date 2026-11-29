@@ -49,5 +49,7 @@
     "distanceMiles": 120
   },
   "budget": "1500_5000",
-  "skills": []
+  "skills": [],
+  "rawLand": true,
+  "rawLandPermission": true
 }

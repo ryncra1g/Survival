@@ -37,7 +37,7 @@ export const VARIANTS: [string, Partial<Answers>][] = [
   ["storage garage", { hasGarage: true, storage: ["garage"] }], ["storage basement", { hasBasement: true, storage: ["basement"] }], ["storage shed", { hasShed: true, storage: ["shed"] }],
   ["storage other indoor", { storage: ["other_indoor"] }], ["storage limited", { storage: ["limited"] }], ["no suitable storage", { storage: ["none"] }],
   ["approach: stay home", { approach: "stay_home" }], ["approach: another property", { approach: "another_property" }], ["approach: hotel or shelter", { approach: "hotel_shelter" }], ["approach: not sure", { approach: "not_sure" }],
-  ["go to: second property", { evacuation: { destination: "second_property", distanceMiles: 120 } }], ["go to: raw land", { evacuation: { destination: "raw_land", distanceMiles: 120 } }],
+  ["go to: second property", { evacuation: { destination: "second_property", distanceMiles: 120 } }], ["go to: raw land", { evacuation: { destination: "raw_land", distanceMiles: 120 }, rawLand: true, rawLandPermission: true }],
   ["go to: hotel", { evacuation: { destination: "hotel", distanceMiles: 120 } }], ["go to: public shelter", { evacuation: { destination: "public_shelter" } }], ["go to: not sure", { evacuation: { destination: "not_sure" } }],
   ["far fallback", { evacuation: { destination: "friends_family", distanceMiles: 500 } }],
   ["budget <$500", { budget: "under_500" }], ["budget $5k+ (old answer)", { budget: "5000_plus" }], ["spending essential", { spending: "essential" }], ["spending premium", { spending: "premium" }],

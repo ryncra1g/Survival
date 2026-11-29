@@ -177,7 +177,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 37 gallons (6 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $702–$1,383. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +31 / −13 lines (e.g. + 1 large dog · + Store 3 days of water: 8 gallons · + …and 29 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×6
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; key amounts: + 37 gal water to store; − 28 gal water to store; amounts: + 37 gal water to store; − 28 gal water to store
 
@@ -185,7 +185,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 30 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +31 / −13 lines (e.g. + 1 small cat · + Store 3 days of water: 7 gallons · + …and 29 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; key amounts: + 30 gal water to store; − 28 gal water to store; amounts: + 30 gal water to store; − 28 gal water to store
 
@@ -193,7 +193,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 29 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +31 / −13 lines (e.g. + 1 small other · + Store 3 days of water: 7 gallons · + …and 29 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; key amounts: + 29 gal water to store; − 28 gal water to store; amounts: + 29 gal water to store; − 28 gal water to store
 
@@ -201,7 +201,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 33 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +30 / −13 lines (e.g. + 1 medium dog · + Store 3 days of water: 8 gallons · + …and 28 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; key amounts: + 33 gal water to store; − 28 gal water to store; amounts: + 33 gal water to store; − 28 gal water to store
 
@@ -209,7 +209,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 31 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 10 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +31 / −13 lines (e.g. + 1 small dog · + Store 3 days of water: 7 gallons · + …and 29 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; key amounts: + 31 gal water to store; − 28 gal water to store; amounts: + 31 gal water to store; − 28 gal water to store
 
@@ -217,7 +217,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 31 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 10 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +30 / −13 lines (e.g. + 1 small dog · + Store 3 days of water: 7 gallons · + …and 28 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; key amounts: + 31 gal water to store; − 28 gal water to store; amounts: + 31 gal water to store; − 28 gal water to store
 
@@ -536,7 +536,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 33 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Know your hotel options: hotels or motels outside your area, called ahead, with whether they accept pets. · + …and 14 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Agree with the family or friends you'd stay with: when you'd come, what to bring, and who else could host you… · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − …and 2 more
 - **Other plan text:** +36 / −20 lines (e.g. + 1 medium dog · + Hotel or motel · + …and 34 more · − no pets · − Family or friends · − …and 18 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; key amounts: + 33 gal water to store; − 28 gal water to store; amounts: + 33 gal water to store; − 28 gal water to store
 
@@ -637,7 +637,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### added on the dashboard, with the permission tick
 
-- **Recommendations:** + Buy your Phase 3 upgrades: 8 items, about $860–$2,110. · + Land you own or have permission to use: only land that is yours or whose owner has said yes. Public land has… · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
+- **Recommendations:** + Buy your Phase 3 upgrades: 8 items, about $860–$2,110. · + Camping: spend one night "camping" at home: set up the tent, cook on the camp stove outdoors, filter a gallon… · + Land you own or have permission to use: only land that is yours or whose owner has said yes. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
 - **Other plan text:** +16 / −4 lines (e.g. + Tent + tarps · + A tent sized for your household (3-season, or 4-season for winter), 2 heavy tar… · + …and 14 more · − At the Standard spending level, the whole list comes to about $2,891. Phase 1 b… · − ~$1,120 · − …and 2 more)
 - **Supplies to buy:** + `tent` [shelter/standard] ×1 (quantity: fixed 1; phase 3) · + `raw-land-water` [-] ×1 (quantity: fixed 1; phase 3)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged

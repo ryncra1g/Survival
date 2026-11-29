@@ -2,7 +2,7 @@ import { BIKE_TEXT } from "./bikeText";
 import { LEAVE_TEXT, PLACE_LABEL } from "./leaveText";
 import { GAP_TEXT } from "./gapText";
 import type { ZipProfile } from "@/lib/zip/profile";
-import { firstPlaceOf, hasHouseholdFilter, hasPersonalFilter, isShortOnSpace, LABELS, spendingOf, usesRawLand, VEHICLE_ORDER, type Answers, type Place } from "@/lib/answers/schema";
+import { firstPlaceOf, hasHouseholdFilter, hasPersonalFilter, isShortOnSpace, LABELS, rawLandUnconfirmed, spendingOf, usesRawLand, VEHICLE_ORDER, type Answers, type Place } from "@/lib/answers/schema";
 import { STAGE, WEEK_MAX } from "./priority";
 import { labelKinds } from "./kinds";
 import { maintenanceItems } from "./maintenance";
@@ -181,6 +181,8 @@ export interface PlanDraft {
 let checklistCounter = 0;
 /** A checklist step: plain text, or text plus why / what to buy / an official link. */
 type Step = string | { text: string; title?: string; why?: string; buy?: string[]; link?: OfficialLink; id?: string };
+/** The place label; an older "raw land" answer that was never confirmed does not read as a plan for land. */
+const fbLabel = (a: Answers, t: keyof typeof LABELS.fallback) => (t === "raw_land" && !usesRawLand(a) ? "Land with no buildings (not confirmed yet)" : LABELS.fallback[t]);
 const check = (prefix: string, items: Step[]): Block => ({
   type: "checklist",
   items: items.map((st) => {
@@ -273,7 +275,7 @@ export function buildTokens(cp: ComputedPlan): Record<string, string> {
     t["evac.distance"] = n(cp.evacuation.distanceMiles);
     t["evac.oneWayGal"] = n(cp.evacuation.oneWayGalPerVehicle, 1);
     t["evac.reserveGal"] = n(cp.evacuation.reserveGalPerVehicle, 1);
-    t["evac.location"] = { friends_family: "a friend or family member's home", second_property: "your second property", raw_land: "your raw land", hotel: "a hotel or motel" }[cp.evacuation.locationType];
+    t["evac.location"] = { friends_family: "a friend or family member's home", second_property: "your second property", raw_land: usesRawLand(cp.answers) ? "your land" : "land with no buildings (not confirmed yet)", hotel: "a hotel or motel" }[cp.evacuation.locationType];
   }
   return t;
 }
@@ -378,7 +380,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           ["Vehicles", a.vehicleFuels.length ? VEHICLE_ORDER.filter((f) => a.vehicleFuels.includes(f)).map((f) => `${a.vehicleFuels.filter((v) => v === f).length > 1 ? `${a.vehicleFuels.filter((v) => v === f).length} × ` : ""}${LABELS.fuel[f]}`).join(", ") : "None"],
           ...(a.bike ? [["Bike", "Yes"]] : []),
           ["In an emergency", LABELS.approach[a.approach]],
-          ["If you must leave", cp.evacuation ? `${LABELS.fallback[cp.evacuation.locationType]}, ~${n(cp.evacuation.distanceMiles)} miles` : LABELS.fallback[a.evacuation.destination]],
+          ["If you must leave", cp.evacuation ? `${fbLabel(a, cp.evacuation.locationType)}, ~${n(cp.evacuation.distanceMiles)} miles` : fbLabel(a, a.evacuation.destination)],
           ["Spending level", LABELS.spending[spendingOf(a)]],
           ["Gear level", `Items default to the ${LABELS.spending[spendingOf(a)]} level. Change the Spending level on the dashboard, or any item in Recommended gear.`],
         ],
@@ -520,8 +522,8 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   d90.push("Run a 'lights-out weekend': live off your plan for 24–48 hours and fix what breaks.");
   const routeText = cp.evacuation
     ? cp.evacuation.vehicles
-      ? `Drive the route to your ${LABELS.fallback[cp.evacuation.locationType].toLowerCase()} and back; note fuel stops and alternates.`
-      : `Confirm your ride to your ${LABELS.fallback[cp.evacuation.locationType].toLowerCase()} and a backup ride; save your county's evacuation-assistance number.`
+      ? `Drive the route to your ${fbLabel(a, cp.evacuation.locationType).toLowerCase()} and back; note fuel stops and alternates.`
+      : `Confirm your ride to your ${fbLabel(a, cp.evacuation.locationType).toLowerCase()} and a backup ride; save your county's evacuation-assistance number.`
     : null;
   if (routeText) d90.push(routeText);
   d90.push("Put the maintenance calendar on your phone.");
@@ -535,7 +537,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       ? "Tools: do the DIY jobs yourself (pipe insulation, water-heater straps, window-protection clips); leave the generator hookup to a licensed electrician."
       : "Shutoffs: have a handy neighbor or your utility show you the gas, water and main electrical shutoffs, and label them.",
   ];
-  if (cp.evacuation?.locationType === "raw_land" || a.scenarioDays >= 30)
+  if (usesRawLand(a) || a.scenarioDays >= 30)
     practice.push(
       has("camping")
         ? "Camping: check the gear you already own against this plan; it covers much of the outdoor list."
@@ -1131,7 +1133,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           ...(cp.household.people === 1 ? [["Who checks on me", "Neighbor or friend, name / phone: ____________"]] : []),
           ["Meeting place near home", "____________"],
           ["Meeting place outside neighborhood", "____________"],
-          ...(cp.evacuation ? [["Fallback location", `${LABELS.fallback[cp.evacuation.locationType]} (~${n(cp.evacuation.distanceMiles)} mi): address on paper in each go-bag`]] : []),
+          ...(cp.evacuation ? [["Fallback location", `${fbLabel(a, cp.evacuation.locationType)} (~${n(cp.evacuation.distanceMiles)} mi): address on paper in each go-bag`]] : []),
           ...(h.children ? [["School/daycare pickup", "Who picks up, and the school's emergency plan"]] : []),
         ],
       },
@@ -1245,7 +1247,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   // 14c. Leaving home (PR 6): for every household. Hotels and shelters are never grouped; a public shelter is the backup, never a choice.
   {
     const legacy = a.evacuation.destination;
-    const places: Place[] = a.places?.length ? a.places : legacy === "friends_family" || legacy === "second_property" || legacy === "hotel" ? [legacy] : legacy === "not_sure" ? ["not_sure"] : [];
+    const places: Place[] = a.places?.length ? a.places : legacy === "friends_family" || legacy === "second_property" || legacy === "hotel" ? [legacy] : legacy === "not_sure" || rawLandUnconfirmed(a) ? ["not_sure"] : [];
     const first: Place | undefined = firstPlaceOf(a) ?? places[0];
     const pets = a.pets.length > 0;
     const placeSteps: Step[] = [
@@ -1301,7 +1303,8 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   const destinationTodo: Step = { id: "evac-destination", text: "Add your backup destination: name, address and how to get there, printed for each go-bag.", link: HOWTO.evacuation };
   if (cp.evacuation) {
     const ev = cp.evacuation;
-    const rawLand = ev.locationType === "raw_land";
+    // The raw-land gear table is for a fallback that IS the confirmed land; the add-on's own plan is in Leaving home.
+    const rawLand = ev.locationType === "raw_land" && usesRawLand(a);
     const evRows: string[][] = [
       ["Fuel per vehicle (one way)", `${n(ev.oneWayGalPerVehicle, 1)} gal at ${n(c.evacuation.assumedMpg)} mpg`],
       ["Fuel for the trip", `about ${n(ev.reserveGalPerVehicle, 1)} gal (one-way + 50% for detours/traffic)`],

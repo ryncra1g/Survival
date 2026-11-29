@@ -272,8 +272,13 @@ function normalizeEvac(raw: unknown): unknown {
   if (!isObj(raw) || !Array.isArray(raw.places) || !raw.places.length || !isObj(raw.evacuation)) return raw;
   return syncEvac(raw as unknown as Parameters<typeof syncEvac>[0]);
 }
-/** Raw land counts only for land the household owns or has permission to use (never public land), or an older "raw land" answer. */
-export const usesRawLand = (a: Pick<Answers, "rawLand" | "rawLandPermission" | "evacuation">) => a.evacuation.destination === "raw_land" || (a.rawLand === true && a.rawLandPermission === true);
+/**
+ * Raw land counts only after the household confirms it is theirs or they have permission to use it (both flags). An older
+ * "raw land" answer is NOT permission: it only shows the add-on, unticked, until they confirm.
+ */
+export const usesRawLand = (a: Pick<Answers, "rawLand" | "rawLandPermission">) => a.rawLand === true && a.rawLandPermission === true;
+/** An older answer that said "raw land" and has not been confirmed yet. */
+export const rawLandUnconfirmed = (a: Pick<Answers, "rawLand" | "rawLandPermission" | "evacuation">) => a.evacuation.destination === "raw_land" && !usesRawLand(a);
 
 /** Presence follows usability: someone who can store supplies in their garage has a garage (D5). */
 function normalizePresence(raw: unknown): unknown {

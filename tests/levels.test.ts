@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GEAR_SLOTS, hasHouseholdFilter, isDrive, withGearChoice, type Answers } from "@/lib/answers/schema";
+import { GEAR_SLOTS, hasHouseholdFilter, isDrive, usesRawLand, withGearChoice, type Answers } from "@/lib/answers/schema";
 import { SEED_CATALOG } from "@/lib/catalog/seed";
 import { generatePlan } from "@/lib/plan/generate";
 import { DEFAULT_CONSTANTS as C } from "@/lib/rules/constants";
@@ -66,7 +66,7 @@ describe("à la carte levels: 10 households × every slot × every level", () =>
     if (hasHouseholdFilter(base)) expect(slots.some((x) => x.group === "filter")).toBe(false);
     // bug-out slots only for households with a fallback location; shelter only for raw land
     expect(slots.some((x) => x.group === "go-bag")).toBe(isDrive(base.evacuation.destination) && !!base.evacuation.distanceMiles);
-    expect(slots.some((x) => x.group === "shelter")).toBe(base.evacuation.destination === "raw_land");
+    expect(slots.some((x) => x.group === "shelter")).toBe(usesRawLand(base));
   }, 120_000);
 
   it("default level follows the budget; a choice overrides it", async () => {

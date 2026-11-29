@@ -243,7 +243,6 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   // PR 6: raw land is an add-on for land you own or may use, with a permission tick; Leaving home is its own chapter.
   const land = page.getByTestId("raw-land-addon");
   await land.locator("summary").click();
-  await expect(land.getByText("It is never for public land.")).toBeVisible();
   await expect(land.getByRole("button", { name: "Add land to my plan" })).toBeDisabled();
   await land.getByLabel(/This is land I own, or the owner has said I can use it/).check();
   await land.getByRole("button", { name: "Add land to my plan" }).click();

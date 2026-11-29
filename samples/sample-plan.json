@@ -2889,7 +2889,7 @@
           "items": [
             {
               "id": "leave-shelter-69",
-              "text": "A public shelter is always your backup. They open only when officials announce them: check county alerts and the American Red Cross shelter finder.",
+              "text": "A public shelter is always your backup. They open only when officials announce them: check county alerts and the American Red Cross shelter finder. Shelters provide the basics only: bring bedding and personal items.",
               "link": {
                 "label": "Find an open shelter (American Red Cross)",
                 "url": "https://www.redcross.org/get-help/disaster-relief-and-recovery-services/find-an-open-shelter.html"
@@ -2903,7 +2903,7 @@
           "items": [
             {
               "id": "leave-land-70",
-              "text": "Land you own or have permission to use: only land that is yours or whose owner has said yes. Public land has its own rules; ask the agency that manages it.",
+              "text": "Land you own or have permission to use: only land that is yours or whose owner has said yes.",
               "link": {
                 "label": "Evacuation (Ready.gov)",
                 "url": "https://www.ready.gov/evacuation"
@@ -2937,7 +2937,7 @@
       "id": "evacuation",
       "number": 17,
       "title": "When you must leave",
-      "summary": "Your fallback is your raw land, about 120 miles away. Leave early on clear triggers and keep go-bags ready. Your trip needs about 7.2 gallons: fill up completely as soon as a storm or evacuation warning is issued.",
+      "summary": "Your fallback is your land, about 120 miles away. Leave early on clear triggers and keep go-bags ready. Your trip needs about 7.2 gallons: fill up completely as soon as a storm or evacuation warning is issued.",
       "key": {
         "value": "7.2 gal",
         "label": "fuel for the trip"

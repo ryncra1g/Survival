@@ -531,12 +531,13 @@ export function Questionnaire({ id, initial, onGenerate }: { id: string; initial
     const spending = init.spending ?? (init.budget ? spendingOf(init) : NEW_ANSWERS.spending);
     const merged = { ...NEW_ANSWERS, ...init, spending, horizonMoved: undefined } as Draft;
     // An older plan has no places: its destination becomes the place, with its distance. Older "raw land" and "public shelter"
-    // answers become "not sure yet" (a public shelter is the backup in every plan); raw land stays, as the add-on.
+    // answers become "not sure yet" (a public shelter is the backup in every plan). An older "raw land" answer is not permission:
+    // the dashboard's add-on asks the household to confirm it.
     if (!merged.places?.length && merged.evacuation) {
       const d = merged.evacuation.destination;
       if (d === "not_sure") return merged; // a new questionnaire (or an older "not sure"): nothing is chosen for you
       if (d === "friends_family" || d === "second_property" || d === "hotel") return { ...merged, places: [d], firstPlace: d };
-      return { ...merged, places: ["not_sure"], ...(d === "raw_land" ? { rawLand: true, rawLandPermission: true } : {}) };
+      return { ...merged, places: ["not_sure"] };
     }
     return merged;
   });
