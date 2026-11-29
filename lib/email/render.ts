@@ -2,7 +2,7 @@ import { HOWTO } from "@/lib/zip/resources";
 import type { Block, PlanDocument } from "@/lib/plan/document";
 import { BRAND } from "@/lib/brand";
 import { groupIntoChapters } from "@/lib/plan/chapters";
-import { firstScreen, REASSURANCE } from "@/lib/plan/nextSteps";
+import { firstScreen, howToText, REASSURANCE } from "@/lib/plan/nextSteps";
 
 /**
  * Email HTML. Table-based layout, system fonts, under Gmail's ~102 KB clipping limit. Structure, headings, summaries,
@@ -140,7 +140,7 @@ function firstSteps(fs: First): string {
 ${items
   .map(
     (t) =>
-      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:10px 0 0"><tr><td valign="top" style="padding:0 10px 0 0;font-size:18px;line-height:1.3">&#9744;</td><td><strong style="font-size:16px">${esc(t.title ?? t.text)}</strong>${t.title && t.title !== t.text ? `<br><span style="font-size:14px">${esc(t.text)}</span>` : ""}${t.why ? `<br>${muted(esc(t.why), 13)}` : ""}${t.link ? `<br>${link(t.link.url, t.link.label, 13)}` : ""}</td></tr></table>`,
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:10px 0 0"><tr><td valign="top" style="padding:0 10px 0 0;font-size:18px;line-height:1.3">&#9744;</td><td><strong style="font-size:16px">${esc(t.title ?? t.text)}</strong>${howToText(t) ? `<br><span style="font-size:14px">${esc(howToText(t)!)}</span>` : ""}${t.why ? `<br>${muted(esc(t.why), 13)}` : ""}${t.link ? `<br>${link(t.link.url, t.link.label, 13)}` : ""}</td></tr></table>`,
   )
   .join("")}
 </td></tr></table>`;
@@ -167,7 +167,7 @@ export function renderPlanEmail(doc: PlanDocument, meta: EmailMeta & { planUrl: 
   const body = `<h1 style="margin:0 0 4px;font-size:24px;line-height:1.25">${esc(doc.title)}</h1><p style="margin:0">${muted(esc(doc.subtitle), 15)}</p>
 ${firstSteps(fs)}
 ${button(meta.planUrl, "Open your plan")}
-<p style="margin:0 0 8px">${muted(`${meta.pdfAttached ? "Attached: your full plan as a PDF, plus a one-page checklist for the fridge. " : ""}General guidance, not professional advice. Full disclaimer at the end.`, 13)}</p>
+<p style="margin:0 0 8px">${muted(`${meta.pdfAttached ? "Attached: your full plan as a PDF, plus a two-sided checklist for the fridge. " : ""}General guidance, not professional advice. Full disclaimer at the end.`, 13)}</p>
 <p style="margin:12px 0 0;font-size:13px">${muted(`<strong>In this plan</strong><br>${toc}`, 13)}</p>
 ${sections}
 <h2 style="margin:28px 0 4px;font-size:17px">Sources &amp; disclaimers</h2><p style="margin:4px 0 8px">${muted(esc(doc.disclaimer), 13)}</p>${doc.affiliateDisclosure ? `<p style="margin:8px 0">${muted(`<strong>Affiliate disclosure:</strong> ${esc(doc.affiliateDisclosure)}`, 13)}</p>` : ""}<ul style="margin:4px 0;padding-left:20px;font-size:14px">${doc.sources.map((s) => `<li>${link(s.url, s.name)}</li>`).join("")}</ul>`;
@@ -194,7 +194,7 @@ export function planToText(doc: PlanDocument, meta: EmailMeta & { planUrl: strin
     if (fs.note) lines.push(fs.note);
     for (const t of first) {
       lines.push(`[ ] ${t.title ?? t.text}`);
-      if (t.title && t.title !== t.text) lines.push(`    ${t.text}`);
+      if (howToText(t)) lines.push(`    ${howToText(t)}`);
       if (t.why) lines.push(`    ${t.why}`);
       if (t.link) lines.push(`    ${t.link.label}: ${t.link.url}`);
     }

@@ -83,3 +83,27 @@ export function firstScreen(doc: PlanDocument) {
   const items = n.shown.map((p) => p.step);
   return { items, title: items.length ? h.title : "", note: items.length ? h.note : null, week: steps.filter((p) => p.stage === STAGE.week).map((p) => p.step) };
 }
+
+const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9$]+/g, " ").trim();
+/**
+ * The "how to do it" text under a step card's short title (web, PDF, email). It never repeats the title:
+ * - no title, or the text is the title: nothing;
+ * - the text starts with the title ("Test or install CO alarms: 4 (one per level…)"): only what follows;
+ * - the text just restates the title with a few extra words ("Store your first 3 days of water: 12 gallons."): nothing;
+ * - otherwise the full text (it adds information).
+ * The words and numbers are the step's own; nothing is added or changed.
+ */
+export function howToText(step: { title?: string; text: string }): string | null {
+  const { title, text } = step;
+  if (!title || title === text) return null;
+  if (text.toLowerCase().startsWith(title.toLowerCase())) {
+    let rest = text.slice(title.length).replace(/^[\s.:;,\-–—]+/, "");
+    const paren = rest.match(/^\((.*)\)\.?$/);
+    if (paren) rest = paren[1].charAt(0).toUpperCase() + paren[1].slice(1) + ".";
+    return rest || null;
+  }
+  const have = new Set(norm(text).split(" "));
+  const want = norm(title).split(" ");
+  const extra = new Set(norm(text).split(" ").filter((w) => !want.includes(w)));
+  return want.every((w) => have.has(w)) && extra.size <= 3 ? null : text;
+}

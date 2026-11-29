@@ -7,7 +7,7 @@ import { Chevron } from "./Chevron";
 import { ReadyMark } from "./Illustration";
 import { BuyNote, StepExtras, type StepView } from "./StepExtras";
 import { budgetStatus } from "@/lib/plan/compare";
-import { nextSteps, REASSURANCE, startHeading } from "@/lib/plan/nextSteps";
+import { howToText, nextSteps, REASSURANCE, startHeading } from "@/lib/plan/nextSteps";
 
 const usd = (v: number) => "$" + Math.round(v).toLocaleString("en-US");
 const usdRange = (lo: number, hi: number) => (Math.round(lo) === Math.round(hi) ? usd(lo) : `${usd(lo)}–${usd(hi)}`);
@@ -37,7 +37,7 @@ export function Dashboard({ priority, affiliate = false, top }: { priority: Prio
   const card = ({ step, stage: s }: PriorityStep, rest = false) => {
     const done = !!checks[step.id];
     const title = step.title ?? step.text;
-    const detail = step.title && step.title !== step.text;
+    const detail = howToText(step);
     const hasHow = detail || step.why || step.buy || step.link || step.see;
     return (
       <li key={step.id} className="rounded-xl bg-surface px-3 py-1" data-testid={rest ? "rest-step-card" : "step-card"}>
@@ -75,7 +75,7 @@ export function Dashboard({ priority, affiliate = false, top }: { priority: Prio
                     How to do it<span aria-hidden className="ml-1 inline-block transition-transform group-open/how:rotate-90">›</span>
                   </summary>
                   <div className="pb-1">
-                    {detail && <p className="max-w-prose">{step.text}</p>}
+                    {detail && <p className="max-w-prose">{detail}</p>}
                     <StepExtras step={step} buyNote={{ affiliate }} />
                   </div>
                 </details>
