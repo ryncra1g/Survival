@@ -401,7 +401,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### vehicle: EV
 
-- **Recommendations:** + Keep EVs charged to at least 80% when severe weather is forecast. · − Keep every gas vehicle at least half full. · − Never store spare gasoline inside the car cabin
+- **Recommendations:** + Keep your EV at least half charged day to day, and charge it fully when severe weather is forecast. · − Keep every gas vehicle at least half full. · − Never store spare gasoline inside the car cabin
 - **Other plan text:** +4 / −3 lines (e.g. + Electric (EV) · + Your fallback is a friend or family member's home, about 120 miles away. Leave… · + …and 2 more · − Gasoline · − Your fallback is a friend or family member's home, about 120 miles away. Leave… · − …and 1 more)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
@@ -412,8 +412,8 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### plug-in hybrid
 
-- **Recommendations:** + Plug-in hybrids: keep the battery charged to at least 80% when severe weather is forecast, and keep the gas t… · − Keep every gas vehicle at least half full.
-- **Other plan text:** +2 / −2 lines (e.g. + Plug-in hybrid · + Plug-in hybrids: keep the battery charged to at least 80% when severe weather i… · − Gasoline · − Keep every gas vehicle at least half full. Your trip needs about 7.2 gallons: f…)
+- **Recommendations:** + Plug-in hybrids: keep the battery at least half charged and the gas tank at least half full; charge it fully… · − Keep every gas vehicle at least half full.
+- **Other plan text:** +2 / −2 lines (e.g. + Plug-in hybrid · + Plug-in hybrids: keep the battery at least half charged and the gas tank at lea… · − Gasoline · − Keep every gas vehicle at least half full. Your trip needs about 7.2 gallons: f…)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 #### two gas cars (vehicle counts)

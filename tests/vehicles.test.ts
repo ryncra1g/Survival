@@ -72,7 +72,7 @@ describe("plug-in hybrid: gas fuel advice plus charging advice", () => {
     // the fill-up paragraph never takes an EV line for the gas line (an EV and a plug-in hybrid, a long trip)
     const mixed = await buildPlan(A({ vehicleFuels: ["ev", "phev"], evacuation: { destination: "friends_family", distanceMiles: 500 } }));
     const fill = documentStrings(mixed.document).filter((t) => /fill up completely/.test(t));
-    for (const t of fill) expect(t).not.toMatch(/EVs: Keep EVs charged/);
+    for (const t of fill) expect(t).not.toContain(EV_CHARGE);
   });
 
   it("the snapshot says how many of each", async () => {
@@ -117,7 +117,8 @@ describe("the optional bike and the 'Getting around' card", () => {
     for (const t of [...Object.values(BIKE_TEXT), PHEV_ADVICE]) {
       const row = FACTCHECK.split("\n").find((l) => /^\| (BIKE|PHEV)-/.test(l) && l.includes(t));
       expect(row, t).toBeTruthy();
-      expect(row, t).toContain("needs owner fact-check");
+      // sourced rows say "needs owner review"; rows with no official source stay "needs owner fact-check"
+      expect(row, t).toContain(/No official source found/.test(row!) ? "needs owner fact-check" : "needs owner review");
     }
   });
 });

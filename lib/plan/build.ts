@@ -93,8 +93,8 @@ const liftableLb = (c: RuleConstants) => n(containerFullLb({ qty: "water_gallons
 export const KEEP_WATER_CLOSE = "Keep water where you won't need to lift it far.";
 /** UX-3: the one everyday fuel rule (Ready.gov: keep at least a half tank). Never a per-tank gallon target. */
 export const HALF_FULL = "Keep every gas vehicle at least half full.";
-export const EV_CHARGE = "Keep EVs charged to at least 80% when severe weather is forecast.";
-export const PHEV_ADVICE = "Plug-in hybrids: keep the battery charged to at least 80% when severe weather is forecast, and keep the gas tank at least half full.";
+export const EV_CHARGE = "Keep your EV at least half charged day to day, and charge it fully when severe weather is forecast.";
+export const PHEV_ADVICE = "Plug-in hybrids: keep the battery at least half charged and the gas tank at least half full; charge it fully and fill the tank when severe weather is forecast.";
 /** Owner decision: gas-only households get HALF_FULL, EV-only get EV_CHARGE, mixed get each, labelled. A plug-in hybrid has its own line. */
 export function vehicleFuelSteps(fuels: readonly string[]): string[] {
   const gas = fuels.some((v) => v === "gas" || v === "diesel" || v === "hybrid");

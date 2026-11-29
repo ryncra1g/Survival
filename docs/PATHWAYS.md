@@ -154,8 +154,7 @@ Each gear "slot" has up to three levels. The budget sets the default, and people
   electric; 0 to 6 in all) or **No vehicle**. Nothing is preselected on a new questionnaire (`noVehicle: false` = not answered)
   and the screen won't go on until a count or "No vehicle" is chosen. Answers saved before keep working: no flag, and an empty
   list, mean no vehicle; the stored list (with repeats) and the four old fuel values are unchanged.
-- **Plug-in hybrid** (`phev`) is its own value: it counts as a gas vehicle for the trip fuel math and gets both the half-tank
-  line and the 80% charging line (PHEV-1 in FACTCHECK); labels appear only when kinds are mixed. Regular hybrids and diesels
+- **Plug-in hybrid** (`phev`) is its own value: it counts as a gas vehicle for the trip fuel math and gets one line with the half-tank advice and the charging advice (half charged day to day, full before a storm; PHEV-1 in FACTCHECK); labels appear only when kinds are mixed. Regular hybrids and diesels
   still fuel like gas cars.
 - **Bike (optional)** adds the "Getting around" card in People & plans: short trips only, never the evacuation plan, with a bike
   repair and light kit (catalog item `bike-kit`, never offered to someone who owns it). Every new line is in FACTCHECK (BIKE-1 to BIKE-5).
