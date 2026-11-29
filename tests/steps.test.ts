@@ -75,8 +75,9 @@ describe("each step says why, what to buy and where to go", () => {
   it("the email shows official links but no Amazon links", async () => {
     const doc = await plan(SAMPLE_HOUSEHOLD);
     const { html, text } = renderPlanEmail(doc, { appUrl: "https://example.com", planUrl: "https://example.com/plan/x", pdfAttached: false, unsubscribeUrl: "https://example.com/u", mailingAddress: "1 Main St" });
-    expect(html).toContain("alert.ny.gov");
-    expect(text).toContain("alert.ny.gov");
+    // The first steps keep their official links (the short email's first 3), and nothing is an Amazon link.
+    expect(html).toContain("https://www.ready.gov/");
+    expect(text).toContain("https://www.ready.gov/");
     expect(html).not.toMatch(/amazon\./i);
   });
 });

@@ -6,6 +6,8 @@ import { CO_RULE } from "@/lib/safety/required";
 import { pdfSafe } from "./PlanPdf";
 import { BRAND } from "@/lib/brand";
 import { firstScreen } from "@/lib/plan/nextSteps";
+import { shortPlan, type StageKey } from "@/lib/plan/short";
+import { usdRange } from "@/lib/plan/format";
 
 /**
  * "Put it on the fridge" sheet (off-site design pass): two sides, readable from arm's length, black-and-white safe.
@@ -51,6 +53,7 @@ const styles = (f: number) =>
     co: { marginTop: 12 * f, padding: 9, borderWidth: 2.5, borderColor: ink, fontSize: 11.5 * f, lineHeight: 1.35 },
     bold: { fontFamily: "Helvetica-Bold" },
     disclaimer: { marginTop: 10 * f, fontSize: 8.5, color: muted, lineHeight: 1.3 },
+    listLine: { marginTop: 8 * f, fontSize: 9.5, color: muted, lineHeight: 1.3 },
   });
 
 const firstChecklist = (doc: PlanDocument, sectionId: string) =>
@@ -69,9 +72,12 @@ export function fridgeContent(doc: PlanDocument, level: Level = FRIDGE_LEVELS[0]
   return { first, heading: fs.title, amounts, day0, ifThen, contacts };
 }
 
-export function FridgeChecklist({ doc, level = FRIDGE_LEVELS[0] }: { doc: PlanDocument; level?: Level }) {
+export function FridgeChecklist({ doc, level = FRIDGE_LEVELS[0], stage, planUrl }: { doc: PlanDocument; level?: Level; stage?: StageKey; planUrl?: string }) {
   const s = styles(level.f);
   const { first, heading, amounts, day0, ifThen, contacts } = fridgeContent(doc, level);
+  // The shopping list's current stage and where the rest is. No product links of any kind on this sheet.
+  const cur = shortPlan(doc, stage).stages[0];
+  const listLine = cur ? `Your shopping list (${cur.label}): ${cur.gear.filter((g) => !g.later).length} items, about ${usdRange(cur.totalLow, cur.totalHigh)}. The full plan is online${planUrl ? `: ${planUrl}` : "."}` : "";
   const Top = ({ back }: { back?: boolean }) => (
     <View style={s.top}>
       <Text style={s.title}>Emergency checklist</Text>
@@ -106,6 +112,8 @@ export function FridgeChecklist({ doc, level = FRIDGE_LEVELS[0] }: { doc: PlanDo
             </View>
           </View>
         ) : null}
+
+        {listLine ? <Text style={s.listLine}>{pdfSafe(listLine)}</Text> : null}
 
         <Text style={s.h}>Emergency contacts</Text>
         {contacts.map((l) => (
@@ -156,10 +164,10 @@ export function FridgeChecklist({ doc, level = FRIDGE_LEVELS[0] }: { doc: PlanDo
 }
 
 /** Exactly two pages: the largest type that fits (see the file header). */
-export async function renderFridgeChecklist(doc: PlanDocument): Promise<Buffer> {
+export async function renderFridgeChecklist(doc: PlanDocument, opts: { stage?: StageKey; planUrl?: string } = {}): Promise<Buffer> {
   let out: Buffer = Buffer.alloc(0);
   for (const level of FRIDGE_LEVELS) {
-    out = await renderToBuffer(<FridgeChecklist doc={doc} level={level} />);
+    out = await renderToBuffer(<FridgeChecklist doc={doc} level={level} stage={opts.stage} planUrl={opts.planUrl} />);
     if ((await PDFDocument.load(out)).getPageCount() <= 2) return out;
   }
   return out;

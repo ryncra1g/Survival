@@ -1,0 +1,108 @@
+import { PDFDocument } from "pdf-lib";
+import { describe, expect, it } from "vitest";
+import { renderFridgeChecklist } from "@/lib/pdf/FridgeChecklist";
+import { renderPlanPdf } from "@/lib/pdf/PlanPdf";
+import { shortPlan, stageChoice, safetyCallouts, STAYING_HOME, LEAVING_HOME } from "@/lib/plan/short";
+import { firstScreen, REASSURANCE } from "@/lib/plan/nextSteps";
+import { PERSONAS } from "./fixtures/personas";
+import { PRINT_HOUSEHOLDS, LARGEST } from "./fixtures/largest";
+import { buildPlan } from "./helpers/build";
+import { pageTexts } from "./helpers/pdfText";
+
+/** PR 7: the short plan is what prints by default; "Download the full plan" is the complete PDF. */
+const pages = async (b: Buffer) => (await PDFDocument.load(b)).getPageCount();
+const squash = (t: string) => t.replace(/\s+/g, " ");
+const text = async (b: Buffer) => squash((await pageTexts(b)).join(" "));
+
+describe("the short plan PDF", () => {
+  it("is about 12 pages or fewer even for the largest household, and the full plan is still the complete one", async () => {
+    for (const [name, a] of PRINT_HOUSEHOLDS) {
+      const { document: doc } = await buildPlan(a);
+      const short = await pages(await renderPlanPdf(doc));
+      const full = await pages(await renderPlanPdf(doc, { full: true }));
+      expect(short, `${name} short`).toBeLessThanOrEqual(12);
+      expect(full, `${name} full`).toBeGreaterThan(short * 2);
+    }
+  }, 180_000);
+
+  it("has the first 3, key amounts, contacts, staying home, leaving home, safety and the default-stage shopping list", async () => {
+    const { document: doc } = await buildPlan(LARGEST);
+    const t = await text(await renderPlanPdf(doc, { planUrl: "https://app.example/plan/abc" }));
+    const sp = shortPlan(doc);
+    expect(t).toContain(squash(REASSURANCE));
+    for (const step of sp.first.items) expect(t).toContain(squash((step.title ?? step.text).slice(0, 40)));
+    for (const st of sp.stats) expect(t).toContain(squash(st.label));
+    expect(t).toContain("Contacts");
+    expect(t).toContain("Out-of-area contact");
+    expect(t).toContain("Vet"); // this household has pets
+    expect(t).toContain("Staying home");
+    expect(t).toContain("Leaving home");
+    for (const s of [...sp.staying, ...sp.leaving]) expect(t, s.id).toContain(squash(s.title));
+    expect(sp.staying.map((s) => s.id)).toEqual(STAYING_HOME.filter((id) => doc.sections.some((x) => x.id === id)));
+    expect(sp.leaving.map((s) => s.id)).toEqual(LEAVING_HOME.filter((id) => doc.sections.some((x) => x.id === id)));
+    expect(t).toContain("Safety");
+    expect(safetyCallouts(doc).length).toBeGreaterThan(0);
+    for (const c of safetyCallouts(doc)) expect(t).toContain(squash(c.title));
+    expect(t).toContain("Shopping list: 2 weeks");
+    // where the rest is
+    expect(t).toContain("The full plan, with every section and the complete shopping list, is online");
+    expect(t.replace(/ /g, "")).toContain("https://app.example/plan/abc"); // the address wraps in pieces
+    // what is left to the full plan
+    expect(t).not.toContain("Recommended gear");
+    expect(t).not.toContain("Cost by phase");
+  }, 120_000);
+
+  it("never has a product link: no Amazon, no tracked Buy links, no affiliate disclosure", async () => {
+    for (const [, a] of PRINT_HOUSEHOLDS) {
+      const { document: doc } = await buildPlan(a);
+      const raw = Buffer.from(await renderPlanPdf(doc)).toString("latin1");
+      const t = await text(await renderPlanPdf(doc));
+      expect(t).not.toMatch(/amazon|amzn|\/go\/|Affiliate disclosure/i);
+      expect(raw).not.toMatch(/amazon|amzn/i);
+    }
+  }, 120_000);
+
+  it("the shopping list follows the household's current stage; 2 weeks is the default", async () => {
+    const { document: doc } = await buildPlan(LARGEST);
+    const d3 = await text(await renderPlanPdf(doc, { stage: "d3" }));
+    const w2 = await text(await renderPlanPdf(doc));
+    expect(d3).toContain("Shopping list: 3 days");
+    expect(w2).toContain("Shopping list: 2 weeks");
+    // the other stage is one line, not a second table
+    expect(d3).toMatch(/2 weeks\s*:\s*\d+ items, about\s*\$/);
+    expect(w2).toMatch(/3 days\s*:\s*\d+ items, about\s*\$/);
+    // the choice is saved with the plan's ticks
+    expect(stageChoice({ "stage-d3": true }, doc.overview)).toBe("d3");
+    expect(stageChoice({ "stage-far": true }, doc.overview)).toBe("far"); // this plan goes further (90 days)
+    const twoWeeks = (await buildPlan({ ...LARGEST, scenarioDays: 14 })).document;
+    expect(stageChoice({ "stage-far": true }, twoWeeks.overview)).toBe("w2"); // no Go further list in a 2-week plan
+    expect(stageChoice({}, doc.overview)).toBe("w2");
+    expect(stageChoice(undefined, doc.overview)).toBe("w2");
+  }, 120_000);
+
+  it("every persona's short plan is 12 pages or fewer and keeps the first-steps rules", async () => {
+    for (const p of PERSONAS) {
+      const { document: doc } = await buildPlan(p.a);
+      const b = await renderPlanPdf(doc);
+      expect(await pages(b), p.name).toBeLessThanOrEqual(12);
+      const fs = firstScreen(doc);
+      if (fs.items.length) expect(await text(b), p.name).toContain(squash(fs.title));
+    }
+  }, 240_000);
+});
+
+describe("the fridge checklist", () => {
+  it("is still two pages, shows the current list, says the full plan is online, and has no product links", async () => {
+    for (const [, a] of PRINT_HOUSEHOLDS) {
+      const { document: doc } = await buildPlan(a);
+      for (const stage of ["w2", "d3"] as const) {
+        const b = await renderFridgeChecklist(doc, { stage, planUrl: "https://app.example/plan/abc" });
+        expect(await pages(b)).toBe(2);
+        const t = await text(b);
+        expect(t).toContain(stage === "d3" ? "Your shopping list (3 days)" : "Your shopping list (2 weeks)");
+        expect(t).toContain("The full plan is online");
+        expect(t).not.toMatch(/amazon|amzn|\/go\//i);
+      }
+    }
+  }, 180_000);
+});

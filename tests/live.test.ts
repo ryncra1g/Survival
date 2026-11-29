@@ -331,6 +331,33 @@ describe("POST /api/plans/[id]/recompute", () => {
     expect((await store.getQuestionnaire(qId))!.answers).toMatchObject({ rawLand: false });
   });
 
+  it("the PDF and fridge routes: short plan by default, the full plan with ?full=1, and the shopping list follows the saved stage choice", async () => {
+    as(NONCE);
+    const pdfRoute = (await import("@/app/api/plans/[id]/pdf/route")) as unknown as { GET: (r: Request, c: { params: Promise<{ id: string }> }) => Promise<Response> };
+    const fridge = (await import("@/app/api/plans/[id]/checklist/route")) as unknown as { GET: (r: Request, c: { params: Promise<{ id: string }> }) => Promise<Response> };
+    const { pageTexts } = await import("./helpers/pdfText");
+    const get = (h: typeof pdfRoute, q = "") => h.GET(new Request(`${ORIGIN}/x${q}`), { params: Promise.resolve({ id: planId }) });
+    const words = async (res: Response) => (await pageTexts(new Uint8Array(await res.arrayBuffer()))).join(" ");
+    const short = await get(pdfRoute);
+    expect(short.headers.get("content-disposition")).toContain("short-plan");
+    const shortPages = (await pageTexts(new Uint8Array(await short.clone().arrayBuffer()))).length;
+    expect(shortPages).toBeLessThanOrEqual(12);
+    expect(await words(short)).toContain("Shopping list: 2 weeks"); // the default stage
+    const full = await get(pdfRoute, "?full=1");
+    expect(full.headers.get("content-disposition")).toContain("full-plan");
+    expect((await pageTexts(new Uint8Array(await full.arrayBuffer()))).length).toBeGreaterThan(shortPages * 2);
+    // the household picks 3 days on the dashboard (saved with the ticks): the PDF and the fridge sheet follow
+    await store.updatePlan(planId, { checks: { "stage-d3": true } });
+    expect(await words(await get(pdfRoute))).toContain("Shopping list: 3 days");
+    expect(await words(await get(fridge))).toContain("Your shopping list (3 days)");
+    await store.updatePlan(planId, { checks: {} });
+    // another browser still gets nothing
+    as("someone-else");
+    expect((await get(pdfRoute)).status).toBe(404);
+    expect((await get(pdfRoute, "?full=1")).status).toBe(404);
+    as(NONCE);
+  }, 120_000);
+
   it("does not rebuild under a consent that no longer covers the plan", async () => {
     as(NONCE);
     const plan = (await store.getPlan(planId))!;

@@ -29,7 +29,8 @@ fs.writeFileSync(path.join(out, "sample-computed.json"), JSON.stringify(r.comput
 fs.writeFileSync(path.join(out, "sample-plan.json"), JSON.stringify(r.document, null, 2));
 fs.writeFileSync(path.join(out, "sample-plan-email.html"), email.html);
 fs.writeFileSync(path.join(out, "sample-plan.txt"), email.text);
-fs.writeFileSync(path.join(out, "sample-plan.pdf"), await renderPlanPdf(r.document));
+fs.writeFileSync(path.join(out, "sample-plan.pdf"), await renderPlanPdf(r.document)); // the short plan (the default download)
+fs.writeFileSync(path.join(out, "sample-full-plan.pdf"), await renderPlanPdf(r.document, { full: true })); // "Download the full plan"
 console.log(`writer=${r.document.writer} llmAttempts=${r.llm.attempts} rejected=${r.llm.rejected.length}`);
 console.log(`email html: ${(Buffer.byteLength(email.html) / 1024).toFixed(1)} KB`);
 const { renderFridgeChecklist } = await import("@/lib/pdf/FridgeChecklist");

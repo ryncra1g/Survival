@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buyUrl } from "@/lib/affiliate";
 import { SEED_CATALOG } from "@/lib/catalog/seed";
-import { renderPlanEmail } from "@/lib/email/render";
+import { EMAIL_HARD_LIMIT, renderPlanEmail } from "@/lib/email/render";
 import { generatePlan } from "@/lib/plan/generate";
 import { DEFAULT_CONSTANTS, mergeConstants } from "@/lib/rules/constants";
 import { SAMPLE_HOUSEHOLD } from "./fixtures/households";
@@ -50,20 +50,23 @@ describe("affiliate links", () => {
     expect(shop && shop.type === "products" && shop.items.every((i) => i.buyable)).toBe(true);
     expect(r.document.affiliateDisclosure).toMatch(/commission/);
     const e = renderPlanEmail(r.document, { appUrl: "https://app.example", unsubscribeUrl: "u", mailingAddress: "a", planUrl: "p", pdfAttached: true, planId: "abc" });
-    // Amazon links aren't allowed in email: Amazon-bound items link back to the plan page instead
-    expect(e.html).not.toContain("/go/co-alarm");
-    expect(e.html).toContain("https://app.example/plan/abc#priorities");
+    // The short email carries no product links at all (so no Amazon links); the plan page has the Buy options.
+    expect(e.html).not.toContain("/go/");
     expect(e.html).not.toContain("amazon.com");
-    expect(Buffer.byteLength(e.html)).toBeLessThan(101_000); // Gmail clips at about 102 KB (102,400 bytes)
+    expect(e.text).not.toContain("/go/");
+    expect(e.html).toContain("The full plan, with every section and the complete shopping list, is online");
+    expect(Buffer.byteLength(e.html)).toBeLessThan(EMAIL_HARD_LIMIT);
   });
 });
 
 describe("email-safe affiliate links", () => {
-  it("non-Amazon affiliate URLs go in emails through the tracked redirect", async () => {
+  it("non-Amazon affiliate URLs are not in the short email either (the tracked redirect is for the plan page)", async () => {
     const cat = SEED_CATALOG.map((i) => (i.id === "radio" ? { ...i, affiliateUrl: "https://www.example-store.com/radio?aff=1" } : i));
     const r = await generatePlan(SAMPLE_HOUSEHOLD, DEFAULT_CONSTANTS, cat, { useLlm: false, now: NOW });
     const e = renderPlanEmail(r.document, { appUrl: "https://app.example", unsubscribeUrl: "u", mailingAddress: "a", planUrl: "p", pdfAttached: true, planId: "abc" });
-    expect(e.html).toContain("https://app.example/go/radio?p=abc&amp;src=email");
+    // The short email has no product links of any kind, tracked or not; the plan page's Buy buttons use the tracked redirect.
+    expect(e.html).not.toContain("/go/");
+    expect(e.html).not.toContain("example-store.com");
     expect(r.document.affiliateDisclosure).toMatch(/commission/);
   });
   it.each([["https://www.amazon.com/dp/B0", true], ["https://amzn.to/3xyz", true], ["https://www.amazon.co.uk/x", true], ["https://www.homedepot.com/p/1", false], ["https://notamazon.com/x", false]])("isAmazon(%s) = %s", async (u, want) => {
