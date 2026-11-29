@@ -12,7 +12,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 | | |
 |---|---|
-| Inputs mapped (questionnaire answers and controls, built or closest-today) | 78 |
+| Inputs mapped (questionnaire answers and controls, built or closest-today) | 80 |
 | Per-slot gear choices mapped | 28 |
 | Planned inputs with no equivalent in the code yet | 12 |
 | Catalog items | 71 (reached: 71) |
@@ -509,6 +509,21 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 - **Recommendations:** + Buy the rest of your Phase 1 (life safety) gear: 13 items, about $557–$1,073. · + Buy your Phase 3 upgrades: 1 item, about $10–$20. · + When the budget allows: 9 items set aside in your shopping list, about $785–$2,045. · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − Review your shopping list and tick what you already have, so it stops suggesting it. · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065.
 - **Other plan text:** +5 / −16 lines (e.g. + Within your $500–1,500 range we planned around $1,000. Phase 1 buys life safety… · + ~$827 · + …and 3 more · − Carbon monoxide alarm · − UL 2034 listed, battery or plug-in with battery backup, digital readout; one pe… · − …and 14 more)
 - **Supplies to buy:** − `co-alarm` (no longer relevant to this household) · − `first-aid` (no longer relevant to this household) · Δ `water-tablets` ×1→×1, deferred→included
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
+### Partial amounts ('I have some of it')
+
+#### has 1 of the CO alarms
+
+- **Recommendations:** + Buy the rest of your Phase 1 (life safety) gear: 15 items, about $627–$1,233. · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273.
+- **Other plan text:** +3 / −4 lines (e.g. + Within your $500–1,500 range we planned around $1,000. Phase 1 buys life safety… · + ~$942 · + …and 1 more · − Within your $500–1,500 range we planned around $1,000. Phase 1 buys life safety… · − × 3 · − …and 2 more)
+- **Supplies to buy:** Δ `co-alarm` ×3→×2
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
+#### has 7 days of food
+
+- **Recommendations:** + Use your oldest food first, and add what is missing a little at a time on each grocery trip.
+- **Other plan text:** +5 / −3 lines (e.g. + You told us you have about 7 days of food. The amounts below are what the plan… · + Within your $500–1,500 range we planned around $1,000. Phase 1 buys life safety… · + …and 3 more · − Within your $500–1,500 range we planned around $1,000. Phase 1 buys life safety… · − ~$193 · − …and 1 more)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 ## Part 2: dashboard controls

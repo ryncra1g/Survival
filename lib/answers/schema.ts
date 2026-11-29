@@ -81,6 +81,11 @@ const AnswersObject = z
     gearChoices: z.partialRecord(z.enum(GEAR_SLOTS), GearLevel).optional(),
     /** Catalog items the household already owns (the dashboard's "I have this"). The plan never offers them again. */
     ownedItems: z.array(z.string().regex(/^[a-z0-9-]{1,40}$/)).max(100).optional(),
+    /**
+     * "I have some of it": how many units of a gear line the household already has (a count of the item's own unit),
+     * and "food" = days of food. The need never changes; only the amount to buy drops (buy = need - have, never below 0).
+     */
+    haveAmounts: z.record(z.string().regex(/^[a-z0-9-]{1,40}$/), z.number().int().min(0).max(10_000)).refine((o) => Object.keys(o).length <= 100, "Too many items").optional(),
   })
   .superRefine((a, ctx) => {
     if (isDrive(a.evacuation.destination) && !a.evacuation.distanceMiles) {

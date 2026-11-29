@@ -134,6 +134,35 @@ export function Dashboard({ priority, affiliate = false, top }: { priority: Prio
   );
 }
 
+/** "I have some of it": how many of this line the household already has. The need doesn't change, only what is left to buy. */
+function HaveAmount({ name, need, value, onAmount }: { name: string; need: number; value: number; onAmount: (n: number) => void }) {
+  const [draft, setDraft] = useState(String(value));
+  useEffect(() => setDraft(String(value)), [value]);
+  const commit = () => {
+    const n = Math.max(0, Math.min(need, Math.floor(Number(draft) || 0)));
+    setDraft(String(n));
+    if (n !== value) onAmount(n);
+  };
+  return (
+    <label className="flex shrink-0 items-center gap-1 text-sm text-muted">
+      <span>Have</span>
+      <input
+        type="number"
+        inputMode="numeric"
+        min={0}
+        max={need}
+        className="input w-16 min-h-[44px] text-center"
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => e.key === "Enter" && (e.currentTarget.blur())}
+        aria-label={`How many ${name} you already have (of ${need})`}
+      />
+      <span>of {need}</span>
+    </label>
+  );
+}
+
 /**
  * Below the first screen: the Day 0 link, the key numbers (each with its math) and the shopping list. The gear count
  * shows only once something is ticked or marked owned (item 2: one count on the first screen).
@@ -216,11 +245,13 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
                             <span className={`min-w-0 ${have ? "text-muted line-through" : ""}`}>
                               <span className="block">{g.name}</span>
                               <span className="block text-sm text-muted tabular">
+                                {(g.have ?? 0) > 0 && <span data-testid="have-note">You have {g.have} of {g.need}. Buy {g.qty}: </span>}
                                 {g.qty > 1 ? `${g.qty} × ${usdRange(g.low / g.qty, g.high / g.qty)} = ` : ""}{usdRange(g.low, g.high)}
                                 {g.later && <span className="ml-2 text-xs rounded px-1.5 py-0.5 bg-bg border border-line">when budget allows</span>}
                               </span>
                             </span>
                           </label>
+                          {lv.enabled && !have && (g.need ?? g.qty) > 1 && <HaveAmount name={g.name} need={g.need ?? g.qty} value={lv.amounts[g.itemId] ?? g.have ?? 0} onAmount={(n) => (n >= (g.need ?? g.qty) ? setHave(g.itemId, true) : lv.setAmount(g.itemId, n))} />}
                           {!have && buyHref[g.itemId] && (
                             <a href={buyHref[g.itemId]} target="_blank" rel="sponsored nofollow noopener" className="btn-ghost shrink-0 text-brand min-h-[44px] border border-line" aria-label={`Buy ${g.name} (opens a store)`}>Buy</a>
                           )}

@@ -518,7 +518,11 @@ export function computeTags(a: Answers, profile: ZipProfile, power: PowerResult,
 // ---------------------------------------------------------------- gear + budget
 export interface GearPick {
   item: CatalogItem;
+  /** What to buy: need minus what the household already has (never below 0). Costs below are for this amount. */
   qty: number;
+  /** What the plan needs of this item (never changed by what someone has) and how many they already have. */
+  need?: number;
+  have?: number;
   low: number;
   high: number;
   mid: number;
@@ -702,6 +706,7 @@ export function computeBudget(
   const deferredGroups = new Set<string>();
   const picks: GearPick[] = [];
   const deferred: GearPick[] = [];
+  const coveredByAmount = new Map<string, CatalogItem>();
   const phaseMid = { 1: 0, 2: 0, 3: 0 } as Record<number, number>;
   const phaseLow = { 1: 0, 2: 0, 3: 0 } as Record<number, number>;
   const phaseHigh = { 1: 0, 2: 0, 3: 0 } as Record<number, number>;
@@ -716,11 +721,19 @@ export function computeBudget(
     }
     if (e.items.every((it) => bundled.has(it.id) || excluded.has(it.id))) continue;
     const options = e.items.map((item) => {
-      const qty = resolveQty(item, ctx);
+      const need = resolveQty(item, ctx);
+      const have = Math.min(need, Math.max(0, a.haveAmounts?.[item.id] ?? 0));
+      const qty = need - have; // the need is the rules' number; only what's left to buy changes
       const low = item.priceLow * qty;
       const high = item.priceHigh * qty;
-      return { item, qty, low, high, mid: round((low + high) / 2, 0), phase: item.phase };
+      return { item, qty, need, have, low, high, mid: round((low + high) / 2, 0), phase: item.phase };
     });
+    // Someone who already has all of what the plan needs of a line is never sold it (same as ticking "I have this").
+    const fullyHave = options.filter((o) => o.need > 0 && o.qty === 0);
+    if (fullyHave.length) {
+      for (const o of fullyHave) coveredByAmount.set(o.item.id, o.item);
+      continue;
+    }
     const viable = options.filter((o) => o.qty > 0 && (!o.item.requiresGroup || includedGroups.has(o.item.requiresGroup)));
     if (!viable.length) {
       const blocked = options.find((o) => o.qty > 0 && o.item.requiresGroup);
@@ -735,10 +748,13 @@ export function computeBudget(
         ? candidates
             .filter((it) => it.bundle && it.requiresGroup === o.item.group && !(o.item.excludes ?? []).includes(it.id))
             .map((item) => {
-              const qty = resolveQty(item, ctx);
+              const need = resolveQty(item, ctx);
+              const have = Math.min(need, Math.max(0, a.haveAmounts?.[item.id] ?? 0));
+              const qty = need - have;
               const low = item.priceLow * qty;
               const high = item.priceHigh * qty;
-              return { item, qty, low, high, mid: round((low + high) / 2, 0), phase: item.phase };
+              if (need > 0 && qty === 0) coveredByAmount.set(item.id, item);
+              return { item, qty, need, have, low, high, mid: round((low + high) / 2, 0), phase: item.phase };
             })
             .filter((b) => b.qty > 0)
         : [];
@@ -761,7 +777,7 @@ export function computeBudget(
           .sort((x, y) => LEVEL_RANK[x.item.level ?? "standard"] - LEVEL_RANK[y.item.level ?? "standard"])
           .map((o) => {
             const b = bundleFor(o);
-            return { level: (o.item.level ?? "standard") as SlotLevel, itemId: o.item.id, name: o.item.name, qty: o.qty, low: o.low + b.reduce((t, x) => t + x.low, 0), high: o.high + b.reduce((t, x) => t + x.high, 0), ...((lb) => (lb ? { heavyLb: lb } : {}))(heavyLb(o.item)) };
+            return { level: (o.item.level ?? "standard") as SlotLevel, itemId: o.item.id, name: o.item.name, qty: o.need, low: o.low + b.reduce((t, x) => t + x.low, 0), high: o.high + b.reduce((t, x) => t + x.high, 0), ...((lb) => (lb ? { heavyLb: lb } : {}))(heavyLb(o.item)) };
           }),
       });
     if (fit) {
@@ -811,7 +827,7 @@ export function computeBudget(
   // D3: safety items always come first (CO alarms, then water, then first aid). The sort is stable and uses
   // only the item's role, never price or commission, so everything else keeps the engine's order.
   const ordered = [...picks].sort((x, y) => safetyRank(x) - safetyRank(y));
-  return { planningAmount, totalMid: round(spent, 0), phases, consumables, ongoingCost, picks: ordered.filter(keep), deferred: deferred.filter(keep), staleHidden, cutFirst, slots, owned: ownedItems.map((it) => ({ itemId: it.id, name: it.name })) };
+  return { planningAmount, totalMid: round(spent, 0), phases, consumables, ongoingCost, picks: ordered.filter(keep), deferred: deferred.filter(keep), staleHidden, cutFirst, slots, owned: [...ownedItems, ...[...coveredByAmount.values()].filter((it) => !ownedIds.has(it.id))].map((it) => ({ itemId: it.id, name: it.name })) };
 }
 
 /** D3: CO alarms, water and first aid lead the shopping list. Everything else ranks after them, unchanged. */
@@ -891,7 +907,9 @@ export function computePlan(a: Answers, c: RuleConstants, catalog: CatalogItem[]
   // The calorie total never changes; only how it's supplied. Bulk + ready-to-eat are grocery consumables;
   // kits are catalog gear (freeze-dried units sized to the kits' calories).
   const foodMix = computeFoodMix(a, c, food);
-  const groceryCost = foodMix.bulk.cost + foodMix.readyCost;
+  // "I have some food": days of food on hand lower what is left to buy; the calorie total (the need) never changes.
+  const foodHaveShare = Math.min(1, Math.max(0, (a.haveAmounts?.food ?? 0) / a.scenarioDays));
+  const groceryCost = round((foodMix.bulk.cost + foodMix.readyCost) * (1 - foodHaveShare), 0);
   const p2Days = Math.min(a.scenarioDays, c.foodBuild.phase2Days);
   const p2Cost = round((groceryCost * p2Days) / a.scenarioDays, 0);
   if (groceryCost > 0) {

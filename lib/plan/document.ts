@@ -135,6 +135,9 @@ export const OverviewSchema = z.object({
       low: z.number(),
       high: z.number(),
       later: z.boolean(),
+      /** What the plan needs of this line, and how many the household already has. qty is what is left to buy. */
+      need: z.number().optional(),
+      have: z.number().optional(),
     }),
   ),
   /** Items the household said it already owns (not in the shopping list). Optional: older plans don't have it. */

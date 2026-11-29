@@ -19,6 +19,8 @@ const Body = z.object({
   rev: z.number().int().min(0).max(1_000_000),
   /** The full list of items the household owns, as the client now has it. */
   ownedItems: z.array(z.string().regex(/^[a-z0-9-]{1,40}$/)).max(100),
+  /** "I have some of it": units per line (and "food" = days). Optional; omitted keeps what is stored. */
+  haveAmounts: z.record(z.string().regex(/^[a-z0-9-]{1,40}$/), z.number().int().min(0).max(10_000)).refine((o) => Object.keys(o).length <= 100).optional(),
 });
 
 
@@ -50,7 +52,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     const source = await store.getQuestionnaire(plan.questionnaire_id);
     const prev = AnswersSchema.safeParse(source?.answers);
     if (!source || !prev.success) return err("This plan can't be updated. Use Change my answers.", 409);
-    if (body.data.rev !== current) return json({ error: "stale", rev: current, ownedItems: prev.data.ownedItems ?? [] }, 409);
+    if (body.data.rev !== current) return json({ error: "stale", rev: current, ownedItems: prev.data.ownedItems ?? [], haveAmounts: prev.data.haveAmounts ?? {} }, 409);
     // Consent stays as it was; if the Terms changed since, the household re-confirms through Change my answers.
     if (!consentStillValid(prev.data, plan.consent)) return json({ error: "consent" }, 409);
 
@@ -61,7 +63,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     const asked = [...new Set(body.data.ownedItems)];
     if (asked.some((x) => !known.has(x) && !stored.has(x))) return err("Unknown item");
     const ownedItems = asked.filter((x) => known.has(x)).sort();
-    const answers = { ...prev.data, ownedItems };
+    // Amounts: only for known items (or "food"), and 0 means none. A line that is fully owned needs no amount.
+    const haveAmounts = Object.fromEntries(
+      Object.entries(body.data.haveAmounts ?? prev.data.haveAmounts ?? {}).filter(([k, v]) => v > 0 && (k === "food" || known.has(k)) && !ownedItems.includes(k)),
+    );
+    const answers = { ...prev.data, ownedItems, haveAmounts };
     // The model only rewords section summaries; a tap shouldn't wait for it, so a live rebuild uses the template wording.
     const r = await generatePlan(answers, constants, catalog, { useLlm: false });
     // Conditional save: only if the plan is still at the version the client saw (a column in Postgres, one transaction in
@@ -71,11 +77,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       const latest = await store.getPlan(plan.id);
       const src = await store.getQuestionnaire(plan.questionnaire_id);
       const a2 = AnswersSchema.safeParse(src?.answers);
-      return json({ error: "stale", rev: revOf(latest), ownedItems: a2.success ? (a2.data.ownedItems ?? []) : [] }, 409);
+      return json({ error: "stale", rev: revOf(latest), ownedItems: a2.success ? (a2.data.ownedItems ?? []) : [], haveAmounts: a2.success ? (a2.data.haveAmounts ?? {}) : {} }, 409);
     }
     // The plan is the source of truth for what the household sees; the questionnaire keeps the answers for the next rebuild.
     await store.updateQuestionnaire(source.id, { answers });
     const rev = current + 1;
-    return json({ ok: true, rev, ownedItems });
+    return json({ ok: true, rev, ownedItems, haveAmounts });
   });
 }

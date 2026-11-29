@@ -200,6 +200,9 @@ function controlInputs(): Input[] {
     { group: "Owned items ('I have this')", label: "owns a radio (a single item)", answers: { ...BASE, ownedItems: ["radio"] } },
     { group: "Owned items ('I have this')", label: "owns water containers (covers the whole water slot)", answers: { ...BASE, ownedItems: ["water-jug"] } },
     { group: "Owned items ('I have this')", label: "owns a CO alarm and a first-aid kit", answers: { ...BASE, ownedItems: ["co-alarm", "first-aid"] } },
+    // "I have some of it" (PR 2): the need stays, only the amount to buy drops.
+    { group: "Partial amounts ('I have some of it')", label: "has 1 of the CO alarms", answers: { ...BASE, haveAmounts: { "co-alarm": 1 } } },
+    { group: "Partial amounts ('I have some of it')", label: "has 7 days of food", answers: { ...BASE, haveAmounts: { food: 7 } } },
     // Raw-land add-on.
     { group: "Raw-land add-on", label: "opened on the dashboard", answers: variant("go to: raw land"), planned: { pr: "PR 6", note: "Offered on the dashboard on purpose; owned land or land with permission only." }, closest: "go to: raw land, ~120 mi" },
   ];

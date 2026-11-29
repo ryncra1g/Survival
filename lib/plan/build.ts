@@ -942,7 +942,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   const mixRows: string[][] = [];
   if (fm.kcal.ready) mixRows.push(["Ready-to-eat: canned meals, soups, pouches", `${Math.round(fm.shares.ready * 100)}%`, `about ${n(fm.kcal.ready)} kcal (check the labels)`, usd(fm.readyCost)]);
   if (fm.kcal.bulk) mixRows.push(["Bulk staples you store yourself", `${Math.round(fm.shares.bulk * 100)}%`, `${n(fm.kcal.bulk)} kcal: ${n(fm.bulk.totalLbs)} lb (table below)`, usd(fm.bulk.cost)]);
-  if (fm.kcal.kits) mixRows.push(["Ration & freeze-dried kits", `${Math.round(fm.shares.kits * 100)}%`, `about ${n(fm.kcal.kits)} kcal${fdItem ? ` (${plural(fdItem.qty, "1-person, 30-day kit")})` : ""}`, fdItem ? usdRange(fdItem.low, fdItem.high) : "see gear"]);
+  if (fm.kcal.kits) mixRows.push(["Ration & freeze-dried kits", `${Math.round(fm.shares.kits * 100)}%`, `about ${n(fm.kcal.kits)} kcal${fdItem ? ` (${plural(fdItem.need ?? fdItem.qty, "1-person, 30-day kit")})` : ""}`, fdItem ? usdRange(fdItem.low, fdItem.high) : "see gear"]);
   const foodBlocks: Block[] = [
     { type: "table", caption: "Daily calories", columns: ["Person", "kcal/day"], rows: [...f.perPerson.map((p) => [p.label, n(p.kcal)]), ["Total", n(f.dailyKcal)]], detail: true },
     {
@@ -952,6 +952,10 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       rows: mixRows,
     },
   ];
+  const foodOnHand = Math.min(a.haveAmounts?.food ?? 0, a.scenarioDays);
+  if (foodOnHand > 0)
+    foodBlocks.unshift({ type: "paragraph", text: `You told us you have about ${n(foodOnHand)} ${foodOnHand === 1 ? "day" : "days"} of food. The amounts below are what the plan needs; the cost shown for groceries is only for what is left to buy.` });
+  if (foodOnHand > 0) foodBlocks.splice(1, 0, check("food-on-hand", [{ text: "Use your oldest food first, and add what is missing a little at a time on each grocery trip.", link: HOWTO.lowCost }]));
   if (fm.kcal.bulk)
     foodBlocks.push({
       type: "table",
@@ -1415,7 +1419,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
         : []),
       { key: "cash", value: usd(cp.cash.total), label: "cash on hand", math: `${usd(cp.cash.perAdult)} × ${plural(a.adults, "adult")}`, anchor: "comms" },
     ],
-    gear: [...cp.budget.picks, ...cp.budget.deferred].map((p) => ({ itemId: p.item.id, name: p.item.name, qty: p.qty, phase: p.phase, low: p.low, high: p.high, later: p.status === "deferred" })),
+    gear: [...cp.budget.picks, ...cp.budget.deferred].map((p) => ({ itemId: p.item.id, name: p.item.name, qty: p.qty, need: p.need ?? p.qty, have: p.have ?? 0, phase: p.phase, low: p.low, high: p.high, later: p.status === "deferred" })),
     owned: cp.budget.owned,
   };
   return {
