@@ -4,9 +4,9 @@ Every answer changes the plan. Three kinds of change: **products** (what's recom
 **skills to practice**, and **considerations** (guidance, decisions, warnings). Enforced by
 `tests/pathways.test.ts`:
 
-- **Every answer matters:** 70 single-answer changes, each must change the plan and trace to a product,
+- **Every answer matters:** 73 single-answer changes, each must change the plan and trace to a product,
   a quantity, or a step with a Buy option or official link.
-- **Pairwise:** 86 generated households covering all 2,635 pairs of answers. Each must pass
+- **Pairwise:** 84 generated households covering all 2,707 pairs of answers. Each must pass
   the rules below and the safety linter.
 
 **The detailed map is generated:** [PATHWAY_MAP.md](PATHWAY_MAP.md) lists, for every input value, the recommendations,
@@ -122,3 +122,19 @@ Each gear "slot" has up to three levels. The budget sets the default, and people
   other (the client re-applies its change and retries). Old "I have this" ticks become owned items on the first change.
 - Tests: `tests/live.test.ts` (engine, route, version check, consent, other browsers), the "owns a radio" variant and
   an "owned" pairwise field in `tests/pathways.test.ts` (an owned item is never offered), the e2e in `e2e/flow.spec.ts`.
+
+## PR 2: Spending level, stages, "I have some of it"
+
+- **Spending level (dashboard control)** replaces the budget question. Essential / Standard / Premium sets every gear slot's
+  default level (`answers.spending`); old budget answers map to a level (under $500 = Essential, $500 to $5,000 = Standard,
+  $5,000+ = Premium). There is no budget to fit or exceed: nothing is held back for cost, no "over your budget" note, and
+  life-safety gear is always bought. A running total shows the whole list. Needs never change with the level.
+- **Stages replace the "how long" question.** Every plan covers 2 weeks. The dashboard lists the shopping list for 3 days and
+  2 weeks (each a full list built from the same per-day rules times that many days, so each stage includes the one before)
+  and an optional **Go further** (30 or 90 days). Old 30 and 90-day answers open Go further; an old 3-day answer becomes
+  2 weeks. Spending, Go further and partial amounts are saved through `POST /api/plans/<id>/recompute` with the same version check.
+- **"I have some of it" (`answers.haveAmounts`)**: units per gear line, and "food" = days on hand. The need never changes;
+  buy = need - have, never below 0; a line fully covered is never sold. Tests: `tests/amounts.test.ts`, `tests/spending.test.ts`.
+- Questionnaire: the duration and budget questions are gone (31 to 29 prompts, 11 screens). The last screen is now "Skills".
+- Print: the PDF, fridge checklist and email still show the plan's own horizon. Showing only the default stages there, with a
+  "the full plan is online" line, is PR 7 (print and email).

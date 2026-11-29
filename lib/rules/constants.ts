@@ -126,15 +126,8 @@ export const DEFAULT_CONSTANTS = {
     perAdult: { 3: 100, 14: 250, 30: 400, 90: 600 } as Record<string, number>,
   },
   budget: {
-    /** Planning amount used to fit gear into the user's budget range. */
-    planningAmount: { under_500: 400, "500_1500": 1000, "1500_5000": 3250, "5000_plus": 7500 } as Record<string, number>,
-    /** Target share of budget per phase. */
-    phaseShare: { 1: 0.3, 2: 0.5, 3: 0.2 } as Record<string, number>,
-    tierByBudget: { under_500: 1, "500_1500": 2, "1500_5000": 3, "5000_plus": 4 } as Record<string, number>,
-    /** Items may push the total this far over the planning amount (0.05 = 5%) before being deferred. */
-    overageTolerance: 0.05,
-    /** Default gear level per budget (people can change any slot à la carte). */
-    defaultLevel: { under_500: "essential", "500_1500": "standard", "1500_5000": "standard", "5000_plus": "premium" } as Record<string, string>,
+    /** The highest catalog tier offered at each spending level (life-safety gear above it is still listed, set aside for later). */
+    tierBySpending: { essential: 1, standard: 2, premium: 4 } as Record<string, number>,
   },
   catalog: {
     /** Items not reviewed within this many days are hidden from plans and flagged in admin. */
@@ -243,11 +236,7 @@ export const RuleConstantsSchema = z.object({
   foodMix: z.object({ readyCostPer1000Kcal: z.number().positive() }),
   cash: z.object({ perAdult: z.record(z.string(), num) }),
   budget: z.object({
-    planningAmount: z.record(z.string(), num),
-    phaseShare: z.record(z.string(), num),
-    tierByBudget: z.record(z.string(), num),
-    overageTolerance: z.number().min(0).max(0.5),
-    defaultLevel: z.record(z.string(), z.enum(["essential", "standard", "premium"])),
+    tierBySpending: z.record(z.string(), num),
   }),
   catalog: z.object({ staleAfterDays: z.number().positive() }),
   heat: z.object({ warmRoomAtF: z.number(), evacuateAtF: z.number(), pipeFreezeRiskOutdoorF: z.number() }),

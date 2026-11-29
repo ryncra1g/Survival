@@ -35,7 +35,7 @@ export function Landing({ cta, footer, sampleLink }: { cta: ReactNode; footer?: 
           {[
             ["A few quick questions", "Your ZIP, who lives with you, your home, heat, water and budget. No sign-up."],
             ["Get your plan right away", "Amounts worked out for your household, with the math shown, plus a week-by-week checklist and steps for your area's hazards."],
-            ["Buy only what you're missing", "A shopping list in priority order that skips what you already have and fits your budget, from Essential to Premium."],
+            ["Buy only what you're missing", "A shopping list in priority order that skips what you already have at the spending level you choose, from Essential to Premium."],
           ].map(([t, d], i) => (
             <li key={t} className="card p-4">
               <p className="text-sm font-semibold text-brand">Step {i + 1}</p>
@@ -70,7 +70,7 @@ export function Landing({ cta, footer, sampleLink }: { cta: ReactNode; footer?: 
 
       <p className="mt-10 text-sm text-muted">
         Based on guidance from Ready.gov, FEMA, the CDC, the American Red Cross and the EPA. It&apos;s free: we may earn a small commission if you buy through our links,
-        at no extra cost to you. Recommendations come from the specs and your budget, not from commissions. {footer}
+        at no extra cost to you. Recommendations come from the specs and your household, not from commissions. {footer}
       </p>
     </div>
   );

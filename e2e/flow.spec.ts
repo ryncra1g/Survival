@@ -53,7 +53,6 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await page.getByLabel("ZIP code").fill("11746");
   await expect(page.getByText(/Your area:.*Long Island, NY/)).toBeVisible();
   await expect(page.getByText(/Your plan will cover: Hurricanes \(high\), Flooding \(high\), Winter storms \(moderate\)/)).toBeVisible();
-  await pick(page, /^90 days/);
   await next(page);
   await page.getByLabel("Add a child age").selectOption("2");
   await page.getByLabel("Add a child age").selectOption("4");
@@ -87,7 +86,6 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await pick(page, /^Land with no buildings/);
   await pick(page, "~120 mi");
   await next(page);
-  await pick(page, "$1,500–5,000");
   await page.getByRole("button", { name: "Back" }).click();
   await expect(page.getByRole("button", { name: /^Land with no buildings/ })).toHaveAttribute("aria-pressed", "true");
   await next(page);
@@ -176,6 +174,30 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await expect(page.getByTestId("plan-overview").getByTestId("overall-progress")).toHaveCount(0);
   await expect(page.getByTestId("plan-overview").locator("#shopping").getByRole("checkbox", { name: "I have: Carbon monoxide alarm" })).not.toBeChecked();
   await expect(page.getByTestId("dashboard").getByTestId("stage-progress")).toHaveText(/^1 of \d+ done$/);
+
+  // PR 2: Spending level, stages and Go further are dashboard controls; the plan is rebuilt and the choice survives a reload.
+  const spend = page.getByTestId("spending");
+  await expect(spend.getByRole("button", { name: "Standard" })).toHaveAttribute("aria-pressed", "true");
+  const before = await spend.getByTestId("running-total").innerText();
+  await spend.getByRole("button", { name: "Premium" }).click();
+  await expect(spend.getByRole("button", { name: "Premium" })).toHaveAttribute("aria-pressed", "true");
+  await expect(spend.getByTestId("running-total")).not.toHaveText(before);
+  await spend.getByRole("button", { name: "3 days" }).click();
+  await expect(spend.getByRole("button", { name: "3 days" })).toHaveAttribute("aria-pressed", "true");
+  // the shorter lists are views: marking what you have is done on the plan's own list
+  if (!(await page.locator("#shopping").evaluate((e) => (e as HTMLDetailsElement).open))) await page.getByTestId("plan-overview").getByText("Shopping list").click();
+  await expect(page.getByTestId("view-only")).toBeVisible();
+  await expect(page.locator("#shopping").getByRole("checkbox").first()).toBeDisabled();
+  await spend.getByRole("button", { name: "Go further: plan for 30 days" }).click();
+  await expect(spend.getByRole("button", { name: "Go further: 30 days" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByTestId("spending").getByRole("button", { name: "Premium" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("spending").getByRole("button", { name: "Go further: 30 days" })).toBeVisible();
+  await expect(page.locator("body")).not.toContainText(/over your budget|when budget allows/i);
+  await page.getByTestId("spending").getByRole("button", { name: "Back to 2 weeks" }).click();
+  await page.getByTestId("spending").getByRole("button", { name: "Standard" }).click();
+  await expect(page.getByTestId("spending").getByRole("button", { name: "Standard" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("spending").getByRole("button", { name: "Go further: plan for 30 days" })).toBeVisible();
 
   // D10: the plan below is a card grid per chapter (2 across on a phone), each card with its key number
   await expect(page.locator("details[data-section][open]")).toHaveCount(0);
@@ -522,7 +544,7 @@ test("UX-27: at 375×812 the Terms box is fully visible above the sticky bar, an
   const draft = { ...SAMPLE, hasPrescriptions: true, _step: 99 };
   await page.evaluate((d) => localStorage.setItem(`rp_q_${location.pathname.split("/q/")[1]}`, JSON.stringify(d)), draft);
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Budget and skills" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Skills" })).toBeVisible();
   const teaser = page.getByTestId("plan-teaser");
   await expect(teaser).toBeVisible();
   const line = (await teaser.boundingBox())!;

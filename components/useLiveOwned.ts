@@ -2,7 +2,9 @@
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 
-export type LiveState = { rev: number; ownedItems: string[]; haveAmounts?: Record<string, number> };
+export type LiveSpending = "essential" | "standard" | "premium";
+export type LiveState = { rev: number; ownedItems: string[]; haveAmounts?: Record<string, number>; spending?: LiveSpending; scenarioDays?: number };
+type Settings = { spending?: LiveSpending; scenarioDays?: number };
 type Server = { owned: Set<string>; amounts: Record<string, number> };
 
 const fromState = (s?: Partial<LiveState>): Server => ({ owned: new Set(s?.ownedItems ?? []), amounts: { ...(s?.haveAmounts ?? {}) } });
@@ -27,6 +29,10 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
   const wantAmount = useRef<Map<string, number>>(new Map());
   const chain = useRef<Promise<void>>(Promise.resolve());
   const server = useRef<Server>(fromState(live));
+  // The dashboard's Spending level and Go further horizon travel with the same version check.
+  const [settings, setSettings] = useState<Settings>({ spending: live?.spending, scenarioDays: live?.scenarioDays });
+  const wantSet = useRef<Settings>({});
+  const serverSet = useRef<Settings>({ spending: live?.spending, scenarioDays: live?.scenarioDays });
 
   const view = () => {
     const o = new Set(server.current.owned);
@@ -35,8 +41,9 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
     for (const [id, n] of wantAmount.current) (n > 0 ? (a[id] = n) : delete a[id]);
     return { o, a };
   };
+  const setDiffers = () => (Object.keys(wantSet.current) as (keyof Settings)[]).some((k) => wantSet.current[k] !== serverSet.current[k]);
   const differs = () =>
-    [...wantOwned.current].some(([id, w]) => server.current.owned.has(id) !== w) || [...wantAmount.current].some(([id, n]) => (server.current.amounts[id] ?? 0) !== n);
+    setDiffers() || [...wantOwned.current].some(([id, w]) => server.current.owned.has(id) !== w) || [...wantAmount.current].some(([id, n]) => (server.current.amounts[id] ?? 0) !== n);
 
   // A refresh brought a newer plan: take its version and lists as the new starting point.
   useEffect(() => {
@@ -45,7 +52,9 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
     if (live.rev < rev.current) return;
     rev.current = live.rev;
     server.current = fromState(live);
-    if (wantOwned.current.size === 0 && wantAmount.current.size === 0) {
+    serverSet.current = { spending: live.spending, scenarioDays: live.scenarioDays };
+    if (wantOwned.current.size === 0 && wantAmount.current.size === 0 && Object.keys(wantSet.current).length === 0) {
+      setSettings({ spending: live.spending, scenarioDays: live.scenarioDays });
       setOwned(new Set(live.ownedItems));
       setAmounts({ ...(live.haveAmounts ?? {}) });
     }
@@ -54,11 +63,12 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
   const send = useCallback(async () => {
     for (let attempt = 0; attempt < 4; attempt++) {
       const { o, a } = view();
-      const res = await fetch(`/api/plans/${planId}/recompute`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ rev: rev.current, ownedItems: [...o], haveAmounts: a }) });
+      const res = await fetch(`/api/plans/${planId}/recompute`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ rev: rev.current, ownedItems: [...o], haveAmounts: a, ...wantSet.current }) });
       if (res.ok) {
         const j = (await res.json()) as LiveState;
         rev.current = j.rev;
         server.current = fromState(j);
+        serverSet.current = { spending: j.spending, scenarioDays: j.scenarioDays };
         return;
       }
       if (res.status === 409) {
@@ -66,6 +76,7 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
         if (j.error === "stale" && typeof j.rev === "number") {
           rev.current = j.rev;
           server.current = fromState(j);
+          serverSet.current = { spending: j.spending, scenarioDays: j.scenarioDays };
           continue; // re-apply our change on the latest list
         }
         throw new Error(j.error === "consent" ? "Your plan needs the latest Terms. Open Change my answers to update it." : "This plan can't be updated here. Use Change my answers.");
@@ -89,6 +100,8 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
         setError(e instanceof Error ? e.message : "We couldn't update your plan.");
         wantOwned.current.clear();
         wantAmount.current.clear();
+        wantSet.current = {};
+        setSettings({ ...serverSet.current });
         setOwned(new Set(server.current.owned));
         setAmounts({ ...server.current.amounts });
         return;
@@ -96,7 +109,8 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
       // Drop what the server now has; if nothing is left waiting, show the rebuilt plan.
       for (const [id, w] of [...wantOwned.current]) if (server.current.owned.has(id) === w) wantOwned.current.delete(id);
       for (const [id, n] of [...wantAmount.current]) if ((server.current.amounts[id] ?? 0) === n) wantAmount.current.delete(id);
-      if (wantOwned.current.size === 0 && wantAmount.current.size === 0) router?.refresh();
+      for (const k of Object.keys(wantSet.current) as (keyof Settings)[]) if (wantSet.current[k] === serverSet.current[k]) delete wantSet.current[k];
+      if (wantOwned.current.size === 0 && wantAmount.current.size === 0 && Object.keys(wantSet.current).length === 0) router?.refresh();
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router, send]);
@@ -136,5 +150,17 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
     [live, enqueue],
   );
 
-  return { enabled: !!live, owned, amounts, touched, toggle, setAmount, error, busy: pending > 0 };
+  /** Spending level or Go further horizon: applied at once on screen, saved with the same version check. */
+  const setSetting = useCallback(
+    (patch: Settings) => {
+      if (!live) return;
+      setError(null);
+      wantSet.current = { ...wantSet.current, ...patch };
+      setSettings((s) => ({ ...s, ...patch }));
+      enqueue();
+    },
+    [live, enqueue],
+  );
+
+  return { enabled: !!live, owned, amounts, settings, touched, toggle, setAmount, setSetting, error, busy: pending > 0 };
 }

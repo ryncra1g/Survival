@@ -8,7 +8,6 @@ import { Chevron } from "./Chevron";
 import { Notice } from "./Notice";
 import { ReadyMark } from "./Illustration";
 import { BuyNote, StepExtras, type StepView } from "./StepExtras";
-import { budgetStatus } from "@/lib/plan/compare";
 import { howToText, nextSteps, REASSURANCE, startHeading } from "@/lib/plan/nextSteps";
 
 const usd = (v: number) => "$" + Math.round(v).toLocaleString("en-US");
@@ -171,10 +170,21 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
   const { checks, toggle } = useChecks();
   // Live plan: "I have this" is an answer to the rules engine (the plan is rebuilt). Without it (the demo), it is a tick.
   const lv = useLiveOwned(planId, live);
-  const gear = overview?.gear ?? [];
+  // Stage filter: 3 days, 2 weeks, and the optional Go further. Each stage is a whole shopping list for that horizon.
+  const stages = overview?.stages ?? [];
+  // The plan's own horizon is 2 weeks, or the Go further horizon. Marking what you have is done on that list only: amounts
+  // and ticks are about the plan's needs, and the shorter lists are views of it.
+  const horizonDays = Math.max(14, lv.settings.scenarioDays ?? 14);
+  const horizon = stages.find((s) => s.days === horizonDays);
+  const [stageKey, setStageKey] = useState<string | null>(null);
+  const stage = stages.find((s) => s.key === stageKey) ?? horizon;
+  const editable = !stage || stage.days === horizonDays;
+  const gear = stage?.gear ?? overview?.gear ?? [];
+  const spending = lv.settings.spending ?? "standard";
+  const farDays = (lv.settings.scenarioDays ?? 14) > 14 ? (lv.settings.scenarioDays as number) : 0;
   // Plans from before the live plan keep their old "I have this" ticks: the first change sends them along as owned.
   const isHave = (id: string) => (lv.enabled ? lv.owned.has(id) || (!!checks[gotId(id)] && !lv.touched.has(id)) : !!checks[gotId(id)]);
-  const legacyTicks = gear.filter((g) => checks[gotId(g.itemId)]).map((g) => g.itemId);
+  const legacyTicks = (overview?.gear ?? []).filter((g) => checks[gotId(g.itemId)]).map((g) => g.itemId);
   const setHave = (id: string, want: boolean) => {
     if (!lv.enabled) return toggle(gotId(id));
     // An old tick must not come back after a reload: clear it when the person un-ticks.
@@ -213,6 +223,45 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
         </div>
       )}
 
+      {/* Spending level and stages. The Spending level sets every gear slot at once; there is no budget to go over. */}
+      {overview && lv.enabled && (
+        <div className="card p-4" data-testid="spending">
+          <h2 className="font-bold">Spending level</h2>
+          <p className="text-sm text-muted">Sets every item at once. Change any item on its own in Recommended gear.</p>
+          <div role="group" aria-label="Spending level" className="mt-2 grid grid-cols-3 gap-2">
+            {(["essential", "standard", "premium"] as const).map((l) => (
+              <button key={l} type="button" aria-pressed={spending === l} onClick={() => lv.setSetting({ spending: l })} className={`min-h-[44px] rounded-lg border px-2 text-sm font-semibold ${spending === l ? "border-brand bg-brand-soft text-brand" : "border-line"}`}>
+                {{ essential: "Essential", standard: "Standard", premium: "Premium" }[l]}
+              </button>
+            ))}
+          </div>
+          {overview.budget && <p className="mt-2 tabular text-sm" data-testid="running-total">Whole list at this level: about {usdRange(overview.budget.totalLow, overview.budget.totalHigh)}</p>}
+          {stages.length > 0 && (
+            <>
+              <h3 className="mt-4 text-sm font-semibold">Show the list for</h3>
+              <div role="group" aria-label="Stage" className="mt-1 flex flex-wrap gap-2">
+                {stages.map((s) => (
+                  <button key={s.key} type="button" aria-pressed={stage?.key === s.key} onClick={() => setStageKey(s.key)} className={`min-h-[44px] rounded-lg border px-3 text-sm font-semibold ${stage?.key === s.key ? "border-brand bg-brand-soft text-brand" : "border-line"}`}>
+                    {s.key === "far" ? `Go further: ${s.label}` : s.label}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-1 text-sm text-muted">Each stage includes the one before it.</p>
+              <div className="mt-2 flex flex-wrap gap-2" data-testid="go-further">
+                {farDays === 0 ? (
+                  <>
+                    <button type="button" className="btn-ghost border border-line text-sm px-3 min-h-[44px]" onClick={() => { setStageKey(null); lv.setSetting({ scenarioDays: 30 }); }}>Go further: plan for 30 days</button>
+                    <button type="button" className="btn-ghost border border-line text-sm px-3 min-h-[44px]" onClick={() => { setStageKey(null); lv.setSetting({ scenarioDays: 90 }); }}>or 90 days</button>
+                  </>
+                ) : (
+                  <button type="button" className="btn-ghost border border-line text-sm px-3 min-h-[44px]" onClick={() => { setStageKey(null); lv.setSetting({ scenarioDays: 14 }); }}>Back to 2 weeks</button>
+                )}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
       {/* Shopping list: everything the plan recommends, with "I have this" ticks */}
       {gear.length > 0 && (
         <details className="group rounded-xl bg-surface" id="shopping">
@@ -226,7 +275,7 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
           </summary>
           <div className="px-4 pb-4">
             <p className="text-sm text-muted">Tick what you already have. It comes off your total and its Buy buttons disappear.</p>
-            {overview?.budget && budgetStatus(overview.budget) && <p className="mt-1 text-sm text-warn font-medium" data-testid="over-budget">{budgetStatus(overview.budget)}. Your budget is a target: safety items come first, and you can switch any item to a lower-cost option.</p>}
+            {lv.enabled && !editable && horizon && <p className="mt-1 text-sm text-muted" data-testid="view-only">This is the {stage?.label} list. To mark what you have, switch to the {horizon.label} list.</p>}
             {/* Item 3: beside the Buy buttons. */}
             {left.some((g) => buyHref[g.itemId]) && <BuyNote affiliate={affiliate} className="mt-2" />}
             {([1, 2, 3] as const).map((ph) => {
@@ -241,17 +290,17 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
                       return (
                         <li key={g.itemId} className="flex items-center gap-3 py-2">
                           <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
-                            <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[var(--brand)]" checked={have} onChange={() => setHave(g.itemId, !have)} aria-label={`I have: ${g.name}`} />
+                            <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[var(--brand)]" checked={have} disabled={lv.enabled && !editable} onChange={() => setHave(g.itemId, !have)} aria-label={`I have: ${g.name}`} />
                             <span className={`min-w-0 ${have ? "text-muted line-through" : ""}`}>
                               <span className="block">{g.name}</span>
                               <span className="block text-sm text-muted tabular">
                                 {(g.have ?? 0) > 0 && <span data-testid="have-note">You have {g.have} of {g.need}. Buy {g.qty}: </span>}
                                 {g.qty > 1 ? `${g.qty} × ${usdRange(g.low / g.qty, g.high / g.qty)} = ` : ""}{usdRange(g.low, g.high)}
-                                {g.later && <span className="ml-2 text-xs rounded px-1.5 py-0.5 bg-bg border border-line">when budget allows</span>}
+                                {g.later && <span className="ml-2 text-xs rounded px-1.5 py-0.5 bg-bg border border-line">set aside for later</span>}
                               </span>
                             </span>
                           </label>
-                          {lv.enabled && !have && (g.need ?? g.qty) > 1 && <HaveAmount name={g.name} need={g.need ?? g.qty} value={lv.amounts[g.itemId] ?? g.have ?? 0} onAmount={(n) => (n >= (g.need ?? g.qty) ? setHave(g.itemId, true) : lv.setAmount(g.itemId, n))} />}
+                          {lv.enabled && editable && !have && (g.need ?? g.qty) > 1 && <HaveAmount name={g.name} need={g.need ?? g.qty} value={lv.amounts[g.itemId] ?? g.have ?? 0} onAmount={(n) => (n >= (g.need ?? g.qty) ? setHave(g.itemId, true) : lv.setAmount(g.itemId, n))} />}
                           {!have && buyHref[g.itemId] && (
                             <a href={buyHref[g.itemId]} target="_blank" rel="sponsored nofollow noopener" className="btn-ghost shrink-0 text-brand min-h-[44px] border border-line" aria-label={`Buy ${g.name} (opens a store)`}>Buy</a>
                           )}

@@ -27,7 +27,7 @@ export function CompareOptions({
   const { current, lower, upgrade, alternatives } = compareOptions(levels, budget);
   // Plans saved before Compare options had no prices per level: list the levels to switch to.
   const fallback: CompareRow[] = current && !lower.length && !upgrade.length && !alternatives.length
-    ? levels.filter((l) => !l.selected).map((l) => ({ level: l.level, name: l.name, price: l.price, diff: "", newTotal: "", over: null, ...(l.heavyLb ? { heavyLb: l.heavyLb } : {}) }))
+    ? levels.filter((l) => !l.selected).map((l) => ({ level: l.level, name: l.name, price: l.price, diff: "", newTotal: "", ...(l.heavyLb ? { heavyLb: l.heavyLb } : {}) }))
     : [];
   const Row = ({ r }: { r: CompareRow }) => {
     const label = `Switch to ${LABEL[r.level]}: ${r.name}, ${r.price}`;
@@ -38,7 +38,7 @@ export function CompareOptions({
           <p className="font-semibold">{group === "food" ? r.name : `${LABEL[r.level]}: ${r.name}`}</p>
           {/* Item 4: name, price range, and one line of difference. */}
           <p className="text-muted tabular">{r.price}</p>
-          {(r.diff || r.over) && <p className={`tabular ${r.over ? "text-warn" : "text-ink"}`} data-testid="compare-diff">{differenceLine(r)}</p>}
+          {r.diff && <p className="tabular text-ink" data-testid="compare-diff">{differenceLine(r)}</p>}
           {r.heavyLb && <p className="text-warn font-medium" data-testid="heavy-warning">{heavyWarning(r.heavyLb)}</p>}
         </div>
         {onChoose ? (
@@ -89,7 +89,7 @@ export function CompareOptions({
               <p className="text-sm">Same kind of item from other makers: {models.join("; ")}.</p>
             </>
           )}
-          <p className="mt-2 text-xs text-muted">The same job at different prices; switch only if another suits you better. Your budget is a target, not a limit. Safety items come first, and commissions never change the order.</p>
+          <p className="mt-2 text-xs text-muted">The same job at different prices; switch only if another suits you better. Safety items come first, and commissions never change the order.</p>
         </div>
       </details>
     </div>

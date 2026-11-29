@@ -1,6 +1,6 @@
 {
   "title": "Your emergency plan",
-  "subtitle": "4 people · Long Island · 90 days · $1,500–5,000",
+  "subtitle": "4 people · Long Island · 90 days · Standard spending",
   "generatedAt": "2026-11-18T12:00:00.000Z",
   "rulesVersion": "1.0.0",
   "writer": "template",
@@ -71,12 +71,12 @@
               "Raw land, ~120 miles"
             ],
             [
-              "Budget",
-              "$1,500–5,000"
+              "Spending level",
+              "Standard"
             ],
             [
               "Gear level",
-              "Well prepared: items default to Standard level; change any item to go cheaper or bigger"
+              "Items default to the Standard level. Change the Spending level on the dashboard, or any item in Recommended gear."
             ]
           ],
           "kind": "know"
@@ -773,32 +773,11 @@
             },
             {
               "id": "d60-phase2",
-              "text": "Buy your Phase 2 (power & comfort) gear: 3 items, about $790–$1,590.",
+              "text": "Buy your Phase 2 (power & comfort) gear: 12 items, about $2,445–$5,300.",
               "buy": [
-                "generator-small",
+                "generator-dual",
                 "gen-cord",
-                "gas-cans"
-              ],
-              "see": {
-                "label": "Open your shopping list",
-                "anchor": "shopping"
-              }
-            },
-            {
-              "id": "d90-22",
-              "text": "Buy your Phase 3 upgrades: 1 item, about $10–$20.",
-              "buy": [
-                "water-tablets"
-              ],
-              "see": {
-                "label": "Open your shopping list",
-                "anchor": "shopping"
-              }
-            },
-            {
-              "id": "d90-budget-allows",
-              "text": "When the budget allows: 19 items set aside in your shopping list, about $2,255–$5,515.",
-              "buy": [
+                "gas-cans",
                 "inlet-interlock",
                 "flood-kit",
                 "propane-20",
@@ -807,16 +786,26 @@
                 "toilet-kit",
                 "window-protection",
                 "sump-backup",
-                "pet-kit",
+                "pet-kit"
+              ],
+              "see": {
+                "label": "Open your shopping list",
+                "anchor": "shopping"
+              }
+            },
+            {
+              "id": "d90-22",
+              "text": "Buy your Phase 3 upgrades: 10 items, about $900–$2,220.",
+              "buy": [
                 "power-station-house",
-                "solar-panel",
-                "frs-radios",
+                "gmrs",
                 "docs-pouch",
+                "water-tablets",
                 "morale-kit",
                 "filter-spare",
-                "go-bag-basic",
-                "vehicle-kit-basic",
-                "tarp-shelter",
+                "go-bag",
+                "vehicle-kit",
+                "tent",
                 "raw-land-water"
               ],
               "see": {
@@ -2982,15 +2971,15 @@
           "caption": "Go-bag: pick a level for each (Essential, Standard or Premium)",
           "items": [
             {
-              "itemId": "frs-radios",
-              "name": "FRS walkie-talkies",
+              "itemId": "gmrs",
+              "name": "GMRS/FRS handheld radios",
               "category": "Communications",
-              "spec": "License-free FRS pair, AA or rechargeable, for household use within about a mile",
+              "spec": "Pair of FRS (license-free) or GMRS radios (FCC license, no exam) for neighborhood/family comms",
               "models": [
-                "Motorola Talkabout T110",
-                "Cobra RX100"
+                "Midland GXT1000VP4",
+                "Motorola Talkabout T470"
               ],
-              "price": "Typical $25–$45 each",
+              "price": "Typical $60–$150 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -3008,7 +2997,7 @@
                   "level": "standard",
                   "name": "GMRS/FRS handheld radios",
                   "price": "$60–$150",
-                  "selected": false,
+                  "selected": true,
                   "low": 60,
                   "high": 150
                 },
@@ -3021,19 +3010,20 @@
                   "high": 400
                 }
               ],
-              "later": true
+              "later": false
             },
             {
-              "itemId": "go-bag-basic",
-              "name": "Go-bag from a backpack you own",
+              "itemId": "go-bag",
+              "name": "Go-bag backpack",
               "category": "Evacuation",
-              "spec": "Any sturdy backpack + the go-bag checklist; buy only the missing pieces (headlamp, water bottle, first aid)",
+              "spec": "30–40 L pack per adult; small pack per child with ID card, snacks, comfort item",
               "models": [
-                "Any backpack you already own"
+                "Osprey Daylite",
+                "REI Ruckpack 40"
               ],
-              "price": "Typical $20–$40 each",
+              "price": "Typical $40–$120 each",
               "qty": "× 2",
-              "buyable": false,
+              "buyable": true,
               "emailSafe": false,
               "group": "go-bag",
               "levels": [
@@ -3049,7 +3039,7 @@
                   "level": "standard",
                   "name": "Go-bag backpack",
                   "price": "$80–$240",
-                  "selected": false,
+                  "selected": true,
                   "low": 80,
                   "high": 240
                 },
@@ -3062,17 +3052,18 @@
                   "high": 900
                 }
               ],
-              "later": true
+              "later": false
             },
             {
-              "itemId": "vehicle-kit-basic",
-              "name": "Basic vehicle kit",
+              "itemId": "vehicle-kit",
+              "name": "Vehicle emergency kit",
               "category": "Evacuation",
-              "spec": "Jumper cables, tire gauge, flashlight, blanket, paper map",
+              "spec": "Lithium jump starter, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
               "models": [
-                "Any roadside emergency kit"
+                "NOCO Boost GB40",
+                "AstroAI tire inflator"
               ],
-              "price": "Typical $35–$70 each",
+              "price": "Typical $100–$200 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -3090,7 +3081,7 @@
                   "level": "standard",
                   "name": "Vehicle emergency kit",
                   "price": "$100–$200",
-                  "selected": false,
+                  "selected": true,
                   "low": 100,
                   "high": 200
                 },
@@ -3103,17 +3094,18 @@
                   "high": 1500
                 }
               ],
-              "later": true
+              "later": false
             },
             {
-              "itemId": "tarp-shelter",
-              "name": "Tarp shelter kit",
+              "itemId": "tent",
+              "name": "Tent + tarps",
               "category": "Evacuation",
-              "spec": "Two 10×12 ft heavy tarps, 100 ft paracord, stakes, ground cloth; quick rain-and-wind shelter",
+              "spec": "A tent sized for your household (3-season, or 4-season for winter), 2 heavy tarps, paracord, stakes",
               "models": [
-                "Any heavy-duty poly tarp kit"
+                "Coleman Skydome 6",
+                "REI Base Camp 6"
               ],
-              "price": "Typical $50–$100 each",
+              "price": "Typical $150–$450 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -3131,7 +3123,7 @@
                   "level": "standard",
                   "name": "Tent + tarps",
                   "price": "$150–$450",
-                  "selected": false,
+                  "selected": true,
                   "low": 150,
                   "high": 450
                 },
@@ -3144,7 +3136,7 @@
                   "high": 1400
                 }
               ],
-              "later": true
+              "later": false
             },
             {
               "itemId": "raw-land-water",
@@ -3159,7 +3151,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
-              "later": true
+              "later": false
             }
           ],
           "kind": "have"
@@ -3428,10 +3420,10 @@
     {
       "id": "budget",
       "number": 17,
-      "title": "Budget by phase",
-      "summary": "Within your $1,500–5,000 range we planned around $3,250. Phase 1 buys life safety first; the whole list comes to about $3,404.",
+      "title": "Cost by phase",
+      "summary": "At the Standard spending level, the whole list comes to about $7,632. Phase 1 buys life safety first.",
       "key": {
-        "value": "$3,457–$5,183",
+        "value": "$6,002–$11,093",
         "label": "whole gear list"
       },
       "blocks": [
@@ -3559,7 +3551,7 @@
               ""
             ],
             [
-              "  Phase 1 subtotal (target $975)",
+              "  Phase 1 subtotal",
               "",
               "~$1,660",
               ""
@@ -3583,9 +3575,9 @@
               ""
             ],
             [
-              "  Small inverter generator",
+              "  Dual-fuel inverter generator",
               "",
-              "$550–$1,200",
+              "$900–$1,500",
               ""
             ],
             [
@@ -3601,9 +3593,63 @@
               ""
             ],
             [
-              "  Phase 2 subtotal (target $1,625)",
+              "  Generator inlet + interlock (electrician-installed)",
               "",
-              "~$1,729",
+              "$500–$1,500",
+              ""
+            ],
+            [
+              "  Flood kit",
+              "",
+              "$50–$150",
+              ""
+            ],
+            [
+              "  20-lb propane cylinders",
+              "× 2",
+              "$100–$140",
+              ""
+            ],
+            [
+              "  Multi-day cooler",
+              "",
+              "$40–$90",
+              ""
+            ],
+            [
+              "  Food storage buckets",
+              "× 8",
+              "$160–$280",
+              ""
+            ],
+            [
+              "  Emergency toilet kit",
+              "",
+              "$25–$50",
+              ""
+            ],
+            [
+              "  Window protection",
+              "",
+              "$150–$600",
+              ""
+            ],
+            [
+              "  Battery backup sump pump",
+              "",
+              "$250–$500",
+              ""
+            ],
+            [
+              "  Pet go-kit",
+              "",
+              "$30–$100",
+              ""
+            ],
+            [
+              "  Phase 2 subtotal",
+              "",
+              "~$4,412",
               ""
             ],
             [
@@ -3619,22 +3665,76 @@
               "Ongoing, from grocery budget"
             ],
             [
+              "  Portable power station (quiet hours)",
+              "",
+              "$400–$900",
+              ""
+            ],
+            [
+              "  GMRS/FRS handheld radios",
+              "",
+              "$60–$150",
+              ""
+            ],
+            [
+              "  Fire/water-resistant document pouch",
+              "",
+              "$20–$60",
+              ""
+            ],
+            [
               "  Water treatment tablets (chlorine dioxide)",
               "",
               "$10–$20",
               ""
             ],
             [
-              "  Phase 3 subtotal (target $650)",
+              "  Kids comfort & activity kit",
               "",
-              "~$15",
+              "$20–$50",
+              ""
+            ],
+            [
+              "  Spare filter elements or cartridges",
+              "",
+              "$20–$60",
+              ""
+            ],
+            [
+              "  Go-bag backpack",
+              "× 2",
+              "$80–$240",
+              ""
+            ],
+            [
+              "  Vehicle emergency kit",
+              "",
+              "$100–$200",
+              ""
+            ],
+            [
+              "  Tent + tarps",
+              "",
+              "$150–$450",
+              ""
+            ],
+            [
+              "  Water transport for off-grid site",
+              "",
+              "$40–$90",
+              ""
+            ],
+            [
+              "  Phase 3 subtotal",
+              "",
+              "~$1,560",
               ""
             ],
             [
               "Total (midpoint estimate)",
               "",
-              "~$3,404",
-              "Planning budget $3,250"
+              "~$7,632",
+              ""
             ],
             [
               "Plus ongoing food build-up",
@@ -3646,144 +3746,17 @@
           "kind": "know"
         },
         {
-          "type": "table",
-          "caption": "Next purchases when budget allows",
-          "columns": [
-            "Item",
-            "Qty",
-            "Est. cost",
-            "Phase"
-          ],
-          "rows": [
-            [
-              "Generator inlet + interlock (electrician-installed)",
-              "",
-              "$500–$1,500",
-              "Phase 2"
-            ],
-            [
-              "Flood kit",
-              "",
-              "$50–$150",
-              "Phase 2"
-            ],
-            [
-              "20-lb propane cylinders",
-              "× 2",
-              "$100–$140",
-              "Phase 2"
-            ],
-            [
-              "Multi-day cooler",
-              "",
-              "$40–$90",
-              "Phase 2"
-            ],
-            [
-              "Food storage buckets",
-              "× 8",
-              "$160–$280",
-              "Phase 2"
-            ],
-            [
-              "Emergency toilet kit",
-              "",
-              "$25–$50",
-              "Phase 2"
-            ],
-            [
-              "Window protection",
-              "",
-              "$150–$600",
-              "Phase 2"
-            ],
-            [
-              "Battery backup sump pump",
-              "",
-              "$250–$500",
-              "Phase 2"
-            ],
-            [
-              "Pet go-kit",
-              "",
-              "$30–$100",
-              "Phase 2"
-            ],
-            [
-              "Portable power station (quiet hours)",
-              "",
-              "$400–$900",
-              "Phase 3"
-            ],
-            [
-              "Portable solar panel",
-              "",
-              "$300–$650",
-              "Phase 3"
-            ],
-            [
-              "FRS walkie-talkies",
-              "",
-              "$25–$45",
-              "Phase 3"
-            ],
-            [
-              "Fire/water-resistant document pouch",
-              "",
-              "$20–$60",
-              "Phase 3"
-            ],
-            [
-              "Kids comfort & activity kit",
-              "",
-              "$20–$50",
-              "Phase 3"
-            ],
-            [
-              "Spare filter elements or cartridges",
-              "",
-              "$20–$60",
-              "Phase 3"
-            ],
-            [
-              "Go-bag from a backpack you own",
-              "× 2",
-              "$40–$80",
-              "Phase 3"
-            ],
-            [
-              "Basic vehicle kit",
-              "",
-              "$35–$70",
-              "Phase 3"
-            ],
-            [
-              "Tarp shelter kit",
-              "",
-              "$50–$100",
-              "Phase 3"
-            ],
-            [
-              "Water transport for off-grid site",
-              "",
-              "$40–$90",
-              "Phase 3"
-            ]
-          ],
-          "kind": "know"
-        },
-        {
           "type": "callout",
           "tone": "info",
           "title": "Go cheaper or bigger, item by item",
-          "text": "Items with levels (water, power, filters, radios, go-bags, shelter, vehicle kit, food) can each be switched to Essential, Standard or Premium in Recommended gear. Totals update when you switch.",
+          "text": "Your Spending level on the dashboard sets every item at once. Items with levels (water, power, filters, radios, go-bags, shelter, vehicle kit, food) can each be switched to Essential, Standard or Premium in Recommended gear. Totals update when you switch.",
           "kind": "know"
         },
         {
           "type": "callout",
           "tone": "info",
           "title": "What to cut first",
-          "text": "If money is tight, delay pipe insulation & faucet covers, cold-rated sleeping bags, 1-lb propane cylinders (heater fuel). Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.",
+          "text": "If money is tight, delay water transport for off-grid site, kids comfort & activity kit, fire/water-resistant document pouch. Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.",
           "kind": "know"
         },
         {
@@ -3805,7 +3778,7 @@
       "title": "Recommended gear",
       "summary": "Buy to the spec, not the brand. The example models are just a starting point for comparing.",
       "key": {
-        "value": "39",
+        "value": "38",
         "label": "items"
       },
       "blocks": [
@@ -4102,15 +4075,15 @@
               "later": false
             },
             {
-              "itemId": "generator-small",
-              "name": "Small inverter generator",
+              "itemId": "generator-dual",
+              "name": "Dual-fuel inverter generator",
               "category": "Power",
-              "spec": "2,200–2,500 W inverter with CO auto-shutoff (runs fridge, furnace blower via inlet, charging)",
+              "spec": "3,500–4,500 W running, inverter (clean power), gasoline + propane, built-in CO auto-shutoff, ≤ 65 dBA",
               "models": [
-                "Champion 2500W inverter",
-                "Honda EU2200i"
+                "Champion 4500W dual-fuel inverter",
+                "Westinghouse iGen4500DF"
               ],
-              "price": "Typical $550–$1,200 each",
+              "price": "Typical $900–$1,500 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4120,7 +4093,7 @@
                   "level": "essential",
                   "name": "Small inverter generator",
                   "price": "$790–$1,590",
-                  "selected": true,
+                  "selected": false,
                   "low": 790,
                   "high": 1590
                 },
@@ -4128,7 +4101,7 @@
                   "level": "standard",
                   "name": "Dual-fuel inverter generator",
                   "price": "$1,140–$1,890",
-                  "selected": false,
+                  "selected": true,
                   "low": 1140,
                   "high": 1890
                 },
@@ -4174,21 +4147,6 @@
               "later": false
             },
             {
-              "itemId": "water-tablets",
-              "name": "Water treatment tablets (chlorine dioxide)",
-              "category": "Water",
-              "spec": "Chlorine dioxide tablets as a light backup to your filter or boiling; follow the label for amount and wait time",
-              "models": [
-                "Katadyn Micropur MP1",
-                "Aquamira water treatment tablets"
-              ],
-              "price": "Typical $10–$20 each",
-              "qty": "",
-              "buyable": true,
-              "emailSafe": false,
-              "later": false
-            },
-            {
               "itemId": "inlet-interlock",
               "name": "Generator inlet + interlock (electrician-installed)",
               "category": "Power",
@@ -4201,7 +4159,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
-              "later": true
+              "later": false
             },
             {
               "itemId": "flood-kit",
@@ -4216,7 +4174,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
-              "later": true
+              "later": false
             },
             {
               "itemId": "propane-20",
@@ -4231,7 +4189,7 @@
               "qty": "× 2",
               "buyable": true,
               "emailSafe": false,
-              "later": true
+              "later": false
             },
             {
               "itemId": "coolers",
@@ -4246,7 +4204,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
-              "later": true
+              "later": false
             },
             {
               "itemId": "storage-kit",
@@ -4261,7 +4219,7 @@
               "qty": "× 8",
               "buyable": true,
               "emailSafe": false,
-              "later": true
+              "later": false
             },
             {
               "itemId": "toilet-kit",
@@ -4276,7 +4234,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
-              "later": true
+              "later": false
             },
             {
               "itemId": "window-protection",
@@ -4291,7 +4249,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
-              "later": true
+              "later": false
             },
             {
               "itemId": "sump-backup",
@@ -4306,7 +4264,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
-              "later": true
+              "later": false
             },
             {
               "itemId": "pet-kit",
@@ -4321,7 +4279,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
-              "later": true
+              "later": false
             },
             {
               "itemId": "power-station-house",
@@ -4342,7 +4300,7 @@
                   "level": "standard",
                   "name": "Portable power station (quiet hours)",
                   "price": "$400–$900",
-                  "selected": false,
+                  "selected": true,
                   "low": 400,
                   "high": 900
                 },
@@ -4355,33 +4313,18 @@
                   "high": 3800
                 }
               ],
-              "later": true
+              "later": false
             },
             {
-              "itemId": "solar-panel",
-              "name": "Portable solar panel",
-              "category": "Power",
-              "spec": "200–400 W folding panel matched to your power station's input (voltage/connector)",
-              "models": [
-                "EcoFlow 220W bifacial",
-                "Jackery SolarSaga 200W"
-              ],
-              "price": "Typical $300–$650 each",
-              "qty": "",
-              "buyable": true,
-              "emailSafe": false,
-              "later": true
-            },
-            {
-              "itemId": "frs-radios",
-              "name": "FRS walkie-talkies",
+              "itemId": "gmrs",
+              "name": "GMRS/FRS handheld radios",
               "category": "Communications",
-              "spec": "License-free FRS pair, AA or rechargeable, for household use within about a mile",
+              "spec": "Pair of FRS (license-free) or GMRS radios (FCC license, no exam) for neighborhood/family comms",
               "models": [
-                "Motorola Talkabout T110",
-                "Cobra RX100"
+                "Midland GXT1000VP4",
+                "Motorola Talkabout T470"
               ],
-              "price": "Typical $25–$45 each",
+              "price": "Typical $60–$150 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4399,7 +4342,7 @@
                   "level": "standard",
                   "name": "GMRS/FRS handheld radios",
                   "price": "$60–$150",
-                  "selected": false,
+                  "selected": true,
                   "low": 60,
                   "high": 150
                 },
@@ -4412,7 +4355,7 @@
                   "high": 400
                 }
               ],
-              "later": true
+              "later": false
             },
             {
               "itemId": "docs-pouch",
@@ -4427,7 +4370,22 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
-              "later": true
+              "later": false
+            },
+            {
+              "itemId": "water-tablets",
+              "name": "Water treatment tablets (chlorine dioxide)",
+              "category": "Water",
+              "spec": "Chlorine dioxide tablets as a light backup to your filter or boiling; follow the label for amount and wait time",
+              "models": [
+                "Katadyn Micropur MP1",
+                "Aquamira water treatment tablets"
+              ],
+              "price": "Typical $10–$20 each",
+              "qty": "",
+              "buyable": true,
+              "emailSafe": false,
+              "later": false
             },
             {
               "itemId": "morale-kit",
@@ -4441,7 +4399,7 @@
               "qty": "",
               "buyable": false,
               "emailSafe": false,
-              "later": true
+              "later": false
             },
             {
               "itemId": "filter-spare",
@@ -4455,19 +4413,20 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
-              "later": true
+              "later": false
             },
             {
-              "itemId": "go-bag-basic",
-              "name": "Go-bag from a backpack you own",
+              "itemId": "go-bag",
+              "name": "Go-bag backpack",
               "category": "Evacuation",
-              "spec": "Any sturdy backpack + the go-bag checklist; buy only the missing pieces (headlamp, water bottle, first aid)",
+              "spec": "30–40 L pack per adult; small pack per child with ID card, snacks, comfort item",
               "models": [
-                "Any backpack you already own"
+                "Osprey Daylite",
+                "REI Ruckpack 40"
               ],
-              "price": "Typical $20–$40 each",
+              "price": "Typical $40–$120 each",
               "qty": "× 2",
-              "buyable": false,
+              "buyable": true,
               "emailSafe": false,
               "group": "go-bag",
               "levels": [
@@ -4483,7 +4442,7 @@
                   "level": "standard",
                   "name": "Go-bag backpack",
                   "price": "$80–$240",
-                  "selected": false,
+                  "selected": true,
                   "low": 80,
                   "high": 240
                 },
@@ -4496,17 +4455,18 @@
                   "high": 900
                 }
               ],
-              "later": true
+              "later": false
             },
             {
-              "itemId": "vehicle-kit-basic",
-              "name": "Basic vehicle kit",
+              "itemId": "vehicle-kit",
+              "name": "Vehicle emergency kit",
               "category": "Evacuation",
-              "spec": "Jumper cables, tire gauge, flashlight, blanket, paper map",
+              "spec": "Lithium jump starter, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
               "models": [
-                "Any roadside emergency kit"
+                "NOCO Boost GB40",
+                "AstroAI tire inflator"
               ],
-              "price": "Typical $35–$70 each",
+              "price": "Typical $100–$200 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4524,7 +4484,7 @@
                   "level": "standard",
                   "name": "Vehicle emergency kit",
                   "price": "$100–$200",
-                  "selected": false,
+                  "selected": true,
                   "low": 100,
                   "high": 200
                 },
@@ -4537,17 +4497,18 @@
                   "high": 1500
                 }
               ],
-              "later": true
+              "later": false
             },
             {
-              "itemId": "tarp-shelter",
-              "name": "Tarp shelter kit",
+              "itemId": "tent",
+              "name": "Tent + tarps",
               "category": "Evacuation",
-              "spec": "Two 10×12 ft heavy tarps, 100 ft paracord, stakes, ground cloth; quick rain-and-wind shelter",
+              "spec": "A tent sized for your household (3-season, or 4-season for winter), 2 heavy tarps, paracord, stakes",
               "models": [
-                "Any heavy-duty poly tarp kit"
+                "Coleman Skydome 6",
+                "REI Base Camp 6"
               ],
-              "price": "Typical $50–$100 each",
+              "price": "Typical $150–$450 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4565,7 +4526,7 @@
                   "level": "standard",
                   "name": "Tent + tarps",
                   "price": "$150–$450",
-                  "selected": false,
+                  "selected": true,
                   "low": 150,
                   "high": 450
                 },
@@ -4578,7 +4539,7 @@
                   "high": 1400
                 }
               ],
-              "later": true
+              "later": false
             },
             {
               "itemId": "raw-land-water",
@@ -4593,7 +4554,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
-              "later": true
+              "later": false
             }
           ],
           "kind": "have"
@@ -4673,10 +4634,9 @@
   "affiliateDisclosure": null,
   "overview": {
     "budget": {
-      "label": "$1,500–5,000",
-      "cap": 5000,
-      "totalLow": 3457,
-      "totalHigh": 5183
+      "label": "Standard",
+      "totalLow": 6002,
+      "totalHigh": 11093
     },
     "stats": [
       {
@@ -4713,6 +4673,8 @@
         "itemId": "co-alarm",
         "name": "Carbon monoxide alarm",
         "qty": 4,
+        "need": 4,
+        "have": 0,
         "phase": 1,
         "low": 80,
         "high": 160,
@@ -4722,6 +4684,8 @@
         "itemId": "water-jug",
         "name": "7-gallon water container",
         "qty": 8,
+        "need": 8,
+        "have": 0,
         "phase": 1,
         "low": 160,
         "high": 280,
@@ -4731,6 +4695,8 @@
         "itemId": "first-aid",
         "name": "First aid kit",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 1,
         "low": 30,
         "high": 80,
@@ -4740,6 +4706,8 @@
         "itemId": "tub-bladder",
         "name": "Bathtub water bladder",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 1,
         "low": 25,
         "high": 40,
@@ -4749,6 +4717,8 @@
         "itemId": "filter-gravity-bag",
         "name": "Gravity bag filter",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 1,
         "low": 90,
         "high": 140,
@@ -4758,6 +4728,8 @@
         "itemId": "bleach",
         "name": "Unscented household bleach",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 1,
         "low": 4,
         "high": 8,
@@ -4767,6 +4739,8 @@
         "itemId": "lights",
         "name": "Headlamps + LED lanterns",
         "qty": 4,
+        "need": 4,
+        "have": 0,
         "phase": 1,
         "low": 60,
         "high": 120,
@@ -4776,6 +4750,8 @@
         "itemId": "batteries",
         "name": "AA/AAA battery stock",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 1,
         "low": 20,
         "high": 40,
@@ -4785,6 +4761,8 @@
         "itemId": "radio",
         "name": "NOAA weather radio",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 1,
         "low": 50,
         "high": 80,
@@ -4794,6 +4772,8 @@
         "itemId": "power-bank",
         "name": "USB power bank",
         "qty": 2,
+        "need": 2,
+        "have": 0,
         "phase": 1,
         "low": 50,
         "high": 90,
@@ -4803,6 +4783,8 @@
         "itemId": "extinguisher",
         "name": "Fire extinguisher",
         "qty": 3,
+        "need": 3,
+        "have": 0,
         "phase": 1,
         "low": 90,
         "high": 180,
@@ -4812,6 +4794,8 @@
         "itemId": "thermometers",
         "name": "Fridge/freezer thermometers",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 1,
         "low": 8,
         "high": 15,
@@ -4821,6 +4805,8 @@
         "itemId": "buddy-heater",
         "name": "Indoor-rated portable propane heater",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 1,
         "low": 100,
         "high": 200,
@@ -4830,6 +4816,8 @@
         "itemId": "propane-1lb",
         "name": "1-lb propane cylinders (heater fuel)",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 1,
         "low": 30,
         "high": 50,
@@ -4839,6 +4827,8 @@
         "itemId": "sleep-system",
         "name": "Cold-rated sleeping bags",
         "qty": 4,
+        "need": 4,
+        "have": 0,
         "phase": 1,
         "low": 160,
         "high": 360,
@@ -4848,24 +4838,30 @@
         "itemId": "pipe-insulation",
         "name": "Pipe insulation & faucet covers",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 1,
         "low": 20,
         "high": 50,
         "later": false
       },
       {
-        "itemId": "generator-small",
-        "name": "Small inverter generator",
+        "itemId": "generator-dual",
+        "name": "Dual-fuel inverter generator",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 2,
-        "low": 550,
-        "high": 1200,
+        "low": 900,
+        "high": 1500,
         "later": false
       },
       {
         "itemId": "gen-cord",
         "name": "Generator cord + outdoor extension cords",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 2,
         "low": 60,
         "high": 120,
@@ -4875,193 +4871,1441 @@
         "itemId": "gas-cans",
         "name": "5-gallon gas cans + stabilizer",
         "qty": 6,
+        "need": 6,
+        "have": 0,
         "phase": 2,
         "low": 180,
         "high": 270,
         "later": false
       },
       {
+        "itemId": "inlet-interlock",
+        "name": "Generator inlet + interlock (electrician-installed)",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 2,
+        "low": 500,
+        "high": 1500,
+        "later": false
+      },
+      {
+        "itemId": "flood-kit",
+        "name": "Flood kit",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 2,
+        "low": 50,
+        "high": 150,
+        "later": false
+      },
+      {
+        "itemId": "propane-20",
+        "name": "20-lb propane cylinders",
+        "qty": 2,
+        "need": 2,
+        "have": 0,
+        "phase": 2,
+        "low": 100,
+        "high": 140,
+        "later": false
+      },
+      {
+        "itemId": "coolers",
+        "name": "Multi-day cooler",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 2,
+        "low": 40,
+        "high": 90,
+        "later": false
+      },
+      {
+        "itemId": "storage-kit",
+        "name": "Food storage buckets",
+        "qty": 8,
+        "need": 8,
+        "have": 0,
+        "phase": 2,
+        "low": 160,
+        "high": 280,
+        "later": false
+      },
+      {
+        "itemId": "toilet-kit",
+        "name": "Emergency toilet kit",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 2,
+        "low": 25,
+        "high": 50,
+        "later": false
+      },
+      {
+        "itemId": "window-protection",
+        "name": "Window protection",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 2,
+        "low": 150,
+        "high": 600,
+        "later": false
+      },
+      {
+        "itemId": "sump-backup",
+        "name": "Battery backup sump pump",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 2,
+        "low": 250,
+        "high": 500,
+        "later": false
+      },
+      {
+        "itemId": "pet-kit",
+        "name": "Pet go-kit",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 2,
+        "low": 30,
+        "high": 100,
+        "later": false
+      },
+      {
+        "itemId": "power-station-house",
+        "name": "Portable power station (quiet hours)",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 3,
+        "low": 400,
+        "high": 900,
+        "later": false
+      },
+      {
+        "itemId": "gmrs",
+        "name": "GMRS/FRS handheld radios",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 3,
+        "low": 60,
+        "high": 150,
+        "later": false
+      },
+      {
+        "itemId": "docs-pouch",
+        "name": "Fire/water-resistant document pouch",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 3,
+        "low": 20,
+        "high": 60,
+        "later": false
+      },
+      {
         "itemId": "water-tablets",
         "name": "Water treatment tablets (chlorine dioxide)",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 3,
         "low": 10,
         "high": 20,
         "later": false
       },
       {
-        "itemId": "inlet-interlock",
-        "name": "Generator inlet + interlock (electrician-installed)",
-        "qty": 1,
-        "phase": 2,
-        "low": 500,
-        "high": 1500,
-        "later": true
-      },
-      {
-        "itemId": "flood-kit",
-        "name": "Flood kit",
-        "qty": 1,
-        "phase": 2,
-        "low": 50,
-        "high": 150,
-        "later": true
-      },
-      {
-        "itemId": "propane-20",
-        "name": "20-lb propane cylinders",
-        "qty": 2,
-        "phase": 2,
-        "low": 100,
-        "high": 140,
-        "later": true
-      },
-      {
-        "itemId": "coolers",
-        "name": "Multi-day cooler",
-        "qty": 1,
-        "phase": 2,
-        "low": 40,
-        "high": 90,
-        "later": true
-      },
-      {
-        "itemId": "storage-kit",
-        "name": "Food storage buckets",
-        "qty": 8,
-        "phase": 2,
-        "low": 160,
-        "high": 280,
-        "later": true
-      },
-      {
-        "itemId": "toilet-kit",
-        "name": "Emergency toilet kit",
-        "qty": 1,
-        "phase": 2,
-        "low": 25,
-        "high": 50,
-        "later": true
-      },
-      {
-        "itemId": "window-protection",
-        "name": "Window protection",
-        "qty": 1,
-        "phase": 2,
-        "low": 150,
-        "high": 600,
-        "later": true
-      },
-      {
-        "itemId": "sump-backup",
-        "name": "Battery backup sump pump",
-        "qty": 1,
-        "phase": 2,
-        "low": 250,
-        "high": 500,
-        "later": true
-      },
-      {
-        "itemId": "pet-kit",
-        "name": "Pet go-kit",
-        "qty": 1,
-        "phase": 2,
-        "low": 30,
-        "high": 100,
-        "later": true
-      },
-      {
-        "itemId": "power-station-house",
-        "name": "Portable power station (quiet hours)",
-        "qty": 1,
-        "phase": 3,
-        "low": 400,
-        "high": 900,
-        "later": true
-      },
-      {
-        "itemId": "solar-panel",
-        "name": "Portable solar panel",
-        "qty": 1,
-        "phase": 3,
-        "low": 300,
-        "high": 650,
-        "later": true
-      },
-      {
-        "itemId": "frs-radios",
-        "name": "FRS walkie-talkies",
-        "qty": 1,
-        "phase": 3,
-        "low": 25,
-        "high": 45,
-        "later": true
-      },
-      {
-        "itemId": "docs-pouch",
-        "name": "Fire/water-resistant document pouch",
-        "qty": 1,
-        "phase": 3,
-        "low": 20,
-        "high": 60,
-        "later": true
-      },
-      {
         "itemId": "morale-kit",
         "name": "Kids comfort & activity kit",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 3,
         "low": 20,
         "high": 50,
-        "later": true
+        "later": false
       },
       {
         "itemId": "filter-spare",
         "name": "Spare filter elements or cartridges",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 3,
         "low": 20,
         "high": 60,
-        "later": true
+        "later": false
       },
       {
-        "itemId": "go-bag-basic",
-        "name": "Go-bag from a backpack you own",
+        "itemId": "go-bag",
+        "name": "Go-bag backpack",
         "qty": 2,
+        "need": 2,
+        "have": 0,
         "phase": 3,
-        "low": 40,
-        "high": 80,
-        "later": true
+        "low": 80,
+        "high": 240,
+        "later": false
       },
       {
-        "itemId": "vehicle-kit-basic",
-        "name": "Basic vehicle kit",
+        "itemId": "vehicle-kit",
+        "name": "Vehicle emergency kit",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 3,
-        "low": 35,
-        "high": 70,
-        "later": true
+        "low": 100,
+        "high": 200,
+        "later": false
       },
       {
-        "itemId": "tarp-shelter",
-        "name": "Tarp shelter kit",
+        "itemId": "tent",
+        "name": "Tent + tarps",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 3,
-        "low": 50,
-        "high": 100,
-        "later": true
+        "low": 150,
+        "high": 450,
+        "later": false
       },
       {
         "itemId": "raw-land-water",
         "name": "Water transport for off-grid site",
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "phase": 3,
         "low": 40,
         "high": 90,
-        "later": true
+        "later": false
       }
     ],
-    "owned": []
+    "owned": [],
+    "stages": [
+      {
+        "key": "d3",
+        "label": "3 days",
+        "days": 3,
+        "gear": [
+          {
+            "itemId": "co-alarm",
+            "name": "Carbon monoxide alarm",
+            "qty": 4,
+            "need": 4,
+            "have": 0,
+            "phase": 1,
+            "low": 80,
+            "high": 160,
+            "later": false
+          },
+          {
+            "itemId": "water-jug",
+            "name": "7-gallon water container",
+            "qty": 2,
+            "need": 2,
+            "have": 0,
+            "phase": 1,
+            "low": 40,
+            "high": 70,
+            "later": false
+          },
+          {
+            "itemId": "first-aid",
+            "name": "First aid kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 30,
+            "high": 80,
+            "later": false
+          },
+          {
+            "itemId": "tub-bladder",
+            "name": "Bathtub water bladder",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 25,
+            "high": 40,
+            "later": false
+          },
+          {
+            "itemId": "bleach",
+            "name": "Unscented household bleach",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 4,
+            "high": 8,
+            "later": false
+          },
+          {
+            "itemId": "lights",
+            "name": "Headlamps + LED lanterns",
+            "qty": 4,
+            "need": 4,
+            "have": 0,
+            "phase": 1,
+            "low": 60,
+            "high": 120,
+            "later": false
+          },
+          {
+            "itemId": "batteries",
+            "name": "AA/AAA battery stock",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 20,
+            "high": 40,
+            "later": false
+          },
+          {
+            "itemId": "radio",
+            "name": "NOAA weather radio",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 50,
+            "high": 80,
+            "later": false
+          },
+          {
+            "itemId": "power-bank",
+            "name": "USB power bank",
+            "qty": 2,
+            "need": 2,
+            "have": 0,
+            "phase": 1,
+            "low": 50,
+            "high": 90,
+            "later": false
+          },
+          {
+            "itemId": "extinguisher",
+            "name": "Fire extinguisher",
+            "qty": 3,
+            "need": 3,
+            "have": 0,
+            "phase": 1,
+            "low": 90,
+            "high": 180,
+            "later": false
+          },
+          {
+            "itemId": "thermometers",
+            "name": "Fridge/freezer thermometers",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 8,
+            "high": 15,
+            "later": false
+          },
+          {
+            "itemId": "buddy-heater",
+            "name": "Indoor-rated portable propane heater",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 100,
+            "high": 200,
+            "later": false
+          },
+          {
+            "itemId": "propane-1lb",
+            "name": "1-lb propane cylinders (heater fuel)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 30,
+            "high": 50,
+            "later": false
+          },
+          {
+            "itemId": "sleep-system",
+            "name": "Cold-rated sleeping bags",
+            "qty": 4,
+            "need": 4,
+            "have": 0,
+            "phase": 1,
+            "low": 160,
+            "high": 360,
+            "later": false
+          },
+          {
+            "itemId": "pipe-insulation",
+            "name": "Pipe insulation & faucet covers",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 20,
+            "high": 50,
+            "later": false
+          },
+          {
+            "itemId": "generator-dual",
+            "name": "Dual-fuel inverter generator",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 900,
+            "high": 1500,
+            "later": false
+          },
+          {
+            "itemId": "gen-cord",
+            "name": "Generator cord + outdoor extension cords",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 60,
+            "high": 120,
+            "later": false
+          },
+          {
+            "itemId": "gas-cans",
+            "name": "5-gallon gas cans + stabilizer",
+            "qty": 2,
+            "need": 2,
+            "have": 0,
+            "phase": 2,
+            "low": 60,
+            "high": 90,
+            "later": false
+          },
+          {
+            "itemId": "inlet-interlock",
+            "name": "Generator inlet + interlock (electrician-installed)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 500,
+            "high": 1500,
+            "later": false
+          },
+          {
+            "itemId": "flood-kit",
+            "name": "Flood kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 50,
+            "high": 150,
+            "later": false
+          },
+          {
+            "itemId": "propane-20",
+            "name": "20-lb propane cylinders",
+            "qty": 2,
+            "need": 2,
+            "have": 0,
+            "phase": 2,
+            "low": 100,
+            "high": 140,
+            "later": false
+          },
+          {
+            "itemId": "coolers",
+            "name": "Multi-day cooler",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 40,
+            "high": 90,
+            "later": false
+          },
+          {
+            "itemId": "toilet-kit",
+            "name": "Emergency toilet kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 25,
+            "high": 50,
+            "later": false
+          },
+          {
+            "itemId": "window-protection",
+            "name": "Window protection",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 150,
+            "high": 600,
+            "later": false
+          },
+          {
+            "itemId": "sump-backup",
+            "name": "Battery backup sump pump",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 250,
+            "high": 500,
+            "later": false
+          },
+          {
+            "itemId": "pet-kit",
+            "name": "Pet go-kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 30,
+            "high": 100,
+            "later": false
+          },
+          {
+            "itemId": "power-station-house",
+            "name": "Portable power station (quiet hours)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 400,
+            "high": 900,
+            "later": false
+          },
+          {
+            "itemId": "gmrs",
+            "name": "GMRS/FRS handheld radios",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 60,
+            "high": 150,
+            "later": false
+          },
+          {
+            "itemId": "docs-pouch",
+            "name": "Fire/water-resistant document pouch",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 20,
+            "high": 60,
+            "later": false
+          },
+          {
+            "itemId": "water-tablets",
+            "name": "Water treatment tablets (chlorine dioxide)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 10,
+            "high": 20,
+            "later": false
+          },
+          {
+            "itemId": "morale-kit",
+            "name": "Kids comfort & activity kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 20,
+            "high": 50,
+            "later": false
+          },
+          {
+            "itemId": "go-bag",
+            "name": "Go-bag backpack",
+            "qty": 2,
+            "need": 2,
+            "have": 0,
+            "phase": 3,
+            "low": 80,
+            "high": 240,
+            "later": false
+          },
+          {
+            "itemId": "vehicle-kit",
+            "name": "Vehicle emergency kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 100,
+            "high": 200,
+            "later": false
+          },
+          {
+            "itemId": "tent",
+            "name": "Tent + tarps",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 150,
+            "high": 450,
+            "later": false
+          },
+          {
+            "itemId": "raw-land-water",
+            "name": "Water transport for off-grid site",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 40,
+            "high": 90,
+            "later": false
+          }
+        ],
+        "totalLow": 3893,
+        "totalHigh": 8624
+      },
+      {
+        "key": "w2",
+        "label": "2 weeks",
+        "days": 14,
+        "gear": [
+          {
+            "itemId": "co-alarm",
+            "name": "Carbon monoxide alarm",
+            "qty": 4,
+            "need": 4,
+            "have": 0,
+            "phase": 1,
+            "low": 80,
+            "high": 160,
+            "later": false
+          },
+          {
+            "itemId": "water-jug",
+            "name": "7-gallon water container",
+            "qty": 8,
+            "need": 8,
+            "have": 0,
+            "phase": 1,
+            "low": 160,
+            "high": 280,
+            "later": false
+          },
+          {
+            "itemId": "first-aid",
+            "name": "First aid kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 30,
+            "high": 80,
+            "later": false
+          },
+          {
+            "itemId": "tub-bladder",
+            "name": "Bathtub water bladder",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 25,
+            "high": 40,
+            "later": false
+          },
+          {
+            "itemId": "bleach",
+            "name": "Unscented household bleach",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 4,
+            "high": 8,
+            "later": false
+          },
+          {
+            "itemId": "lights",
+            "name": "Headlamps + LED lanterns",
+            "qty": 4,
+            "need": 4,
+            "have": 0,
+            "phase": 1,
+            "low": 60,
+            "high": 120,
+            "later": false
+          },
+          {
+            "itemId": "batteries",
+            "name": "AA/AAA battery stock",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 20,
+            "high": 40,
+            "later": false
+          },
+          {
+            "itemId": "radio",
+            "name": "NOAA weather radio",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 50,
+            "high": 80,
+            "later": false
+          },
+          {
+            "itemId": "power-bank",
+            "name": "USB power bank",
+            "qty": 2,
+            "need": 2,
+            "have": 0,
+            "phase": 1,
+            "low": 50,
+            "high": 90,
+            "later": false
+          },
+          {
+            "itemId": "extinguisher",
+            "name": "Fire extinguisher",
+            "qty": 3,
+            "need": 3,
+            "have": 0,
+            "phase": 1,
+            "low": 90,
+            "high": 180,
+            "later": false
+          },
+          {
+            "itemId": "thermometers",
+            "name": "Fridge/freezer thermometers",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 8,
+            "high": 15,
+            "later": false
+          },
+          {
+            "itemId": "buddy-heater",
+            "name": "Indoor-rated portable propane heater",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 100,
+            "high": 200,
+            "later": false
+          },
+          {
+            "itemId": "propane-1lb",
+            "name": "1-lb propane cylinders (heater fuel)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 30,
+            "high": 50,
+            "later": false
+          },
+          {
+            "itemId": "sleep-system",
+            "name": "Cold-rated sleeping bags",
+            "qty": 4,
+            "need": 4,
+            "have": 0,
+            "phase": 1,
+            "low": 160,
+            "high": 360,
+            "later": false
+          },
+          {
+            "itemId": "pipe-insulation",
+            "name": "Pipe insulation & faucet covers",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 20,
+            "high": 50,
+            "later": false
+          },
+          {
+            "itemId": "generator-dual",
+            "name": "Dual-fuel inverter generator",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 900,
+            "high": 1500,
+            "later": false
+          },
+          {
+            "itemId": "gen-cord",
+            "name": "Generator cord + outdoor extension cords",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 60,
+            "high": 120,
+            "later": false
+          },
+          {
+            "itemId": "gas-cans",
+            "name": "5-gallon gas cans + stabilizer",
+            "qty": 4,
+            "need": 4,
+            "have": 0,
+            "phase": 2,
+            "low": 120,
+            "high": 180,
+            "later": false
+          },
+          {
+            "itemId": "inlet-interlock",
+            "name": "Generator inlet + interlock (electrician-installed)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 500,
+            "high": 1500,
+            "later": false
+          },
+          {
+            "itemId": "flood-kit",
+            "name": "Flood kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 50,
+            "high": 150,
+            "later": false
+          },
+          {
+            "itemId": "propane-20",
+            "name": "20-lb propane cylinders",
+            "qty": 2,
+            "need": 2,
+            "have": 0,
+            "phase": 2,
+            "low": 100,
+            "high": 140,
+            "later": false
+          },
+          {
+            "itemId": "coolers",
+            "name": "Multi-day cooler",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 40,
+            "high": 90,
+            "later": false
+          },
+          {
+            "itemId": "toilet-kit",
+            "name": "Emergency toilet kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 25,
+            "high": 50,
+            "later": false
+          },
+          {
+            "itemId": "window-protection",
+            "name": "Window protection",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 150,
+            "high": 600,
+            "later": false
+          },
+          {
+            "itemId": "sump-backup",
+            "name": "Battery backup sump pump",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 250,
+            "high": 500,
+            "later": false
+          },
+          {
+            "itemId": "pet-kit",
+            "name": "Pet go-kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 30,
+            "high": 100,
+            "later": false
+          },
+          {
+            "itemId": "power-station-house",
+            "name": "Portable power station (quiet hours)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 400,
+            "high": 900,
+            "later": false
+          },
+          {
+            "itemId": "gmrs",
+            "name": "GMRS/FRS handheld radios",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 60,
+            "high": 150,
+            "later": false
+          },
+          {
+            "itemId": "docs-pouch",
+            "name": "Fire/water-resistant document pouch",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 20,
+            "high": 60,
+            "later": false
+          },
+          {
+            "itemId": "water-tablets",
+            "name": "Water treatment tablets (chlorine dioxide)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 10,
+            "high": 20,
+            "later": false
+          },
+          {
+            "itemId": "morale-kit",
+            "name": "Kids comfort & activity kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 20,
+            "high": 50,
+            "later": false
+          },
+          {
+            "itemId": "go-bag",
+            "name": "Go-bag backpack",
+            "qty": 2,
+            "need": 2,
+            "have": 0,
+            "phase": 3,
+            "low": 80,
+            "high": 240,
+            "later": false
+          },
+          {
+            "itemId": "vehicle-kit",
+            "name": "Vehicle emergency kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 100,
+            "high": 200,
+            "later": false
+          },
+          {
+            "itemId": "tent",
+            "name": "Tent + tarps",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 150,
+            "high": 450,
+            "later": false
+          },
+          {
+            "itemId": "raw-land-water",
+            "name": "Water transport for off-grid site",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 40,
+            "high": 90,
+            "later": false
+          }
+        ],
+        "totalLow": 4351,
+        "totalHigh": 9202
+      },
+      {
+        "key": "far",
+        "label": "90 days",
+        "days": 90,
+        "gear": [
+          {
+            "itemId": "co-alarm",
+            "name": "Carbon monoxide alarm",
+            "qty": 4,
+            "need": 4,
+            "have": 0,
+            "phase": 1,
+            "low": 80,
+            "high": 160,
+            "later": false
+          },
+          {
+            "itemId": "water-jug",
+            "name": "7-gallon water container",
+            "qty": 8,
+            "need": 8,
+            "have": 0,
+            "phase": 1,
+            "low": 160,
+            "high": 280,
+            "later": false
+          },
+          {
+            "itemId": "first-aid",
+            "name": "First aid kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 30,
+            "high": 80,
+            "later": false
+          },
+          {
+            "itemId": "tub-bladder",
+            "name": "Bathtub water bladder",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 25,
+            "high": 40,
+            "later": false
+          },
+          {
+            "itemId": "filter-gravity-bag",
+            "name": "Gravity bag filter",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 90,
+            "high": 140,
+            "later": false
+          },
+          {
+            "itemId": "bleach",
+            "name": "Unscented household bleach",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 4,
+            "high": 8,
+            "later": false
+          },
+          {
+            "itemId": "lights",
+            "name": "Headlamps + LED lanterns",
+            "qty": 4,
+            "need": 4,
+            "have": 0,
+            "phase": 1,
+            "low": 60,
+            "high": 120,
+            "later": false
+          },
+          {
+            "itemId": "batteries",
+            "name": "AA/AAA battery stock",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 20,
+            "high": 40,
+            "later": false
+          },
+          {
+            "itemId": "radio",
+            "name": "NOAA weather radio",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 50,
+            "high": 80,
+            "later": false
+          },
+          {
+            "itemId": "power-bank",
+            "name": "USB power bank",
+            "qty": 2,
+            "need": 2,
+            "have": 0,
+            "phase": 1,
+            "low": 50,
+            "high": 90,
+            "later": false
+          },
+          {
+            "itemId": "extinguisher",
+            "name": "Fire extinguisher",
+            "qty": 3,
+            "need": 3,
+            "have": 0,
+            "phase": 1,
+            "low": 90,
+            "high": 180,
+            "later": false
+          },
+          {
+            "itemId": "thermometers",
+            "name": "Fridge/freezer thermometers",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 8,
+            "high": 15,
+            "later": false
+          },
+          {
+            "itemId": "buddy-heater",
+            "name": "Indoor-rated portable propane heater",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 100,
+            "high": 200,
+            "later": false
+          },
+          {
+            "itemId": "propane-1lb",
+            "name": "1-lb propane cylinders (heater fuel)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 30,
+            "high": 50,
+            "later": false
+          },
+          {
+            "itemId": "sleep-system",
+            "name": "Cold-rated sleeping bags",
+            "qty": 4,
+            "need": 4,
+            "have": 0,
+            "phase": 1,
+            "low": 160,
+            "high": 360,
+            "later": false
+          },
+          {
+            "itemId": "pipe-insulation",
+            "name": "Pipe insulation & faucet covers",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 20,
+            "high": 50,
+            "later": false
+          },
+          {
+            "itemId": "generator-dual",
+            "name": "Dual-fuel inverter generator",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 900,
+            "high": 1500,
+            "later": false
+          },
+          {
+            "itemId": "gen-cord",
+            "name": "Generator cord + outdoor extension cords",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 60,
+            "high": 120,
+            "later": false
+          },
+          {
+            "itemId": "gas-cans",
+            "name": "5-gallon gas cans + stabilizer",
+            "qty": 6,
+            "need": 6,
+            "have": 0,
+            "phase": 2,
+            "low": 180,
+            "high": 270,
+            "later": false
+          },
+          {
+            "itemId": "inlet-interlock",
+            "name": "Generator inlet + interlock (electrician-installed)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 500,
+            "high": 1500,
+            "later": false
+          },
+          {
+            "itemId": "flood-kit",
+            "name": "Flood kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 50,
+            "high": 150,
+            "later": false
+          },
+          {
+            "itemId": "propane-20",
+            "name": "20-lb propane cylinders",
+            "qty": 2,
+            "need": 2,
+            "have": 0,
+            "phase": 2,
+            "low": 100,
+            "high": 140,
+            "later": false
+          },
+          {
+            "itemId": "coolers",
+            "name": "Multi-day cooler",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 40,
+            "high": 90,
+            "later": false
+          },
+          {
+            "itemId": "storage-kit",
+            "name": "Food storage buckets",
+            "qty": 8,
+            "need": 8,
+            "have": 0,
+            "phase": 2,
+            "low": 160,
+            "high": 280,
+            "later": false
+          },
+          {
+            "itemId": "toilet-kit",
+            "name": "Emergency toilet kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 25,
+            "high": 50,
+            "later": false
+          },
+          {
+            "itemId": "window-protection",
+            "name": "Window protection",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 150,
+            "high": 600,
+            "later": false
+          },
+          {
+            "itemId": "sump-backup",
+            "name": "Battery backup sump pump",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 250,
+            "high": 500,
+            "later": false
+          },
+          {
+            "itemId": "pet-kit",
+            "name": "Pet go-kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 30,
+            "high": 100,
+            "later": false
+          },
+          {
+            "itemId": "power-station-house",
+            "name": "Portable power station (quiet hours)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 400,
+            "high": 900,
+            "later": false
+          },
+          {
+            "itemId": "gmrs",
+            "name": "GMRS/FRS handheld radios",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 60,
+            "high": 150,
+            "later": false
+          },
+          {
+            "itemId": "docs-pouch",
+            "name": "Fire/water-resistant document pouch",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 20,
+            "high": 60,
+            "later": false
+          },
+          {
+            "itemId": "water-tablets",
+            "name": "Water treatment tablets (chlorine dioxide)",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 10,
+            "high": 20,
+            "later": false
+          },
+          {
+            "itemId": "morale-kit",
+            "name": "Kids comfort & activity kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 20,
+            "high": 50,
+            "later": false
+          },
+          {
+            "itemId": "filter-spare",
+            "name": "Spare filter elements or cartridges",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 20,
+            "high": 60,
+            "later": false
+          },
+          {
+            "itemId": "go-bag",
+            "name": "Go-bag backpack",
+            "qty": 2,
+            "need": 2,
+            "have": 0,
+            "phase": 3,
+            "low": 80,
+            "high": 240,
+            "later": false
+          },
+          {
+            "itemId": "vehicle-kit",
+            "name": "Vehicle emergency kit",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 100,
+            "high": 200,
+            "later": false
+          },
+          {
+            "itemId": "tent",
+            "name": "Tent + tarps",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 150,
+            "high": 450,
+            "later": false
+          },
+          {
+            "itemId": "raw-land-water",
+            "name": "Water transport for off-grid site",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 40,
+            "high": 90,
+            "later": false
+          }
+        ],
+        "totalLow": 6002,
+        "totalHigh": 11093
+      }
+    ]
   },
   "sources": [
     {

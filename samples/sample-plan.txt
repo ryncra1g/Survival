@@ -1,5 +1,5 @@
 Your emergency plan
-4 people · Long Island · 90 days · $1,500–5,000
+4 people · Long Island · 90 days · Standard spending
 
 Your plan is ready. You don't need to do this all at once.
 
@@ -69,9 +69,8 @@ Later
 [ ] Set up water filtration + collection for days 15–90 (293 gallons). (Make water safe to drink (EPA): https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water)
 [ ] Assemble the sanitation kit (two-bucket toilet, bags, absorbent). (Build a kit (Ready.gov): https://www.ready.gov/kit)
 [ ] Pre-cut and label window protection. (Hazard-by-hazard guides (Ready.gov): https://www.ready.gov/be-informed)
-[ ] Buy your Phase 2 (power & comfort) gear: 3 items, about $790–$1,590.
-[ ] Buy your Phase 3 upgrades: 1 item, about $10–$20.
-[ ] When the budget allows: 19 items set aside in your shopping list, about $2,255–$5,515.
+[ ] Buy your Phase 2 (power & comfort) gear: 12 items, about $2,445–$5,300.
+[ ] Buy your Phase 3 upgrades: 10 items, about $900–$2,220.
 [ ] Run a 'lights-out weekend': live off your plan for 24–48 hours and fix what breaks. (Power outages (Ready.gov): https://www.ready.gov/power-outages)
 [ ] Drive the route to your raw land and back; note fuel stops and alternates. (Plan your evacuation (Ready.gov): https://www.ready.gov/evacuation)
 [ ] Put the maintenance calendar on your phone.
@@ -293,10 +292,9 @@ Buy to the spec, not the brand. The example models are just a starting point for
 - 1-lb propane cylinders (heater fuel)  (Typical $30–$50 each): DOT-approved 1-lb cylinders; store outdoors or in a detached shed, never in living space
 - Cold-rated sleeping bags × 4 (Typical $40–$90 each): Rated 0–20°F (EN/ISO comfort rating where listed), one per person
 - Pipe insulation & faucet covers  (Typical $20–$50 each): Foam pipe sleeves for exposed pipes + outdoor faucet covers
-- Small inverter generator  (Typical $550–$1,200 each): 2,200–2,500 W inverter with CO auto-shutoff (runs fridge, furnace blower via inlet, charging)
+- Dual-fuel inverter generator  (Typical $900–$1,500 each): 3,500–4,500 W running, inverter (clean power), gasoline + propane, built-in CO auto-shutoff, ≤ 65 dBA
 - Generator cord + outdoor extension cords  (Typical $60–$120 each): L14-30 generator cord (for an inlet) or 12-gauge outdoor-rated extension cords long enough to keep the generator 20+ ft from the house
 - 5-gallon gas cans + stabilizer × 6 (Typical $30–$45 each): Approved 5-gal cans + fuel stabilizer; store in a detached shed or well-ventilated area away from ignition sources
-- Water treatment tablets (chlorine dioxide)  (Typical $10–$20 each): Chlorine dioxide tablets as a light backup to your filter or boiling; follow the label for amount and wait time
 - Generator inlet + interlock (electrician-installed)  (Typical $500–$1,500 each): Power inlet box + panel interlock kit or transfer switch, installed by a licensed electrician (permit where required)
 - Flood kit  (Typical $50–$150 each): Waterproof bins for documents/valuables on an upper shelf, sandbags or water-activated flood barriers for door thresholds
 - 20-lb propane cylinders × 2 (Typical $50–$70 each): Filled 20-lb cylinders with OPD valves; store outdoors upright
@@ -307,19 +305,19 @@ Buy to the spec, not the brand. The example models are just a starting point for
 - Battery backup sump pump  (Typical $250–$500 each): Battery backup sump pump with alarm and deep-cycle battery
 - Pet go-kit  (Typical $30–$100 each): Collapsible bowls, spare leash/harness, crate or carrier, waste bags, copy of vaccination records
 - Portable power station (quiet hours)  (Typical $400–$900 each): 1–2 kWh LiFePO4, pure sine wave; covers overnight fridge/phone/CPAP loads so the generator can be off
-- Portable solar panel  (Typical $300–$650 each): 200–400 W folding panel matched to your power station's input (voltage/connector)
-- FRS walkie-talkies  (Typical $25–$45 each): License-free FRS pair, AA or rechargeable, for household use within about a mile
+- GMRS/FRS handheld radios  (Typical $60–$150 each): Pair of FRS (license-free) or GMRS radios (FCC license, no exam) for neighborhood/family comms
 - Fire/water-resistant document pouch  (Typical $20–$60 each): Fire- and water-resistant pouch or small safe for copies of IDs, insurance, prescriptions list
+- Water treatment tablets (chlorine dioxide)  (Typical $10–$20 each): Chlorine dioxide tablets as a light backup to your filter or boiling; follow the label for amount and wait time
 - Kids comfort & activity kit  (Typical $20–$50 each): Cards, coloring, books, small toys, glow sticks; kept in a labeled bin
 - Spare filter elements or cartridges  (Typical $20–$60 each): Replacement elements for your household filter, or a backflush kit; match your filter's brand and model
-- Go-bag from a backpack you own × 2 (Typical $20–$40 each): Any sturdy backpack + the go-bag checklist; buy only the missing pieces (headlamp, water bottle, first aid)
-- Basic vehicle kit  (Typical $35–$70 each): Jumper cables, tire gauge, flashlight, blanket, paper map
-- Tarp shelter kit  (Typical $50–$100 each): Two 10×12 ft heavy tarps, 100 ft paracord, stakes, ground cloth; quick rain-and-wind shelter
+- Go-bag backpack × 2 (Typical $40–$120 each): 30–40 L pack per adult; small pack per child with ID card, snacks, comfort item
+- Vehicle emergency kit  (Typical $100–$200 each): Lithium jump starter, 12 V tire inflator, tow strap, reflective triangles, paper road atlas
+- Tent + tarps  (Typical $150–$450 each): A tent sized for your household (3-season, or 4-season for winter), 2 heavy tarps, paracord, stakes
 - Water transport for off-grid site  (Typical $40–$90 each): 2–4 collapsible or rigid 5–7 gal containers dedicated to the vehicle/land site
 Catalog last reviewed: 2026-11-01. Check prices, recalls and current reviews before you buy.
 
-17. BUDGET BY PHASE
-Within your $1,500–5,000 range we planned around $3,250. Phase 1 buys life safety first; the whole list comes to about $3,404.
+17. COST BY PHASE
+At the Standard spending level, the whole list comes to about $7,632. Phase 1 buys life safety first.
 
 Item | Qty | Est. cost | Note
 Phase 1 — life safety (CO alarms, water, heat) |  |  | 
@@ -341,43 +339,40 @@ Phase 1 — life safety (CO alarms, water, heat) |  |  |
   1-lb propane cylinders (heater fuel) |  | $30–$50 | 
   Cold-rated sleeping bags | × 4 | $160–$360 | 
   Pipe insulation & faucet covers |  | $20–$50 | 
-  Phase 1 subtotal (target $975) |  | ~$1,660 | 
+  Phase 1 subtotal |  | ~$1,660 | 
 Phase 2 — power & food |  |  | 
   Food, first 30 days |  | $458 | 
   Pet food (54 lb) |  | $81 | 
-  Small inverter generator |  | $550–$1,200 | 
+  Dual-fuel inverter generator |  | $900–$1,500 | 
   Generator cord + outdoor extension cords |  | $60–$120 | 
   5-gallon gas cans + stabilizer | × 6 | $180–$270 | 
-  Phase 2 subtotal (target $1,625) |  | ~$1,729 | 
+  Generator inlet + interlock (electrician-installed) |  | $500–$1,500 | 
+  Flood kit |  | $50–$150 | 
+  20-lb propane cylinders | × 2 | $100–$140 | 
+  Multi-day cooler |  | $40–$90 | 
+  Food storage buckets | × 8 | $160–$280 | 
+  Emergency toilet kit |  | $25–$50 | 
+  Window protection |  | $150–$600 | 
+  Battery backup sump pump |  | $250–$500 | 
+  Pet go-kit |  | $30–$100 | 
+  Phase 2 subtotal |  | ~$4,412 | 
 Phase 3 — comfort, solar, comms |  |  | 
   Food, days 31–90 (build up with each grocery trip) |  | $917 | Ongoing, from grocery budget
+  Portable power station (quiet hours) |  | $400–$900 | 
+  GMRS/FRS handheld radios |  | $60–$150 | 
+  Fire/water-resistant document pouch |  | $20–$60 | 
   Water treatment tablets (chlorine dioxide) |  | $10–$20 | 
-  Phase 3 subtotal (target $650) |  | ~$15 | 
-Total (midpoint estimate) |  | ~$3,404 | Planning budget $3,250
+  Kids comfort & activity kit |  | $20–$50 | 
+  Spare filter elements or cartridges |  | $20–$60 | 
+  Go-bag backpack | × 2 | $80–$240 | 
+  Vehicle emergency kit |  | $100–$200 | 
+  Tent + tarps |  | $150–$450 | 
+  Water transport for off-grid site |  | $40–$90 | 
+  Phase 3 subtotal |  | ~$1,560 | 
+Total (midpoint estimate) |  | ~$7,632 | 
 Plus ongoing food build-up |  | ~$917 | Spread over grocery trips
-Next purchases when budget allows
-Item | Qty | Est. cost | Phase
-Generator inlet + interlock (electrician-installed) |  | $500–$1,500 | Phase 2
-Flood kit |  | $50–$150 | Phase 2
-20-lb propane cylinders | × 2 | $100–$140 | Phase 2
-Multi-day cooler |  | $40–$90 | Phase 2
-Food storage buckets | × 8 | $160–$280 | Phase 2
-Emergency toilet kit |  | $25–$50 | Phase 2
-Window protection |  | $150–$600 | Phase 2
-Battery backup sump pump |  | $250–$500 | Phase 2
-Pet go-kit |  | $30–$100 | Phase 2
-Portable power station (quiet hours) |  | $400–$900 | Phase 3
-Portable solar panel |  | $300–$650 | Phase 3
-FRS walkie-talkies |  | $25–$45 | Phase 3
-Fire/water-resistant document pouch |  | $20–$60 | Phase 3
-Kids comfort & activity kit |  | $20–$50 | Phase 3
-Spare filter elements or cartridges |  | $20–$60 | Phase 3
-Go-bag from a backpack you own | × 2 | $40–$80 | Phase 3
-Basic vehicle kit |  | $35–$70 | Phase 3
-Tarp shelter kit |  | $50–$100 | Phase 3
-Water transport for off-grid site |  | $40–$90 | Phase 3
-NOTE: Go cheaper or bigger, item by item: Items with levels (water, power, filters, radios, go-bags, shelter, vehicle kit, food) can each be switched to Essential, Standard or Premium in Recommended gear. Totals update when you switch.
-NOTE: What to cut first: If money is tight, delay pipe insulation & faucet covers, cold-rated sleeping bags, 1-lb propane cylinders (heater fuel). Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.
+NOTE: Go cheaper or bigger, item by item: Your Spending level on the dashboard sets every item at once. Items with levels (water, power, filters, radios, go-bags, shelter, vehicle kit, food) can each be switched to Essential, Standard or Premium in Recommended gear. Totals update when you switch.
+NOTE: What to cut first: If money is tight, delay water transport for off-grid site, kids comfort & activity kit, fire/water-resistant document pouch. Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.
 Low- and no-cost preparedness (Ready.gov): https://www.ready.gov/low-and-no-cost
 
 == POWER & HEAT ==
@@ -511,10 +506,10 @@ Power | Power station, solar panel, charging cables |
 Food | Pantry + staples for the first week, cooler | 
 Tools | Saw, hatchet, work gloves, headlamps | 
 Go-bag: pick a level for each (Essential, Standard or Premium)
-- FRS walkie-talkies  (Typical $25–$45 each): License-free FRS pair, AA or rechargeable, for household use within about a mile
-- Go-bag from a backpack you own × 2 (Typical $20–$40 each): Any sturdy backpack + the go-bag checklist; buy only the missing pieces (headlamp, water bottle, first aid)
-- Basic vehicle kit  (Typical $35–$70 each): Jumper cables, tire gauge, flashlight, blanket, paper map
-- Tarp shelter kit  (Typical $50–$100 each): Two 10×12 ft heavy tarps, 100 ft paracord, stakes, ground cloth; quick rain-and-wind shelter
+- GMRS/FRS handheld radios  (Typical $60–$150 each): Pair of FRS (license-free) or GMRS radios (FCC license, no exam) for neighborhood/family comms
+- Go-bag backpack × 2 (Typical $40–$120 each): 30–40 L pack per adult; small pack per child with ID card, snacks, comfort item
+- Vehicle emergency kit  (Typical $100–$200 each): Lithium jump starter, 12 V tire inflator, tow strap, reflective triangles, paper road atlas
+- Tent + tarps  (Typical $150–$450 each): A tent sized for your household (3-season, or 4-season for winter), 2 heavy tarps, paracord, stakes
 - Water transport for off-grid site  (Typical $40–$90 each): 2–4 collapsible or rigid 5–7 gal containers dedicated to the vehicle/land site
 Vehicle kit
 [ ] Jump starter, tire inflator, tow strap (Plan your evacuation (Ready.gov): https://www.ready.gov/evacuation)
@@ -567,8 +562,8 @@ Backup power | None
 Vehicles | Gasoline, Gasoline
 In an emergency | Another property
 If you must leave | Raw land, ~120 miles
-Budget | $1,500–5,000
-Gear level | Well prepared: items default to Standard level; change any item to go cheaper or bigger
+Spending level | Standard
+Gear level | Items default to the Standard level. Change the Spending level on the dashboard, or any item in Recommended gear.
 Local hazard profile (approximate, by ZIP prefix)
 Hazard | Rating
 Winter storms / cold | moderate

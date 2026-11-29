@@ -120,26 +120,29 @@ export const SectionSchema = z.object({
 });
 export type Section = z.infer<typeof SectionSchema>;
 
+/** One line of the shopping list. qty is what is left to buy (need minus have). */
+export const GearLineSchema = z.object({
+    itemId: z.string(),
+    name: z.string(),
+    qty: z.number(),
+    phase: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+    /** Total for this line (price × qty), USD. */
+    low: z.number(),
+    high: z.number(),
+    later: z.boolean(),
+    /** What the plan needs of this line, and how many the household already has. qty is what is left to buy. */
+    need: z.number().optional(),
+    have: z.number().optional(),
+});
+
 /** Dashboard data: headline numbers with their math, and the gear list with costs. Every number comes from the rules engine. */
 export const OverviewSchema = z.object({
-  /** D3: the stated budget (never changed) and this plan's gear total. `cap` is the top of the chosen range; null for "$5,000+". */
-  budget: z.object({ label: z.string(), cap: z.number().nullable(), totalLow: z.number(), totalHigh: z.number() }).optional(),
+  /** The Spending level's label and this plan's gear total. There is no budget to exceed. */
+  budget: z.object({ label: z.string(), totalLow: z.number(), totalHigh: z.number() }).optional(),
   stats: z.array(z.object({ key: z.string(), value: z.string(), label: z.string(), math: z.string(), anchor: z.string() })),
-  gear: z.array(
-    z.object({
-      itemId: z.string(),
-      name: z.string(),
-      qty: z.number(),
-      phase: z.union([z.literal(1), z.literal(2), z.literal(3)]),
-      /** Total for this line (price × qty), USD. */
-      low: z.number(),
-      high: z.number(),
-      later: z.boolean(),
-      /** What the plan needs of this line, and how many the household already has. qty is what is left to buy. */
-      need: z.number().optional(),
-      have: z.number().optional(),
-    }),
-  ),
+  gear: z.array(GearLineSchema),
+  /** The shopping list at each stage (3 days, 2 weeks, and the optional Go further), each a full list for that horizon. */
+  stages: z.array(z.object({ key: z.string(), label: z.string(), days: z.number(), gear: z.array(GearLineSchema), totalLow: z.number(), totalHigh: z.number() })).optional(),
   /** Items the household said it already owns (not in the shopping list). Optional: older plans don't have it. */
   owned: z.array(z.object({ itemId: z.string(), name: z.string() })).optional(),
 });

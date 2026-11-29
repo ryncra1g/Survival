@@ -14,7 +14,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { GEAR_SLOTS, GearLevel, withGearChoice, type Answers } from "@/lib/answers/schema";
+import { GEAR_SLOTS, GearLevel, spendingOf, withGearChoice, type Answers } from "@/lib/answers/schema";
 import { SEED_CATALOG } from "@/lib/catalog/seed";
 import type { CatalogItem } from "@/lib/catalog/types";
 import { fridgeContent } from "@/lib/pdf/FridgeChecklist";
@@ -178,10 +178,8 @@ function controlInputs(): Input[] {
   const spend = (level: "essential" | "standard" | "premium"): Input => ({
     group: "Spending level (sets every gear slot at once)",
     label: `Spending: ${level}`,
-    closest: `every slot defaults to ${level} (today set by the budget band)`,
-    isDefault: C.budget.defaultLevel[BASE.budget] === level,
-    planned: { pr: "PR 2", note: "Replaces the budget question; no budget cap or deferral." },
-    constants: { ...C, budget: { ...C.budget, defaultLevel: { ...C.budget.defaultLevel, [BASE.budget]: level } } },
+    isDefault: spendingOf(BASE) === level,
+    answers: { ...BASE, spending: level },
   });
   return [
     g("3 days", "scenario 72 hours", variant("scenario 72h")),

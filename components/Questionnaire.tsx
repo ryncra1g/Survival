@@ -172,7 +172,7 @@ export function zipMessage(zip: string): string | null {
 const SCREENS: Screen[] = [
   {
     id: "location",
-    title: "Where is home, and how long should you plan for?",
+    title: "Where is home?",
     valid: (a) => zipMessage(a.zip),
     field: "zip",
     render: ({ a, set, fieldErr }) => (
@@ -184,15 +184,6 @@ const SCREENS: Screen[] = [
           {fieldErr && <Notice tone="error" size="sm" id="zip-error" className="max-w-sm">{fieldErr}</Notice>}
           <ZipArea zip={a.zip} />
         </div>
-        <Group label="Plan for an outage or disruption lasting…">
-          <Grid>
-            {([3, 14, 30, 90] as const).map((d) => (
-              <Choice key={d} selected={a.scenarioDays === d} onClick={() => set({ scenarioDays: d })} sub={{ 3: "Basic kit", 14: "FEMA recommended", 30: "Serious storm", 90: "Long disruption" }[d]}>
-                {LABELS.scenarioDays[d]}
-              </Choice>
-            ))}
-          </Grid>
-        </Group>
       </>
     ),
   },
@@ -488,17 +479,10 @@ const SCREENS: Screen[] = [
     },
   },
   {
-    id: "budget",
-    title: "Budget and skills",
+    id: "skills",
+    title: "Skills",
     render: ({ a, set }) => (
       <>
-        <Group label="What could you spend on preparedness over the next few months?">
-          <Grid>
-            {(["under_500", "500_1500", "1500_5000", "5000_plus"] as const).map((b) => (
-              <Choice key={b} selected={a.budget === b} onClick={() => set({ budget: b })}>{LABELS.budget[b]}</Choice>
-            ))}
-          </Grid>
-        </Group>
         <Group label="Skills in your household (optional)">
           <div className="grid grid-cols-3 gap-2">
             {(["first_aid", "camping", "tools"] as const).map((s) => (

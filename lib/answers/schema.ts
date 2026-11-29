@@ -16,7 +16,13 @@ export const Cooking = z.enum(["gas", "electric", "induction"]);
 export const VehicleFuel = z.enum(["gas", "diesel", "ev", "hybrid"]);
 /** Spaces someone can realistically use for supplies (D5). `limited` and `none` stand alone. */
 export const Storage = z.enum(["garage", "basement", "shed", "closets", "other_indoor", "limited", "none"]);
+/** Old answer: the budget band. No longer asked (PR 2); old answers still carry it and map to a spending level. */
 export const Budget = z.enum(["under_500", "500_1500", "1500_5000", "5000_plus"]);
+/** The dashboard's Spending level: sets every gear slot's default level. There is no budget to fit or exceed. */
+export const Spending = z.enum(["essential", "standard", "premium"]);
+export type Spending = z.infer<typeof Spending>;
+export const spendingOf = (a: { spending?: Spending; budget?: z.infer<typeof Budget> }): Spending =>
+  a.spending ?? ({ under_500: "essential", "500_1500": "standard", "1500_5000": "standard", "5000_plus": "premium" } as const)[a.budget ?? "500_1500"];
 export const PoweredDevice = z.enum(["cpap", "oxygen", "nebulizer", "other"]);
 export const ToddlerNeed = z.enum(["diapers", "formula", "milk"]);
 export const Skill = z.enum(["first_aid", "camping", "tools"]);
@@ -75,7 +81,9 @@ const AnswersObject = z
       destination: Destination,
       distanceMiles: z.number().int().min(1).max(2000).optional(),
     }),
-    budget: Budget,
+    budget: Budget.default("500_1500"),
+    /** Set from the dashboard (Spending level). When absent, the old budget answer decides. */
+    spending: Spending.optional(),
     skills: z.array(Skill).max(3),
     /** À la carte overrides, e.g. { generator: "premium", water: "essential" }. Optional. */
     gearChoices: z.partialRecord(z.enum(GEAR_SLOTS), GearLevel).optional(),
@@ -236,6 +244,7 @@ export const LABELS = {
     "1500_5000": "$1,500–5,000",
     "5000_plus": "$5,000+",
   } as Record<string, string>,
+  spending: { essential: "Essential", standard: "Standard", premium: "Premium" } as Record<string, string>,
   fuel: { gas: "Gasoline", diesel: "Diesel", ev: "Electric (EV)", hybrid: "Hybrid" } as Record<string, string>,
   /** Destination labels (D4 Q2). Kept under `fallback` for older callers. */
   fallback: {

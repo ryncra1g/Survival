@@ -190,8 +190,9 @@ describe("whole plan", () => {
   it("heat strategy for gas furnace, no backup, cold winter", () => {
     expect(cp.heat).toEqual(["generator_inlet_furnace", "indoor_propane_heater", "one_warm_room", "pipe_freeze"]);
   });
-  it("budget stays within planning amount (+5% tolerance) and the furnace generator fits", () => {
-    expect(cp.budget.totalMid).toBeLessThanOrEqual(cp.budget.planningAmount * 1.05);
+  it("the furnace generator fits at the Standard spending level, and nothing is held back by a budget", () => {
+    expect(cp.budget.totalMid).toBeGreaterThan(0);
+    expect(cp.budget.deferred.every((d) => !/budget/i.test(d.reason ?? ""))).toBe(true);
     expect(cp.budget.picks.some((p) => p.item.group === "generator")).toBe(true);
     expect(cp.budget.picks.some((p) => p.item.id === "co-alarm")).toBe(true);
   });

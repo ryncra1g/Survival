@@ -453,29 +453,25 @@
     "vehicles": 2
   },
   "budget": {
-    "planningAmount": 3250,
-    "totalMid": 3404,
+    "totalMid": 7632,
     "phases": [
       {
         "phase": 1,
-        "target": 975,
         "includedMid": 1660,
         "includedLow": 1201,
         "includedHigh": 2117
       },
       {
         "phase": 2,
-        "target": 1625,
-        "includedMid": 1729,
-        "includedLow": 1329,
-        "includedHigh": 2129
+        "includedMid": 4412,
+        "includedLow": 2984,
+        "includedHigh": 5839
       },
       {
         "phase": 3,
-        "target": 650,
-        "includedMid": 15,
-        "includedLow": 10,
-        "includedHigh": 20
+        "includedMid": 1560,
+        "includedLow": 900,
+        "includedHigh": 2220
       }
     ],
     "consumables": [
@@ -537,6 +533,8 @@
           "active": true
         },
         "qty": 4,
+        "need": 4,
+        "have": 0,
         "low": 80,
         "high": 160,
         "mid": 120,
@@ -571,6 +569,8 @@
           "active": true
         },
         "qty": 8,
+        "need": 8,
+        "have": 0,
         "low": 160,
         "high": 280,
         "mid": 220,
@@ -601,6 +601,8 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 30,
         "high": 80,
         "mid": 55,
@@ -630,6 +632,8 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 25,
         "high": 40,
         "mid": 33,
@@ -664,6 +668,8 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 90,
         "high": 140,
         "mid": 115,
@@ -693,6 +699,8 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 4,
         "high": 8,
         "mid": 6,
@@ -723,6 +731,8 @@
           "active": true
         },
         "qty": 4,
+        "need": 4,
+        "have": 0,
         "low": 60,
         "high": 120,
         "mid": 90,
@@ -753,6 +763,8 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 20,
         "high": 40,
         "mid": 30,
@@ -783,6 +795,8 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 50,
         "high": 80,
         "mid": 65,
@@ -813,6 +827,8 @@
           "active": true
         },
         "qty": 2,
+        "need": 2,
+        "have": 0,
         "low": 50,
         "high": 90,
         "mid": 70,
@@ -843,6 +859,8 @@
           "active": true
         },
         "qty": 3,
+        "need": 3,
+        "have": 0,
         "low": 90,
         "high": 180,
         "mid": 135,
@@ -872,6 +890,8 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 8,
         "high": 15,
         "mid": 12,
@@ -906,6 +926,8 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 100,
         "high": 200,
         "mid": 150,
@@ -939,6 +961,8 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 30,
         "high": 50,
         "mid": 40,
@@ -971,6 +995,8 @@
           "active": true
         },
         "qty": 4,
+        "need": 4,
+        "have": 0,
         "low": 160,
         "high": 360,
         "mid": 260,
@@ -1003,6 +1029,8 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 20,
         "high": 50,
         "mid": 35,
@@ -1012,34 +1040,36 @@
       {
         "item": {
           "essential": false,
-          "notes": "Picked instead of the dual-fuel model when the budget is tighter",
+          "notes": "",
           "reviewedAt": "2026-11-01",
-          "id": "generator-small",
+          "id": "generator-dual",
           "category": "Power",
-          "name": "Small inverter generator",
-          "spec": "2,200–2,500 W inverter with CO auto-shutoff (runs fridge, furnace blower via inlet, charging)",
+          "name": "Dual-fuel inverter generator",
+          "spec": "3,500–4,500 W running, inverter (clean power), gasoline + propane, built-in CO auto-shutoff, ≤ 65 dBA",
           "models": [
-            "Champion 2500W inverter",
-            "Honda EU2200i"
+            "Champion 4500W dual-fuel inverter",
+            "Westinghouse iGen4500DF"
           ],
-          "priceLow": 550,
-          "priceHigh": 1200,
-          "tier": 2,
+          "priceLow": 900,
+          "priceHigh": 1500,
+          "tier": 3,
           "phase": 2,
-          "priority": 3,
+          "priority": 2,
           "qty": 1,
           "tags": [
             "recommend_generator"
           ],
           "group": "generator",
-          "level": "essential",
+          "level": "standard",
           "affiliateUrl": null,
           "active": true
         },
         "qty": 1,
-        "low": 550,
-        "high": 1200,
-        "mid": 875,
+        "need": 1,
+        "have": 0,
+        "low": 900,
+        "high": 1500,
+        "mid": 1200,
         "phase": 2,
         "status": "included"
       },
@@ -1072,6 +1102,8 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 60,
         "high": 120,
         "mid": 90,
@@ -1107,44 +1139,14 @@
           "active": true
         },
         "qty": 6,
+        "need": 6,
+        "have": 0,
         "low": 180,
         "high": 270,
         "mid": 225,
         "phase": 2,
         "status": "included"
       },
-      {
-        "item": {
-          "essential": false,
-          "notes": "",
-          "reviewedAt": "2026-11-01",
-          "id": "water-tablets",
-          "category": "Water",
-          "name": "Water treatment tablets (chlorine dioxide)",
-          "spec": "Chlorine dioxide tablets as a light backup to your filter or boiling; follow the label for amount and wait time",
-          "models": [
-            "Katadyn Micropur MP1",
-            "Aquamira water treatment tablets"
-          ],
-          "priceLow": 10,
-          "priceHigh": 20,
-          "tier": 1,
-          "phase": 3,
-          "priority": 6,
-          "qty": 1,
-          "tags": [],
-          "affiliateUrl": null,
-          "active": true
-        },
-        "qty": 1,
-        "low": 10,
-        "high": 20,
-        "mid": 15,
-        "phase": 3,
-        "status": "included"
-      }
-    ],
-    "deferred": [
       {
         "item": {
           "essential": false,
@@ -1174,12 +1176,13 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 500,
         "high": 1500,
         "mid": 1000,
         "phase": 2,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
@@ -1208,12 +1211,13 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 50,
         "high": 150,
         "mid": 100,
         "phase": 2,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
@@ -1243,12 +1247,13 @@
           "active": true
         },
         "qty": 2,
+        "need": 2,
+        "have": 0,
         "low": 100,
         "high": 140,
         "mid": 120,
         "phase": 2,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
@@ -1274,12 +1279,13 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 40,
         "high": 90,
         "mid": 65,
         "phase": 2,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
@@ -1305,12 +1311,13 @@
           "active": true
         },
         "qty": 8,
+        "need": 8,
+        "have": 0,
         "low": 160,
         "high": 280,
         "mid": 220,
         "phase": 2,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
@@ -1336,12 +1343,13 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 25,
         "high": 50,
         "mid": 38,
         "phase": 2,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
@@ -1370,12 +1378,13 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 150,
         "high": 600,
         "mid": 375,
         "phase": 2,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
@@ -1403,12 +1412,13 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 250,
         "high": 500,
         "mid": 375,
         "phase": 2,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
@@ -1436,12 +1446,13 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 30,
         "high": 100,
         "mid": 65,
         "phase": 2,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
@@ -1472,78 +1483,47 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 400,
         "high": 900,
         "mid": 650,
         "phase": 3,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
           "essential": false,
           "notes": "",
           "reviewedAt": "2026-11-01",
-          "id": "solar-panel",
-          "category": "Power",
-          "name": "Portable solar panel",
-          "spec": "200–400 W folding panel matched to your power station's input (voltage/connector)",
-          "models": [
-            "EcoFlow 220W bifacial",
-            "Jackery SolarSaga 200W"
-          ],
-          "priceLow": 300,
-          "priceHigh": 650,
-          "tier": 3,
-          "phase": 3,
-          "priority": 2,
-          "qty": 1,
-          "tags": [
-            "!owns_solar"
-          ],
-          "affiliateUrl": null,
-          "active": true
-        },
-        "qty": 1,
-        "low": 300,
-        "high": 650,
-        "mid": 475,
-        "phase": 3,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
-      },
-      {
-        "item": {
-          "essential": false,
-          "notes": "",
-          "reviewedAt": "2026-11-01",
-          "id": "frs-radios",
+          "id": "gmrs",
           "category": "Communications",
-          "name": "FRS walkie-talkies",
-          "spec": "License-free FRS pair, AA or rechargeable, for household use within about a mile",
+          "name": "GMRS/FRS handheld radios",
+          "spec": "Pair of FRS (license-free) or GMRS radios (FCC license, no exam) for neighborhood/family comms",
           "models": [
-            "Motorola Talkabout T110",
-            "Cobra RX100"
+            "Midland GXT1000VP4",
+            "Motorola Talkabout T470"
           ],
-          "priceLow": 25,
-          "priceHigh": 45,
-          "tier": 1,
+          "priceLow": 60,
+          "priceHigh": 150,
+          "tier": 2,
           "phase": 3,
           "priority": 3,
           "qty": 1,
           "tags": [],
           "group": "two-way",
-          "level": "essential",
+          "level": "standard",
           "affiliateUrl": null,
           "active": true
         },
         "qty": 1,
-        "low": 25,
-        "high": 45,
-        "mid": 35,
+        "need": 1,
+        "have": 0,
+        "low": 60,
+        "high": 150,
+        "mid": 105,
         "phase": 3,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
@@ -1569,12 +1549,45 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 20,
         "high": 60,
         "mid": 40,
         "phase": 3,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
+      },
+      {
+        "item": {
+          "essential": false,
+          "notes": "",
+          "reviewedAt": "2026-11-01",
+          "id": "water-tablets",
+          "category": "Water",
+          "name": "Water treatment tablets (chlorine dioxide)",
+          "spec": "Chlorine dioxide tablets as a light backup to your filter or boiling; follow the label for amount and wait time",
+          "models": [
+            "Katadyn Micropur MP1",
+            "Aquamira water treatment tablets"
+          ],
+          "priceLow": 10,
+          "priceHigh": 20,
+          "tier": 1,
+          "phase": 3,
+          "priority": 6,
+          "qty": 1,
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "low": 10,
+        "high": 20,
+        "mid": 15,
+        "phase": 3,
+        "status": "included"
       },
       {
         "item": {
@@ -1601,12 +1614,13 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 20,
         "high": 50,
         "mid": 35,
         "phase": 3,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
@@ -1633,27 +1647,29 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 20,
         "high": 60,
         "mid": 40,
         "phase": 3,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
           "essential": false,
           "notes": "",
           "reviewedAt": "2026-11-01",
-          "id": "go-bag-basic",
+          "id": "go-bag",
           "category": "Evacuation",
-          "name": "Go-bag from a backpack you own",
-          "spec": "Any sturdy backpack + the go-bag checklist; buy only the missing pieces (headlamp, water bottle, first aid)",
+          "name": "Go-bag backpack",
+          "spec": "30–40 L pack per adult; small pack per child with ID card, snacks, comfort item",
           "models": [
-            "Any backpack you already own"
+            "Osprey Daylite",
+            "REI Ruckpack 40"
           ],
-          "priceLow": 20,
-          "priceHigh": 40,
+          "priceLow": 40,
+          "priceHigh": 120,
           "tier": 1,
           "phase": 3,
           "priority": 7,
@@ -1662,32 +1678,34 @@
             "evacuation"
           ],
           "group": "go-bag",
-          "level": "essential",
+          "level": "standard",
           "affiliateUrl": null,
           "active": true
         },
         "qty": 2,
-        "low": 40,
-        "high": 80,
-        "mid": 60,
+        "need": 2,
+        "have": 0,
+        "low": 80,
+        "high": 240,
+        "mid": 160,
         "phase": 3,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
           "essential": false,
           "notes": "",
           "reviewedAt": "2026-11-01",
-          "id": "vehicle-kit-basic",
+          "id": "vehicle-kit",
           "category": "Evacuation",
-          "name": "Basic vehicle kit",
-          "spec": "Jumper cables, tire gauge, flashlight, blanket, paper map",
+          "name": "Vehicle emergency kit",
+          "spec": "Lithium jump starter, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
           "models": [
-            "Any roadside emergency kit"
+            "NOCO Boost GB40",
+            "AstroAI tire inflator"
           ],
-          "priceLow": 35,
-          "priceHigh": 70,
+          "priceLow": 100,
+          "priceHigh": 200,
           "tier": 1,
           "phase": 3,
           "priority": 8,
@@ -1697,33 +1715,35 @@
             "evacuation"
           ],
           "group": "vehicle-kit",
-          "level": "essential",
+          "level": "standard",
           "affiliateUrl": null,
           "active": true
         },
         "qty": 1,
-        "low": 35,
-        "high": 70,
-        "mid": 53,
+        "need": 1,
+        "have": 0,
+        "low": 100,
+        "high": 200,
+        "mid": 150,
         "phase": 3,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
           "essential": false,
           "notes": "",
           "reviewedAt": "2026-11-01",
-          "id": "tarp-shelter",
+          "id": "tent",
           "category": "Evacuation",
-          "name": "Tarp shelter kit",
-          "spec": "Two 10×12 ft heavy tarps, 100 ft paracord, stakes, ground cloth; quick rain-and-wind shelter",
+          "name": "Tent + tarps",
+          "spec": "A tent sized for your household (3-season, or 4-season for winter), 2 heavy tarps, paracord, stakes",
           "models": [
-            "Any heavy-duty poly tarp kit"
+            "Coleman Skydome 6",
+            "REI Base Camp 6"
           ],
-          "priceLow": 50,
-          "priceHigh": 100,
-          "tier": 1,
+          "priceLow": 150,
+          "priceHigh": 450,
+          "tier": 2,
           "phase": 3,
           "priority": 9,
           "qty": 1,
@@ -1731,17 +1751,18 @@
             "raw_land"
           ],
           "group": "shelter",
-          "level": "essential",
+          "level": "standard",
           "affiliateUrl": null,
           "active": true
         },
         "qty": 1,
-        "low": 50,
-        "high": 100,
-        "mid": 75,
+        "need": 1,
+        "have": 0,
+        "low": 150,
+        "high": 450,
+        "mid": 300,
         "phase": 3,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       },
       {
         "item": {
@@ -1769,19 +1790,21 @@
           "active": true
         },
         "qty": 1,
+        "need": 1,
+        "have": 0,
         "low": 40,
         "high": 90,
         "mid": 65,
         "phase": 3,
-        "status": "deferred",
-        "reason": "Doesn't fit the remaining budget — buy next"
+        "status": "included"
       }
     ],
+    "deferred": [],
     "staleHidden": [],
     "cutFirst": [
-      "Pipe insulation & faucet covers",
-      "Cold-rated sleeping bags",
-      "1-lb propane cylinders (heater fuel)"
+      "Water transport for off-grid site",
+      "Kids comfort & activity kit",
+      "Fire/water-resistant document pouch"
     ],
     "slots": [
       {
@@ -1850,8 +1873,8 @@
       },
       {
         "group": "generator",
-        "chosen": "generator-small",
-        "chosenLevel": "essential",
+        "chosen": "generator-dual",
+        "chosenLevel": "standard",
         "byChoice": false,
         "options": [
           {
@@ -1882,8 +1905,8 @@
       },
       {
         "group": "battery-house",
-        "chosen": null,
-        "chosenLevel": null,
+        "chosen": "power-station-house",
+        "chosenLevel": "standard",
         "byChoice": false,
         "options": [
           {
@@ -1906,8 +1929,8 @@
       },
       {
         "group": "two-way",
-        "chosen": null,
-        "chosenLevel": null,
+        "chosen": "gmrs",
+        "chosenLevel": "standard",
         "byChoice": false,
         "options": [
           {
@@ -1938,8 +1961,8 @@
       },
       {
         "group": "go-bag",
-        "chosen": null,
-        "chosenLevel": null,
+        "chosen": "go-bag",
+        "chosenLevel": "standard",
         "byChoice": false,
         "options": [
           {
@@ -1970,8 +1993,8 @@
       },
       {
         "group": "vehicle-kit",
-        "chosen": null,
-        "chosenLevel": null,
+        "chosen": "vehicle-kit",
+        "chosenLevel": "standard",
         "byChoice": false,
         "options": [
           {
@@ -2002,8 +2025,8 @@
       },
       {
         "group": "shelter",
-        "chosen": null,
-        "chosenLevel": null,
+        "chosen": "tent",
+        "chosenLevel": "standard",
         "byChoice": false,
         "options": [
           {

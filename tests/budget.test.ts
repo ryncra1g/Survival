@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { SEED_CATALOG } from "@/lib/catalog/seed";
 import { computePlan } from "@/lib/rules/engine";
 import { DEFAULT_CONSTANTS } from "@/lib/rules/constants";
-import { budgetStatus, compareOptions, GEAR_TOTAL_LABEL, gearTotal } from "@/lib/plan/compare";
+import { compareOptions, GEAR_TOTAL_LABEL, gearTotal } from "@/lib/plan/compare";
 import type { LevelOption } from "@/lib/plan/document";
 import { PERSONAS } from "./fixtures/personas";
 import { at, SAMPLE_HOUSEHOLD } from "./fixtures/households";
@@ -51,22 +51,24 @@ describe("D3: Compare options", () => {
     { level: "standard", name: "7-gal", price: "$100–140", selected: true, low: 100, high: 140 },
     { level: "premium", name: "Bricks", price: "$300–400", selected: false, low: 300, high: 400 },
   ];
-  const budget = { label: "$500–1,500", cap: 1500, totalLow: 1200, totalHigh: 1600 }; // mid 1,400
+  const budget = { label: "Standard", totalLow: 1200, totalHigh: 1600 }; // mid 1,400
 
-  it("shows the difference and new total, and how far over the stated budget it goes", () => {
+  it("shows the difference and new total (there is no budget to go over)", () => {
     const c = compareOptions(levels, budget);
     expect(c.current?.level).toBe("standard");
     // UX-11: the new total is the whole gear list as a range, like the budget section: $1,200–$1,600 with this slot's
     // $100–140 swapped for $40–60 → $1,140–$1,520; for $300–400 → $1,400–$1,860 (middle $1,630, $130 over $1,500).
-    expect(c.lower).toEqual([{ level: "essential", name: "Jugs", price: "$40–60", diff: "−$70", newTotal: "$1,140–$1,520", over: null }]);
-    expect(c.upgrade).toEqual([{ level: "premium", name: "Bricks", price: "$300–400", diff: "+$230", newTotal: "$1,400–$1,860", over: "$130 over your budget" }]);
+    expect(c.lower).toEqual([{ level: "essential", name: "Jugs", price: "$40–60", diff: "−$70", newTotal: "$1,140–$1,520" }]);
+    expect(c.upgrade).toEqual([{ level: "premium", name: "Bricks", price: "$300–400", diff: "+$230", newTotal: "$1,400–$1,860" }]);
   });
-  it("never shows 'over' for the open-ended $5,000+ budget, and never changes the stated budget", () => {
-    const open = { ...budget, cap: null, label: "$5,000+" };
-    expect(compareOptions(levels, open).upgrade[0].over).toBeNull();
-    expect(budgetStatus(open)).toBeNull();
-    expect(budgetStatus({ ...budget, totalLow: 1600, totalHigh: 1800 })).toBe("$200 over your budget ($500–1,500)");
-    expect(budget.cap).toBe(1500);
+  it("never mentions a budget to go over: no 'over your budget' anywhere in the plan, at any spending level", async () => {
+    for (const spending of ["essential", "standard", "premium"] as const)
+      for (const a of households) {
+        const r = await buildPlan({ ...a, spending });
+        const text = JSON.stringify(r.document);
+        expect(text, spending).not.toMatch(/over your budget|when budget allows|Doesn't fit the remaining budget/i);
+        expect(r.document.overview!.budget).not.toHaveProperty("cap");
+      }
   });
   it("every plan carries its stated budget and gear total", () => {
     const r = computePlan(at({ budget: "500_1500" }), DEFAULT_CONSTANTS, SEED_CATALOG, NOW);
@@ -77,7 +79,7 @@ describe("D3: Compare options", () => {
 /** UX-11: Compare options uses the same total that the budget section shows, under the same label. */
 describe("one plan total (UX-11)", () => {
   for (const h of ALL_HOUSEHOLDS) {
-    it(`${h.id}: the Budget by phase card, the overview and Compare's starting point are the same total`, async () => {
+    it(`${h.id}: the Cost by phase card, the overview and Compare's starting point are the same total`, async () => {
       const r = await buildPlan(h.a);
       const budget = r.document.overview!.budget!;
       const key = r.document.sections.find((s) => s.id === "budget")!.key!;

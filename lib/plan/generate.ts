@@ -5,7 +5,7 @@ import { computePlan, type ComputedPlan } from "@/lib/rules/engine";
 import type { RuleConstants } from "@/lib/rules/constants";
 import { lintDocument } from "@/lib/safety/linter";
 import { writeSummaries } from "@/lib/llm/writer";
-import { assembleDocument, buildDraft } from "./build";
+import { assembleDocument, buildDraft, gearLines, planTotals } from "./build";
 import type { PlanDocument } from "./document";
 import type { OnStage } from "./stages";
 import { lookupZip } from "@/lib/zip/profile";
@@ -49,6 +49,16 @@ export async function generatePlan(
   if (lintDocument(document).length) {
     console.error("[safety] LLM document failed lint; using templates", lintDocument(document).slice(0, 3));
     document = assembleDocument(computed, draft, templateSummaries, "template");
+  }
+  // Stages: the whole shopping list for 3 days and for 2 weeks (each from the same rules, with that many days), and for
+  // the optional Go further horizon when the plan has one. Each stage includes everything in the one before it.
+  if (document.overview) {
+    const horizons: [string, string, number][] = [["d3", "3 days", 3], ["w2", "2 weeks", 14], ...(answers.scenarioDays > 14 ? ([["far", `${answers.scenarioDays} days`, answers.scenarioDays]] as [string, string, number][]) : [])];
+    document.overview.stages = horizons.map(([key, label, days]) => {
+      const cp = days === answers.scenarioDays ? computed : computePlan({ ...answers, scenarioDays: days as Answers["scenarioDays"] }, constants, catalog, opts.now);
+      const gear = gearLines(cp);
+      return { key, label, days, gear, ...planTotals(cp) };
+    });
   }
   const violations = lintDocument(document);
   if (violations.length) throw new Error(`Safety lint failed on template output: ${JSON.stringify(violations.slice(0, 3))}`);
