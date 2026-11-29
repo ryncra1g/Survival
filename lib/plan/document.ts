@@ -141,6 +141,19 @@ export const OverviewSchema = z.object({
   budget: z.object({ label: z.string(), totalLow: z.number(), totalHigh: z.number() }).optional(),
   stats: z.array(z.object({ key: z.string(), value: z.string(), label: z.string(), math: z.string(), anchor: z.string() })),
   gear: z.array(GearLineSchema),
+  /** Space the stored water and food buckets take: the whole plan, and the 3-day kit (cubic feet). */
+  space: z
+    .object({
+      fullCuFt: z.number(),
+      kitCuFt: z.number(),
+      // Plans saved before the counts existed have only the cubic feet.
+      containers: z.number().optional(),
+      containerGal: z.number().optional(),
+      buckets: z.number().optional(),
+      kitContainers: z.number().optional(),
+      kitBuckets: z.number().optional(),
+    })
+    .optional(),
   /** The shopping list at each stage (3 days, 2 weeks, and the optional Go further), each a full list for that horizon. */
   stages: z.array(z.object({ key: z.string(), label: z.string(), days: z.number(), gear: z.array(GearLineSchema), totalLow: z.number(), totalHigh: z.number() })).optional(),
   /** Items the household said it already owns (not in the shopping list). Optional: older plans don't have it. */

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { areaName } from "@/lib/zip/states";
 import { ERR, errorFromThrown, friendlyError } from "@/lib/errors";
-import { AnswersSchema, APPROACH_PLACE, NEW_ANSWERS, spendingOf, vehiclesAnswered, vehicleCounts, fuelsFromCounts, VEHICLE_ORDER, destinationForApproach, isDrive, LABELS, migrateAnswers, storageOptions, type Answers, type PetGroupT } from "@/lib/answers/schema";
+import { AnswersSchema, APPROACH_PLACE, deriveStorage, NEW_ANSWERS, spendingOf, vehiclesAnswered, vehicleCounts, fuelsFromCounts, VEHICLE_ORDER, destinationForApproach, isDrive, LABELS, migrateAnswers, storageOptions, type Answers, type PetGroupT } from "@/lib/answers/schema";
 import { DEFAULT_CONSTANTS } from "@/lib/rules/constants";
 import { computeFood, computeWater } from "@/lib/rules/engine";
 import { atLeast, lookupZip, type Level, type ZipProfile } from "@/lib/zip/profile";
@@ -90,6 +90,11 @@ function YesNo({ value, onChange }: { value: boolean; onChange: (v: boolean) => 
 }
 const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 /** Remove a storage space the home no longer has; fall back to closets so one option stays picked. */
+/** The storage question is gone: where supplies can go follows what the home has (an old "very limited" or "none" answer is kept). */
+const withHome = (a: Draft, patch: Partial<Pick<Answers, "hasBasement" | "hasGarage" | "hasShed">>): Partial<Draft> => {
+  const next = { ...a, ...patch };
+  return { ...patch, storage: a.storage.includes("limited") || a.storage.includes("none") ? a.storage : deriveStorage(next) };
+};
 const dropStorage = (s: Answers["storage"], x: Answers["storage"][number]): Answers["storage"] => { const left = s.filter((v) => v !== x); return left.length ? left : ["closets"]; };
 
 /** After a 5-digit ZIP: the region and its hazards rated moderate or higher (approximate, by ZIP prefix). */
@@ -349,10 +354,10 @@ const SCREENS: Screen[] = [
         </Group>
         <Group label="Your home has… (select all)" hint="Just the property. You'll pick where you can store supplies later.">
           <div className="grid grid-cols-2 gap-2">
-            <Choice selected={a.hasBasement} onClick={() => set({ hasBasement: !a.hasBasement, storage: a.hasBasement ? dropStorage(a.storage, "basement") : a.storage })}>Basement / lower level</Choice>
-            <Choice selected={a.hasGarage} onClick={() => set({ hasGarage: !a.hasGarage, storage: a.hasGarage ? dropStorage(a.storage, "garage") : a.storage })}>Garage</Choice>
+            <Choice selected={a.hasBasement} onClick={() => set(withHome(a, { hasBasement: !a.hasBasement }))}>Basement / lower level</Choice>
+            <Choice selected={a.hasGarage} onClick={() => set(withHome(a, { hasGarage: !a.hasGarage }))}>Garage</Choice>
             <Choice selected={a.hasYard} onClick={() => set({ hasYard: !a.hasYard })}>Yard</Choice>
-            <Choice selected={a.hasShed} onClick={() => set({ hasShed: !a.hasShed, storage: a.hasShed ? dropStorage(a.storage, "shed") : a.storage })}>Shed</Choice>
+            <Choice selected={a.hasShed} onClick={() => set(withHome(a, { hasShed: !a.hasShed }))}>Shed</Choice>
           </div>
         </Group>
       </>
@@ -407,27 +412,6 @@ const SCREENS: Screen[] = [
           <Choice selected={!!a.bike} onClick={() => set({ bike: !a.bike })} sub="Adds a short card for getting around nearby, not for evacuation">I have a bike</Choice>
         </Group>
       </>
-    ),
-  },
-  {
-    id: "storage",
-    title: "Storage",
-    valid: (a) => (!a.storage.length ? "Pick at least one option." : null),
-    render: ({ a, set }) => (
-      <Group label="Which spaces can you realistically use for emergency supplies? (select all)">
-        <Grid>
-          {storageOptions(a).map((s) => (
-            <Choice
-              key={s}
-              selected={a.storage.includes(s)}
-              sub={s === "limited" ? "Compact kits" : s === "none" ? "Buy when a storm is forecast" : undefined}
-              onClick={() => set({ storage: s === "limited" || s === "none" ? [s] : toggle(a.storage.filter((x) => x !== "limited" && x !== "none"), s) })}
-            >
-              {LABELS.storage[s]}
-            </Choice>
-          ))}
-        </Grid>
-      </Group>
     ),
   },
   {

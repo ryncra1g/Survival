@@ -4,9 +4,9 @@ Every answer changes the plan. Three kinds of change: **products** (what's recom
 **skills to practice**, and **considerations** (guidance, decisions, warnings). Enforced by
 `tests/pathways.test.ts`:
 
-- **Every answer matters:** 76 single-answer changes, each must change the plan and trace to a product,
+- **Every answer matters:** 77 single-answer changes, each must change the plan and trace to a product,
   a quantity, or a step with a Buy option or official link.
-- **Pairwise:** 84 generated households covering all 2,779 pairs of answers. Each must pass
+- **Pairwise:** 96 generated households covering all 2,921 pairs of answers. Each must pass
   the rules below and the safety linter.
 
 **The detailed map is generated:** [PATHWAY_MAP.md](PATHWAY_MAP.md) lists, for every input value, the recommendations,
@@ -160,3 +160,17 @@ Each gear "slot" has up to three levels. The budget sets the default, and people
   repair and light kit (catalog item `bike-kit`, never offered to someone who owns it). Every new line is in FACTCHECK (BIKE-1 to BIKE-5).
 - Tests: `tests/vehicles.test.ts` (9), variants and a pairwise value, pathway map inputs, e2e (counters, 44px targets, labels,
   "No vehicle", blocked until chosen).
+
+## PR 5: space instead of storage
+
+- **The storage question is gone** (11 to 10 screens; 28 prompts). What the home has (basement, garage, shed, set on the home
+  screen) plus closets decides where supplies can go (`deriveStorage`). Old storage answers still work and are not rewritten.
+- **Short on space** is a switch on the dashboard (`answers.shortOnSpace`). On: compact, stackable water at every level (GAP-3),
+  the kit-bin step for infants, and a "Start with your 3-day kit" list first. An old "very limited" or "no suitable storage"
+  answer counts as on; turning the switch off clears it. Limited mobility keeps its light containers.
+- **The space line** ("Your water and food buckets need about N cubic feet in all. Your 3-day kit needs about M.") is the rules'
+  water gallons and bulk-food bucket counts times container sizes (1 US gallon = 0.13368 cubic feet; a bucket = 5 gallons).
+  Canned and ready-to-eat food and gear are not counted. SPACE-1 in FACTCHECK; `tests/space.test.ts` has the hand-computed numbers.
+- **Kit container:** the home kit tote (catalog item `home-kit-tote`), never offered to someone who owns it or has all of it
+  (the go-bag was already a gear slot).
+- Tests: `tests/space.test.ts`, route test in `tests/live.test.ts`, variants and pairwise values, pathway map inputs, e2e.

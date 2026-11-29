@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import type { Overview } from "@/lib/plan/document";
 import { gotId } from "./BuyIfNeeded";
 import { useChecks } from "./ChecksContext";
+import { spaceLine } from "@/lib/plan/spaceLine";
 import { useLive, type LiveState } from "./useLiveOwned";
 import { Chevron } from "./Chevron";
 import { Notice } from "./Notice";
@@ -181,6 +182,8 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
   const editable = !stage || stage.days === horizonDays;
   const gear = stage?.gear ?? overview?.gear ?? [];
   const spending = lv.settings.spending ?? "standard";
+  const short = lv.settings.shortOnSpace === true;
+  const kitStage = stages.find((s) => s.key === "d3");
   // The one-time "now covers 2 weeks" note: shown until dismissed (remembered in this browser).
   const noteKey = `rp_2w_${planId}`;
   const [noteGone, setNoteGone] = useState(true);
@@ -255,6 +258,31 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
                 {{ essential: "Essential", standard: "Standard", premium: "Premium" }[l]}
               </button>
             ))}
+          </div>
+          <div className="mt-4 border-t border-line pt-3" data-testid="short-on-space">
+            <button type="button" role="switch" aria-checked={short} onClick={() => lv.setSetting({ shortOnSpace: !short })} className="flex min-h-[44px] w-full items-center justify-between gap-3 text-left">
+              <span>
+                <span className="block font-semibold">Short on space</span>
+                <span className="block text-sm text-muted">Swaps to compact water and puts your 3-day kit first.</span>
+              </span>
+              <span aria-hidden className={`inline-flex h-7 w-12 shrink-0 items-center rounded-full px-1 ${short ? "justify-end bg-brand" : "justify-start bg-line"}`}>
+                <span className="size-5 rounded-full bg-white" />
+              </span>
+            </button>
+            {overview.space && (
+              <p className="mt-2 text-sm tabular" data-testid="space-line">{spaceLine(overview.space)}</p>
+            )}
+            {short && kitStage && (
+              <div className="mt-3 rounded-xl bg-bg p-3" data-testid="kit-first">
+                <h3 className="font-semibold">Start with your 3-day kit</h3>
+                <p className="text-sm text-muted">Buy these first and keep them together in one place everyone in your household knows. The rest can wait.</p>
+                <ul className="mt-2 list-disc pl-5 text-sm">
+                  {kitStage.gear.filter((g) => !g.later).map((g) => (
+                    <li key={g.itemId}>{g.name}{g.qty > 1 ? ` × ${g.qty}` : ""}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
           {overview.budget && <p className="mt-2 tabular text-sm" data-testid="running-total">Whole list at this level: about {usdRange(overview.budget.totalLow, overview.budget.totalHigh)}</p>}
           {stages.length > 0 && (

@@ -49,13 +49,14 @@ Phase 1 shopping list (life safety)
 - USB power bank × 2 (Typical $25–$45 each): 20,000 mAh or larger, USB-C PD; keeps a phone running 3–4 days (one per adult is ideal)
 - Fire extinguisher × 3 (Typical $30–$60 each): ABC-rated, 2-A:10-B:C or larger, rechargeable metal valve; one per floor + kitchen
 - Fridge/freezer thermometers  (Typical $8–$15 each): Appliance thermometers to check the 40°F / 0°F food-safety lines
+- Home kit tote (3-day kit)  (Typical $15–$40 each): A lidded tote or bin, about 20 to 30 gallons, that holds your first 3 days (water, food, first aid, light, radio) together in one place everyone in your household knows
 - Indoor-rated portable propane heater  (Typical $100–$200 each): Rated for indoor use, with oxygen depletion sensor (ODS) and tip-over shutoff; use only with a working CO alarm and the ventilation the manual requires
 - 1-lb propane cylinders (heater fuel)  (Typical $30–$50 each): DOT-approved 1-lb cylinders; store outdoors or in a detached shed, never in living space
 - Cold-rated sleeping bags × 4 (Typical $40–$90 each): Rated 0–20°F (EN/ISO comfort rating where listed), one per person
 - Pipe insulation & faucet covers  (Typical $20–$50 each): Foam pipe sleeves for exposed pipes + outdoor faucet covers
 This month
 [ ] Finish stored water: 54 gallons (8 7-gal jugs). (Make water safe to drink (EPA): https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water)
-[ ] Buy the rest of your Phase 1 (life safety) gear: 16 items, about $977–$1,893.
+[ ] Buy the rest of your Phase 1 (life safety) gear: 17 items, about $992–$1,933.
 [ ] Build a 2-week pantry from the food list (about 98 thousand calories).
 [ ] Get a licensed electrician's quote for a generator power inlet + interlock (or transfer switch) so the generator can safely run your furnace. (Power outages (Ready.gov): https://www.ready.gov/power-outages)
 [ ] Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines). (Winter weather (Ready.gov): https://www.ready.gov/winter-weather)
@@ -288,6 +289,7 @@ Buy to the spec, not the brand. The example models are just a starting point for
 - USB power bank × 2 (Typical $25–$45 each): 20,000 mAh or larger, USB-C PD; keeps a phone running 3–4 days (one per adult is ideal)
 - Fire extinguisher × 3 (Typical $30–$60 each): ABC-rated, 2-A:10-B:C or larger, rechargeable metal valve; one per floor + kitchen
 - Fridge/freezer thermometers  (Typical $8–$15 each): Appliance thermometers to check the 40°F / 0°F food-safety lines
+- Home kit tote (3-day kit)  (Typical $15–$40 each): A lidded tote or bin, about 20 to 30 gallons, that holds your first 3 days (water, food, first aid, light, radio) together in one place everyone in your household knows
 - Indoor-rated portable propane heater  (Typical $100–$200 each): Rated for indoor use, with oxygen depletion sensor (ODS) and tip-over shutoff; use only with a working CO alarm and the ventilation the manual requires
 - 1-lb propane cylinders (heater fuel)  (Typical $30–$50 each): DOT-approved 1-lb cylinders; store outdoors or in a detached shed, never in living space
 - Cold-rated sleeping bags × 4 (Typical $40–$90 each): Rated 0–20°F (EN/ISO comfort rating where listed), one per person
@@ -317,7 +319,7 @@ Buy to the spec, not the brand. The example models are just a starting point for
 Catalog last reviewed: 2026-11-01. Check prices, recalls and current reviews before you buy.
 
 17. COST BY PHASE
-At the Standard spending level, the whole list comes to about $7,632. Phase 1 buys life safety first.
+At the Standard spending level, the whole list comes to about $7,660. Phase 1 buys life safety first.
 
 Item | Qty | Est. cost | Note
 Phase 1 — life safety (CO alarms, water, heat) |  |  | 
@@ -335,11 +337,12 @@ Phase 1 — life safety (CO alarms, water, heat) |  |  |
   USB power bank | × 2 | $50–$90 | 
   Fire extinguisher | × 3 | $90–$180 | 
   Fridge/freezer thermometers |  | $8–$15 | 
+  Home kit tote (3-day kit) |  | $15–$40 | 
   Indoor-rated portable propane heater |  | $100–$200 | 
   1-lb propane cylinders (heater fuel) |  | $30–$50 | 
   Cold-rated sleeping bags | × 4 | $160–$360 | 
   Pipe insulation & faucet covers |  | $20–$50 | 
-  Phase 1 subtotal |  | ~$1,660 | 
+  Phase 1 subtotal |  | ~$1,688 | 
 Phase 2 — power & food |  |  | 
   Food, first 30 days |  | $458 | 
   Pet food (54 lb) |  | $81 | 
@@ -369,7 +372,7 @@ Phase 3 — comfort, solar, comms |  |  |
   Tent + tarps |  | $150–$450 | 
   Water transport for off-grid site |  | $40–$90 | 
   Phase 3 subtotal |  | ~$1,560 | 
-Total (midpoint estimate) |  | ~$7,632 | 
+Total (midpoint estimate) |  | ~$7,660 | 
 Plus ongoing food build-up |  | ~$917 | Spread over grocery trips
 NOTE: Go cheaper or bigger, item by item: Your Spending level on the dashboard sets every item at once. Items with levels (water, power, filters, radios, go-bags, shelter, vehicle kit, food) can each be switched to Essential, Standard or Premium in Recommended gear. Totals update when you switch.
 NOTE: What to cut first: If money is tight, delay water transport for off-grid site, kids comfort & activity kit, fire/water-resistant document pouch. Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.
@@ -555,7 +558,7 @@ Scenario | 90 days
 People | 2 adults, 2 children (ages 2, 4)
 Pets | 1 medium dog
 Home | House, 2 floors, basement, garage, yard
-Storage | Garage, Basement / lower level
+Space for supplies | Garage, Basement / lower level
 Heat / cooking | Natural gas / Gas
 Water | Municipal
 Backup power | None

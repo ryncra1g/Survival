@@ -1,7 +1,7 @@
 import { BIKE_TEXT } from "./bikeText";
 import { GAP_TEXT } from "./gapText";
 import type { ZipProfile } from "@/lib/zip/profile";
-import { hasHouseholdFilter, hasPersonalFilter, LABELS, spendingOf, VEHICLE_ORDER, type Answers } from "@/lib/answers/schema";
+import { hasHouseholdFilter, hasPersonalFilter, isShortOnSpace, LABELS, spendingOf, VEHICLE_ORDER, type Answers } from "@/lib/answers/schema";
 import { STAGE, WEEK_MAX } from "./priority";
 import { labelKinds } from "./kinds";
 import { maintenanceItems } from "./maintenance";
@@ -370,7 +370,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           ["People", `${plural(h.adults, "adult")}, ${kidsText}${h.elderlyOrMobility ? "; someone elderly or with limited mobility" : ""}`],
           ["Pets", petsText],
           ["Home", `${LABELS.home[a.homeType]}, ${plural(a.floors, "floor")}${a.hasBasement ? ", basement" : ""}${a.hasGarage ? ", garage" : ""}${a.hasYard ? ", yard" : ""}${a.hasShed ? ", shed" : ""}`],
-          ["Storage", a.storage.map((s) => LABELS.storage[s]).join(", ")],
+          ["Space for supplies", isShortOnSpace(a) ? "Short on space" : a.storage.map((s) => LABELS.storage[s]).join(", ")],
           ["Heat / cooking", `${a.heatSources.map((s) => LABELS.heat[s]).join(", ")} / ${LABELS.cooking[a.cooking]}`],
           ["Water", `${a.waterSource === "well" ? "Private well" : "Municipal"}${a.waterFilter !== "none" ? `; filter: ${LABELS.waterFilter[a.waterFilter].toLowerCase()}` : ""}`],
           ["Backup power", LABELS.backupPower[a.backupPower]],
@@ -707,7 +707,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       buy: ["water-compact-brick", "water-bricks", "go-bag-basic"],
       link: HOWTO.kit,
     });
-  if (a.storage.includes("limited"))
+  if (isShortOnSpace(a) && !a.storage.includes("none"))
     storeTips.push({
       id: "store-limited",
       text: `Limited space: start with ${a.scenarioDays > 14 ? "the first 2 weeks and add as space allows" : "what fits"}; use under-bed bins, stackable water bricks and the back of closets, and count the tub bladder as your flushing water.`,
@@ -1185,7 +1185,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           ...(h.childrenAges.some((x) => x <= 3) ? ["Toddlers: baby gates and covers near any heater or stove; extra outfits and sleep sacks for cold nights."] : []),
           // Gap G6 (FACTCHECK GAP-6): formula households and tight space.
           ...(h.infants ? [{ text: GAP_TEXT.formula, link: HOWTO.infantFormula }] : []),
-          ...(h.infants && (a.storage.includes("limited") || a.storage.includes("none"))
+          ...(h.infants && isShortOnSpace(a)
             ? [{ text: GAP_TEXT.kitBin, link: HOWTO.kit }]
             : []),
         ]),

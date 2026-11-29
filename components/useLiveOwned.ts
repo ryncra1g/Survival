@@ -3,8 +3,8 @@ import { createContext, createElement, useCallback, useContext, useEffect, useRe
 import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 
 export type LiveSpending = "essential" | "standard" | "premium";
-export type LiveState = { rev: number; ownedItems: string[]; haveAmounts?: Record<string, number>; spending?: LiveSpending; scenarioDays?: number; horizonMoved?: boolean; waterFilter?: "household" | "personal" | "both" | "none" };
-type Settings = { spending?: LiveSpending; scenarioDays?: number; waterFilter?: LiveState["waterFilter"] };
+export type LiveState = { rev: number; ownedItems: string[]; haveAmounts?: Record<string, number>; spending?: LiveSpending; scenarioDays?: number; horizonMoved?: boolean; waterFilter?: "household" | "personal" | "both" | "none"; shortOnSpace?: boolean };
+type Settings = { spending?: LiveSpending; scenarioDays?: number; waterFilter?: LiveState["waterFilter"]; shortOnSpace?: boolean };
 type Server = { owned: Set<string>; amounts: Record<string, number> };
 
 const fromState = (s?: Partial<LiveState>): Server => ({ owned: new Set(s?.ownedItems ?? []), amounts: { ...(s?.haveAmounts ?? {}) } });
@@ -30,9 +30,9 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
   const chain = useRef<Promise<void>>(Promise.resolve());
   const server = useRef<Server>(fromState(live));
   // The dashboard's Spending level and Go further horizon travel with the same version check.
-  const [settings, setSettings] = useState<Settings>({ spending: live?.spending, scenarioDays: live?.scenarioDays, waterFilter: live?.waterFilter });
+  const [settings, setSettings] = useState<Settings>({ spending: live?.spending, scenarioDays: live?.scenarioDays, waterFilter: live?.waterFilter, shortOnSpace: live?.shortOnSpace });
   const wantSet = useRef<Settings>({});
-  const serverSet = useRef<Settings>({ spending: live?.spending, scenarioDays: live?.scenarioDays, waterFilter: live?.waterFilter });
+  const serverSet = useRef<Settings>({ spending: live?.spending, scenarioDays: live?.scenarioDays, waterFilter: live?.waterFilter, shortOnSpace: live?.shortOnSpace });
 
   const view = () => {
     const o = new Set(server.current.owned);
@@ -52,9 +52,9 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
     if (live.rev < rev.current) return;
     rev.current = live.rev;
     server.current = fromState(live);
-    serverSet.current = { spending: live.spending, scenarioDays: live.scenarioDays, waterFilter: live.waterFilter };
+    serverSet.current = { spending: live.spending, scenarioDays: live.scenarioDays, waterFilter: live.waterFilter, shortOnSpace: live.shortOnSpace };
     if (wantOwned.current.size === 0 && wantAmount.current.size === 0 && Object.keys(wantSet.current).length === 0) {
-      setSettings({ spending: live.spending, scenarioDays: live.scenarioDays, waterFilter: live.waterFilter });
+      setSettings({ spending: live.spending, scenarioDays: live.scenarioDays, waterFilter: live.waterFilter, shortOnSpace: live.shortOnSpace });
       setOwned(new Set(live.ownedItems));
       setAmounts({ ...(live.haveAmounts ?? {}) });
     }
@@ -68,7 +68,7 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
         const j = (await res.json()) as LiveState;
         rev.current = j.rev;
         server.current = fromState(j);
-        serverSet.current = { spending: j.spending, scenarioDays: j.scenarioDays, waterFilter: j.waterFilter };
+        serverSet.current = { spending: j.spending, scenarioDays: j.scenarioDays, waterFilter: j.waterFilter, shortOnSpace: j.shortOnSpace };
         return;
       }
       if (res.status === 409) {
@@ -76,7 +76,7 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
         if (j.error === "stale" && typeof j.rev === "number") {
           rev.current = j.rev;
           server.current = fromState(j);
-          serverSet.current = { spending: j.spending, scenarioDays: j.scenarioDays, waterFilter: j.waterFilter };
+          serverSet.current = { spending: j.spending, scenarioDays: j.scenarioDays, waterFilter: j.waterFilter, shortOnSpace: j.shortOnSpace };
           continue; // re-apply our change on the latest list
         }
         throw new Error(j.error === "consent" ? "Your plan needs the latest Terms. Open Change my answers to update it." : "This plan can't be updated here. Use Change my answers.");

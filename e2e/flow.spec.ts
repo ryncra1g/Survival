@@ -93,12 +93,9 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await expect(counters.getByRole("button", { name: "No vehicle" })).toHaveAttribute("aria-pressed", "false");
   await page.getByRole("button", { name: "I have a bike" }).click();
   await next(page);
-  // D5: storage offers only the spaces this home has (basement + garage, no shed), plus indoor options
-  await expect(page.getByRole("heading", { name: "Storage" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Shed/ })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /^No suitable storage/ })).toBeVisible();
-  await pick(page, "Garage");
-  await next(page);
+  // PR 5: there is no storage question any more (a Short on space switch on the dashboard replaces it)
+  await expect(page.getByRole("heading", { name: "Storage" })).toHaveCount(0);
+  await expect(page.getByText("Which spaces can you realistically use")).toHaveCount(0);
   // D4 / UX-5: preferred approach; a place answer fills in where they'd go, so only "which one" and the distance are left
   await expect(page.getByRole("heading", { name: "If you have to leave" })).toBeVisible();
   await pick(page, "Stay home when it's safe");
@@ -221,6 +218,21 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await page.getByTestId("spending").getByRole("button", { name: "Essential" }).click();
   await expect(page.getByTestId("spending").getByRole("button", { name: "Essential" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByTestId("spending").getByRole("button", { name: "Go further: plan for 30 days" })).toBeVisible();
+
+  // PR 5: Short on space is a switch on the dashboard; the space line comes from the rules.
+  const sp = page.getByTestId("spending");
+  await expect(sp.getByTestId("space-line")).toContainText(/^About .*water containers? .*\(about [\d.]+ cubic feet\)\. Your 3-day kit: /);
+  await expect(sp.getByRole("switch", { name: /Short on space/ })).toHaveAttribute("aria-checked", "false");
+  await expect(sp.getByTestId("kit-first")).toHaveCount(0);
+  await sp.getByRole("switch", { name: /Short on space/ }).click();
+  await expect(sp.getByRole("switch", { name: /Short on space/ })).toHaveAttribute("aria-checked", "true");
+  await page.waitForTimeout(1500);
+  await page.reload();
+  await expect(page.getByTestId("spending").getByRole("switch", { name: /Short on space/ })).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByTestId("kit-first")).toContainText("Start with your 3-day kit");
+  await page.getByTestId("spending").getByRole("switch", { name: /Short on space/ }).click();
+  await expect(page.getByTestId("spending").getByRole("switch", { name: /Short on space/ })).toHaveAttribute("aria-checked", "false");
+  await expect(page.getByTestId("kit-first")).toHaveCount(0);
 
   // D10: the plan below is a card grid per chapter (2 across on a phone), each card with its key number
   await expect(page.locator("details[data-section][open]")).toHaveCount(0);
