@@ -1,5 +1,6 @@
 import React from "react";
 import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+import { PDFDocument } from "pdf-lib";
 import type { Block, PlanDocument } from "@/lib/plan/document";
 import { CO_RULE } from "@/lib/safety/required";
 import { pdfSafe } from "./PlanPdf";
@@ -10,55 +11,67 @@ import { firstScreen } from "@/lib/plan/nextSteps";
  * "Put it on the fridge" sheet (off-site design pass): two sides, readable from arm's length, black-and-white safe.
  *   Front: the first 3 steps, the key amounts and the emergency contacts with blanks to fill in.
  *   Back:  the If… then… rules, "When a storm or outage is coming", and the carbon monoxide rule.
- * Large type, real checkboxes, black ink on white; nothing relies on color. tests/offsite.test.ts checks it is
- * exactly two pages for every persona.
+ * Large type, real checkboxes, black ink on white; nothing relies on color. It is always exactly two pages: the sheet
+ * is rendered at the largest type, and if a household's long text spills onto a third page it is rendered again one
+ * step smaller (and with fewer rules) until it fits (renderFridgeChecklist). tests/offsite.test.ts checks every persona
+ * and a stress household with very long text.
  */
 const ink = "#111111";
 const muted = "#444444";
-export const DAY0_ON_FRIDGE = 7;
-export const TRIGGERS_ON_FRIDGE = 7;
 
-const s = StyleSheet.create({
-  page: { paddingVertical: 32, paddingHorizontal: 40, fontSize: 12, fontFamily: "Helvetica", color: ink, lineHeight: 1.3 },
-  top: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end", borderBottomWidth: 2, borderBottomColor: ink, paddingBottom: 6, marginBottom: 6 },
-  title: { fontSize: 28, fontFamily: "Helvetica-Bold", lineHeight: 1.1 },
-  sub: { fontSize: 10.5, color: muted, maxWidth: 230, textAlign: "right" },
-  duplex: { fontSize: 9, color: muted, marginBottom: 8 },
-  h: { fontSize: 16, fontFamily: "Helvetica-Bold", marginTop: 11, marginBottom: 5 },
-  row: { flexDirection: "row", marginVertical: 3, alignItems: "flex-start" },
-  bigBox: { width: 18, height: 18, flexShrink: 0, borderWidth: 2, borderColor: ink, marginRight: 12, marginTop: 1 },
-  box: { width: 13, height: 13, flexShrink: 0, borderWidth: 1.6, borderColor: ink, marginRight: 9, marginTop: 2 },
-  first: { fontSize: 16, fontFamily: "Helvetica-Bold", flex: 1 },
-  amounts: { flexDirection: "row", gap: 8, marginTop: 2 },
-  amount: { flex: 1, borderWidth: 1.4, borderColor: ink, borderRadius: 6, paddingVertical: 8, paddingHorizontal: 9 },
-  amountValue: { fontSize: 22, fontFamily: "Helvetica-Bold", lineHeight: 1.15 },
-  amountLabel: { fontSize: 11, color: muted },
-  contactLabel: { fontSize: 11, color: muted, marginTop: 5 },
-  blank: { borderBottomWidth: 1.2, borderBottomColor: ink, height: 22 },
-  trigger: { marginVertical: 3.5 },
-  co: { marginTop: 12, padding: 9, borderWidth: 2.5, borderColor: ink, fontSize: 11.5, lineHeight: 1.35 },
-  bold: { fontFamily: "Helvetica-Bold" },
-  disclaimer: { marginTop: 10, fontSize: 8.5, color: muted, lineHeight: 1.3 },
-});
+/** Type scale and how many if/then rules and storm steps to print, largest first. */
+export const FRIDGE_LEVELS = [
+  { f: 1, rules: 7, storm: 7 },
+  { f: 0.92, rules: 6, storm: 6 },
+  { f: 0.84, rules: 5, storm: 5 },
+  { f: 0.76, rules: 4, storm: 4 },
+  { f: 0.68, rules: 3, storm: 3 },
+] as const;
+type Level = (typeof FRIDGE_LEVELS)[number];
+
+const styles = (f: number) =>
+  StyleSheet.create({
+    page: { paddingVertical: 32, paddingHorizontal: 40, fontSize: 12 * f, fontFamily: "Helvetica", color: ink, lineHeight: 1.3 },
+    top: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end", borderBottomWidth: 2, borderBottomColor: ink, paddingBottom: 6, marginBottom: 6 },
+    title: { fontSize: 28 * f, fontFamily: "Helvetica-Bold", lineHeight: 1.1 },
+    sub: { fontSize: 10.5 * f, color: muted, maxWidth: 230, textAlign: "right" },
+    duplex: { fontSize: 9, color: muted, marginBottom: 8 },
+    h: { fontSize: 16 * f, fontFamily: "Helvetica-Bold", marginTop: 11 * f, marginBottom: 5 },
+    row: { flexDirection: "row", marginVertical: 3 * f, alignItems: "flex-start" },
+    bigBox: { width: 18 * f, height: 18 * f, flexShrink: 0, borderWidth: 2, borderColor: ink, marginRight: 12, marginTop: 1 },
+    box: { width: 13 * f, height: 13 * f, flexShrink: 0, borderWidth: 1.6, borderColor: ink, marginRight: 9, marginTop: 2 },
+    first: { fontSize: 16 * f, fontFamily: "Helvetica-Bold", flex: 1 },
+    amounts: { flexDirection: "row", gap: 8, marginTop: 2 },
+    amount: { flex: 1, borderWidth: 1.4, borderColor: ink, borderRadius: 6, paddingVertical: 8 * f, paddingHorizontal: 9 },
+    amountValue: { fontSize: 22 * f, fontFamily: "Helvetica-Bold", lineHeight: 1.15 },
+    amountLabel: { fontSize: 11 * f, color: muted },
+    contactLabel: { fontSize: 11 * f, color: muted, marginTop: 5 * f },
+    blank: { borderBottomWidth: 1.2, borderBottomColor: ink, height: 22 * f },
+    trigger: { marginVertical: 3.5 * f },
+    co: { marginTop: 12 * f, padding: 9, borderWidth: 2.5, borderColor: ink, fontSize: 11.5 * f, lineHeight: 1.35 },
+    bold: { fontFamily: "Helvetica-Bold" },
+    disclaimer: { marginTop: 10 * f, fontSize: 8.5, color: muted, lineHeight: 1.3 },
+  });
 
 const firstChecklist = (doc: PlanDocument, sectionId: string) =>
   doc.sections.find((x) => x.id === sectionId)?.blocks.find((b): b is Extract<Block, { type: "checklist" }> => b.type === "checklist")?.items ?? [];
 const triggers = (doc: PlanDocument) => doc.sections.find((x) => x.id === "day0")?.blocks.find((x): x is Extract<Block, { type: "ifthen" }> => x.type === "ifthen")?.rows ?? [];
 
 /** What goes on the sheet, in order. Exported so tests can check it against the plan. */
-export function fridgeContent(doc: PlanDocument) {
+export function fridgeContent(doc: PlanDocument, level: Level = FRIDGE_LEVELS[0]) {
   const fs = firstScreen(doc);
   const first = fs.items.map((i) => i.title ?? i.text);
   const amounts = (doc.overview?.stats ?? []).filter((st) => ["water", "food", "fuel", "cash"].includes(st.key)).map((st) => ({ value: st.value, label: st.label }));
-  const day0 = firstChecklist(doc, "day0").slice(0, DAY0_ON_FRIDGE).map((i) => i.text);
-  const ifThen = triggers(doc).slice(0, TRIGGERS_ON_FRIDGE);
+  const day0 = firstChecklist(doc, "day0").slice(0, level.storm).map((i) => i.text);
+  const ifThen = triggers(doc).slice(0, level.rules);
   const pets = doc.sections.some((x) => x.id === "pets");
   const contacts = ["Out-of-area contact", "Meeting place near home", "Meeting place outside the neighborhood", "Doctor / pharmacy", ...(pets ? ["Vet"] : []), "Utility outage line"];
   return { first, heading: fs.title, amounts, day0, ifThen, contacts };
 }
 
-export function FridgeChecklist({ doc }: { doc: PlanDocument }) {
-  const { first, heading, amounts, day0, ifThen, contacts } = fridgeContent(doc);
+export function FridgeChecklist({ doc, level = FRIDGE_LEVELS[0] }: { doc: PlanDocument; level?: Level }) {
+  const s = styles(level.f);
+  const { first, heading, amounts, day0, ifThen, contacts } = fridgeContent(doc, level);
   const Top = ({ back }: { back?: boolean }) => (
     <View style={s.top}>
       <Text style={s.title}>Emergency checklist</Text>
@@ -142,6 +155,12 @@ export function FridgeChecklist({ doc }: { doc: PlanDocument }) {
   );
 }
 
+/** Exactly two pages: the largest type that fits (see the file header). */
 export async function renderFridgeChecklist(doc: PlanDocument): Promise<Buffer> {
-  return renderToBuffer(<FridgeChecklist doc={doc} />);
+  let out: Buffer = Buffer.alloc(0);
+  for (const level of FRIDGE_LEVELS) {
+    out = await renderToBuffer(<FridgeChecklist doc={doc} level={level} />);
+    if ((await PDFDocument.load(out)).getPageCount() <= 2) return out;
+  }
+  return out;
 }

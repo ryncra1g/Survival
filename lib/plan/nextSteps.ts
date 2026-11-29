@@ -96,14 +96,18 @@ const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9$]+/g, " ").trim();
 export function howToText(step: { title?: string; text: string }): string | null {
   const { title, text } = step;
   if (!title || title === text) return null;
-  if (text.toLowerCase().startsWith(title.toLowerCase())) {
+  // The text starts with the title as whole words ("Test or install CO alarms: 4 (one per level…)").
+  if (text.toLowerCase().startsWith(title.toLowerCase()) && !/[a-z0-9]/i.test(text.charAt(title.length))) {
     let rest = text.slice(title.length).replace(/^[\s.:;,\-–—]+/, "");
-    const paren = rest.match(/^\((.*)\)\.?$/);
+    // One whole parenthetical ("(one per level…)") is unwrapped; text with other brackets is left as it is.
+    const paren = rest.match(/^\(([^()]*)\)\.?$/);
     if (paren) rest = paren[1].charAt(0).toUpperCase() + paren[1].slice(1) + ".";
     return rest || null;
   }
+  // A restatement: every title word is in the text and the only extra words are plain words. An extra number
+  // is information (an amount, a count), so the text stays.
   const have = new Set(norm(text).split(" "));
   const want = norm(title).split(" ");
-  const extra = new Set(norm(text).split(" ").filter((w) => !want.includes(w)));
-  return want.every((w) => have.has(w)) && extra.size <= 3 ? null : text;
+  const extra = [...new Set(norm(text).split(" ").filter((w) => !want.includes(w)))];
+  return want.every((w) => have.has(w)) && extra.length <= 3 && !extra.some((w) => /\d/.test(w)) ? null : text;
 }

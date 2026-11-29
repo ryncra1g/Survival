@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PDFDocument } from "pdf-lib";
 import { renderFridgeChecklist, fridgeContent } from "@/lib/pdf/FridgeChecklist";
-import { pdfSafe as _unused, renderPlanPdf, weekItems } from "@/lib/pdf/PlanPdf";
+import { renderPlanPdf } from "@/lib/pdf/PlanPdf";
 import {
   FOLLOWUP_COPY,
   firstStepItems,
@@ -12,7 +12,8 @@ import {
   renderPlanEmail,
   renderReminderEmail,
 } from "@/lib/email/render";
-import { howToText, REASSURANCE } from "@/lib/plan/nextSteps";
+import { firstScreen, howToText, REASSURANCE } from "@/lib/plan/nextSteps";
+const weekItems = (doc: Parameters<typeof firstScreen>[0]) => firstScreen(doc).week;
 import { PERSONAS } from "./fixtures/personas";
 import { buildPlan } from "./helpers/build";
 import { EXACT, EXCLAIM, URGENCY } from "./helpers/copyRules";
@@ -238,5 +239,47 @@ describe("code review follow-ups (off-site pass)", () => {
     const { pdfChapters, pdfSections } = await import("@/lib/pdf/PlanPdf");
     const { document: doc } = await buildPlan();
     expect(pdfSections(doc).map((s) => s.id)).toEqual(pdfChapters(doc).flatMap((c) => c.items.map((s) => s.id)));
+  });
+});
+
+describe("review follow-ups (PR #20)", () => {
+  it("the fridge sheet stays exactly two pages for a household with very long text", async () => {
+    const { document: doc } = await buildPlan(PERSONAS[5].a);
+    const long = "A very long sentence that keeps going to test that nothing spills onto a third page of the fridge sheet. ".repeat(3).trim();
+    const stress = {
+      ...doc,
+      subtitle: doc.subtitle + " · " + long.slice(0, 60),
+      sections: doc.sections.map((s) => ({
+        ...s,
+        blocks: s.blocks.map((b) => {
+          if (b.type === "checklist" && (s.id === "priorities" || s.id === "day0")) return { ...b, items: b.items.map((i) => ({ ...i, title: i.title ? long.slice(0, 120) : i.title, text: i.text + " " + long })) };
+          if (b.type === "ifthen") return { ...b, rows: b.rows.map((r) => ({ if: r.if + " " + long.slice(0, 80), then: r.then + " " + long })) };
+          return b;
+        }),
+      })),
+    };
+    expect((await PDFDocument.load(await renderFridgeChecklist(stress))).getPageCount()).toBe(2);
+  });
+  it("two PDFs rendered at the same time don't mix their gear lists (no shared module state)", async () => {
+    const [a, b] = await Promise.all([buildPlan(PERSONAS[0].a), buildPlan(PERSONAS[2].a)]);
+    const [pa, pb] = await Promise.all([renderPlanPdf(a.document), renderPlanPdf(b.document)]);
+    const [sa, sb] = [await renderPlanPdf(a.document), await renderPlanPdf(b.document)];
+    // Same text, page by page, whether rendered together or one after the other.
+    expect(await pageTexts(pa)).toEqual(await pageTexts(sa));
+    expect(await pageTexts(pb)).toEqual(await pageTexts(sb));
+  }, 60_000);
+  it("howToText keeps an amount and never cuts a word", () => {
+    // A restatement with a new number is information: it stays.
+    expect(howToText({ title: "Store water for 3 days", text: "Store 12 gallons of water for 3 days" })).toBe("Store 12 gallons of water for 3 days");
+    // "Test CO" is not the start of "Test COs …".
+    expect(howToText({ title: "Test CO", text: "Test COs and smoke alarms monthly." })).toBe("Test COs and smoke alarms monthly.");
+    // Other brackets are left alone.
+    expect(howToText({ title: "Pack", text: "Pack (a) a bag and (b) a light." })).toBe("(a) a bag and (b) a light.");
+  });
+  it("the medical-device first step still says what to do in its title, and its text keeps both actions", async () => {
+    const { document: doc } = await buildPlan(PERSONAS[3].a);
+    const it = weekItems(doc)[0];
+    expect(it.title).toMatch(/call/i);
+    expect(it.text).toMatch(/register with your electric utility/);
   });
 });

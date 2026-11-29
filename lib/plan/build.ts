@@ -416,7 +416,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
     return { ...(id ? { id } : {}), text: `${lead}: ${plural(items.length, "item")}, about ${priceRange(items)}.`, buy: items.map((p) => p.item.id) };
   };
   if (cp.flags.medicalDevicePriority)
-    week.push({ title: "Battery backup for your medical device", text: "Most important: Call your medical-device supplier about battery backup, and register with your electric utility's medical-needs / life-support registry.", buy: ["med-battery"] });
+    week.push({ title: "Medical device: call about battery backup", text: "Most important: Call your medical-device supplier about battery backup, and register with your electric utility's medical-needs / life-support registry.", buy: ["med-battery"] });
   if (cp.flags.wellPumpPriority)
     week.push({ title: "Find out what your well pump needs", text: "Most important: Your well pump needs power. Find out its voltage and starting watts (label or well contractor) so you can size a generator or battery and transfer switch.", buy: ["well-switch"] });
   // UX-13: every hazard rated high for this ZIP has its key action in the first 3 steps, as one combined step

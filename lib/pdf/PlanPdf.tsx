@@ -23,9 +23,8 @@ const line = "#cfd5dc";
 const brand = "#1e3a5c";
 const tint = "#eef2f6";
 const tone = { danger: "#7a1d14", warning: "#5c3a00", info: "#1e3a5c" };
-/** The number of the Recommended gear section, for the one-line pointer that replaces the repeated shopping list. */
-const GEAR_NUMBER = { value: "" };
-const GEAR_IDS = new Set<string>();
+/** Recommended gear: its section number and item ids, for the pointers that replace repeated product tables. Passed by prop. */
+type GearRef = { number: string; ids: Set<string> };
 
 const s = StyleSheet.create({
   page: { paddingTop: 48, paddingBottom: 60, paddingHorizontal: 54, fontSize: 11, fontFamily: "Helvetica", color: ink, lineHeight: 1.5 },
@@ -106,7 +105,7 @@ function Table({ columns, rows, widths }: { columns: string[]; rows: string[][];
 }
 
 /** Each official link prints once per section (like the email), so a link repeated in 9 steps doesn't fill pages. */
-function BlockView({ b, seen, sectionId }: { b: Block; seen: Set<string>; sectionId: string }) {
+function BlockView({ b, seen, sectionId, gear }: { b: Block; seen: Set<string>; sectionId: string; gear: GearRef }) {
   const first = (url: string) => (seen.has(url) ? false : (seen.add(url), true));
   switch (b.type) {
     case "paragraph":
@@ -151,11 +150,11 @@ function BlockView({ b, seen, sectionId }: { b: Block; seen: Set<string>; sectio
       return <Table columns={["If…", "Then…"]} rows={b.rows.map((r) => [r.if, r.then])} widths={[4, 5]} />;
     case "products":
       // The compact shopping list in the Priority list repeats "Recommended gear" (the web does the same): one line.
-      if (b.compact) return <Text style={s.p}>Your shopping list, with prices, is under Recommended gear in section {GEAR_NUMBER.value}.</Text>;
+      if (b.compact) return <Text style={s.p}>Your shopping list, with prices, is under Recommended gear in section {gear.number}.</Text>;
       // Items already listed in Recommended gear (with their levels and prices) aren't printed a second time elsewhere.
       if (sectionId !== "gear") {
-        const rest = b.items.filter((i) => !GEAR_IDS.has(i.itemId));
-        if (rest.length === 0) return <Text style={s.p}>{b.caption ? `${pdfSafe(b.caption)}: ` : ""}these are in Recommended gear, section {GEAR_NUMBER.value}.</Text>;
+        const rest = b.items.filter((i) => !gear.ids.has(i.itemId));
+        if (rest.length === 0) return <Text style={s.p}>{b.caption ? `${pdfSafe(b.caption)}: ` : ""}these are in Recommended gear, section {gear.number}.</Text>;
         if (rest.length < b.items.length) b = { ...b, items: rest };
       }
       return (
@@ -230,13 +229,10 @@ function PdfIcon({ name, size = 14 }: { name: IconName; size?: number }) {
   );
 }
 
-/** "This week" in plan order, from the one shared list (lib/plan/nextSteps.ts priorityItems). */
-export const weekItems = (doc: PlanDocument) => firstScreen(doc).week;
 
 /** Page 1: the web's first screen on paper. The reassurance, the first 3 with their how-to, then the rest of This week. */
-function FirstPage({ doc }: { doc: PlanDocument }) {
+function FirstPage({ fs }: { fs: ReturnType<typeof firstScreen> }) {
   // The web's own rules: the same steps, heading and note as the first screen (code review).
-  const fs = firstScreen(doc);
   const first = fs.items;
   if (!first.length) return null;
   const rest = fs.week.filter((it) => !first.includes(it));
@@ -281,21 +277,23 @@ function FirstPage({ doc }: { doc: PlanDocument }) {
 }
 
 /**
- * The priority list without its This week heading and checklist, which are on page 1. Only those two blocks are
- * replaced (anything else stays); with no week list, nothing changes (code review).
+ * The priority list without its This week heading and checklists, which are on page 1 (priorityItems reads exactly
+ * the checklists between the "This week" heading and the next heading). Anything else stays; with no This week
+ * heading, nothing changes.
  */
 function withoutWeek(blocks: Block[], onPage1: boolean): Block[] {
   const at = blocks.findIndex((b) => b.type === "subheading" && b.text === STAGE.week);
-  const listAt = at < 0 ? -1 : blocks.findIndex((b, i) => i > at && b.type === "checklist");
-  if (!onPage1 || at < 0 || listAt < 0) return blocks;
-  return blocks.flatMap((b, i): Block[] => (i === at ? [{ type: "paragraph", text: "This week's steps are at the start of this plan." }] : i === listAt ? [] : [b]));
+  if (!onPage1 || at < 0) return blocks;
+  const end = blocks.findIndex((b, i) => i > at && b.type === "subheading");
+  const stop = end < 0 ? blocks.length : end;
+  return blocks.flatMap((b, i): Block[] => (i === at ? [{ type: "paragraph", text: "This week's steps are at the start of this plan." }] : i > at && i < stop && b.type === "checklist" ? [] : [b]));
 }
 
 export function PlanPdf({ doc, diyTips = false }: { doc: PlanDocument; diyTips?: boolean }) {
-  const gear = doc.sections.find((x) => x.id === "gear");
-  GEAR_NUMBER.value = String(gear?.number ?? "");
-  GEAR_IDS.clear();
-  for (const b of gear?.blocks ?? []) if (b.type === "products") for (const i of b.items) GEAR_IDS.add(i.itemId);
+  const gearSection = doc.sections.find((x) => x.id === "gear");
+  const gear: GearRef = { number: String(gearSection?.number ?? ""), ids: new Set<string>() };
+  for (const b of gearSection?.blocks ?? []) if (b.type === "products") for (const i of b.items) gear.ids.add(i.itemId);
+  const fs = firstScreen(doc);
   return (
     <Document title={doc.title} author={BRAND.name} subject="Emergency preparedness plan">
       <Page size="LETTER" style={s.page} wrap>
@@ -303,7 +301,7 @@ export function PlanPdf({ doc, diyTips = false }: { doc: PlanDocument; diyTips?:
         <Text style={s.h1}>{pdfSafe(doc.title)}</Text>
         <Text style={s.sub}>{pdfSafe(doc.subtitle)} · Generated {doc.generatedAt.slice(0, 10)}</Text>
         <Text style={{ fontSize: 9.5, color: muted }}>General guidance, not professional advice. Full disclaimer and sources at the end.</Text>
-        <FirstPage doc={doc} />
+        <FirstPage fs={fs} />
         {pdfChapters(doc).map((ch, ci) => (
           // The plan proper starts on a new page, after the first-steps page.
           <View key={ch.id} break={ci === 0}>
@@ -312,7 +310,7 @@ export function PlanPdf({ doc, diyTips = false }: { doc: PlanDocument; diyTips?:
               <Text style={s.chapterText}>{ch.title}</Text>
             </View>
             {ch.items.map((sec) => {
-              const blocks = sec.id === "priorities" ? withoutWeek(sec.blocks, firstScreen(doc).items.length > 0) : sec.blocks;
+              const blocks = sec.id === "priorities" ? withoutWeek(sec.blocks, fs.items.length > 0) : sec.blocks;
               const seen = new Set<string>();
               const labels = kindLabelsAt(blocks);
               return (
@@ -327,7 +325,7 @@ export function PlanPdf({ doc, diyTips = false }: { doc: PlanDocument; diyTips?:
                   {blocks.map((b, i) => (
                     <View key={i}>
                       {labels[i] ? <Text style={s.kind}>{KIND_LABEL[labels[i]].toUpperCase()}</Text> : null}
-                      {b.type === "tips" ? diyTips && <TipsPdf b={b} /> : <BlockView b={b} seen={seen} sectionId={sec.id} />}
+                      {b.type === "tips" ? diyTips && <TipsPdf b={b} /> : <BlockView b={b} seen={seen} sectionId={sec.id} gear={gear} />}
                     </View>
                   ))}
                 </View>
