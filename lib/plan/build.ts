@@ -424,7 +424,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   const hazardStep = highHazardStep(prof, h.people === 1);
   if (hazardStep) week.push(hazardStep);
   if (h.elderlyOrMobility)
-    week.push({ title: "Register for help if you must leave", text: "Register anyone with mobility or medical needs with your county's special-needs (access & functional needs) registry or shelter program, and arrange who will help them evacuate." });
+    week.push({ title: "Register for help if you must leave", text: "Register anyone with mobility or medical needs with your county's special-needs (access & functional needs) registry or shelter program, and arrange who will help them evacuate.", link: HOWTO.disability });
   // One expression for the title and the text, so a rule change can't make them disagree (code review).
   const coAlarms = n(a.floors + (a.hasBasement ? 1 : 0) + 1);
   week.push({
@@ -896,6 +896,14 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       title: "Powered medical devices come first",
       text: `${deviceSentence(a.poweredDevices)} battery backup that covers at least 2 nights. Ask the device provider which batteries are approved, ask your utility about its medical-needs registry, and know which nearby hospital or shelter has power.`,
     });
+  // Gap G2 (FACTCHECK GAP-2): an apartment household that relies on powered medical equipment. No dosing.
+  if (a.homeType === "apartment" && a.poweredDevices.length)
+    powerBlocks.push(
+      check("aptdevice", [
+        "Tell building management that someone in your home relies on powered medical equipment, and ask what the building does for residents when the power is out.",
+        ...(cp.flags.medicalDevicePriority ? [] : [{ text: "Ask your electric utility whether it keeps a medical-priority list, and sign up if it does.", link: HOWTO.disability }]),
+      ]),
+    );
   powerBlocks.push({
     type: "ifthen",
     rows: [
@@ -1164,6 +1172,11 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           "Practice the plan as a game: 'lights-out dinner', a family meeting-place walk.",
           "Talk simply and honestly; limit news exposure; ask how they're feeling.",
           ...(h.childrenAges.some((x) => x <= 3) ? ["Toddlers: baby gates and covers near any heater or stove; extra outfits and sleep sacks for cold nights."] : []),
+          // Gap G6 (FACTCHECK GAP-6): formula households and tight space.
+          ...(h.infants ? [{ text: "Infant formula: choose ready-to-feed formula when you can. It needs no mixing and no water.", link: HOWTO.infantFormula }] : []),
+          ...(h.infants && (a.storage.includes("limited") || a.storage.includes("none"))
+            ? [{ text: "Keep formula, bottles, diapers and wipes together in one labeled bin or bag next to your water, so you can find it fast and grab it if you leave.", link: HOWTO.kit }]
+            : []),
         ]),
       ],
     });
@@ -1186,6 +1199,14 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           ...(pets.groups.some((g) => g.medications) ? ["Ask your vet how to keep an extra supply of your pet's medication."] : []),
           ...(pets.groups.some((g) => g.specialDiet) ? ["Stock the special diet separately; rotate before it expires."] : []),
           "Know which shelters and hotels on your route accept pets.",
+          // Gap G1 (FACTCHECK GAP-1): no car, so the pet's ride and carrier matter.
+          ...(a.vehicleFuels.length === 0
+            ? [
+                { text: "No car? A carrier, or a leash and harness, for each pet, kept by the door, is how your pet travels.", link: HOWTO.pets },
+                "Tell whoever is giving you a ride that you're bringing a pet, before you need the ride.",
+                "Check your transit system's rules for pets now, so you know what you would need (a carrier, for example).",
+              ]
+            : []),
         ]),
         { type: "callout", tone: "info", title: "Pet medications", text: MED_RULE },
       ],
@@ -1194,6 +1215,18 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
 
   // 15. When you must leave (D4) -----------------------------------------------------
   const ORDERS_OVERRIDE: Block = { type: "callout", tone: "danger", title: "Official evacuation orders override this plan", text: "Official evacuation orders override this plan. If officials tell you to leave, go, using the routes they give." };
+  // Gaps G2 and G5 (FACTCHECK GAP-2, GAP-5): leaving without a car, with limited mobility, or from an apartment.
+  const leaveSupport: Step[] = [
+    ...(a.homeType === "apartment" && (h.elderlyOrMobility || a.poweredDevices.length)
+      ? ["Plan for elevators being out: decide how you would leave your building and get back in, and who could help you on the stairs."]
+      : []),
+    ...(h.elderlyOrMobility && a.vehicleFuels.length === 0
+      ? [
+          { text: "Set up your personal support network: a neighbor or building contact who will check on you, who knows where your supplies are and what help you need.", link: HOWTO.disability },
+          { text: "Ask your local transit provider and your emergency management office about accessible transportation (paratransit) for evacuation, and whether you need to sign up ahead of time.", link: HOWTO.disability },
+        ]
+      : []),
+  ];
   const destinationTodo: Step = { id: "evac-destination", text: "Add your backup destination: name, address and how to get there, printed for each go-bag.", link: HOWTO.evacuation };
   if (cp.evacuation) {
     const ev = cp.evacuation;
@@ -1231,7 +1264,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       facts: rawLand ? ["The raw land has no shelter or utilities, so everything has to come with them"] : [],
       blocks: [
         ORDERS_OVERRIDE,
-        check("evac", [destinationTodo]),
+        check("evac", [destinationTodo, ...leaveSupport]),
         {
           type: "ifthen",
           rows: [
@@ -1282,7 +1315,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       facts: [],
       blocks: [
         ORDERS_OVERRIDE,
-        check("evac", [destinationTodo]),
+        check("evac", [destinationTodo, ...leaveSupport]),
         {
           type: "ifthen",
           rows: [

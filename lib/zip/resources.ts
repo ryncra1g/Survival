@@ -58,6 +58,8 @@ export const HOWTO = {
   pets: { label: "Prepare your pets (Ready.gov)", url: "https://www.ready.gov/pets" },
   kids: { label: "Planning with kids (Ready.gov)", url: "https://www.ready.gov/kids/family-emergency-planning" },
   olderAdults: { label: "Older adults and people with disabilities (Ready.gov)", url: "https://www.ready.gov/older-adults" },
+  disability: { label: "People with disabilities (Ready.gov)", url: "https://www.ready.gov/disability" },
+  infantFormula: { label: "Infant formula in an emergency (CDC)", url: "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/powdered-infant-formula.html" },
   heat: { label: "Extreme heat (Ready.gov)", url: "https://www.ready.gov/heat" },
   winter: { label: "Winter weather (Ready.gov)", url: "https://www.ready.gov/winter-weather" },
   floods: { label: "Floods (Ready.gov)", url: "https://www.ready.gov/floods" },

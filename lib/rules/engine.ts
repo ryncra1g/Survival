@@ -502,6 +502,9 @@ export function computeTags(a: Answers, profile: ZipProfile, power: PowerResult,
   // D6 water kit: spare elements for a household filter they own or are told to buy.
   if (hasHouseholdFilter(a) || a.scenarioDays > 14) t.add("filter_kit");
   if (a.storage.includes("none")) t.add("no_storage");
+  // Short on space (gap G3): compact, stackable water is offered at every level. Not for households with limited
+  // mobility: a full stackable brick is 30 lb, and their light 1-gallon containers stay the default (PR #16).
+  if ((a.storage.includes("limited") || a.storage.includes("none")) && !a.elderlyOrMobility) t.add("short_on_space");
   if (a.vehicleFuels.length) t.add("vehicles");
   if (a.vehicleFuels.includes("ev")) t.add("ev");
   if (a.cooking !== "gas") t.add("needs_alt_cooking");

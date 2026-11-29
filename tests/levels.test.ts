@@ -77,6 +77,46 @@ describe("à la carte levels: 10 households × every slot × every level", () =>
     expect(await level({ ...SAMPLE_HOUSEHOLD, budget: "under_500", gearChoices: { water: "premium" } }, "water")).toBe("premium");
   });
 
+  it("Short on space: a compact water option is offered at every level, not only Premium (gap G3)", async () => {
+    // Compact = the water items tagged short_on_space, plus the existing stackable bricks (Premium).
+    const COMPACT = new Set([...SEED_CATALOG.filter((i) => i.group === "water" && i.tags.includes("short_on_space")).map((i) => i.id), "water-bricks"]);
+    const BULKY = ["water-jug", "water-gallons", "water-drum"];
+    const households = [
+      SAMPLE_HOUSEHOLD,
+      { ...SAMPLE_HOUSEHOLD, adults: 4, childrenAges: [3, 7, 10] },
+      { ...SAMPLE_HOUSEHOLD, childrenAges: [0], toddlerNeeds: ["formula" as const] },
+    ];
+    for (const storage of [["limited"], ["none"]] as const) {
+      for (const household of households) {
+        const base = { ...household, storage: [...storage] } as Answers;
+        const slot = (await plan(base)).computed.budget.slots.find((x) => x.group === "water")!;
+        // All three levels exist for the slot, and every one is compact.
+        expect(slot.options.map((o) => o.level), `${storage}`).toEqual(["essential", "standard", "premium"]);
+        expect(slot.options.every((o) => COMPACT.has(o.itemId))).toBe(true);
+        for (const level of ["essential", "standard", "premium"] as const) {
+          const r = await plan(withGearChoice(base, "water", level));
+          const s2 = r.computed.budget.slots.find((x) => x.group === "water")!;
+          expect(s2.chosenLevel, `${storage} ${level}`).toBe(level);
+          expect(COMPACT.has(s2.chosen ?? ""), `${storage} ${level}: ${s2.chosen}`).toBe(true);
+          const all = [...r.computed.budget.picks, ...r.computed.budget.deferred].map((p) => p.item.id);
+          for (const id of BULKY) expect(all, `${storage} ${level}`).not.toContain(id);
+          // The plan names the compact container it offers.
+          expect(documentStrings(r.document).join("\n")).toMatch(/3\.5-gal water brick/);
+          expect(lintDocument(r.document)).toEqual([]);
+        }
+        // Every budget's default level is compact, too.
+        for (const budget of ["under_500", "500_1500", "1500_5000", "5000_plus"] as const) {
+          const chosen = (await plan({ ...base, budget })).computed.budget.slots.find((x) => x.group === "water")!.chosen;
+          expect(COMPACT.has(chosen ?? ""), `${storage} ${budget}: ${chosen}`).toBe(true);
+        }
+      }
+    }
+    // Not short on space: the usual containers. Limited mobility keeps the light 1-gallon containers (PR #16: a full brick is 30 lb).
+    expect(COMPACT.has((await plan(SAMPLE_HOUSEHOLD)).computed.budget.slots.find((x) => x.group === "water")!.chosen ?? "")).toBe(false);
+    const mobile = (await plan({ ...SAMPLE_HOUSEHOLD, storage: ["limited"], elderlyOrMobility: true })).computed.budget.slots.find((x) => x.group === "water")!;
+    expect(mobile.chosen).toBe("water-gallons");
+  });
+
   it("premium food swaps DIY staples for freeze-dried, sized by the rules", async () => {
     const r = await plan({ ...SAMPLE_HOUSEHOLD, gearChoices: { food: "premium" } });
     const fd = r.computed.budget.picks.find((p) => p.item.id === "food-freeze-dried")!;

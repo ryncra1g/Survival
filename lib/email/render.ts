@@ -35,7 +35,7 @@ export interface EmailMeta {
 
 function shell(title: string, body: string, meta: EmailMeta): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>${esc(title)}</title>
-<style>td.c,th.c{padding:6px 8px;border-bottom:1px solid ${C.line};vertical-align:top;font-size:14px;text-align:left}th.c{background:${C.tint};font-weight:700}.mu{color:${C.muted}}.ln{color:${C.info}}.f12{font-size:12px}.f13{font-size:13px}.f14{font-size:14px}.f15{font-size:15px}${DARK}</style></head>
+<style>td.c,th.c{padding:6px 8px;border-bottom:1px solid ${C.line};vertical-align:top;font-size:14px;text-align:left}th.c{background:${C.tint};font-weight:700}.mu{color:${C.muted}}.ln{color:${C.info}}.f12{font-size:12px}.f13{font-size:13px}.f14{font-size:14px}.f15{font-size:15px}.l li{margin:4px 0}${DARK}</style></head>
 <body class="bg" style="margin:0;padding:0;background:${C.bg};${FONT};color:${C.ink};-webkit-text-size-adjust:100%">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(meta.preheader ?? title)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="bg" style="background:${C.bg}"><tr><td align="center" style="padding:16px 8px">
@@ -105,7 +105,7 @@ function block(b: Block, ctx: { appUrl: string; planId?: string; seen?: Set<stri
     case "subheading":
       return `<p style="margin:16px 0 4px;font-weight:700">${esc(b.text)}</p>`;
     case "bullets":
-      return `<ul style="margin:8px 0;padding-left:20px">${b.items.map((i) => `<li style="margin:4px 0">${esc(i)}</li>`).join("")}</ul>`;
+      return `<ul class="l" style="margin:8px 0;padding-left:20px">${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
     case "checklist":
       return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0">${b.items.map((i) => `<tr><td valign="top" style="padding:3px 8px 3px 0">&#9744;</td><td style="padding:3px 0">${esc(i.text)}${i.link && !GENERAL_HOWTO.has(i.link.url) && once(ctx, i.link.url) ? `<br>${link(i.link.url, i.link.label, 13)}` : ""}</td></tr>`).join("")}</table>`;
     case "table":
