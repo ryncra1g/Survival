@@ -169,6 +169,15 @@ export const fileStore: Store = {
     const p = load().plans.find((x) => x.id === id);
     return p ? pOut(p) : null;
   },
+  async replacePlan(id, next) {
+    tx((db) => {
+      const p = db.plans.find((x) => x.id === id);
+      if (!p) return;
+      p.computed_quantities_json = seal(next.computed_quantities);
+      p.plan_json = seal(next.plan);
+      p.writer = next.writer;
+    });
+  },
   async updatePlan(id, patch) {
     tx((db) => {
       const p = db.plans.find((x) => x.id === id);

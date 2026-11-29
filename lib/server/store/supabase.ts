@@ -114,6 +114,9 @@ export const supabaseStore: Store = {
     const r = must(await db().from("plans").select("*").eq("id", id).maybeSingle()) as PDb | null;
     return r ? pOut(r) : null;
   },
+  async replacePlan(id, next) {
+    must(await db().from("plans").update({ computed_quantities_json: seal(next.computed_quantities), plan_json: seal(next.plan), writer: next.writer }).eq("id", id));
+  },
   async updatePlan(id, { inventory, ...patch }) {
     const row: Record<string, unknown> = { ...patch };
     if (inventory !== undefined) row.inventory_json = inventory ? seal(inventory) : null;
