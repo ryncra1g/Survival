@@ -39,6 +39,7 @@ optionally emails it, and can buy gear through tracked affiliate links. See READ
 - `npm run smoke` — 10 households end to end against a running server on :3300 (see script header)
 - `npm run sample` — regenerate `samples/`; `npm run demo` — rebuild the shareable demo page
 - `npm run lint` — type-check
+- `npm run pathway-map` — regenerate `docs/PATHWAY_MAP.md` (every input and what it does to the plan, generated from the engine). Run it after changing an answer, a dashboard control, a rule or the catalog; `tests/pathwaymap.test.ts` fails if it is out of date or a new flag (unreached item, input that changes nothing, supply offered to someone who owns it, link with no FACTCHECK row) isn't listed in `docs/pathway-accepted.json`.
 
 ## Where things live
 - Questionnaire screens: `components/Questionnaire.tsx` (`SCREENS`); answer schema: `lib/answers/schema.ts`

@@ -17,46 +17,7 @@ const picked = (r: Plan, id: string) => r.computed.budget.picks.some((p) => p.it
 const offered = (r: Plan, id: string) => picked(r, id) || r.computed.budget.deferred.some((p) => p.item.id === id);
 const section = (r: Plan, id: string) => r.document.sections.some((s) => s.id === id);
 
-const BASE: Answers = {
-  ...DEFAULT_ANSWERS,
-  zip: "11746",
-  homeType: "house",
-  hasYard: false,
-  hasGarage: false,
-  storage: ["closets"],
-  vehicleFuels: ["gas"],
-  approach: "family_friends",
-  evacuation: { destination: "friends_family", distanceMiles: 120 },
-};
-
-// ------------------------------------------------------------------ 1. every answer matters
-const VARIANTS: [string, Partial<Answers>][] = [
-  ["scenario 72h", { scenarioDays: 3 }], ["scenario 30d", { scenarioDays: 30 }], ["scenario 90d", { scenarioDays: 90 }],
-  ["more adults", { adults: 4 }], ["a child", { childrenAges: [8] }], ["elderly/mobility", { elderlyOrMobility: true }],
-  ["diapers", { childrenAges: [1], toddlerNeeds: ["diapers"] }], ["formula", { childrenAges: [0], toddlerNeeds: ["formula"] }], ["toddler milk", { childrenAges: [2], toddlerNeeds: ["milk"] }],
-  ["dog", { pets: [{ type: "dog", count: 1, size: "large", specialDiet: false, medications: false }] }],
-  ["cat", { pets: [{ type: "cat", count: 1, size: "small", specialDiet: false, medications: false }] }],
-  ["other pet", { pets: [{ type: "other", count: 1, size: "small", specialDiet: false, medications: false }] }],
-  ["pet special diet", { pets: [{ type: "dog", count: 1, size: "small", specialDiet: true, medications: false }] }],
-  ["pet medication", { pets: [{ type: "dog", count: 1, size: "small", specialDiet: false, medications: true }] }],
-  ["prescriptions", { hasPrescriptions: true }], ["CPAP", { poweredDevices: ["cpap"] }], ["oxygen", { poweredDevices: ["oxygen"] }], ["nebulizer", { poweredDevices: ["nebulizer"] }],
-  ["townhouse", { homeType: "townhouse" }], ["apartment", { homeType: "apartment" }], ["1 floor", { floors: 1 }], ["4 floors", { floors: 4 }],
-  ["basement", { hasBasement: true }], ["garage", { hasGarage: true }], ["yard", { hasYard: true }], ["shed (not for supplies)", { hasShed: true }],
-  ["oil heat", { heatSources: ["oil"] }], ["propane heat", { heatSources: ["propane"] }], ["electric heat", { heatSources: ["electric"] }], ["wood heat", { heatSources: ["wood"] }],
-  ["electric stove", { cooking: "electric" }], ["induction stove", { cooking: "induction" }],
-  ["well", { waterSource: "well" }], ["household filter", { waterFilter: "household", scenarioDays: 30 }], ["personal filter", { waterFilter: "personal" }], ["both filters", { waterFilter: "both", scenarioDays: 30 }],
-  ["portable generator", { backupPower: "portable_generator" }], ["standby generator", { backupPower: "standby_generator" }], ["solar + battery", { backupPower: "solar_battery" }],
-  ["no vehicle", { vehicleFuels: [] }], ["diesel", { vehicleFuels: ["diesel"] }], ["EV", { vehicleFuels: ["ev"] }], ["hybrid", { vehicleFuels: ["hybrid"] }],
-  ["storage garage", { hasGarage: true, storage: ["garage"] }], ["storage basement", { hasBasement: true, storage: ["basement"] }], ["storage shed", { hasShed: true, storage: ["shed"] }],
-  ["storage other indoor", { storage: ["other_indoor"] }], ["storage limited", { storage: ["limited"] }], ["no suitable storage", { storage: ["none"] }],
-  ["approach: stay home", { approach: "stay_home" }], ["approach: another property", { approach: "another_property" }], ["approach: hotel or shelter", { approach: "hotel_shelter" }], ["approach: not sure", { approach: "not_sure" }],
-  ["go to: second property", { evacuation: { destination: "second_property", distanceMiles: 120 } }], ["go to: raw land", { evacuation: { destination: "raw_land", distanceMiles: 120 } }],
-  ["go to: hotel", { evacuation: { destination: "hotel", distanceMiles: 120 } }], ["go to: public shelter", { evacuation: { destination: "public_shelter" } }], ["go to: not sure", { evacuation: { destination: "not_sure" } }],
-  ["far fallback", { evacuation: { destination: "friends_family", distanceMiles: 500 } }],
-  ["budget <$500", { budget: "under_500" }], ["budget $1.5–5k", { budget: "1500_5000" }], ["budget $5k+", { budget: "5000_plus" }],
-  ["knows first aid", { skills: ["first_aid"] }], ["knows camping", { skills: ["camping"], scenarioDays: 30 }], ["handy with tools", { skills: ["tools"] }],
-  ["hurricane zone (Miami)", { zip: "33101" }], ["earthquake zone (Seattle)", { zip: "98115" }], ["wildfire + heat (Phoenix)", { zip: "85008" }], ["tornado + winter (Minnesota)", { zip: "56701" }],
-];
+import { PATHWAY_BASE as BASE, VARIANTS } from "./fixtures/pathwayVariants";
 
 describe("every answer changes the plan", () => {
   it.each(VARIANTS)("%s", async (_name, v) => {

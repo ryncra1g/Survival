@@ -9,6 +9,11 @@ Every answer changes the plan. Three kinds of change: **products** (what's recom
 - **Pairwise:** 80 generated households covering all 2,419 pairs of answers. Each must pass
   the rules below and the safety linter.
 
+**The detailed map is generated:** [PATHWAY_MAP.md](PATHWAY_MAP.md) lists, for every input value, the recommendations,
+required safety text, references (with their FACTCHECK row), supplies and print changes it leads to, and a coverage
+section with flags and gaps. Regenerate it with `npm run pathway-map`; `tests/pathwaymap.test.ts` keeps it in step with
+the code. This page is the short version.
+
 Answers are version 2 (owner brief D4, D5, D6). Saved version 1 answers are migrated on every parse
 (`migrateAnswers` in lib/answers/schema.ts; tests/migrate.test.ts).
 
