@@ -67,6 +67,7 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await pick(page, "Yard");
   await next(page);
   await expect(page.getByRole("heading", { name: "Heat, cooking and water" })).toBeVisible();
+  await expect(page.getByText("Do you already have a water filter")).toHaveCount(0); // now a control on the Water card (PR 3)
   await next(page);
   await pick(page, "+ Gasoline");
   await next(page);
@@ -210,6 +211,18 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   // D8: content kinds are labelled
   await page.locator("details#water > summary").click();
   await expect(page.locator("details#water [data-kind]").first()).toBeVisible();
+  // PR 3: the water filter is a control on the Water card, starting at None; choosing one rebuilds the plan and survives a reload.
+  const wf = page.locator("details#water").getByTestId("water-filter-control");
+  await expect(wf.getByRole("button", { name: /^None/ })).toHaveAttribute("aria-pressed", "true");
+  await wf.getByRole("button", { name: /^Household filter/ }).click();
+  await expect(wf.getByRole("button", { name: /^Household filter/ })).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(1500);
+  await page.reload();
+  await page.locator("details#water > summary").click();
+  await expect(page.locator("details#water").getByTestId("water-filter-control").getByRole("button", { name: /^Household filter/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("details#water")).toContainText("You already have a household filter");
+  await page.locator("details#water").getByTestId("water-filter-control").getByRole("button", { name: /^None/ }).click();
+  await expect(page.locator("details#water").getByTestId("water-filter-control").getByRole("button", { name: /^None/ })).toHaveAttribute("aria-pressed", "true");
   const waterBox = await page.locator("details#water").boundingBox();
   expect(waterBox!.width).toBeGreaterThan(300); // an opened card spans the full row
   await page.locator("details#water > summary").click();

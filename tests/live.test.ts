@@ -138,7 +138,7 @@ describe("POST /api/plans/[id]/recompute", () => {
     const planBefore = JSON.stringify((await store.getPlan(planId))!.plan);
     const res = await post(planId, { rev: rev - 1, ownedItems: ["radio"] });
     expect(res.status).toBe(409);
-    expect(await res.json()).toEqual({ error: "stale", rev, ownedItems: owned, haveAmounts: {}, spending: "standard", scenarioDays: 14 });
+    expect(await res.json()).toEqual({ error: "stale", rev, ownedItems: owned, haveAmounts: {}, spending: "standard", scenarioDays: 14, waterFilter: "none" });
     expect(JSON.stringify((await store.getPlan(planId))!.plan)).toBe(planBefore);
     expect(await revNow()).toBe(rev);
   });
@@ -249,6 +249,34 @@ describe("POST /api/plans/[id]/recompute", () => {
     expect((await post(planId, { rev, ownedItems: [], scenarioDays: 7 })).status).toBe(400);
     // back to the defaults for the tests after this one
     expect((await post(planId, { rev, ownedItems: [], spending: "standard", scenarioDays: 14 })).status).toBe(200);
+  });
+
+  it("the water filter (Water card): saved with the same version check; a filter you own is never sold", async () => {
+    as(NONCE);
+    const fixed = (await store.getQuestionnaire(qId))!.answers as Answers;
+    await store.updateQuestionnaire(qId, { answers: { ...fixed, scenarioDays: 30 } }); // a long scenario, so the filter slot is offered
+    let rev = await revNow();
+    const filters = async () => ((await store.getPlan(planId))!.computed_quantities as { budget: { slots: { group: string }[] } }).budget.slots.some((s) => s.group === "filter");
+    let res = await post(planId, { rev, ownedItems: [], waterFilter: "none" });
+    expect(await res.json()).toMatchObject({ waterFilter: "none" });
+    expect(await filters()).toBe(true);
+    for (const wf of ["household", "both"] as const) {
+      rev++;
+      res = await post(planId, { rev, ownedItems: [], waterFilter: wf });
+      expect(await res.json()).toMatchObject({ waterFilter: wf });
+      expect(await filters(), wf).toBe(false);
+    }
+    rev++;
+    res = await post(planId, { rev, ownedItems: [], waterFilter: "personal" });
+    expect(await filters()).toBe(true); // a personal filter never stands in for the household filter
+    rev++;
+    expect((await post(planId, { rev, ownedItems: [], waterFilter: "fridge" })).status).toBe(400);
+    const stale = await post(planId, { rev: rev - 1, ownedItems: [], waterFilter: "none" });
+    expect(await stale.json()).toMatchObject({ error: "stale", waterFilter: "personal" });
+    expect((await post(planId, { rev, ownedItems: [] })).status).toBe(200); // omitted keeps it
+    expect((await store.getQuestionnaire(qId))!.answers).toMatchObject({ waterFilter: "personal" });
+    rev++;
+    await post(planId, { rev, ownedItems: [], waterFilter: "none", scenarioDays: 14 });
   });
 
   it("does not rebuild under a consent that no longer covers the plan", async () => {

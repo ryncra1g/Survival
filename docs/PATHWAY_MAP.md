@@ -508,6 +508,32 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 - **Supplies to buy:** + `water-bricks` [water/premium] ×8 (quantity: engine `water_bricks`; phase 1); replaces `water-jug` (same slot) · + `power-station-house-large` [battery-house/premium] ×1 (quantity: fixed 1; phase 3); replaces `power-station-house` (same slot) · + `solar-panel` [-] ×1 (quantity: fixed 1; phase 3) · + `sat-messenger` [two-way/premium] ×1 (quantity: fixed 1; phase 3); replaces `gmrs` (same slot) · + `go-bag-kit` [go-bag/premium] ×2 (quantity: engine `adults`; phase 3); replaces `go-bag` (same slot) · + `vehicle-kit-premium` [vehicle-kit/premium] ×1 (quantity: fixed 1; phase 3); replaces `vehicle-kit` (same slot) · − `water-jug` (replaced by `water-bricks`) · − `power-station-house` (replaced by `power-station-house-large`) · − `gmrs` (replaced by `sat-messenger`) · − `go-bag` (replaced by `go-bag-kit`) · − `vehicle-kit` (replaced by `vehicle-kit-premium`)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
+### Water filter (Water card)
+
+#### household filter
+
+- **Recommendations:** + Set aside $800 in small bills. · + Complete the full 30 days food list: 81 lb of bulk staples plus the rest of your food mix. · + Set up water filtration + collection for days 15–30 (32 gallons). · + Buy your Phase 2 (power & comfort) gear: 5 items, about $305–$960. · + Buy your Phase 3 upgrades: 7 items, about $690–$1,630. · + …and 4 more · − Set aside $500 in small bills. · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
+- **Other plan text:** +62 / −43 lines (e.g. + 2 people · Long Island · 30 days · Standard spending · + This plan covers 2 people in the Long Island area for a 30-day disruption. Ever… · + …and 60 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 41 more)
+- **Supplies to buy:** + `storage-kit` [-] ×2 (quantity: engine `food_buckets`; phase 2) · + `filter-spare` [-] ×1 (quantity: fixed 1; phase 3)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); key amounts: + 138,000 calories of food; + $800 cash on hand; − 64,400 calories of food; − $500 cash on hand; amounts: + 138,000 calories of food; + $800 cash on hand; − 64,400 calories of food; − $500 cash on hand
+
+#### personal filter
+
+- **Recommendations:** + Water: filter and disinfect one gallon start to finish. · + Water (1 L) and your straw or bottle filter · − Water (1 L) and filter bottle
+- **Other plan text:** +2 / −1 lines (e.g. + Municipal; filter: personal filter · + Your straw or bottle filter is for one person on the move: keep it in your go-b… · − Municipal)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
+#### both
+
+- **Recommendations:** + Set aside $800 in small bills. · + Complete the full 30 days food list: 81 lb of bulk staples plus the rest of your food mix. · + Set up water filtration + collection for days 15–30 (32 gallons). · + Buy your Phase 2 (power & comfort) gear: 5 items, about $305–$960. · + Buy your Phase 3 upgrades: 7 items, about $690–$1,630. · + …and 5 more · − Set aside $500 in small bills. · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570. · − Water (1 L) and filter bottle
+- **Other plan text:** +63 / −43 lines (e.g. + 2 people · Long Island · 30 days · Standard spending · + This plan covers 2 people in the Long Island area for a 30-day disruption. Ever… · + …and 61 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 41 more)
+- **Supplies to buy:** + `storage-kit` [-] ×2 (quantity: engine `food_buckets`; phase 2) · + `filter-spare` [-] ×1 (quantity: fixed 1; phase 3)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); key amounts: + 138,000 calories of food; + $800 cash on hand; − 64,400 calories of food; − $500 cash on hand; amounts: + 138,000 calories of food; + $800 cash on hand; − 64,400 calories of food; − $500 cash on hand
+
+#### none (default)
+
+- (no difference)
+
 ### Owned items ('I have this')
 
 #### owns a radio (a single item)
@@ -639,40 +665,6 @@ Each level on the first household in which the slot is offered; compared with th
 - **Supplies to buy:** + `filter-gravity-bag` [filter/standard] ×1 (quantity: fixed 1; phase 1) · + `storage-kit` [-] ×6 (quantity: engine `food_buckets`; phase 2) · + `filter-spare` [-] ×1 (quantity: fixed 1; phase 3)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); key amounts: + 414,000 calories of food; + $1,200 cash on hand; − 64,400 calories of food; − $500 cash on hand; amounts: + 414,000 calories of food; + $1,200 cash on hand; − 64,400 calories of food; − $500 cash on hand
 
-### Water filter (4 values)
-
-#### household filter
-
-*Planned in PR 3. Closest today: the answer today (household filter, 30-day scenario).* Moves from the questionnaire to the Water card; default None.
-
-- **Recommendations:** + Set aside $800 in small bills. · + Complete the full 30 days food list: 81 lb of bulk staples plus the rest of your food mix. · + Set up water filtration + collection for days 15–30 (32 gallons). · + Buy your Phase 2 (power & comfort) gear: 5 items, about $305–$960. · + Buy your Phase 3 upgrades: 7 items, about $690–$1,630. · + …and 4 more · − Set aside $500 in small bills. · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
-- **Other plan text:** +62 / −43 lines (e.g. + 2 people · Long Island · 30 days · Standard spending · + This plan covers 2 people in the Long Island area for a 30-day disruption. Ever… · + …and 60 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 41 more)
-- **Supplies to buy:** + `storage-kit` [-] ×2 (quantity: engine `food_buckets`; phase 2) · + `filter-spare` [-] ×1 (quantity: fixed 1; phase 3)
-- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); key amounts: + 138,000 calories of food; + $800 cash on hand; − 64,400 calories of food; − $500 cash on hand; amounts: + 138,000 calories of food; + $800 cash on hand; − 64,400 calories of food; − $500 cash on hand
-
-#### personal filter
-
-*Planned in PR 3. Closest today: the answer today.*
-
-- **Recommendations:** + Water: filter and disinfect one gallon start to finish. · + Water (1 L) and your straw or bottle filter · − Water (1 L) and filter bottle
-- **Other plan text:** +2 / −1 lines (e.g. + Municipal; filter: personal filter · + Your straw or bottle filter is for one person on the move: keep it in your go-b… · − Municipal)
-- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
-
-#### both
-
-*Planned in PR 3. Closest today: the answer today (30-day scenario).*
-
-- **Recommendations:** + Set aside $800 in small bills. · + Complete the full 30 days food list: 81 lb of bulk staples plus the rest of your food mix. · + Set up water filtration + collection for days 15–30 (32 gallons). · + Buy your Phase 2 (power & comfort) gear: 5 items, about $305–$960. · + Buy your Phase 3 upgrades: 7 items, about $690–$1,630. · + …and 5 more · − Set aside $500 in small bills. · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570. · − Water (1 L) and filter bottle
-- **Other plan text:** +63 / −43 lines (e.g. + 2 people · Long Island · 30 days · Standard spending · + This plan covers 2 people in the Long Island area for a 30-day disruption. Ever… · + …and 61 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 41 more)
-- **Supplies to buy:** + `storage-kit` [-] ×2 (quantity: engine `food_buckets`; phase 2) · + `filter-spare` [-] ×1 (quantity: fixed 1; phase 3)
-- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); key amounts: + 138,000 calories of food; + $800 cash on hand; − 64,400 calories of food; − $500 cash on hand; amounts: + 138,000 calories of food; + $800 cash on hand; − 64,400 calories of food; − $500 cash on hand
-
-#### none (default)
-
-*Planned in PR 3. Closest today: the base household has none.*
-
-- (no difference)
-
 ### Short on space (switch)
 
 #### on: very limited space
@@ -735,7 +727,7 @@ Each level on the first household in which the slot is offered; compared with th
 | `tub-bladder` | – | 1 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `bleach` | – | 1 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `water-tablets` | – | 3 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
-| `filter-spare` | – | 3 | fixed 1 | 11. Skills: camping; Stage filter: 3 days / 2 weeks / Go further: Go…; Stage filter: 3 days / 2 weeks / Go further: Go…; Water filter (4 values): household filter |
+| `filter-spare` | – | 3 | fixed 1 | 11. Skills: camping; Stage filter: 3 days / 2 weeks / Go further: Go…; Stage filter: 3 days / 2 weeks / Go further: Go…; Water filter (Water card): household filter |
 | `filter-basic` | filter/essential | 1 | fixed 1 | gear choice filter = essential |
 | `filter-gravity` | filter/premium | 3 | fixed 1 | gear choice filter = premium; gear choice food = premium; gear choice food = mix; persona Walt |
 | `lights` | – | 1 | `people` | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
@@ -765,7 +757,7 @@ Each level on the first household in which the slot is offered; compared with th
 | `power-station` | battery-apt/standard | 2 | fixed 1 | 6. Your home: apartment; gear choice battery-apt = standard |
 | `camp-stove` | – | 2 | fixed 1 | 7. Heat, cooking and water: stove: electric; 7. Heat, cooking and water: stove: induction; persona Ray & June; persona Marco |
 | `coolers` | – | 2 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
-| `storage-kit` | – | 2 | `food_buckets` | 11. Skills: camping; Stage filter: 3 days / 2 weeks / Go further: Go…; Stage filter: 3 days / 2 weeks / Go further: Go…; Water filter (4 values): household filter |
+| `storage-kit` | – | 2 | `food_buckets` | 11. Skills: camping; Stage filter: 3 days / 2 weeks / Go further: Go…; Stage filter: 3 days / 2 weeks / Go further: Go…; Water filter (Water card): household filter |
 | `toilet-kit` | – | 2 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `window-protection` | – | 2 | fixed 1 | base household; 1. Where is home: tornado rated high (ZIP 35001…; 1. Where is home: heat rated high (ZIP 00601, P…; 2. Who lives with you: one adult (solo) |
 | `sump-backup` | – | 2 | fixed 1 | 6. Your home: has a basement; gear choice generator = essential; gear choice generator = standard; gear choice generator = premium |

@@ -186,11 +186,11 @@ function controlInputs(): Input[] {
     g("Go further (30 days)", "scenario 30 days", variant("scenario 30d")),
     g("Go further (90 days)", "scenario 90 days", variant("scenario 90d")),
     spend("essential"), spend("standard"), spend("premium"),
-    // Water filter: an answer today, a Water-card control in PR 3.
-    { group: "Water filter (4 values)", label: "household filter", answers: variant("household filter"), planned: { pr: "PR 3", note: "Moves from the questionnaire to the Water card; default None." }, closest: "the answer today (household filter, 30-day scenario)" },
-    { group: "Water filter (4 values)", label: "personal filter", answers: variant("personal filter"), planned: { pr: "PR 3", note: "" }, closest: "the answer today" },
-    { group: "Water filter (4 values)", label: "both", answers: variant("both filters"), planned: { pr: "PR 3", note: "" }, closest: "the answer today (30-day scenario)" },
-    { group: "Water filter (4 values)", label: "none (default)", answers: BASE, isDefault: true, planned: { pr: "PR 3", note: "" }, closest: "the base household has none" },
+    // Water filter: a Water-card control (PR 3), "None" to start. Applied to the base household with a 30-day Go further horizon.
+    { group: "Water filter (Water card)", label: "household filter", answers: variant("household filter") },
+    { group: "Water filter (Water card)", label: "personal filter", answers: variant("personal filter") },
+    { group: "Water filter (Water card)", label: "both", answers: variant("both filters") },
+    { group: "Water filter (Water card)", label: "none (default)", answers: BASE, isDefault: true },
     // Short on space.
     { group: "Short on space (switch)", label: "on: very limited space", answers: variant("storage limited"), planned: { pr: "PR 5", note: "The storage question goes away; the switch swaps to compact options and shows the 3-day kit first." }, closest: "storage: very limited space" },
     { group: "Short on space (switch)", label: "on: no suitable storage", answers: variant("no suitable storage"), planned: { pr: "PR 5", note: "" }, closest: "storage: no suitable storage" },

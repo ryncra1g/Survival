@@ -1,10 +1,10 @@
 "use client";
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { createContext, createElement, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 
 export type LiveSpending = "essential" | "standard" | "premium";
-export type LiveState = { rev: number; ownedItems: string[]; haveAmounts?: Record<string, number>; spending?: LiveSpending; scenarioDays?: number; horizonMoved?: boolean };
-type Settings = { spending?: LiveSpending; scenarioDays?: number };
+export type LiveState = { rev: number; ownedItems: string[]; haveAmounts?: Record<string, number>; spending?: LiveSpending; scenarioDays?: number; horizonMoved?: boolean; waterFilter?: "household" | "personal" | "both" | "none" };
+type Settings = { spending?: LiveSpending; scenarioDays?: number; waterFilter?: LiveState["waterFilter"] };
 type Server = { owned: Set<string>; amounts: Record<string, number> };
 
 const fromState = (s?: Partial<LiveState>): Server => ({ owned: new Set(s?.ownedItems ?? []), amounts: { ...(s?.haveAmounts ?? {}) } });
@@ -30,9 +30,9 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
   const chain = useRef<Promise<void>>(Promise.resolve());
   const server = useRef<Server>(fromState(live));
   // The dashboard's Spending level and Go further horizon travel with the same version check.
-  const [settings, setSettings] = useState<Settings>({ spending: live?.spending, scenarioDays: live?.scenarioDays });
+  const [settings, setSettings] = useState<Settings>({ spending: live?.spending, scenarioDays: live?.scenarioDays, waterFilter: live?.waterFilter });
   const wantSet = useRef<Settings>({});
-  const serverSet = useRef<Settings>({ spending: live?.spending, scenarioDays: live?.scenarioDays });
+  const serverSet = useRef<Settings>({ spending: live?.spending, scenarioDays: live?.scenarioDays, waterFilter: live?.waterFilter });
 
   const view = () => {
     const o = new Set(server.current.owned);
@@ -52,9 +52,9 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
     if (live.rev < rev.current) return;
     rev.current = live.rev;
     server.current = fromState(live);
-    serverSet.current = { spending: live.spending, scenarioDays: live.scenarioDays };
+    serverSet.current = { spending: live.spending, scenarioDays: live.scenarioDays, waterFilter: live.waterFilter };
     if (wantOwned.current.size === 0 && wantAmount.current.size === 0 && Object.keys(wantSet.current).length === 0) {
-      setSettings({ spending: live.spending, scenarioDays: live.scenarioDays });
+      setSettings({ spending: live.spending, scenarioDays: live.scenarioDays, waterFilter: live.waterFilter });
       setOwned(new Set(live.ownedItems));
       setAmounts({ ...(live.haveAmounts ?? {}) });
     }
@@ -68,7 +68,7 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
         const j = (await res.json()) as LiveState;
         rev.current = j.rev;
         server.current = fromState(j);
-        serverSet.current = { spending: j.spending, scenarioDays: j.scenarioDays };
+        serverSet.current = { spending: j.spending, scenarioDays: j.scenarioDays, waterFilter: j.waterFilter };
         return;
       }
       if (res.status === 409) {
@@ -76,7 +76,7 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
         if (j.error === "stale" && typeof j.rev === "number") {
           rev.current = j.rev;
           server.current = fromState(j);
-          serverSet.current = { spending: j.spending, scenarioDays: j.scenarioDays };
+          serverSet.current = { spending: j.spending, scenarioDays: j.scenarioDays, waterFilter: j.waterFilter };
           continue; // re-apply our change on the latest list
         }
         throw new Error(j.error === "consent" ? "Your plan needs the latest Terms. Open Change my answers to update it." : "This plan can't be updated here. Use Change my answers.");
@@ -163,4 +163,19 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
   );
 
   return { enabled: !!live, owned, amounts, settings, touched, toggle, setAmount, setSetting, error, busy: pending > 0 };
+}
+
+type LiveValue = ReturnType<typeof useLiveOwned>;
+const LiveCtx = createContext<LiveValue | null>(null);
+
+/** One live-plan instance for the whole plan page, so the dashboard and the Water card share one queue and one version. */
+export function LiveProvider({ planId, live, children }: { planId: string; live: LiveState | undefined; children: ReactNode }) {
+  const value = useLiveOwned(planId, live);
+  return createElement(LiveCtx.Provider, { value }, children);
+}
+/** The shared instance when there is a provider, otherwise one of its own (the demo and tests that render a part alone). */
+export function useLive(planId: string, live: LiveState | undefined): LiveValue {
+  const shared = useContext(LiveCtx);
+  const own = useLiveOwned(planId, shared ? undefined : live);
+  return shared ?? own;
 }
