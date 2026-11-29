@@ -507,6 +507,7 @@ export function computeTags(a: Answers, profile: ZipProfile, power: PowerResult,
   if ((a.storage.includes("limited") || a.storage.includes("none")) && !a.elderlyOrMobility) t.add("short_on_space");
   if (a.vehicleFuels.length) t.add("vehicles");
   if (a.vehicleFuels.includes("ev")) t.add("ev");
+  if (a.bike) t.add("bike");
   if (a.cooking !== "gas") t.add("needs_alt_cooking");
   if (a.scenarioDays > 14) t.add("long_scenario");
   // A personal (straw or bottle) filter is for the go-bag; only a household filter covers the household (D6).

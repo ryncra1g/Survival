@@ -69,7 +69,29 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await expect(page.getByRole("heading", { name: "Heat, cooking and water" })).toBeVisible();
   await expect(page.getByText("Do you already have a water filter")).toHaveCount(0); // now a control on the Water card (PR 3)
   await next(page);
-  await pick(page, "+ Gasoline");
+  // PR 4: vehicle counters. Nothing is chosen for you, and you can't go on without a count or "No vehicle".
+  const counters = page.getByTestId("vehicle-counters");
+  await expect(counters.getByRole("button", { name: "No vehicle" })).toHaveAttribute("aria-pressed", "false");
+  await expect(counters.locator("output").first()).toHaveText("0");
+  await next(page);
+  await expect(page.getByText("Pick how many vehicles you have, or No vehicle.")).toBeVisible();
+  // 44px targets and labels a screen reader can read, at 375px
+  for (const b of await counters.getByRole("button", { name: /^(Fewer|More) / }).all()) {
+    const box = await b.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+  }
+  await expect(counters.getByRole("group", { name: "Plug-in hybrid" })).toBeVisible();
+  await counters.getByRole("button", { name: "More Gasoline vehicles" }).click();
+  await counters.getByRole("button", { name: "More Plug-in hybrid vehicles" }).click();
+  await expect(counters.getByLabel("1 Gasoline vehicles")).toHaveText("1");
+  await expect(counters.getByRole("button", { name: "No vehicle" })).toHaveAttribute("aria-pressed", "false");
+  await counters.getByRole("button", { name: "No vehicle" }).click();
+  await expect(counters.getByRole("button", { name: "No vehicle" })).toHaveAttribute("aria-pressed", "true");
+  await expect(counters.getByLabel("1 Gasoline vehicles")).toHaveCount(0);
+  await counters.getByRole("button", { name: "More Gasoline vehicles" }).click(); // a count undoes "No vehicle"
+  await expect(counters.getByRole("button", { name: "No vehicle" })).toHaveAttribute("aria-pressed", "false");
+  await page.getByRole("button", { name: "I have a bike" }).click();
   await next(page);
   // D5: storage offers only the spaces this home has (basement + garage, no shed), plus indoor options
   await expect(page.getByRole("heading", { name: "Storage" })).toBeVisible();

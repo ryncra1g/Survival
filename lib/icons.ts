@@ -23,6 +23,7 @@ export const ICON_PATHS = {
   pets: "M12 13c-3 0-5 3-5 5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2c0-2-2-5-5-5zM6 9a2 2 0 1 0 0-.1M18 9a2 2 0 1 0 0-.1M9.5 5a2 2 0 1 0 0-.1M14.5 5a2 2 0 1 0 0-.1",
   maintenance: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3",
   home: "M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5",
+  bike: "M6 18a3 3 0 1 0 0-.1M18 18a3 3 0 1 0 0-.1M6 18l4-8h5l3 8M10 10L8 6H6M13 6h2",
 } as const;
 export type IconName = keyof typeof ICON_PATHS;
 
@@ -44,6 +45,7 @@ export const SECTION_ICON: Record<string, IconName> = {
   security: "security",
   kids: "kids",
   pets: "pets",
+  "getting-around": "bike",
   evacuation: "evacuation",
   maintenance: "maintenance",
   snapshot: "home",

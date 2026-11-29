@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { areaName } from "@/lib/zip/states";
 import { ERR, errorFromThrown, friendlyError } from "@/lib/errors";
-import { AnswersSchema, APPROACH_PLACE, NEW_ANSWERS, spendingOf, destinationForApproach, isDrive, LABELS, migrateAnswers, storageOptions, type Answers, type PetGroupT } from "@/lib/answers/schema";
+import { AnswersSchema, APPROACH_PLACE, NEW_ANSWERS, spendingOf, vehiclesAnswered, vehicleCounts, fuelsFromCounts, VEHICLE_ORDER, destinationForApproach, isDrive, LABELS, migrateAnswers, storageOptions, type Answers, type PetGroupT } from "@/lib/answers/schema";
 import { DEFAULT_CONSTANTS } from "@/lib/rules/constants";
 import { computeFood, computeWater } from "@/lib/rules/engine";
 import { atLeast, lookupZip, type Level, type ZipProfile } from "@/lib/zip/profile";
@@ -27,6 +27,36 @@ function Choice({ selected, onClick, children, sub }: { selected: boolean; onCli
       <span className="font-semibold">{children}</span>
       {sub && <span className="block text-sm text-muted">{sub}</span>}
     </button>
+  );
+}
+/**
+ * Vehicle counters: how many of each fuel type (0 to 6 in all), or "No vehicle". Nothing is chosen to start with.
+ * 44px buttons, and every button and count has a label a screen reader can read.
+ */
+function VehicleCounters({ a, set }: { a: Draft; set: (p: Partial<Draft>) => void }) {
+  const counts = vehicleCounts(a.vehicleFuels);
+  const total = a.vehicleFuels.length;
+  const change = (f: (typeof VEHICLE_ORDER)[number], d: number) => {
+    const next = { ...counts, [f]: Math.max(0, counts[f] + d) };
+    const fuels = fuelsFromCounts(next).slice(0, 6);
+    set({ vehicleFuels: fuels, noVehicle: false });
+  };
+  const btn = "size-11 shrink-0 rounded-lg border border-line bg-surface text-xl font-semibold disabled:opacity-40";
+  return (
+    <div className="space-y-2" data-testid="vehicle-counters">
+      {VEHICLE_ORDER.map((f) => (
+        <div key={f} role="group" aria-label={LABELS.fuel[f]} className="flex items-center justify-between gap-2 rounded-xl border-2 border-line bg-surface px-3 py-1">
+          <span className="font-semibold">{LABELS.fuel[f]}</span>
+          <span className="flex items-center gap-1">
+            <button type="button" className={btn} disabled={counts[f] === 0} aria-label={`Fewer ${LABELS.fuel[f]} vehicles`} onClick={() => change(f, -1)}>−</button>
+            <output className="w-8 text-center text-lg tabular-nums" aria-label={`${counts[f]} ${LABELS.fuel[f]} vehicles`}>{counts[f]}</output>
+            <button type="button" className={btn} disabled={total >= 6} aria-label={`More ${LABELS.fuel[f]} vehicles`} onClick={() => change(f, 1)}>+</button>
+          </span>
+        </div>
+      ))}
+      <p className="text-sm text-muted" aria-live="polite">{total} of 6 vehicles</p>
+      <Choice selected={a.noVehicle === true} onClick={() => set({ vehicleFuels: [], noVehicle: true })}>No vehicle</Choice>
+    </div>
   );
 }
 function Group({ label, children, hint }: { label: string; children: React.ReactNode; hint?: string }) {
@@ -360,6 +390,7 @@ const SCREENS: Screen[] = [
   {
     id: "power",
     title: "Power and vehicles",
+    valid: (a) => (vehiclesAnswered(a) ? null : "Pick how many vehicles you have, or No vehicle."),
     render: ({ a, set }) => (
       <>
         <Group label="Backup power today">
@@ -369,22 +400,11 @@ const SCREENS: Screen[] = [
             ))}
           </Grid>
         </Group>
-        <Group label="Vehicles" hint="Add each vehicle's fuel type. Tap one to remove it.">
-          <div className="flex flex-wrap gap-2">
-            {a.vehicleFuels.map((f, i) => (
-              <button key={i} type="button" className="btn-ghost" aria-label={`Remove ${LABELS.fuel[f]} vehicle`} onClick={() => set({ vehicleFuels: a.vehicleFuels.filter((_, j) => j !== i) })}>
-                {LABELS.fuel[f]} ✕
-              </button>
-            ))}
-            {a.vehicleFuels.length === 0 && <span className="text-muted">No vehicles</span>}
-          </div>
-          {a.vehicleFuels.length < 6 && (
-            <div className="grid grid-cols-2 gap-2">
-              {(["gas", "diesel", "ev", "hybrid"] as const).map((f) => (
-                <Choice key={f} selected={false} onClick={() => set({ vehicleFuels: [...a.vehicleFuels, f] })}>+ {LABELS.fuel[f]}</Choice>
-              ))}
-            </div>
-          )}
+        <Group label="Vehicles" hint="How many of each? Nothing is chosen for you: tap No vehicle if you don't have one.">
+          <VehicleCounters a={a} set={set} />
+        </Group>
+        <Group label="Bike (optional)">
+          <Choice selected={!!a.bike} onClick={() => set({ bike: !a.bike })} sub="Adds a short card for getting around nearby, not for evacuation">I have a bike</Choice>
         </Group>
       </>
     ),

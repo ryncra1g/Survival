@@ -162,7 +162,7 @@ function questionnaireInputs(): Input[] {
     v("7. Heat, cooking and water", "electric stove", "stove: electric"), v("7. Heat, cooking and water", "induction stove", "stove: induction"),
     v("7. Heat, cooking and water", "well", "water: private well"),
     v("8. Power", "portable generator", "backup power: portable generator"), v("8. Power", "standby generator", "backup power: standby generator"), v("8. Power", "solar + battery", "backup power: solar + battery"),
-    v("8. Power", "no vehicle", "no vehicle"), v("8. Power", "diesel", "vehicle: diesel"), v("8. Power", "EV", "vehicle: EV"), v("8. Power", "hybrid", "vehicle: hybrid"),
+    v("8. Power", "no vehicle", "no vehicle"), v("8. Power", "diesel", "vehicle: diesel"), v("8. Power", "EV", "vehicle: EV"), v("8. Power", "hybrid", "vehicle: hybrid"), v("8. Power", "plug-in hybrid", "plug-in hybrid"), v("8. Power", "two gas cars", "two gas cars (vehicle counts)"), v("8. Power", "bike", "bike (optional)"),
     v("10. If you have to leave (today's questions)", "approach: stay home", "approach: stay home when it's safe"), v("10. If you have to leave (today's questions)", "approach: another property", "approach: go to another place I own"),
     v("10. If you have to leave (today's questions)", "approach: hotel or shelter", "approach: hotel or shelter"), v("10. If you have to leave (today's questions)", "approach: not sure", "approach: not sure yet"),
     v("10. If you have to leave (today's questions)", "go to: second property", "go to: second property, ~120 mi"), v("10. If you have to leave (today's questions)", "go to: hotel", "go to: hotel, ~120 mi"),
@@ -208,9 +208,6 @@ function controlInputs(): Input[] {
 
 /** Inputs in the approved design that the code doesn't have yet and that can't be approximated by an existing answer. */
 const PLANNED_ONLY: { group: string; label: string; pr: string; note: string }[] = [
-  { group: "Vehicles", label: "plug-in hybrid (own value, counts toward gas and gets charging advice)", pr: "PR 4", note: "Needs a new vehicleFuels value." },
-  { group: "Vehicles", label: "vehicle counts per fuel type (0–6 total) and 'No vehicle' choice", pr: "PR 4", note: "Counts map to the stored vehicleFuels list." },
-  { group: "Vehicles", label: "bike (optional) → 'Getting around' card", pr: "PR 4", note: "New answer; short trips, not evacuation." },
   { group: "Places to go", label: "places (select all): friend or relative / another home I own / hotel or motel / not sure yet", pr: "PR 6", note: "Replaces approach + destination." },
   { group: "Places to go", label: "which would you try first (when more than one)", pr: "PR 6", note: "Sets the fuel and distance math." },
   { group: "Places to go", label: "distance ~10 / ~25 / ~50 / ~120 / 250+ mi", pr: "PR 6", note: "Closest today: distance ~120 and ~500 mi." },

@@ -13,7 +13,8 @@ export const ANSWERS_VERSION = 2;
 export const ScenarioDays = z.union([z.literal(3), z.literal(14), z.literal(30), z.literal(90)]);
 export const HeatSource = z.enum(["natural_gas", "oil", "propane", "electric", "wood"]);
 export const Cooking = z.enum(["gas", "electric", "induction"]);
-export const VehicleFuel = z.enum(["gas", "diesel", "ev", "hybrid"]);
+/** "hybrid" is a regular hybrid (fuels like a gas car). "phev" is a plug-in hybrid: gas fuel advice plus charging advice. */
+export const VehicleFuel = z.enum(["gas", "diesel", "ev", "hybrid", "phev"]);
 /** Spaces someone can realistically use for supplies (D5). `limited` and `none` stand alone. */
 export const Storage = z.enum(["garage", "basement", "shed", "closets", "other_indoor", "limited", "none"]);
 /** Old answer: the budget band. No longer asked (PR 2); old answers still carry it and map to a spending level. */
@@ -74,6 +75,13 @@ const AnswersObject = z
     waterFilter: WaterFilter,
     backupPower: BackupPower,
     vehicleFuels: z.array(VehicleFuel).max(6),
+    /**
+     * false = the vehicle question hasn't been answered yet (a new questionnaire starts here, nothing preselected);
+     * true = "No vehicle". Older saved answers leave it out, and an empty vehicle list there means no vehicle.
+     */
+    noVehicle: z.boolean().optional(),
+    /** An optional bike: adds the "Getting around" card (short trips, never the evacuation plan). */
+    bike: z.boolean().optional(),
     /** Which spaces they can realistically use (usability), separate from what the home has (presence). */
     storage: z.array(Storage).min(1).max(6),
     approach: Approach,
@@ -169,7 +177,14 @@ export const DEFAULT_ANSWERS: Answers = {
  * start at Essential and the household raises it on the dashboard). Saved answers are never touched: an old plan keeps the
  * level its budget answer maps to.
  */
-export const NEW_ANSWERS: Answers = { ...DEFAULT_ANSWERS, spending: "essential" };
+export const NEW_ANSWERS: Answers = { ...DEFAULT_ANSWERS, spending: "essential", vehicleFuels: [], noVehicle: false };
+
+/** Has the vehicle question been answered? A count above zero, or "No vehicle". Older answers (no flag) count as answered. */
+export const vehiclesAnswered = (a: Pick<Answers, "vehicleFuels" | "noVehicle">) => a.vehicleFuels.length > 0 || a.noVehicle !== false;
+/** The vehicle list as counts per fuel type, in a fixed order. */
+export const VEHICLE_ORDER = ["gas", "diesel", "hybrid", "phev", "ev"] as const;
+export const vehicleCounts = (fuels: readonly string[]) => Object.fromEntries(VEHICLE_ORDER.map((f) => [f, fuels.filter((x) => x === f).length])) as Record<(typeof VEHICLE_ORDER)[number], number>;
+export const fuelsFromCounts = (counts: Record<string, number>) => VEHICLE_ORDER.flatMap((f) => Array<(typeof VEHICLE_ORDER)[number]>(Math.max(0, counts[f] ?? 0)).fill(f));
 
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => !!v && typeof v === "object" && !Array.isArray(v);
@@ -254,7 +269,7 @@ export const LABELS = {
     "5000_plus": "$5,000+",
   } as Record<string, string>,
   spending: { essential: "Essential", standard: "Standard", premium: "Premium" } as Record<string, string>,
-  fuel: { gas: "Gasoline", diesel: "Diesel", ev: "Electric (EV)", hybrid: "Hybrid" } as Record<string, string>,
+  fuel: { gas: "Gasoline", diesel: "Diesel", ev: "Electric (EV)", hybrid: "Hybrid", phev: "Plug-in hybrid" } as Record<string, string>,
   /** Destination labels (D4 Q2). Kept under `fallback` for older callers. */
   fallback: {
     friends_family: "Friends/family",

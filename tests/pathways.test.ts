@@ -32,7 +32,7 @@ describe("every answer changes the plan", () => {
  * product or official link. Text-only changes don't count. These three share the base answer's resources
  * (same vehicle kit, fuel and evacuation guidance) and change amounts in tables, so they're exempt.
  */
-const SAME_RESOURCES_AS_BASE = new Set(["diesel", "hybrid", "far fallback"]);
+const SAME_RESOURCES_AS_BASE = new Set(["diesel", "hybrid", "far fallback", "two gas cars"]);
 describe("every answer traces to a product or resource", () => {
   const resources = (x: Plan) => {
     // Gear in the plan now or marked "later" both count as a product the answer leads to.
@@ -64,7 +64,7 @@ const FIELDS: Field[] = [
   { key: "cooking", values: (["gas", "electric", "induction"] as const).map((cooking) => ({ cooking })) },
   { key: "water", values: [{ waterSource: "municipal", waterFilter: "none" }, { waterSource: "municipal", waterFilter: "household" }, { waterSource: "well", waterFilter: "personal" }, { waterSource: "well", waterFilter: "both" }] },
   { key: "power", values: (["none", "portable_generator", "standby_generator", "solar_battery"] as const).map((backupPower) => ({ backupPower })) },
-  { key: "vehicles", values: [[], ["gas"], ["diesel", "ev"], ["hybrid"]].map((vehicleFuels) => ({ vehicleFuels }) as Partial<Answers>) },
+  { key: "vehicles", values: [[], ["gas"], ["diesel", "ev"], ["hybrid"], ["phev", "gas"]].map((vehicleFuels) => ({ vehicleFuels }) as Partial<Answers>) },
   { key: "storage", values: [["limited"], ["closets"], ["garage", "basement"], ["shed"], ["closets", "other_indoor"], ["none"]].map((storage) => ({ storage }) as Partial<Answers>) },
   { key: "approach", values: (["stay_home", "family_friends", "another_property", "hotel_shelter", "not_sure"] as const).map((approach) => ({ approach })) },
   { key: "evac", values: [{ evacuation: { destination: "not_sure" } }, { evacuation: { destination: "public_shelter" } }, { evacuation: { destination: "friends_family", distanceMiles: 50 } }, { evacuation: { destination: "second_property", distanceMiles: 250 } }, { evacuation: { destination: "raw_land", distanceMiles: 120 } }, { evacuation: { destination: "hotel", distanceMiles: 25 } }] as Partial<Answers>[] },

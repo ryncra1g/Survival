@@ -154,3 +154,7 @@ None.
 
 ## Blocked
 _(none yet)_
+
+## Notes after the batches
+
+- **Phone-flow e2e stability (2026-11-29, PR 4).** The phone-flow e2e (`e2e/flow.spec.ts`, "phone: no sign-up") failed once on a first run (a `toHaveAttribute` check) and then passed. Run 20 times, each with a fresh server: **20 of 20 passed**, so it is not flaky. Running it 20 times against one server (`--repeat-each=20`) fails after about 6 runs, because the app's per-IP generate limit (20 an hour, held in memory) is reached; that is the limit working, not a test problem. To repeat it, start a fresh server for each run.

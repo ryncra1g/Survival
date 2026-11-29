@@ -559,7 +559,7 @@ Storage | Garage, Basement / lower level
 Heat / cooking | Natural gas / Gas
 Water | Municipal
 Backup power | None
-Vehicles | Gasoline, Gasoline
+Vehicles | 2 × Gasoline
 In an emergency | Another property
 If you must leave | Raw land, ~120 miles
 Spending level | Standard

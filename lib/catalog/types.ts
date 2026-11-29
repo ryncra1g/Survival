@@ -39,6 +39,7 @@ export const CATALOG_TAGS = [
   "needs_filter",
   "large_storage",
   "short_on_space",
+  "bike",
 ] as const;
 
 export const CatalogItemSchema = z.object({

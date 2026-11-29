@@ -1,6 +1,7 @@
+import { BIKE_TEXT } from "./bikeText";
 import { GAP_TEXT } from "./gapText";
 import type { ZipProfile } from "@/lib/zip/profile";
-import { hasHouseholdFilter, hasPersonalFilter, LABELS, spendingOf, type Answers } from "@/lib/answers/schema";
+import { hasHouseholdFilter, hasPersonalFilter, LABELS, spendingOf, VEHICLE_ORDER, type Answers } from "@/lib/answers/schema";
 import { STAGE, WEEK_MAX } from "./priority";
 import { labelKinds } from "./kinds";
 import { maintenanceItems } from "./maintenance";
@@ -92,13 +93,16 @@ const liftableLb = (c: RuleConstants) => n(containerFullLb({ qty: "water_gallons
 export const KEEP_WATER_CLOSE = "Keep water where you won't need to lift it far.";
 /** UX-3: the one everyday fuel rule (Ready.gov: keep at least a half tank). Never a per-tank gallon target. */
 export const HALF_FULL = "Keep every gas vehicle at least half full.";
-export const EV_CHARGE = "Keep EVs charged to at least 80% when severe weather is forecast.";
-/** Owner decision: gas-only households get HALF_FULL, EV-only get EV_CHARGE, mixed get both, each labelled. */
+export const EV_CHARGE = "Keep your EV at least half charged day to day, and charge it fully when severe weather is forecast.";
+export const PHEV_ADVICE = "Plug-in hybrids: keep the battery at least half charged and the gas tank at least half full; charge it fully and fill the tank when severe weather is forecast.";
+/** Owner decision: gas-only households get HALF_FULL, EV-only get EV_CHARGE, mixed get each, labelled. A plug-in hybrid has its own line. */
 export function vehicleFuelSteps(fuels: readonly string[]): string[] {
-  const gas = fuels.some((v) => v !== "ev");
+  const gas = fuels.some((v) => v === "gas" || v === "diesel" || v === "hybrid");
   const ev = fuels.includes("ev");
-  if (gas && ev) return [`Gas vehicles: ${HALF_FULL}`, `EVs: ${EV_CHARGE}`];
-  return [...(gas ? [HALF_FULL] : []), ...(ev ? [EV_CHARGE] : [])];
+  const phev = fuels.includes("phev");
+  // A plug-in hybrid has its own line (gas fuel advice plus charging advice). Labels appear only when kinds are mixed.
+  const mixed = [gas, ev, phev].filter(Boolean).length > 1;
+  return [...(gas ? [mixed ? `Gas vehicles: ${HALF_FULL}` : HALF_FULL] : []), ...(ev ? [mixed ? `EVs: ${EV_CHARGE}` : EV_CHARGE] : []), ...(phev ? [PHEV_ADVICE] : [])];
 }
 export const fillUpLine = (gal: string) => `Your trip needs about ${gal} gallons: fill up completely as soon as a storm or evacuation warning is issued.`;
 export interface SectionDraft {
@@ -370,7 +374,8 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           ["Heat / cooking", `${a.heatSources.map((s) => LABELS.heat[s]).join(", ")} / ${LABELS.cooking[a.cooking]}`],
           ["Water", `${a.waterSource === "well" ? "Private well" : "Municipal"}${a.waterFilter !== "none" ? `; filter: ${LABELS.waterFilter[a.waterFilter].toLowerCase()}` : ""}`],
           ["Backup power", LABELS.backupPower[a.backupPower]],
-          ["Vehicles", a.vehicleFuels.length ? a.vehicleFuels.map((v) => LABELS.fuel[v]).join(", ") : "None"],
+          ["Vehicles", a.vehicleFuels.length ? VEHICLE_ORDER.filter((f) => a.vehicleFuels.includes(f)).map((f) => `${a.vehicleFuels.filter((v) => v === f).length > 1 ? `${a.vehicleFuels.filter((v) => v === f).length} × ` : ""}${LABELS.fuel[f]}`).join(", ") : "None"],
+          ...(a.bike ? [["Bike", "Yes"]] : []),
           ["In an emergency", LABELS.approach[a.approach]],
           ["If you must leave", cp.evacuation ? `${LABELS.fallback[cp.evacuation.locationType]}, ~${n(cp.evacuation.distanceMiles)} miles` : LABELS.fallback[a.evacuation.destination]],
           ["Spending level", LABELS.spending[spendingOf(a)]],
@@ -1219,6 +1224,24 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
     });
   }
 
+  // 14b. Getting around (PR 4): the optional bike. Short trips only; never the evacuation plan.
+  if (a.bike)
+    S.push({
+      id: "getting-around",
+      title: "Getting around",
+      summaryTemplate: "Your bike is for short trips when roads are blocked. It isn't your evacuation plan, and official orders come first.",
+      facts: [],
+      blocks: [
+        { type: "paragraph", text: BIKE_TEXT.scope },
+        check("bike", [
+          { text: BIKE_TEXT.kit, buy: ["bike-kit"] },
+          BIKE_TEXT.water,
+          { text: BIKE_TEXT.hazards, link: HOWTO.floods },
+          BIKE_TEXT.tell,
+        ]),
+      ],
+    });
+
   // 15. When you must leave (D4) -----------------------------------------------------
   const ORDERS_OVERRIDE: Block = { type: "callout", tone: "danger", title: "Official evacuation orders override this plan", text: "Official evacuation orders override this plan. If officials tell you to leave, go, using the routes they give." };
   // Gaps G2 and G5 (FACTCHECK GAP-2, GAP-5): leaving without a car, with limited mobility, or from an apartment.
@@ -1289,7 +1312,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
               { type: "table" as const, caption: "Fuel & range", columns: ["Item", "Amount"], rows: evRows },
               // UX-3: one fuel rule. Half full always; a full tank only when the trip needs more than half.
               ...(a.vehicleFuels.some((v) => v !== "ev")
-                ? [{ type: "paragraph" as const, text: `${vehicleFuelSteps(a.vehicleFuels)[0]}${ev.tripNeedsFullTank ? ` ${fillUpLine(n(ev.reserveGalPerVehicle, 1))}` : ""}` }]
+                ? [{ type: "paragraph" as const, text: `${vehicleFuelSteps(a.vehicleFuels).find((x) => !x.startsWith("EVs:"))}${ev.tripNeedsFullTank ? ` ${fillUpLine(n(ev.reserveGalPerVehicle, 1))}` : ""}` }]
                 : []),
             ]
           : [
