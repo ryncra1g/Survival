@@ -203,7 +203,7 @@ ${group("Staying home", sp.staying)}
 ${group("Leaving home", sp.leaving)}
 ${safety}
 ${shoppingHtml(sp, compact)}
-<p style="margin:20px 0 4px">${esc(FULL_PLAN_LINE)}: ${link(meta.planUrl, "open your plan")}.</p>
+<p style="margin:20px 0 4px">${esc(FULL_PLAN_LINE)}: ${link(meta.planUrl, "open your plan")}.${sp.omittedTitles.length ? ` Also there: ${esc(sp.omittedTitles.join(", "))}.` : ""}</p>
 <h2 style="margin:28px 0 4px;font-size:17px">Sources &amp; disclaimers</h2><p style="margin:4px 0 8px">${muted(esc(doc.disclaimer), 13)}</p><ul style="margin:4px 0;padding-left:20px;font-size:14px">${doc.sources.map((s) => `<li>${link(s.url, s.name)}</li>`).join("")}</ul>`;
   return {
     subject: planSubject(doc),

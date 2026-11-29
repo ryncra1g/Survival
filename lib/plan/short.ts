@@ -11,11 +11,13 @@ import { firstScreen } from "./nextSteps";
 /** The stages, and which one is "current" (the household's choice on the dashboard; the plan's own 2 weeks by default). */
 export type StageKey = "d3" | "w2" | "far";
 export const STAGE_CHECK_PREFIX = "stage-";
+export const defaultStage = (overview?: Overview): StageKey => ((overview?.stages ?? []).some((s) => s.key === "far") ? "far" : "w2");
 /** The dashboard keeps the choice in the plan's saved ticks as stage-d3 / stage-w2 / stage-far (no migration needed). */
 export function stageChoice(checks: Record<string, boolean> | undefined, overview?: Overview): StageKey {
   const stages = overview?.stages ?? [];
   const picked = (["d3", "w2", "far"] as const).find((k) => checks?.[`${STAGE_CHECK_PREFIX}${k}`] && stages.some((s) => s.key === k));
-  return picked ?? "w2";
+  // No choice yet: the plan's own list, as on the dashboard (2 weeks, or the Go further list when the plan has one).
+  return picked ?? defaultStage(overview);
 }
 
 /** Sections printed under "Staying home" and "Leaving home", in order. Anything else is in the full plan, online. */
@@ -31,7 +33,10 @@ export function shortBlocks(blocks: Block[], diyTips = false, maxSteps = MAX_STE
   let checklists = 0;
   for (const b of blocks) {
     if (b.type === "paragraph" || b.type === "ifthen" || (b.type === "tips" && diyTips)) out.push(b);
-    else if (b.type === "checklist" && checklists++ < 2) out.push({ ...b, items: b.items.slice(0, maxSteps) });
+    else if (b.type === "checklist" && checklists++ < 2) {
+      out.push({ ...b, items: b.items.slice(0, maxSteps) });
+      if (b.items.length > maxSteps) out.push({ type: "paragraph", text: `${b.items.length - maxSteps} more ${b.items.length - maxSteps === 1 ? "step is" : "steps are"} in the full plan.` });
+    }
   }
   return out;
 }
@@ -60,9 +65,11 @@ export interface ShortPlan {
   current: StageKey;
   /** Sections left out of the print, for the "the rest is online" line. */
   omitted: number;
+  /** What the print leaves to the full plan, by title, so the "online" line can name it. */
+  omittedTitles: string[];
 }
 
-export function shortPlan(doc: PlanDocument, current: StageKey = "w2"): ShortPlan {
+export function shortPlan(doc: PlanDocument, current: StageKey = defaultStage(doc.overview)): ShortPlan {
   const byId = new Map(doc.sections.map((s) => [s.id, s]));
   const pick = (ids: readonly string[]) => ids.map((id) => byId.get(id)).filter((s): s is Section => !!s);
   const staying = pick(STAYING_HOME);
@@ -78,6 +85,7 @@ export function shortPlan(doc: PlanDocument, current: StageKey = "w2"): ShortPla
     stages: cur ? [cur, ...stages.filter((s) => s.key !== cur.key)] : stages,
     current: (cur?.key as StageKey) ?? "w2",
     omitted: doc.sections.length - staying.length - leaving.length,
+    omittedTitles: doc.sections.filter((s) => ![...STAYING_HOME, ...LEAVING_HOME].includes(s.id as never) && s.id !== "priorities" && s.id !== "snapshot" && s.id !== "gear" && s.id !== "budget").map((s) => s.title),
   };
 }
 

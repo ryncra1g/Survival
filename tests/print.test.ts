@@ -43,7 +43,8 @@ describe("the short plan PDF", () => {
     expect(t).toContain("Safety");
     expect(safetyCallouts(doc).length).toBeGreaterThan(0);
     for (const c of safetyCallouts(doc)) expect(t).toContain(squash(c.title));
-    expect(t).toContain("Shopping list: 2 weeks");
+    expect(t).toContain(`Shopping list: ${sp.stages[0].label}`); // the plan's own list; this plan goes further (90 days)
+    expect(sp.stages[0].key).toBe("far");
     // where the rest is
     expect(t).toContain("The full plan, with every section and the complete shopping list, is online");
     expect(t.replace(/ /g, "")).toContain("https://app.example/plan/abc"); // the address wraps in pieces
@@ -62,8 +63,8 @@ describe("the short plan PDF", () => {
     }
   }, 120_000);
 
-  it("the shopping list follows the household's current stage; 2 weeks is the default", async () => {
-    const { document: doc } = await buildPlan(LARGEST);
+  it("the shopping list follows the household's current stage; the plan's own list is the default, as on the dashboard", async () => {
+    const { document: doc } = await buildPlan({ ...LARGEST, scenarioDays: 14 });
     const d3 = await text(await renderPlanPdf(doc, { stage: "d3" }));
     const w2 = await text(await renderPlanPdf(doc));
     expect(d3).toContain("Shopping list: 3 days");
@@ -73,9 +74,12 @@ describe("the short plan PDF", () => {
     expect(w2).toMatch(/3 days\s*:\s*\d+ items, about\s*\$/);
     // the choice is saved with the plan's ticks
     expect(stageChoice({ "stage-d3": true }, doc.overview)).toBe("d3");
-    expect(stageChoice({ "stage-far": true }, doc.overview)).toBe("far"); // this plan goes further (90 days)
-    const twoWeeks = (await buildPlan({ ...LARGEST, scenarioDays: 14 })).document;
-    expect(stageChoice({ "stage-far": true }, twoWeeks.overview)).toBe("w2"); // no Go further list in a 2-week plan
+    expect(stageChoice({ "stage-far": true }, doc.overview)).toBe("w2"); // no Go further list in a 2-week plan
+    // a plan that goes further defaults to its Go further list, like the dashboard
+    const far = (await buildPlan(LARGEST)).document;
+    expect(await text(await renderPlanPdf(far))).toContain("Shopping list: 90 days");
+    expect(stageChoice({}, far.overview)).toBe("far");
+    expect(stageChoice({ "stage-far": true }, far.overview)).toBe("far");
     expect(stageChoice({}, doc.overview)).toBe("w2");
     expect(stageChoice(undefined, doc.overview)).toBe("w2");
   }, 120_000);

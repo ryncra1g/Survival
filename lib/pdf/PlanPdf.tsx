@@ -490,6 +490,7 @@ export function ShortPlanPdf({ doc, sp, planUrl, diyTips = false }: { doc: PlanD
           </View>
         ) : null}
 
+        {sp.omittedTitles.length ? <Text style={s.p}>Also in the full plan: {pdfSafe(sp.omittedTitles.join(", "))}.</Text> : null}
         <Text style={[s.h2Text, { marginTop: 24, marginLeft: 0 }]}>Sources &amp; disclaimers</Text>
         <Text style={s.disclaimer}>{pdfSafe(doc.disclaimer)}</Text>
         {doc.sources.map((src) => (
