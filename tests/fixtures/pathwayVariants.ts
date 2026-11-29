@@ -33,7 +33,7 @@ export const VARIANTS: [string, Partial<Answers>][] = [
   ["electric stove", { cooking: "electric" }], ["induction stove", { cooking: "induction" }],
   ["well", { waterSource: "well" }], ["household filter", { waterFilter: "household", scenarioDays: 30 }], ["personal filter", { waterFilter: "personal" }], ["both filters", { waterFilter: "both", scenarioDays: 30 }],
   ["portable generator", { backupPower: "portable_generator" }], ["standby generator", { backupPower: "standby_generator" }], ["solar + battery", { backupPower: "solar_battery" }],
-  ["no vehicle", { vehicleFuels: [] }], ["diesel", { vehicleFuels: ["diesel"] }], ["EV", { vehicleFuels: ["ev"] }], ["hybrid", { vehicleFuels: ["hybrid"] }],
+  ["no vehicle", { vehicleFuels: [] }], ["diesel", { vehicleFuels: ["diesel"] }], ["EV", { vehicleFuels: ["ev"] }], ["hybrid", { vehicleFuels: ["hybrid"] }], ["plug-in hybrid", { vehicleFuels: ["phev"] }], ["bike", { bike: true }], ["two gas cars", { vehicleFuels: ["gas", "gas"] }],
   ["storage garage", { hasGarage: true, storage: ["garage"] }], ["storage basement", { hasBasement: true, storage: ["basement"] }], ["storage shed", { hasShed: true, storage: ["shed"] }],
   ["storage other indoor", { storage: ["other_indoor"] }], ["storage limited", { storage: ["limited"] }], ["no suitable storage", { storage: ["none"] }],
   ["approach: stay home", { approach: "stay_home" }], ["approach: another property", { approach: "another_property" }], ["approach: hotel or shelter", { approach: "hotel_shelter" }], ["approach: not sure", { approach: "not_sure" }],

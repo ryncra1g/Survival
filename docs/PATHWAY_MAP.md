@@ -12,10 +12,10 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 | | |
 |---|---|
-| Inputs mapped (questionnaire answers and controls, built or closest-today) | 80 |
+| Inputs mapped (questionnaire answers and controls, built or closest-today) | 83 |
 | Per-slot gear choices mapped | 28 |
-| Planned inputs with no equivalent in the code yet | 12 |
-| Catalog items | 71 (reached: 71) |
+| Planned inputs with no equivalent in the code yet | 9 |
+| Catalog items | 72 (reached: 72) |
 | Reference links seen | 32 (without a FACTCHECK row: 0) |
 | **Flags** | **0** |
 | – input values that change nothing | 0 |
@@ -410,6 +410,25 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 - **Other plan text:** +1 / −1 lines (e.g. + Hybrid · − Gasoline)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
+#### plug-in hybrid
+
+- **Recommendations:** + Plug-in hybrids: keep the battery charged to at least 80% when severe weather is forecast, and keep the gas t… · − Keep every gas vehicle at least half full.
+- **Other plan text:** +2 / −2 lines (e.g. + Plug-in hybrid · + Plug-in hybrids: keep the battery charged to at least 80% when severe weather i… · − Gasoline · − Keep every gas vehicle at least half full. Your trip needs about 7.2 gallons: f…)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
+#### two gas cars (vehicle counts)
+
+- **Other plan text:** +1 / −1 lines (e.g. + 2 × Gasoline · − Gasoline)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
+#### bike (optional)
+
+- **Recommendations:** + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$960. · + Keep a patch kit, a spare tube and a hand pump with your bike, and a front and rear light and a lock. Charge… · + Carry water and your phone. Don't ride in a storm, or when it is dangerously hot or cold. · + Stay off flooded streets and away from downed power lines and fallen trees. Never ride through moving water:… · + Tell someone where you're going and when you expect to be back. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890.
+- **Other plan text:** +16 / −4 lines (e.g. + Bike · + Yes · + …and 14 more · − At the Standard spending level, the whole list comes to about $2,863. Phase 1 b… · − ~$771 · − …and 2 more)
+- **References:** + Floods (Ready.gov) (https://www.ready.gov/floods) · FACTCHECK HZ-2, BIKE-4
+- **Supplies to buy:** + `bike-kit` [-] ×1 (quantity: fixed 1; phase 2)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
 ### 10. If you have to leave (today's questions)
 
 #### approach: stay home when it's safe
@@ -701,9 +720,6 @@ Each level on the first household in which the slot is offered; compared with th
 
 | Input | Group | Lands in | Note |
 |---|---|---|---|
-| plug-in hybrid (own value, counts toward gas and gets charging advice) | Vehicles | PR 4 | Needs a new vehicleFuels value. |
-| vehicle counts per fuel type (0–6 total) and 'No vehicle' choice | Vehicles | PR 4 | Counts map to the stored vehicleFuels list. |
-| bike (optional) → 'Getting around' card | Vehicles | PR 4 | New answer; short trips, not evacuation. |
 | places (select all): friend or relative / another home I own / hotel or motel / not sure yet | Places to go | PR 6 | Replaces approach + destination. |
 | which would you try first (when more than one) | Places to go | PR 6 | Sets the fuel and distance math. |
 | distance ~10 / ~25 / ~50 / ~120 / 250+ mi | Places to go | PR 6 | Closest today: distance ~120 and ~500 mi. |
@@ -764,6 +780,7 @@ Each level on the first household in which the slot is offered; compared with th
 | `firewood` | – | 2 | fixed 1 | 7. Heat, cooking and water: heat: wood; gear choice filter = essential; gear choice filter = standard; gear choice filter = premium |
 | `fans-cooling` | – | 2 | fixed 1 | 1. Where is home: tornado rated high (ZIP 35001…; 1. Where is home: earthquake rated high (ZIP 38…; 1. Where is home: heat rated high (ZIP 00601, P…; persona Ray & June |
 | `water-bricks` | water/premium | 1 | `water_bricks` | Spending level (sets every gear slot at once):…; gear choice water = premium; gear choice filter = essential; gear choice filter = standard |
+| `bike-kit` | – | 2 | fixed 1 | 8. Power: bike (optional) |
 | `water-compact-brick-basic` | water/essential | 1 | `water_bricks` | gear choice battery-apt = essential; gear choice battery-apt = standard; gear choice battery-apt = premium; persona Priya |
 | `water-compact-brick` | water/standard | 1 | `water_bricks` | Short on space (switch): on: very limited space; Short on space (switch): on: no suitable storage |
 | `generator-standby` | generator/premium | 2 | fixed 1 | gear choice generator = premium |

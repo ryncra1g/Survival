@@ -271,6 +271,13 @@ const seed: Seed[] = [
     models: ["WaterBrick 3.5 gal", "Augason Farms stackable"], priceLow: 25, priceHigh: 35, tier: 3, phase: 1, priority: 2,
     qty: "water_bricks", tags: [], group: "water", level: "premium",
   },
+  // PR 4: the optional bike. Price and models are estimates; FACTCHECK BIKE-1.
+  {
+    id: "bike-kit", category: "Comfort", name: "Bike repair and light kit",
+    spec: "Patch kit, spare tube, hand pump, front and rear lights, and a lock, for short trips",
+    models: ["Any compact bike repair kit", "Any rechargeable front and rear light set"], priceLow: 30, priceHigh: 70, tier: 1, phase: 2, priority: 60,
+    qty: 1, tags: ["bike"],
+  },
   // Gap G3: when someone is short on space, the water slot offers a compact (stackable) option at every level,
   // not only Premium. Prices and models are estimates; FACTCHECK GAP-3.
   {

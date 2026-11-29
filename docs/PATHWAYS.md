@@ -4,9 +4,9 @@ Every answer changes the plan. Three kinds of change: **products** (what's recom
 **skills to practice**, and **considerations** (guidance, decisions, warnings). Enforced by
 `tests/pathways.test.ts`:
 
-- **Every answer matters:** 73 single-answer changes, each must change the plan and trace to a product,
+- **Every answer matters:** 76 single-answer changes, each must change the plan and trace to a product,
   a quantity, or a step with a Buy option or official link.
-- **Pairwise:** 84 generated households covering all 2,707 pairs of answers. Each must pass
+- **Pairwise:** 84 generated households covering all 2,779 pairs of answers. Each must pass
   the rules below and the safety linter.
 
 **The detailed map is generated:** [PATHWAY_MAP.md](PATHWAY_MAP.md) lists, for every input value, the recommendations,
@@ -147,3 +147,17 @@ Each gear "slot" has up to three levels. The budget sets the default, and people
   personal filter never stands in for the household one. Old answers keep their value.
 - Pathway map: the four values run as real inputs ("Water filter (Water card)"). Tests: `tests/live.test.ts` (route),
   `e2e/flow.spec.ts` (control, reload, question gone), and the existing filter rules in `tests/pathways.test.ts` and `tests/water.test.ts`.
+
+## PR 4: vehicles and the optional bike
+
+- **Vehicle counters** replace the "add a vehicle" chips: how many of each fuel type (gasoline, diesel, hybrid, plug-in hybrid,
+  electric; 0 to 6 in all) or **No vehicle**. Nothing is preselected on a new questionnaire (`noVehicle: false` = not answered)
+  and the screen won't go on until a count or "No vehicle" is chosen. Answers saved before keep working: no flag, and an empty
+  list, mean no vehicle; the stored list (with repeats) and the four old fuel values are unchanged.
+- **Plug-in hybrid** (`phev`) is its own value: it counts as a gas vehicle for the trip fuel math and gets both the half-tank
+  line and the 80% charging line (PHEV-1 in FACTCHECK); labels appear only when kinds are mixed. Regular hybrids and diesels
+  still fuel like gas cars.
+- **Bike (optional)** adds the "Getting around" card in People & plans: short trips only, never the evacuation plan, with a bike
+  repair and light kit (catalog item `bike-kit`, never offered to someone who owns it). Every new line is in FACTCHECK (BIKE-1 to BIKE-5).
+- Tests: `tests/vehicles.test.ts` (9), variants and a pairwise value, pathway map inputs, e2e (counters, 44px targets, labels,
+  "No vehicle", blocked until chosen).
