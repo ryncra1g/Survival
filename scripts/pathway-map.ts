@@ -196,6 +196,10 @@ function controlInputs(): Input[] {
     // Short on space.
     { group: "Short on space (switch)", label: "on: very limited space", answers: variant("storage limited"), planned: { pr: "PR 5", note: "The storage question goes away; the switch swaps to compact options and shows the 3-day kit first." }, closest: "storage: very limited space" },
     { group: "Short on space (switch)", label: "on: no suitable storage", answers: variant("no suitable storage"), planned: { pr: "PR 5", note: "" }, closest: "storage: no suitable storage" },
+    // "I have this" (PR 1): an answer to the engine. The plan is rebuilt without the item, its slot and its total.
+    { group: "Owned items ('I have this')", label: "owns a radio (a single item)", answers: { ...BASE, ownedItems: ["radio"] } },
+    { group: "Owned items ('I have this')", label: "owns water containers (covers the whole water slot)", answers: { ...BASE, ownedItems: ["water-jug"] } },
+    { group: "Owned items ('I have this')", label: "owns a CO alarm and a first-aid kit", answers: { ...BASE, ownedItems: ["co-alarm", "first-aid"] } },
     // Raw-land add-on.
     { group: "Raw-land add-on", label: "opened on the dashboard", answers: variant("go to: raw land"), planned: { pr: "PR 6", note: "Offered on the dashboard on purpose; owned land or land with permission only." }, closest: "go to: raw land, ~120 mi" },
   ];
@@ -212,7 +216,6 @@ const PLANNED_ONLY: { group: string; label: string; pr: string; note: string }[]
   { group: "Places to go", label: "no vehicle: how would you get there (ride from family or friends / public transit / not sure)", pr: "PR 6", note: "Feeds the 'plan your ride now' card." },
   { group: "Places to go", label: "pets: 'check that each place accepts pets'", pr: "PR 6", note: "Added per place picked." },
   { group: "Places to go", label: "not sure yet → starter list", pr: "PR 6", note: "Closest today: go to: not sure." },
-  { group: "Owned items", label: "'I have this' ticks and inventory reach the engine", pr: "PR 1", note: "Today a tick only hides the Buy button and the list line; amounts are not recalculated." },
   { group: "Leaving home chapter", label: "chapter for every household: car packing, per-person lists, kids and pets, documents and medication reminders, finding an open public shelter", pr: "PR 6", note: "Today: the 'When you must leave' section." },
   { group: "Short on space", label: "space the supplies need, from engine quantities and container sizes", pr: "PR 5", note: "" },
   { group: "Kit containers", label: "home tote and go-bag as catalog items", pr: "PR 5", note: "Never offered to someone who already owns them." },

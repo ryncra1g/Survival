@@ -4,9 +4,9 @@ Every answer changes the plan. Three kinds of change: **products** (what's recom
 **skills to practice**, and **considerations** (guidance, decisions, warnings). Enforced by
 `tests/pathways.test.ts`:
 
-- **Every answer matters:** 69 single-answer changes, each must change the plan and trace to a product,
+- **Every answer matters:** 70 single-answer changes, each must change the plan and trace to a product,
   a quantity, or a step with a Buy option or official link.
-- **Pairwise:** 80 generated households covering all 2,419 pairs of answers. Each must pass
+- **Pairwise:** 86 generated households covering all 2,635 pairs of answers. Each must pass
   the rules below and the safety linter.
 
 **The detailed map is generated:** [PATHWAY_MAP.md](PATHWAY_MAP.md) lists, for every input value, the recommendations,
@@ -109,3 +109,16 @@ Each gear "slot" has up to three levels. The budget sets the default, and people
   guidance).
 - **Infant on formula:** ready-to-feed formula when you can (CDC); short on space, where formula, bottles and diapers fit.
 - `tests/gaps.test.ts` covers each one, and checks every new line and link has a FACTCHECK row.
+
+## PR 1: the live plan
+
+- **"I have this" is an answer** (`answers.ownedItems`, catalog ids). The engine drops owned items from the plan, and
+  owning one item of a slot (a water container, a generator) covers the slot. The shopping list, the totals, the steps'
+  Buy options, the fridge checklist and the PDF all come from the rebuilt plan. Owned items show under "You already have"
+  so they can be un-ticked.
+- **Checking a step off never changes the plan** (ticks are progress only); `tests/live.test.ts`.
+- **Rebuilt in place:** `POST /api/plans/<id>/recompute` keeps the plan id, ticks, owner and consent. It takes the plan
+  version the client saw; a stale copy gets 409 with the latest version and list, so two quick taps never overwrite each
+  other (the client re-applies its change and retries). Old "I have this" ticks become owned items on the first change.
+- Tests: `tests/live.test.ts` (engine, route, version check, consent, other browsers), the "owns a radio" variant and
+  an "owned" pairwise field in `tests/pathways.test.ts` (an owned item is never offered), the e2e in `e2e/flow.spec.ts`.

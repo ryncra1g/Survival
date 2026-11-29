@@ -12,9 +12,9 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 | | |
 |---|---|
-| Inputs mapped (questionnaire answers and controls, built or closest-today) | 75 |
+| Inputs mapped (questionnaire answers and controls, built or closest-today) | 78 |
 | Per-slot gear choices mapped | 28 |
-| Planned inputs with no equivalent in the code yet | 13 |
+| Planned inputs with no equivalent in the code yet | 12 |
 | Catalog items | 71 (reached: 71) |
 | Reference links seen | 32 (without a FACTCHECK row: 0) |
 | **Flags** | **0** |
@@ -488,6 +488,29 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 - **Recommendations:** + Tools: do the DIY jobs yourself (pipe insulation, water-heater straps, window-protection clips); leave the ge… · − Shutoffs: have a handy neighbor or your utility show you the gas, water and main electrical shutoffs, and lab…
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
+### Owned items ('I have this')
+
+#### owns a radio (a single item)
+
+- **Recommendations:** + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $597–$1,193. · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273.
+- **Other plan text:** +3 / −9 lines (e.g. + Within your $500–1,500 range we planned around $1,000. Phase 1 buys life safety… · + ~$907 · + …and 1 more · − NOAA weather radio · − NOAA Weather Radio with SAME alerts, hand-crank + USB charging · − …and 7 more)
+- **Supplies to buy:** − `radio` (no longer relevant to this household)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
+#### owns water containers (covers the whole water slot)
+
+- **Recommendations:** + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $567–$1,133. · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273.
+- **Other plan text:** +3 / −12 lines (e.g. + Within your $500–1,500 range we planned around $1,000. Phase 1 buys life safety… · + ~$862 · + …and 1 more · − 7-gallon water container · − Food-grade HDPE (#2), BPA-free, with spigot; stack no more than 2 high · − …and 10 more)
+- **Supplies to buy:** − `water-jug` (no longer relevant to this household)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
+#### owns a CO alarm and a first-aid kit
+
+- **Recommendations:** + Buy the rest of your Phase 1 (life safety) gear: 13 items, about $557–$1,073. · + Buy your Phase 3 upgrades: 1 item, about $10–$20. · + When the budget allows: 9 items set aside in your shopping list, about $785–$2,045. · − Buy the rest of your Phase 1 (life safety) gear: 15 items, about $647–$1,273. · − Review your shopping list and tick what you already have, so it stops suggesting it. · − When the budget allows: 10 items set aside in your shopping list, about $795–$2,065.
+- **Other plan text:** +5 / −16 lines (e.g. + Within your $500–1,500 range we planned around $1,000. Phase 1 buys life safety… · + ~$827 · + …and 3 more · − Carbon monoxide alarm · − UL 2034 listed, battery or plug-in with battery backup, digital readout; one pe… · − …and 14 more)
+- **Supplies to buy:** − `co-alarm` (no longer relevant to this household) · − `first-aid` (no longer relevant to this household) · Δ `water-tablets` ×1→×1, deferred→included
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
 ## Part 2: dashboard controls
 
 ### Per-slot gear choices (built today)
@@ -686,7 +709,6 @@ Each level on the first household in which the slot is offered; compared with th
 | no vehicle: how would you get there (ride from family or friends / public transit / not sure) | Places to go | PR 6 | Feeds the 'plan your ride now' card. |
 | pets: 'check that each place accepts pets' | Places to go | PR 6 | Added per place picked. |
 | not sure yet → starter list | Places to go | PR 6 | Closest today: go to: not sure. |
-| 'I have this' ticks and inventory reach the engine | Owned items | PR 1 | Today a tick only hides the Buy button and the list line; amounts are not recalculated. |
 | chapter for every household: car packing, per-person lists, kids and pets, documents and medication reminders, finding an open public shelter | Leaving home chapter | PR 6 | Today: the 'When you must leave' section. |
 | space the supplies need, from engine quantities and container sizes | Short on space | PR 5 | — |
 | home tote and go-bag as catalog items | Kit containers | PR 5 | Never offered to someone who already owns them. |

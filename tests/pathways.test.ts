@@ -69,6 +69,7 @@ const FIELDS: Field[] = [
   { key: "approach", values: (["stay_home", "family_friends", "another_property", "hotel_shelter", "not_sure"] as const).map((approach) => ({ approach })) },
   { key: "evac", values: [{ evacuation: { destination: "not_sure" } }, { evacuation: { destination: "public_shelter" } }, { evacuation: { destination: "friends_family", distanceMiles: 50 } }, { evacuation: { destination: "second_property", distanceMiles: 250 } }, { evacuation: { destination: "raw_land", distanceMiles: 120 } }, { evacuation: { destination: "hotel", distanceMiles: 25 } }] as Partial<Answers>[] },
   { key: "budget", values: (["under_500", "500_1500", "1500_5000", "5000_plus"] as const).map((budget) => ({ budget })) },
+  { key: "owned", values: [{ ownedItems: [] }, { ownedItems: ["radio", "co-alarm"] }, { ownedItems: ["water-jug", "generator-small"] }] },
   { key: "skills", values: [[], ["first_aid"], ["camping"], ["tools"], ["first_aid", "camping", "tools"]].map((skills) => ({ skills }) as Partial<Answers>) },
 ];
 
@@ -121,8 +122,12 @@ describe("pairwise: what people have (or don't) steers products, skills and cons
       // a personal (straw or bottle) filter never stands in for the household filter (D6)
       if (!hasHouseholdFilter(a) && a.scenarioDays > 14) expect(r.computed.budget.slots.some((x) => x.group === "filter" && x.chosen), why).toBe(true);
       // essentials: CO alarms and some water container always bought; power bank, radio, first aid always at least offered
-      expect(picked(r, "co-alarm") && r.computed.budget.picks.some((p) => p.item.group === "water"), why).toBe(true);
-      for (const id of ["power-bank", "radio", "first-aid"]) expect(offered(r, id), `${id} ${why}`).toBe(true);
+      // (unless they said they already own it: then it is never offered, which is the point of "I have this")
+      const own = new Set(a.ownedItems ?? []);
+      const ownsWater = [...own].some((id) => SEED_CATALOG.find((c) => c.id === id)?.group === "water");
+      expect((own.has("co-alarm") || picked(r, "co-alarm")) && (ownsWater || r.computed.budget.picks.some((p) => p.item.group === "water")), why).toBe(true);
+      for (const id of ["power-bank", "radio", "first-aid"]) expect(own.has(id) || offered(r, id), `${id} ${why}`).toBe(true);
+      for (const id of own) expect(offered(r, id), `owned ${id} ${why}`).toBe(false);
       // generous budgets get the sturdy jugs, not the low-cost fallback
       // (UX-12: unless someone has limited mobility; then every household gets containers they can lift)
       if (a.budget === "5000_plus" && !a.elderlyOrMobility) expect(picked(r, "water-gallons"), why).toBe(false);
