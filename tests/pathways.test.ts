@@ -69,7 +69,7 @@ const FIELDS: Field[] = [
   { key: "approach", values: (["stay_home", "family_friends", "another_property", "hotel_shelter", "not_sure"] as const).map((approach) => ({ approach })) },
   { key: "evac", values: [{ evacuation: { destination: "not_sure" } }, { evacuation: { destination: "public_shelter" } }, { evacuation: { destination: "friends_family", distanceMiles: 50 } }, { evacuation: { destination: "second_property", distanceMiles: 250 } }, { evacuation: { destination: "raw_land", distanceMiles: 120 } }, { evacuation: { destination: "hotel", distanceMiles: 25 } }] as Partial<Answers>[] },
   { key: "budget", values: (["under_500", "500_1500", "1500_5000", "5000_plus"] as const).map((budget) => ({ budget })) },
-  { key: "owned", values: [{ ownedItems: [] }, { ownedItems: ["radio", "co-alarm"] }, { ownedItems: ["water-jug", "generator-small"] }] },
+  { key: "owned", values: [{ ownedItems: [] }, { ownedItems: ["radio", "co-alarm"] }, { ownedItems: ["water-jug", "generator-small"] }, { haveAmounts: { "co-alarm": 1, food: 3 } }] },
   { key: "skills", values: [[], ["first_aid"], ["camping"], ["tools"], ["first_aid", "camping", "tools"]].map((skills) => ({ skills }) as Partial<Answers>) },
 ];
 

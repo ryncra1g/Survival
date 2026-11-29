@@ -16,7 +16,13 @@ export const Cooking = z.enum(["gas", "electric", "induction"]);
 export const VehicleFuel = z.enum(["gas", "diesel", "ev", "hybrid"]);
 /** Spaces someone can realistically use for supplies (D5). `limited` and `none` stand alone. */
 export const Storage = z.enum(["garage", "basement", "shed", "closets", "other_indoor", "limited", "none"]);
+/** Old answer: the budget band. No longer asked (PR 2); old answers still carry it and map to a spending level. */
 export const Budget = z.enum(["under_500", "500_1500", "1500_5000", "5000_plus"]);
+/** The dashboard's Spending level: sets every gear slot's default level. There is no budget to fit or exceed. */
+export const Spending = z.enum(["essential", "standard", "premium"]);
+export type Spending = z.infer<typeof Spending>;
+export const spendingOf = (a: { spending?: Spending; budget?: z.infer<typeof Budget> }): Spending =>
+  a.spending ?? ({ under_500: "essential", "500_1500": "standard", "1500_5000": "standard", "5000_plus": "premium" } as const)[a.budget ?? "500_1500"];
 export const PoweredDevice = z.enum(["cpap", "oxygen", "nebulizer", "other"]);
 export const ToddlerNeed = z.enum(["diapers", "formula", "milk"]);
 export const Skill = z.enum(["first_aid", "camping", "tools"]);
@@ -75,12 +81,21 @@ const AnswersObject = z
       destination: Destination,
       distanceMiles: z.number().int().min(1).max(2000).optional(),
     }),
-    budget: Budget,
+    budget: Budget.default("500_1500"),
+    /** Set from the dashboard (Spending level). When absent, the old budget answer decides. */
+    spending: Spending.optional(),
+    /** Set when an old 3-day plan moved to 2 weeks, so the dashboard can say so once (the household dismisses it). Not copied into new questionnaires. */
+    horizonMoved: z.literal(true).optional(),
     skills: z.array(Skill).max(3),
     /** À la carte overrides, e.g. { generator: "premium", water: "essential" }. Optional. */
     gearChoices: z.partialRecord(z.enum(GEAR_SLOTS), GearLevel).optional(),
     /** Catalog items the household already owns (the dashboard's "I have this"). The plan never offers them again. */
     ownedItems: z.array(z.string().regex(/^[a-z0-9-]{1,40}$/)).max(100).optional(),
+    /**
+     * "I have some of it": how many units of a gear line the household already has (a count of the item's own unit),
+     * and "food" = days of food. The need never changes; only the amount to buy drops (buy = need - have, never below 0).
+     */
+    haveAmounts: z.record(z.string().regex(/^[a-z0-9-]{1,40}$/), z.number().int().min(0).max(10_000)).refine((o) => Object.keys(o).length <= 100, "Too many items").optional(),
   })
   .superRefine((a, ctx) => {
     if (isDrive(a.evacuation.destination) && !a.evacuation.distanceMiles) {
@@ -148,6 +163,13 @@ export const DEFAULT_ANSWERS: Answers = {
   budget: "500_1500",
   skills: [],
 };
+
+/**
+ * The starting answers for a NEW questionnaire: the defaults above, at the Essential spending level (approved: new plans
+ * start at Essential and the household raises it on the dashboard). Saved answers are never touched: an old plan keeps the
+ * level its budget answer maps to.
+ */
+export const NEW_ANSWERS: Answers = { ...DEFAULT_ANSWERS, spending: "essential" };
 
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => !!v && typeof v === "object" && !Array.isArray(v);
@@ -231,6 +253,7 @@ export const LABELS = {
     "1500_5000": "$1,500–5,000",
     "5000_plus": "$5,000+",
   } as Record<string, string>,
+  spending: { essential: "Essential", standard: "Standard", premium: "Premium" } as Record<string, string>,
   fuel: { gas: "Gasoline", diesel: "Diesel", ev: "Electric (EV)", hybrid: "Hybrid" } as Record<string, string>,
   /** Destination labels (D4 Q2). Kept under `fallback` for older callers. */
   fallback: {

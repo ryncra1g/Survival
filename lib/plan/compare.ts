@@ -2,9 +2,8 @@ import type { LevelOption, Overview } from "./document";
 import { usd, usdRange } from "./format";
 
 /**
- * D3 / GEAR-01: "Compare options" for one gear slot. The budget is a flexible target, not a cap:
- * every level stays available; each shows the price difference, the plan's new total and, when that
- * goes past the top of the stated budget, "$X over your budget". The stated budget never changes.
+ * D3 / GEAR-01: "Compare options" for one gear slot. Every level stays available; each shows the price
+ * difference and the plan's new total. There is no budget to go over.
  * Prices are the catalog's line totals (price × quantity); totals use the middle of each range.
  * The food slot (D7) has no lower/upgrade order: its approaches are listed as alternatives.
  */
@@ -16,8 +15,6 @@ export type CompareRow = {
   diff: string;
   /** UX-11: the whole gear list with this option instead, as a range like the budget section's, e.g. "$457–$1,336". */
   newTotal: string;
-  /** "$310 over your budget", or null when within it (or the budget has no top). */
-  over: string | null;
   /** Owner decision: full weight in lb when this option is heavy for a household with mobility needs. */
   heavyLb?: number;
 };
@@ -47,11 +44,10 @@ export function compareOptions(
   const row = (l: LevelOption): CompareRow => {
     const d = Math.round(mid(l.low, l.high) - mid(current.low, current.high));
     const total = Math.round(totalMid + d);
-    const over = budget.cap !== null && total > budget.cap ? `${usd(total - budget.cap)} over your budget` : null;
     // The same total as the budget section, with this option's prices swapped in.
     const lo = budget.totalLow - (current.low ?? 0) + (l.low ?? 0);
     const hi = budget.totalHigh - (current.high ?? 0) + (l.high ?? 0);
-    return { level: l.level, name: l.name, price: l.price, diff: `${d >= 0 ? "+" : "−"}${usd(Math.abs(d))}`, newTotal: gearTotal({ totalLow: lo, totalHigh: hi }), over, ...(l.heavyLb ? { heavyLb: l.heavyLb } : {}) };
+    return { level: l.level, name: l.name, price: l.price, diff: `${d >= 0 ? "+" : "−"}${usd(Math.abs(d))}`, newTotal: gearTotal({ totalLow: lo, totalHigh: hi }), ...(l.heavyLb ? { heavyLb: l.heavyLb } : {}) };
   };
   const others = levels.filter((l) => !l.selected && l.low !== undefined);
   if (levels.some((l) => l.level === "mix")) return { ...empty, alternatives: others.map(row) };
@@ -64,18 +60,10 @@ export function compareOptions(
 
 /**
  * Visual calm pass (item 4): the one line of difference under each choice in Compare options,
- * e.g. "$152 less" or "$260 more, $168 over your budget". Built from the row's own diff and over, so no new numbers.
+ * e.g. "$152 less" or "$260 more". Built from the row's own diff, so no new numbers.
  */
-export function differenceLine(r: Pick<CompareRow, "diff" | "over">): string {
-  if (!r.diff) return r.over ?? "";
+export function differenceLine(r: Pick<CompareRow, "diff">): string {
+  if (!r.diff) return "";
   const amount = r.diff.slice(1);
-  const base = amount === "$0" ? "Same price" : r.diff.startsWith("+") ? `${amount} more` : `${amount} less`;
-  return r.over ? `${base}, ${r.over}` : base;
-}
-
-/** The plan's own position against the stated budget, e.g. "$120 over your budget ($1,500–5,000)". */
-export function budgetStatus(budget: Overview["budget"]): string | null {
-  if (!budget || budget.cap === null) return null;
-  const total = Math.round(mid(budget.totalLow, budget.totalHigh));
-  return total > budget.cap ? `${usd(total - budget.cap)} over your budget (${budget.label})` : null;
+  return amount === "$0" ? "Same price" : r.diff.startsWith("+") ? `${amount} more` : `${amount} less`;
 }

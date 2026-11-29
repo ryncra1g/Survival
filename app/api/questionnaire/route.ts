@@ -1,4 +1,4 @@
-import { DEFAULT_ANSWERS } from "@/lib/answers/schema";
+import { NEW_ANSWERS } from "@/lib/answers/schema";
 import { err, json, requireSession, sameOrigin } from "@/lib/server/http";
 import { store } from "@/lib/server/store";
 
@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   const q = await store.createQuestionnaire({
     user_id: auth.user.id,
     session_nonce: auth.session.nonce,
-    answers: latest ? { ...latest.answers, _step: 0 } : { ...DEFAULT_ANSWERS },
+    answers: latest ? { ...latest.answers, _step: 0, horizonMoved: undefined } : { ...NEW_ANSWERS },
     complete: false,
     version: 1,
   });

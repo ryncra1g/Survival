@@ -11,7 +11,7 @@ const LINKS: [string, string][] = [
   ["power", "Power & vehicles"],
   ["storage", "Storage"],
   ["evacuation", "If you have to leave"],
-  ["budget", "Budget"],
+  ["skills", "Skills"],
 ];
 
 export function ChangeAnswer({ planId }: { planId: string }) {

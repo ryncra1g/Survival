@@ -14,7 +14,7 @@ import { DEFAULT_CONSTANTS } from "@/lib/rules/constants";
 import { generatePlan } from "@/lib/plan/generate";
 import { groupIntoChapters } from "@/lib/plan/chapters";
 import { KIND_LABEL, kindLabelsAt } from "@/lib/plan/kinds";
-import { LEVEL_LABEL, budgetStatus, compareOptions } from "@/lib/plan/compare";
+import { LEVEL_LABEL, compareOptions } from "@/lib/plan/compare";
 import type { Block, PlanDocument } from "@/lib/plan/document";
 import { aiSummary } from "@/lib/plan/aiSummary";
 import { maintenanceItems } from "@/lib/plan/maintenance";
@@ -110,7 +110,7 @@ function block(b: Block, doc: PlanDocument, diyTips: boolean, products: Products
         `**${b.caption}** (Compare options)`,
         "",
         ...b.levels.map((l) => `- ${l.selected ? "**✓ " : ""}${LEVEL_LABEL[l.level]}: ${l.name}, ${l.price}${l.selected ? "** (current)" : ""}`),
-        ...c.alternatives.map((r) => `  - ${LEVEL_LABEL[r.level]}: ${r.diff}, new total ${r.newTotal}${r.over ? `, ${r.over}` : ""}`),
+        ...c.alternatives.map((r) => `  - ${LEVEL_LABEL[r.level]}: ${r.diff}, new total ${r.newTotal}`),
         "",
       ];
     }
@@ -127,7 +127,7 @@ function block(b: Block, doc: PlanDocument, diyTips: boolean, products: Products
             const c = compareOptions(it.levels, doc.overview?.budget);
             const rows = [...c.lower.map((r) => ["Costs less", r] as const), ...c.upgrade.map((r) => ["Costs more", r] as const), ...c.alternatives.map((r) => ["Other", r] as const)];
             lines.push(`  - Compare options: current ${c.current ? `${LEVEL_LABEL[c.current.level]} (${c.current.name}, ${c.current.price})` : "—"}`);
-            for (const [k, r] of rows) lines.push(`    - ${k}: ${LEVEL_LABEL[r.level]}, ${r.name}, ${r.price} · ${r.diff} · new total ${r.newTotal}${r.over ? ` · ${r.over}` : ""}`);
+            for (const [k, r] of rows) lines.push(`    - ${k}: ${LEVEL_LABEL[r.level]}, ${r.name}, ${r.price} · ${r.diff} · new total ${r.newTotal}`);
           }
           return lines;
         }),
@@ -147,7 +147,7 @@ function render(doc: PlanDocument, diyTips: boolean, title: string, answers: Ans
     L.push("");
     if (doc.overview.budget) {
       const b = doc.overview.budget;
-      L.push(`**Budget:** ${b.label} · plan gear total ${usd(b.totalLow)}–${usd(b.totalHigh)}${budgetStatus(b) ? ` · ${budgetStatus(b)}` : ""}`, "");
+      L.push(`**Spending level:** ${b.label} · plan gear total ${usd(b.totalLow)}–${usd(b.totalHigh)}`, "");
     }
     L.push("**Shopping list (by phase)**", "", "| Phase | Item | Qty | Line total | Later |", "| --- | --- | --- | --- | --- |");
     for (const g of doc.overview.gear) L.push(`| ${g.phase} | ${esc(g.name)} | ${g.qty} | ${usd(g.low)}–${usd(g.high)} | ${g.later ? "yes" : ""} |`);

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { areaName } from "@/lib/zip/states";
 import { ERR, errorFromThrown, friendlyError } from "@/lib/errors";
-import { AnswersSchema, APPROACH_PLACE, DEFAULT_ANSWERS, destinationForApproach, isDrive, LABELS, migrateAnswers, storageOptions, type Answers, type PetGroupT } from "@/lib/answers/schema";
+import { AnswersSchema, APPROACH_PLACE, NEW_ANSWERS, spendingOf, destinationForApproach, isDrive, LABELS, migrateAnswers, storageOptions, type Answers, type PetGroupT } from "@/lib/answers/schema";
 import { DEFAULT_CONSTANTS } from "@/lib/rules/constants";
 import { computeFood, computeWater } from "@/lib/rules/engine";
 import { atLeast, lookupZip, type Level, type ZipProfile } from "@/lib/zip/profile";
@@ -172,7 +172,7 @@ export function zipMessage(zip: string): string | null {
 const SCREENS: Screen[] = [
   {
     id: "location",
-    title: "Where is home, and how long should you plan for?",
+    title: "Where is home?",
     valid: (a) => zipMessage(a.zip),
     field: "zip",
     render: ({ a, set, fieldErr }) => (
@@ -184,15 +184,6 @@ const SCREENS: Screen[] = [
           {fieldErr && <Notice tone="error" size="sm" id="zip-error" className="max-w-sm">{fieldErr}</Notice>}
           <ZipArea zip={a.zip} />
         </div>
-        <Group label="Plan for an outage or disruption lasting…">
-          <Grid>
-            {([3, 14, 30, 90] as const).map((d) => (
-              <Choice key={d} selected={a.scenarioDays === d} onClick={() => set({ scenarioDays: d })} sub={{ 3: "Basic kit", 14: "FEMA recommended", 30: "Serious storm", 90: "Long disruption" }[d]}>
-                {LABELS.scenarioDays[d]}
-              </Choice>
-            ))}
-          </Grid>
-        </Group>
       </>
     ),
   },
@@ -488,17 +479,10 @@ const SCREENS: Screen[] = [
     },
   },
   {
-    id: "budget",
-    title: "Budget and skills",
+    id: "skills",
+    title: "Skills",
     render: ({ a, set }) => (
       <>
-        <Group label="What could you spend on preparedness over the next few months?">
-          <Grid>
-            {(["under_500", "500_1500", "1500_5000", "5000_plus"] as const).map((b) => (
-              <Choice key={b} selected={a.budget === b} onClick={() => set({ budget: b })}>{LABELS.budget[b]}</Choice>
-            ))}
-          </Grid>
-        </Group>
         <Group label="Skills in your household (optional)">
           <div className="grid grid-cols-3 gap-2">
             {(["first_aid", "camping", "tools"] as const).map((s) => (
@@ -530,7 +514,12 @@ function Teaser({ a }: { a: Answers }) {
 /** `onGenerate` replaces the server round-trip (standalone demo build): the caller builds the plan. */
 export function Questionnaire({ id, initial, onGenerate }: { id: string; initial: Record<string, unknown>; onGenerate?: (answers: Answers, onStage: OnStage) => Promise<void> }) {
   const router = useRouter();
-  const [a, setA] = useState<Draft>(() => ({ ...DEFAULT_ANSWERS, ...(migrateAnswers(initial) as Partial<Draft>) }) as Draft);
+  const [a, setA] = useState<Draft>(() => {
+    const init = migrateAnswers(initial) as Partial<Draft>;
+    // New questionnaires start at Essential. Answers saved before the Spending level keep the level their budget maps to.
+    const spending = init.spending ?? (init.budget ? spendingOf(init) : NEW_ANSWERS.spending);
+    return { ...NEW_ANSWERS, ...init, spending, horizonMoved: undefined } as Draft;
+  });
   const visible = useMemo(() => SCREENS.filter((s) => !s.show || s.show(a)), [a]);
   // "Change an answer" from a plan opens straight on that screen and offers "Update my plan".
   const editOne = typeof (initial as Draft)._screen === "string";

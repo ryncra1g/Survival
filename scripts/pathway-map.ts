@@ -14,7 +14,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { GEAR_SLOTS, GearLevel, withGearChoice, type Answers } from "@/lib/answers/schema";
+import { GEAR_SLOTS, GearLevel, spendingOf, withGearChoice, type Answers } from "@/lib/answers/schema";
 import { SEED_CATALOG } from "@/lib/catalog/seed";
 import type { CatalogItem } from "@/lib/catalog/types";
 import { fridgeContent } from "@/lib/pdf/FridgeChecklist";
@@ -178,10 +178,8 @@ function controlInputs(): Input[] {
   const spend = (level: "essential" | "standard" | "premium"): Input => ({
     group: "Spending level (sets every gear slot at once)",
     label: `Spending: ${level}`,
-    closest: `every slot defaults to ${level} (today set by the budget band)`,
-    isDefault: C.budget.defaultLevel[BASE.budget] === level,
-    planned: { pr: "PR 2", note: "Replaces the budget question; no budget cap or deferral." },
-    constants: { ...C, budget: { ...C.budget, defaultLevel: { ...C.budget.defaultLevel, [BASE.budget]: level } } },
+    isDefault: spendingOf(BASE) === level,
+    answers: { ...BASE, spending: level },
   });
   return [
     g("3 days", "scenario 72 hours", variant("scenario 72h")),
@@ -200,6 +198,9 @@ function controlInputs(): Input[] {
     { group: "Owned items ('I have this')", label: "owns a radio (a single item)", answers: { ...BASE, ownedItems: ["radio"] } },
     { group: "Owned items ('I have this')", label: "owns water containers (covers the whole water slot)", answers: { ...BASE, ownedItems: ["water-jug"] } },
     { group: "Owned items ('I have this')", label: "owns a CO alarm and a first-aid kit", answers: { ...BASE, ownedItems: ["co-alarm", "first-aid"] } },
+    // "I have some of it" (PR 2): the need stays, only the amount to buy drops.
+    { group: "Partial amounts ('I have some of it')", label: "has 1 of the CO alarms", answers: { ...BASE, haveAmounts: { "co-alarm": 1 } } },
+    { group: "Partial amounts ('I have some of it')", label: "has 7 days of food", answers: { ...BASE, haveAmounts: { food: 7 } } },
     // Raw-land add-on.
     { group: "Raw-land add-on", label: "opened on the dashboard", answers: variant("go to: raw land"), planned: { pr: "PR 6", note: "Offered on the dashboard on purpose; owned land or land with permission only." }, closest: "go to: raw land, ~120 mi" },
   ];

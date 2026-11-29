@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { DEFAULT_ANSWERS } from "@/lib/answers/schema";
+import { NEW_ANSWERS } from "@/lib/answers/schema";
 import { env } from "@/lib/server/env";
 import { sameOrigin } from "@/lib/server/http";
 import { clientIp, limit, LIMITS } from "@/lib/server/ratelimit";
@@ -16,6 +16,6 @@ export async function POST(req: Request) {
   const existing = await getSession();
   const session = existing ?? (await setSession("", "anon"));
   const user = session.uid ? await store.getUser(session.uid) : null;
-  const q = await store.createQuestionnaire({ user_id: user?.id ?? null, session_nonce: session.nonce, answers: { ...DEFAULT_ANSWERS }, complete: false, version: 1 });
+  const q = await store.createQuestionnaire({ user_id: user?.id ?? null, session_nonce: session.nonce, answers: { ...NEW_ANSWERS }, complete: false, version: 1 });
   return NextResponse.redirect(new URL(`/q/${q.id}`, env.appUrl), 303);
 }

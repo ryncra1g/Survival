@@ -97,7 +97,7 @@ function block(b: Block, ctx: { appUrl: string; planId?: string; seen?: Set<stri
       return `${b.caption ? `<p class="mu" style="margin:12px 0 4px;font-size:14px;font-weight:600;color:${C.muted}">${esc(b.caption)}</p>` : ""}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0"><tr>${th("Item")}${th("Price")}${th("")}</tr>${b.items
         .map(
           (i) =>
-            `<tr><td class="c"><strong>${esc(i.name)}</strong>${i.qty ? ` ${esc(i.qty)}` : ""}${i.later ? " <em>(when budget allows)</em>" : ""}<br>${muted(esc(i.spec), 13)}${levelLine(i.levels)}</td><td class="c">${esc(i.price)}</td><td class="c">${i.buyable ? (i.emailSafe ? `<a class="ln" href="${esc(ctx.appUrl + goPath(i.itemId, ctx.planId, "email"))}" style="font-weight:700">Buy</a>` : ctx.planId ? `<a class="ln" href="${esc(`${ctx.appUrl}/plan/${ctx.planId}#priorities`)}" style="font-weight:700">Shop</a>` : "") : ""}</td></tr>`,
+            `<tr><td class="c"><strong>${esc(i.name)}</strong>${i.qty ? ` ${esc(i.qty)}` : ""}${i.later ? " <em>(set aside for later)</em>" : ""}<br>${muted(esc(i.spec), 13)}${levelLine(i.levels)}</td><td class="c">${esc(i.price)}</td><td class="c">${i.buyable ? (i.emailSafe ? `<a class="ln" href="${esc(ctx.appUrl + goPath(i.itemId, ctx.planId, "email"))}" style="font-weight:700">Buy</a>` : ctx.planId ? `<a class="ln" href="${esc(`${ctx.appUrl}/plan/${ctx.planId}#priorities`)}" style="font-weight:700">Shop</a>` : "") : ""}</td></tr>`,
         )
         .join("")}</table>`;
     case "paragraph":

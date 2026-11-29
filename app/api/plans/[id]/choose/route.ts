@@ -40,7 +40,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   // Rebuild only under a consent that still covers it (current Terms; health consent if health answers).
   // Otherwise open the last screen with the gear choice applied, so they tick the boxes and press Update.
   if (!consentStillValid(answers, plan.consent)) {
-    const draft = await store.createQuestionnaire({ user_id: plan.user_id, session_nonce: session.nonce, answers: { ...answers, _screen: "budget" }, complete: false, version: 1 });
+    const draft = await store.createQuestionnaire({ user_id: plan.user_id, session_nonce: session.nonce, answers: { ...answers, _screen: "skills" }, complete: false, version: 1 });
     return NextResponse.redirect(new URL(`/q/${draft.id}`, env.appUrl), 303);
   }
   const q = await store.createQuestionnaire({ user_id: plan.user_id, session_nonce: session.nonce, answers, complete: true, version: 1 });

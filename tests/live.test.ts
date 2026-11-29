@@ -138,7 +138,7 @@ describe("POST /api/plans/[id]/recompute", () => {
     const planBefore = JSON.stringify((await store.getPlan(planId))!.plan);
     const res = await post(planId, { rev: rev - 1, ownedItems: ["radio"] });
     expect(res.status).toBe(409);
-    expect(await res.json()).toEqual({ error: "stale", rev, ownedItems: owned });
+    expect(await res.json()).toEqual({ error: "stale", rev, ownedItems: owned, haveAmounts: {}, spending: "standard", scenarioDays: 14 });
     expect(JSON.stringify((await store.getPlan(planId))!.plan)).toBe(planBefore);
     expect(await revNow()).toBe(rev);
   });
@@ -196,6 +196,59 @@ describe("POST /api/plans/[id]/recompute", () => {
     expect(await res.json()).toMatchObject({ ownedItems: ["radio"] });
     // a brand-new unknown id is still refused
     expect((await post(planId, { rev: rev + 1, ownedItems: ["radio", "never-existed"] })).status).toBe(400);
+  });
+
+  it("partial amounts: saved with the plan, never negative, dropped for items that are fully owned; stale answers carry them", async () => {
+    as(NONCE);
+    const rev = await revNow();
+    const gear = (await doc()).overview!.gear.find((g) => (g.need ?? g.qty) >= 2 && !g.itemId.startsWith("water-"))!;
+    const res = await post(planId, { rev, ownedItems: [], haveAmounts: { [gear.itemId]: 1, food: 5, "not-an-item": 2, radio: 0 } });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ haveAmounts: { [gear.itemId]: 1, food: 5 } });
+    const line = (await doc()).overview!.gear.find((g) => g.itemId === gear.itemId)!;
+    expect(line).toMatchObject({ need: gear.need ?? gear.qty, have: 1, qty: (gear.need ?? gear.qty) - 1 });
+    const stale = await post(planId, { rev, ownedItems: [], haveAmounts: {} });
+    expect(await stale.json()).toMatchObject({ error: "stale", haveAmounts: { [gear.itemId]: 1, food: 5 } });
+    // omitting haveAmounts keeps what is stored; a huge or negative number is refused
+    expect((await post(planId, { rev: rev + 1, ownedItems: [] })).status).toBe(200);
+    expect((await store.getQuestionnaire(qId))!.answers).toMatchObject({ haveAmounts: { [gear.itemId]: 1, food: 5 } });
+    expect((await post(planId, { rev: rev + 2, ownedItems: [], haveAmounts: { radio: -1 } })).status).toBe(400);
+    expect((await post(planId, { rev: rev + 2, ownedItems: [], haveAmounts: { radio: 99999 } })).status).toBe(400);
+    // a full tick replaces an amount
+    expect((await post(planId, { rev: rev + 2, ownedItems: [gear.itemId], haveAmounts: { [gear.itemId]: 1 } })).status).toBe(200);
+    expect((await store.getQuestionnaire(qId))!.answers).not.toHaveProperty("haveAmounts.co-alarm");
+    expect((await doc()).overview!.owned!.map((o) => o.itemId)).toContain(gear.itemId);
+    await post(planId, { rev: rev + 3, ownedItems: [], haveAmounts: {} });
+  });
+
+  it("Spending level and Go further: saved with the same version check; 3 days becomes 2 weeks; stale answers carry them", async () => {
+    as(NONCE);
+    let rev = await revNow();
+    const base = (await store.getQuestionnaire(qId))!.answers as Answers;
+    await store.updateQuestionnaire(qId, { answers: { ...base, scenarioDays: 3 } }); // an old 3-day answer
+    let res = await post(planId, { rev, ownedItems: [], spending: "premium" });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ spending: "premium", scenarioDays: 14, horizonMoved: true }); // the one-time note
+    expect((await doc()).overview!.budget!.label).toBe("Premium");
+    expect((await doc()).overview!.stages!.map((x) => x.key)).toEqual(["d3", "w2"]);
+    rev++;
+    res = await post(planId, { rev, ownedItems: [], scenarioDays: 90 });
+    expect(await res.json()).toMatchObject({ spending: "premium", scenarioDays: 90, horizonMoved: true }); // stays set; the household dismisses the note
+    expect((await doc()).overview!.stages!.map((x) => x.key)).toEqual(["d3", "w2", "far"]);
+    rev++;
+    // omitting both keeps what is stored; a stale request is told what is stored
+    expect((await post(planId, { rev, ownedItems: [] })).status).toBe(200);
+    rev++;
+    expect((await store.getQuestionnaire(qId))!.answers).toMatchObject({ spending: "premium", scenarioDays: 90 });
+    const stale = await post(planId, { rev: rev - 1, ownedItems: [], spending: "essential" });
+    expect(stale.status).toBe(409);
+    expect(await stale.json()).toMatchObject({ error: "stale", spending: "premium", scenarioDays: 90 });
+    // only the offered values
+    expect((await post(planId, { rev, ownedItems: [], spending: "luxury" })).status).toBe(400);
+    expect((await post(planId, { rev, ownedItems: [], scenarioDays: 3 })).status).toBe(400);
+    expect((await post(planId, { rev, ownedItems: [], scenarioDays: 7 })).status).toBe(400);
+    // back to the defaults for the tests after this one
+    expect((await post(planId, { rev, ownedItems: [], spending: "standard", scenarioDays: 14 })).status).toBe(200);
   });
 
   it("does not rebuild under a consent that no longer covers the plan", async () => {

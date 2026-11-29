@@ -423,7 +423,7 @@ const seed: Seed[] = [
   },
   {
     id: "tent", category: "Evacuation", name: "Tent + tarps",
-    spec: "3-season (or 4-season for winter) family tent, 2 heavy tarps, paracord, stakes",
+    spec: "A tent sized for your household (3-season, or 4-season for winter), 2 heavy tarps, paracord, stakes",
     models: ["Coleman Skydome 6", "REI Base Camp 6"], priceLow: 150, priceHigh: 450, tier: 2, phase: 3, priority: 9, qty: 1, tags: ["raw_land"], group: "shelter", level: "standard",
   },
   {

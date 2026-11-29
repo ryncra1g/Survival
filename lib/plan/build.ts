@@ -1,6 +1,6 @@
 import { GAP_TEXT } from "./gapText";
 import type { ZipProfile } from "@/lib/zip/profile";
-import { hasHouseholdFilter, hasPersonalFilter, LABELS, type Answers } from "@/lib/answers/schema";
+import { hasHouseholdFilter, hasPersonalFilter, LABELS, spendingOf, type Answers } from "@/lib/answers/schema";
 import { STAGE, WEEK_MAX } from "./priority";
 import { labelKinds } from "./kinds";
 import { maintenanceItems } from "./maintenance";
@@ -172,8 +172,6 @@ export interface PlanDraft {
   overview: Overview;
 }
 
-/** D3: the top of each stated budget range ("$X over your budget" compares with it). The stated budget is never changed. */
-const BUDGET_CAP: Record<Answers["budget"], number | null> = { under_500: 500, "500_1500": 1500, "1500_5000": 5000, "5000_plus": null };
 
 let checklistCounter = 0;
 /** A checklist step: plain text, or text plus why / what to buy / an official link. */
@@ -254,9 +252,8 @@ export function buildTokens(cp: ComputedPlan): Record<string, string> {
   t["power.storedGasDays"] = range(p.storedGasolineDays[0], p.storedGasolineDays[1]);
   t["sanitation.tp"] = n(cp.sanitation.toiletPaperRolls);
   t["cash.total"] = usd(cp.cash.total);
-  t["budget.planning"] = usd(cp.budget.planningAmount);
   t["budget.total"] = usd(cp.budget.totalMid);
-  t["budget.label"] = LABELS.budget[cp.answers.budget];
+  t["budget.label"] = LABELS.spending[spendingOf(cp.answers)];
   if (cp.diapers) {
     t["diapers.total"] = n(cp.diapers.total);
     t["diapers.perDay"] = n(cp.diapers.perDay);
@@ -274,6 +271,11 @@ export function buildTokens(cp: ComputedPlan): Record<string, string> {
     t["evac.location"] = { friends_family: "a friend or family member's home", second_property: "your second property", raw_land: "your raw land", hotel: "a hotel or motel" }[cp.evacuation.locationType];
   }
   return t;
+}
+
+/** The shopping list lines for one run of the rules engine (what to buy, what the plan needs, what is already had). */
+export function gearLines(cp: Pick<ComputedPlan, "budget">) {
+  return [...cp.budget.picks, ...cp.budget.deferred].map((p) => ({ itemId: p.item.id, name: p.item.name, qty: p.qty, need: p.need ?? p.qty, have: p.have ?? 0, phase: p.phase, low: p.low, high: p.high, later: p.status === "deferred" }));
 }
 
 export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
@@ -371,8 +373,8 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           ["Vehicles", a.vehicleFuels.length ? a.vehicleFuels.map((v) => LABELS.fuel[v]).join(", ") : "None"],
           ["In an emergency", LABELS.approach[a.approach]],
           ["If you must leave", cp.evacuation ? `${LABELS.fallback[cp.evacuation.locationType]}, ~${n(cp.evacuation.distanceMiles)} miles` : LABELS.fallback[a.evacuation.destination]],
-          ["Budget", LABELS.budget[a.budget]],
-          ["Gear level", `${{ under_500: "Starter", "500_1500": "Ready", "1500_5000": "Well prepared", "5000_plus": "Premium" }[a.budget]}: items default to ${{ essential: "Essential", standard: "Standard", premium: "Premium" }[(c.budget.defaultLevel[a.budget] ?? "standard") as "essential"]} level; change any item to go cheaper or bigger`],
+          ["Spending level", LABELS.spending[spendingOf(a)]],
+          ["Gear level", `Items default to the ${LABELS.spending[spendingOf(a)]} level. Change the Spending level on the dashboard, or any item in Recommended gear.`],
         ],
       },
       {
@@ -502,11 +504,11 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   if (gearPhaseItems(cp, 2).length) d60.push(phaseStep(2, "Buy your Phase 2 (power & comfort) gear", "d60-phase2"));
 
   d90.push(gearPhaseItems(cp, 3).length ? phaseStep(3, "Buy your Phase 3 upgrades") : "Review your shopping list and tick what you already have, so it stops suggesting it.");
-  // Gear set aside because it doesn't fit the budget yet.
+  // Gear set aside for later (above the chosen spending level, or waiting on another item).
   if (cp.budget.deferred.length)
     d90.push({
       id: "d90-budget-allows",
-      text: `When the budget allows: ${plural(cp.budget.deferred.length, "item")} set aside in your shopping list, about ${priceRange(cp.budget.deferred)}.`,
+      text: `Set aside for later: ${plural(cp.budget.deferred.length, "item")} in your shopping list, about ${priceRange(cp.budget.deferred)}.`,
       buy: cp.budget.deferred.map((p) => p.item.id),
     });
   d90.push("Run a 'lights-out weekend': live off your plan for 24–48 hours and fix what breaks.");
@@ -942,7 +944,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   const mixRows: string[][] = [];
   if (fm.kcal.ready) mixRows.push(["Ready-to-eat: canned meals, soups, pouches", `${Math.round(fm.shares.ready * 100)}%`, `about ${n(fm.kcal.ready)} kcal (check the labels)`, usd(fm.readyCost)]);
   if (fm.kcal.bulk) mixRows.push(["Bulk staples you store yourself", `${Math.round(fm.shares.bulk * 100)}%`, `${n(fm.kcal.bulk)} kcal: ${n(fm.bulk.totalLbs)} lb (table below)`, usd(fm.bulk.cost)]);
-  if (fm.kcal.kits) mixRows.push(["Ration & freeze-dried kits", `${Math.round(fm.shares.kits * 100)}%`, `about ${n(fm.kcal.kits)} kcal${fdItem ? ` (${plural(fdItem.qty, "1-person, 30-day kit")})` : ""}`, fdItem ? usdRange(fdItem.low, fdItem.high) : "see gear"]);
+  if (fm.kcal.kits) mixRows.push(["Ration & freeze-dried kits", `${Math.round(fm.shares.kits * 100)}%`, `about ${n(fm.kcal.kits)} kcal${fdItem ? ` (${plural(fdItem.need ?? fdItem.qty, "1-person, 30-day kit")})` : ""}`, fdItem ? usdRange(fdItem.low, fdItem.high) : "see gear"]);
   const foodBlocks: Block[] = [
     { type: "table", caption: "Daily calories", columns: ["Person", "kcal/day"], rows: [...f.perPerson.map((p) => [p.label, n(p.kcal)]), ["Total", n(f.dailyKcal)]], detail: true },
     {
@@ -952,6 +954,10 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       rows: mixRows,
     },
   ];
+  const foodOnHand = Math.min(a.haveAmounts?.food ?? 0, a.scenarioDays);
+  if (foodOnHand > 0)
+    foodBlocks.unshift({ type: "paragraph", text: `You told us you have about ${n(foodOnHand)} ${foodOnHand === 1 ? "day" : "days"} of food. The amounts below are what the plan needs; the cost shown for groceries is only for what is left to buy.` });
+  if (foodOnHand > 0) foodBlocks.splice(1, 0, check("food-on-hand", [{ text: "Use your oldest food first, and add what is missing a little at a time on each grocery trip.", link: HOWTO.lowCost }]));
   if (fm.kcal.bulk)
     foodBlocks.push({
       type: "table",
@@ -1340,24 +1346,24 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
     for (const line of b.consumables.filter((x) => x.phase === ph.phase)) budgetRows.push([`  ${line.label}`, "", usd(line.cost), line.ongoing ? "Ongoing, from grocery budget" : ""]);
     for (const p of b.picks.filter((x) => x.phase === ph.phase))
       budgetRows.push([`  ${p.item.name}`, p.qty > 1 ? `× ${n(p.qty)}` : "", usdRange(p.low, p.high), p.item.essential ? "Essential" : ""]);
-    budgetRows.push([`  Phase ${ph.phase} subtotal (target ${usd(ph.target)})`, "", `~${usd(ph.includedMid)}`, ""]);
+    budgetRows.push([`  Phase ${ph.phase} subtotal`, "", `~${usd(ph.includedMid)}`, ""]);
   }
-  budgetRows.push(["Total (midpoint estimate)", "", `~${usd(b.totalMid)}`, `Planning budget ${usd(b.planningAmount)}`]);
+  budgetRows.push(["Total (midpoint estimate)", "", `~${usd(b.totalMid)}`, ""]);
   if (b.ongoingCost) budgetRows.push(["Plus ongoing food build-up", "", `~${usd(b.ongoingCost)}`, "Spread over grocery trips"]);
   const deferredRows = b.deferred.map((d: GearPick) => [d.item.name, d.qty > 1 ? `× ${n(d.qty)}` : "", usdRange(d.low, d.high), `Phase ${d.phase}`]);
   S.push({
     id: "budget",
-    title: "Budget by phase",
-    summaryTemplate: "Within your {{budget.label}} range we planned around {{budget.planning}}. Phase 1 buys life safety first; the whole list comes to about {{budget.total}}.",
-    facts: b.deferred.length ? ["Some items didn't fit and are listed as next purchases"] : [],
+    title: "Cost by phase",
+    summaryTemplate: "At the {{budget.label}} spending level, the whole list comes to about {{budget.total}}. Phase 1 buys life safety first.",
+    facts: b.deferred.length ? ["Some items are set aside for later and listed as next purchases"] : [],
     blocks: [
       { type: "table", columns: ["Item", "Qty", "Est. cost", "Note"], rows: budgetRows },
-      ...(deferredRows.length ? [{ type: "table" as const, caption: "Next purchases when budget allows", columns: ["Item", "Qty", "Est. cost", "Phase"], rows: deferredRows }] : []),
+      ...(deferredRows.length ? [{ type: "table" as const, caption: "Set aside for later", columns: ["Item", "Qty", "Est. cost", "Phase"], rows: deferredRows }] : []),
       {
         type: "callout",
         tone: "info",
         title: "Go cheaper or bigger, item by item",
-        text: "Items with levels (water, power, filters, radios, go-bags, shelter, vehicle kit, food) can each be switched to Essential, Standard or Premium in Recommended gear. Totals update when you switch.",
+        text: "Your Spending level on the dashboard sets every item at once. Items with levels (water, power, filters, radios, go-bags, shelter, vehicle kit, food) can each be switched to Essential, Standard or Premium in Recommended gear. Totals update when you switch.",
       },
       {
         type: "callout",
@@ -1403,8 +1409,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   const hasFuel = pw2.generatorStatus === "recommended" || pw2.generatorStatus === "owned_portable";
   const overview: Overview = {
     budget: {
-      label: LABELS.budget[a.budget],
-      cap: BUDGET_CAP[a.budget],
+      label: LABELS.spending[spendingOf(a)],
       ...planTotals(cp),
     },
     stats: [
@@ -1415,14 +1420,14 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
         : []),
       { key: "cash", value: usd(cp.cash.total), label: "cash on hand", math: `${usd(cp.cash.perAdult)} × ${plural(a.adults, "adult")}`, anchor: "comms" },
     ],
-    gear: [...cp.budget.picks, ...cp.budget.deferred].map((p) => ({ itemId: p.item.id, name: p.item.name, qty: p.qty, phase: p.phase, low: p.low, high: p.high, later: p.status === "deferred" })),
+    gear: gearLines(cp),
     owned: cp.budget.owned,
   };
   return {
     overview,
     tokens,
     sections: S,
-    subtitle: `${plural(h.people, "person", "people")} · ${prof.region} · ${LABELS.scenarioDays[a.scenarioDays]} · ${LABELS.budget[a.budget]}`,
+    subtitle: `${plural(h.people, "person", "people")} · ${prof.region} · ${LABELS.scenarioDays[a.scenarioDays]} · ${LABELS.spending[spendingOf(a)]} spending`,
     affiliateDisclosure: affiliate ? AFFILIATE_DISCLOSURE : null,
   };
 }
