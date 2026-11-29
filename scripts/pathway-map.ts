@@ -168,6 +168,10 @@ function questionnaireInputs(): Input[] {
     v("10. If you have to leave (today's questions)", "go to: second property", "go to: second property, ~120 mi"), v("10. If you have to leave (today's questions)", "go to: hotel", "go to: hotel, ~120 mi"),
     v("10. If you have to leave (today's questions)", "go to: public shelter", "go to: public shelter"), v("10. If you have to leave (today's questions)", "go to: not sure", "go to: not sure"),
     v("10. If you have to leave (today's questions)", "far fallback", "distance ~500 mi"),
+    v("10. If you have to leave (places you could go)", "places: friend or relative", "a friend's or relative's home, ~25 mi"), v("10. If you have to leave (places you could go)", "places: another home I own", "another home I own, ~120 mi"), v("10. If you have to leave (places you could go)", "places: hotel or motel", "a hotel or motel, ~25 mi"),
+    v("10. If you have to leave (places you could go)", "places: friend and hotel, hotel first", "friend and hotel; hotel first, ~25 mi"), v("10. If you have to leave (places you could go)", "places: not sure yet", "not sure yet (starter list)"),
+    v("10. If you have to leave (places you could go)", "no vehicle, ride from family or friends", "no vehicle: a ride from family or friends"), v("10. If you have to leave (places you could go)", "no vehicle, public transit", "no vehicle: public transit"), v("10. If you have to leave (places you could go)", "pets, checked at each place", "pets: checked at each place picked"),
+    v("10. If you have to leave (places you could go)", "far place ~250 mi", "distance 250+ mi"),
     v("11. Skills", "knows first aid", "first aid"), v("11. Skills", "knows camping", "camping"), v("11. Skills", "handy with tools", "tools / DIY"),
   ];
 }
@@ -196,19 +200,12 @@ function controlInputs(): Input[] {
     { group: "Short on space (switch)", label: "on: an old 'very limited space' answer", answers: variant("storage limited") },
     { group: "Short on space (switch)", label: "on: an old 'no suitable storage' answer", answers: variant("no suitable storage") },
     // Raw-land add-on.
-    { group: "Raw-land add-on", label: "opened on the dashboard", answers: variant("go to: raw land"), planned: { pr: "PR 6", note: "Offered on the dashboard on purpose; owned land or land with permission only." }, closest: "go to: raw land, ~120 mi" },
+    { group: "Raw-land add-on (owned land or permission only)", label: "added on the dashboard, with the permission tick", answers: variant("raw land add-on") },
   ];
 }
 
 /** Inputs in the approved design that the code doesn't have yet and that can't be approximated by an existing answer. */
 const PLANNED_ONLY: { group: string; label: string; pr: string; note: string }[] = [
-  { group: "Places to go", label: "places (select all): friend or relative / another home I own / hotel or motel / not sure yet", pr: "PR 6", note: "Replaces approach + destination." },
-  { group: "Places to go", label: "which would you try first (when more than one)", pr: "PR 6", note: "Sets the fuel and distance math." },
-  { group: "Places to go", label: "distance ~10 / ~25 / ~50 / ~120 / 250+ mi", pr: "PR 6", note: "Closest today: distance ~120 and ~500 mi." },
-  { group: "Places to go", label: "no vehicle: how would you get there (ride from family or friends / public transit / not sure)", pr: "PR 6", note: "Feeds the 'plan your ride now' card." },
-  { group: "Places to go", label: "pets: 'check that each place accepts pets'", pr: "PR 6", note: "Added per place picked." },
-  { group: "Places to go", label: "not sure yet → starter list", pr: "PR 6", note: "Closest today: go to: not sure." },
-  { group: "Leaving home chapter", label: "chapter for every household: car packing, per-person lists, kids and pets, documents and medication reminders, finding an open public shelter", pr: "PR 6", note: "Today: the 'When you must leave' section." },
 ];
 
 // ---------------------------------------------------------------------------------------------------------- diff + render

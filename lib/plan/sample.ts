@@ -28,6 +28,8 @@ export const SAMPLE_HOUSEHOLD: Answers = at({
   storage: ["garage", "basement"],
   approach: "another_property",
   evacuation: { destination: "raw_land", distanceMiles: 120 },
+  rawLand: true,
+  rawLandPermission: true,
   budget: "1500_5000",
   skills: [],
 });

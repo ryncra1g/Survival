@@ -46,8 +46,9 @@ export const SECTION_ICON: Record<string, IconName> = {
   kids: "kids",
   pets: "pets",
   "getting-around": "bike",
+  "leaving-home": "evacuation",
   evacuation: "evacuation",
   maintenance: "maintenance",
   snapshot: "home",
 };
-export const CHAPTER_ICON: Record<string, IconName> = { "do-now": "checklist", supplies: "water", "power-heat": "power", "people-plans": "people" };
+export const CHAPTER_ICON: Record<string, IconName> = { "do-now": "checklist", supplies: "water", "power-heat": "power", "people-plans": "people", leaving: "evacuation" };

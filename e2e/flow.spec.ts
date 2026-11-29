@@ -96,18 +96,24 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   // PR 5: there is no storage question any more (a Short on space switch on the dashboard replaces it)
   await expect(page.getByRole("heading", { name: "Storage" })).toHaveCount(0);
   await expect(page.getByText("Which spaces can you realistically use")).toHaveCount(0);
-  // D4 / UX-5: preferred approach; a place answer fills in where they'd go, so only "which one" and the distance are left
+  // PR 6: where you could go (pick all), which first, how far. A public shelter is the backup in every plan, never a choice.
   await expect(page.getByRole("heading", { name: "If you have to leave" })).toBeVisible();
-  await pick(page, "Stay home when it's safe");
-  await expect(page.getByRole("group", { name: "If officials told you to leave, where could you go?" })).toBeVisible();
-  await pick(page, "Go to another place I own");
-  await expect(page.getByRole("group", { name: "If officials told you to leave, where could you go?" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /^A second home or cabin/ })).toHaveAttribute("aria-pressed", "true");
-  await pick(page, /^Land with no buildings/);
-  await pick(page, "~120 mi");
+  await expect(page.getByRole("button", { name: /^A public shelter/ })).toHaveCount(0);
+  await expect(page.getByText("A public shelter is always your backup")).toBeVisible();
+  await next(page);
+  await expect(page.getByText("Pick where you could go, or Not sure yet.")).toBeVisible();
+  await pick(page, /^A friend's or relative's home/);
+  await pick(page, /^A hotel or motel/);
+  await expect(page.getByRole("group", { name: "Which would you try first?" })).toBeVisible();
+  await page.getByRole("group", { name: "Which would you try first?" }).getByRole("button", { name: /^A hotel or motel/ }).click();
+  await expect(page.getByText("Most people go tens of miles, not hundreds.")).toBeVisible();
+  await next(page);
+  await expect(page.getByText("Pick about how far away it is.")).toBeVisible();
+  await pick(page, "~25 mi");
+  await expect(page.getByText("You don't have a vehicle. How would you get there?")).toHaveCount(0); // they have a car
   await next(page);
   await page.getByRole("button", { name: "Back" }).click();
-  await expect(page.getByRole("button", { name: /^Land with no buildings/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "~25 mi" })).toHaveAttribute("aria-pressed", "true");
   await next(page);
   await expect(page.getByText("54 gal")).toBeVisible();
   // UX-22: the "Almost done" summary sits right above Build my plan, on screen without scrolling
@@ -233,6 +239,21 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await page.getByTestId("spending").getByRole("switch", { name: /Short on space/ }).click();
   await expect(page.getByTestId("spending").getByRole("switch", { name: /Short on space/ })).toHaveAttribute("aria-checked", "false");
   await expect(page.getByTestId("kit-first")).toHaveCount(0);
+
+  // PR 6: raw land is an add-on for land you own or may use, with a permission tick; Leaving home is its own chapter.
+  const land = page.getByTestId("raw-land-addon");
+  await land.locator("summary").click();
+  await expect(land.getByRole("button", { name: "Add land to my plan" })).toBeDisabled();
+  await land.getByLabel(/This is land I own, or the owner has said I can use it/).check();
+  await land.getByRole("button", { name: "Add land to my plan" }).click();
+  await expect(land.getByRole("button", { name: "Remove land from my plan" })).toBeVisible();
+  await page.waitForTimeout(1500);
+  await page.reload();
+  await page.getByTestId("raw-land-addon").locator("summary").click();
+  await expect(page.getByTestId("raw-land-addon").getByRole("button", { name: "Remove land from my plan" })).toBeVisible();
+  await page.getByTestId("raw-land-addon").getByRole("button", { name: "Remove land from my plan" }).click();
+  await expect(page.getByTestId("raw-land-addon").getByRole("button", { name: "Add land to my plan" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Plan sections" }).getByRole("link", { name: "Leave" })).toBeVisible();
 
   // D10: the plan below is a card grid per chapter (2 across on a phone), each card with its key number
   await expect(page.locator("details[data-section][open]")).toHaveCount(0);

@@ -1,7 +1,8 @@
 import { BIKE_TEXT } from "./bikeText";
+import { LEAVE_TEXT, PLACE_LABEL } from "./leaveText";
 import { GAP_TEXT } from "./gapText";
 import type { ZipProfile } from "@/lib/zip/profile";
-import { hasHouseholdFilter, hasPersonalFilter, isShortOnSpace, LABELS, spendingOf, VEHICLE_ORDER, type Answers } from "@/lib/answers/schema";
+import { firstPlaceOf, hasHouseholdFilter, hasPersonalFilter, isShortOnSpace, LABELS, rawLandUnconfirmed, spendingOf, usesRawLand, VEHICLE_ORDER, type Answers, type Place } from "@/lib/answers/schema";
 import { STAGE, WEEK_MAX } from "./priority";
 import { labelKinds } from "./kinds";
 import { maintenanceItems } from "./maintenance";
@@ -180,6 +181,8 @@ export interface PlanDraft {
 let checklistCounter = 0;
 /** A checklist step: plain text, or text plus why / what to buy / an official link. */
 type Step = string | { text: string; title?: string; why?: string; buy?: string[]; link?: OfficialLink; id?: string };
+/** The place label; an older "raw land" answer that was never confirmed does not read as a plan for land. */
+const fbLabel = (a: Answers, t: keyof typeof LABELS.fallback) => (t === "raw_land" && !usesRawLand(a) ? "Land with no buildings (not confirmed yet)" : LABELS.fallback[t]);
 const check = (prefix: string, items: Step[]): Block => ({
   type: "checklist",
   items: items.map((st) => {
@@ -197,10 +200,10 @@ function approachStep(a: Answers): Step {
     stay_home: "Plan to stay home when it's safe, and still know where you'd go if officials order an evacuation.",
     family_friends: "Agree with the family or friends you'd stay with: when you'd come, what to bring, and who else could host you if they can't.",
     another_property: "Get your other property ready to use: keys, how to turn on utilities, and supplies kept there.",
-    hotel_shelter: `Know your options for a hotel or a public shelter: hotels outside your area, and your nearest shelter${pets ? ", and whether it accepts pets" : ""}.`,
-    not_sure: "Decide where you'd go if you had to leave home: family or friends, a hotel, or a public shelter.",
+    hotel_shelter: `Know your hotel options: hotels or motels outside your area, called ahead${pets ? ", with whether they accept pets" : ""}.`,
+    not_sure: "Decide where you'd go if you had to leave home: family or friends, or a hotel or motel. A public shelter is always your backup.",
   }[a.approach];
-  return { id: "month-approach", text, link: a.approach === "hotel_shelter" ? HOWTO.findShelter : HOWTO.evacuation };
+  return { id: "month-approach", text, link: HOWTO.evacuation };
 }
 
 /** D4 Q2: destinations without a drive plan get their own step (drive destinations get the route step and the Evacuation section). */
@@ -272,7 +275,7 @@ export function buildTokens(cp: ComputedPlan): Record<string, string> {
     t["evac.distance"] = n(cp.evacuation.distanceMiles);
     t["evac.oneWayGal"] = n(cp.evacuation.oneWayGalPerVehicle, 1);
     t["evac.reserveGal"] = n(cp.evacuation.reserveGalPerVehicle, 1);
-    t["evac.location"] = { friends_family: "a friend or family member's home", second_property: "your second property", raw_land: "your raw land", hotel: "a hotel or motel" }[cp.evacuation.locationType];
+    t["evac.location"] = { friends_family: "a friend or family member's home", second_property: "your second property", raw_land: usesRawLand(cp.answers) ? "your land" : "land with no buildings (not confirmed yet)", hotel: "a hotel or motel" }[cp.evacuation.locationType];
   }
   return t;
 }
@@ -377,7 +380,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           ["Vehicles", a.vehicleFuels.length ? VEHICLE_ORDER.filter((f) => a.vehicleFuels.includes(f)).map((f) => `${a.vehicleFuels.filter((v) => v === f).length > 1 ? `${a.vehicleFuels.filter((v) => v === f).length} × ` : ""}${LABELS.fuel[f]}`).join(", ") : "None"],
           ...(a.bike ? [["Bike", "Yes"]] : []),
           ["In an emergency", LABELS.approach[a.approach]],
-          ["If you must leave", cp.evacuation ? `${LABELS.fallback[cp.evacuation.locationType]}, ~${n(cp.evacuation.distanceMiles)} miles` : LABELS.fallback[a.evacuation.destination]],
+          ["If you must leave", cp.evacuation ? `${fbLabel(a, cp.evacuation.locationType)}, ~${n(cp.evacuation.distanceMiles)} miles` : fbLabel(a, a.evacuation.destination)],
           ["Spending level", LABELS.spending[spendingOf(a)]],
           ["Gear level", `Items default to the ${LABELS.spending[spendingOf(a)]} level. Change the Spending level on the dashboard, or any item in Recommended gear.`],
         ],
@@ -519,8 +522,8 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   d90.push("Run a 'lights-out weekend': live off your plan for 24–48 hours and fix what breaks.");
   const routeText = cp.evacuation
     ? cp.evacuation.vehicles
-      ? `Drive the route to your ${LABELS.fallback[cp.evacuation.locationType].toLowerCase()} and back; note fuel stops and alternates.`
-      : `Confirm your ride to your ${LABELS.fallback[cp.evacuation.locationType].toLowerCase()} and a backup ride; save your county's evacuation-assistance number.`
+      ? `Drive the route to your ${fbLabel(a, cp.evacuation.locationType).toLowerCase()} and back; note fuel stops and alternates.`
+      : `Confirm your ride to your ${fbLabel(a, cp.evacuation.locationType).toLowerCase()} and a backup ride; save your county's evacuation-assistance number.`
     : null;
   if (routeText) d90.push(routeText);
   d90.push("Put the maintenance calendar on your phone.");
@@ -534,7 +537,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       ? "Tools: do the DIY jobs yourself (pipe insulation, water-heater straps, window-protection clips); leave the generator hookup to a licensed electrician."
       : "Shutoffs: have a handy neighbor or your utility show you the gas, water and main electrical shutoffs, and label them.",
   ];
-  if (cp.evacuation?.locationType === "raw_land" || a.scenarioDays >= 30)
+  if (usesRawLand(a) || a.scenarioDays >= 30)
     practice.push(
       has("camping")
         ? "Camping: check the gear you already own against this plan; it covers much of the outdoor list."
@@ -1130,7 +1133,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           ...(cp.household.people === 1 ? [["Who checks on me", "Neighbor or friend, name / phone: ____________"]] : []),
           ["Meeting place near home", "____________"],
           ["Meeting place outside neighborhood", "____________"],
-          ...(cp.evacuation ? [["Fallback location", `${LABELS.fallback[cp.evacuation.locationType]} (~${n(cp.evacuation.distanceMiles)} mi): address on paper in each go-bag`]] : []),
+          ...(cp.evacuation ? [["Fallback location", `${fbLabel(a, cp.evacuation.locationType)} (~${n(cp.evacuation.distanceMiles)} mi): address on paper in each go-bag`]] : []),
           ...(h.children ? [["School/daycare pickup", "Who picks up, and the school's emergency plan"]] : []),
         ],
       },
@@ -1209,7 +1212,6 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           "Microchip details up to date.",
           ...(pets.groups.some((g) => g.medications) ? ["Ask your vet how to keep an extra supply of your pet's medication."] : []),
           ...(pets.groups.some((g) => g.specialDiet) ? ["Stock the special diet separately; rotate before it expires."] : []),
-          "Know which shelters and hotels on your route accept pets.",
           // Gap G1 (FACTCHECK GAP-1): no car, so the pet's ride and carrier matter.
           ...(a.vehicleFuels.length === 0
             ? [
@@ -1242,6 +1244,48 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       ],
     });
 
+  // 14c. Leaving home (PR 6): for every household. Hotels and shelters are never grouped; a public shelter is the backup, never a choice.
+  {
+    const legacy = a.evacuation.destination;
+    const places: Place[] = a.places?.length ? a.places : legacy === "friends_family" || legacy === "second_property" || legacy === "hotel" ? [legacy] : legacy === "not_sure" || rawLandUnconfirmed(a) ? ["not_sure"] : [];
+    const first: Place | undefined = firstPlaceOf(a) ?? places[0];
+    const pets = a.pets.length > 0;
+    const placeSteps: Step[] = [
+      ...(places.includes("friends_family") ? [{ text: LEAVE_TEXT.friends, link: HOWTO.evacuation }] : []),
+      ...(places.includes("second_property") ? [{ text: LEAVE_TEXT.second, link: HOWTO.evacuation }] : []),
+      ...(places.includes("hotel") ? [{ text: LEAVE_TEXT.hotel, link: HOWTO.evacuation }] : []),
+      ...(places.includes("not_sure") ? [{ text: LEAVE_TEXT.notSure, link: HOWTO.evacuation }] : []),
+    ];
+    const petSteps: Step[] = pets
+      ? [
+          ...(places.includes("friends_family") ? [{ text: LEAVE_TEXT.friendsPets, link: HOWTO.pets }] : []),
+          ...(places.includes("hotel") ? [{ text: LEAVE_TEXT.hotelPets, link: HOWTO.pets }] : []),
+          { text: LEAVE_TEXT.shelterPets, link: HOWTO.pets },
+        ]
+      : [];
+    const rideSteps: Step[] =
+      a.vehicleFuels.length === 0
+        ? [{ text: a.rideWithoutCar === "transit" ? LEAVE_TEXT.rideTransit : a.rideWithoutCar === "family_friends" ? LEAVE_TEXT.rideFriends : LEAVE_TEXT.rideNotSure, link: HOWTO.evacuation }]
+        : [];
+    S.push({
+      id: "leaving-home",
+      title: "Leaving home",
+      summaryTemplate: "Know where you'd go, how you'd get there and what to take. A public shelter is always your backup.",
+      facts: [],
+      blocks: [
+        check("leave", [
+          ...(a.vehicleFuels.length ? [{ text: LEAVE_TEXT.car, link: HOWTO.evacuation }] : []),
+          ...rideSteps,
+          { text: LEAVE_TEXT.perPerson, link: HOWTO.kit },
+          { text: LEAVE_TEXT.docs, link: HOWTO.kit },
+        ]),
+        ...(placeSteps.length + petSteps.length ? [check("leave-places", [...placeSteps, ...petSteps])] : []),
+        check("leave-shelter", [{ text: LEAVE_TEXT.shelter, link: HOWTO.findShelter }]),
+        ...(usesRawLand(a) ? [check("leave-land", [{ text: LEAVE_TEXT.land, link: HOWTO.evacuation }])] : []),
+      ],
+    });
+  }
+
   // 15. When you must leave (D4) -----------------------------------------------------
   const ORDERS_OVERRIDE: Block = { type: "callout", tone: "danger", title: "Official evacuation orders override this plan", text: "Official evacuation orders override this plan. If officials tell you to leave, go, using the routes they give." };
   // Gaps G2 and G5 (FACTCHECK GAP-2, GAP-5): leaving without a car, with limited mobility, or from an apartment.
@@ -1259,7 +1303,8 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   const destinationTodo: Step = { id: "evac-destination", text: "Add your backup destination: name, address and how to get there, printed for each go-bag.", link: HOWTO.evacuation };
   if (cp.evacuation) {
     const ev = cp.evacuation;
-    const rawLand = ev.locationType === "raw_land";
+    // The raw-land gear table is for a fallback that IS the confirmed land; the add-on's own plan is in Leaving home.
+    const rawLand = ev.locationType === "raw_land" && usesRawLand(a);
     const evRows: string[][] = [
       ["Fuel per vehicle (one way)", `${n(ev.oneWayGalPerVehicle, 1)} gal at ${n(c.evacuation.assumedMpg)} mpg`],
       ["Fuel for the trip", `about ${n(ev.reserveGalPerVehicle, 1)} gal (one-way + 50% for detours/traffic)`],
@@ -1386,7 +1431,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
         type: "callout",
         tone: "info",
         title: "Go cheaper or bigger, item by item",
-        text: "Your Spending level on the dashboard sets every item at once. Items with levels (water, power, filters, radios, go-bags, shelter, vehicle kit, food) can each be switched to Essential, Standard or Premium in Recommended gear. Totals update when you switch.",
+        text: "Your Spending level sets every item at once. Items with levels (water, power, filters, radios, go-bags, shelter, vehicle kit, food) can each be switched in Recommended gear. Totals update when you switch.",
       },
       {
         type: "callout",

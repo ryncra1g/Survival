@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { APPROACH_PLACE, DEFAULT_ANSWERS, destinationForApproach, hasHouseholdFilter, hasPersonalFilter, isDrive, type Answers } from "@/lib/answers/schema";
+import { APPROACH_PLACE, DEFAULT_ANSWERS, destinationForApproach, hasHouseholdFilter, hasPersonalFilter, isDrive, usesRawLand, type Answers } from "@/lib/answers/schema";
 import { SEED_CATALOG } from "@/lib/catalog/seed";
 import { generatePlan } from "@/lib/plan/generate";
 import { DEFAULT_CONSTANTS as C } from "@/lib/rules/constants";
@@ -32,7 +32,7 @@ describe("every answer changes the plan", () => {
  * product or official link. Text-only changes don't count. These three share the base answer's resources
  * (same vehicle kit, fuel and evacuation guidance) and change amounts in tables, so they're exempt.
  */
-const SAME_RESOURCES_AS_BASE = new Set(["diesel", "hybrid", "far fallback", "two gas cars"]);
+const SAME_RESOURCES_AS_BASE = new Set(["diesel", "hybrid", "far fallback", "two gas cars", "places: friend or relative", "far place ~250 mi"]);
 describe("every answer traces to a product or resource", () => {
   const resources = (x: Plan) => {
     // Gear in the plan now or marked "later" both count as a product the answer leads to.
@@ -67,7 +67,7 @@ const FIELDS: Field[] = [
   { key: "vehicles", values: [[], ["gas"], ["diesel", "ev"], ["hybrid"], ["phev", "gas"]].map((vehicleFuels) => ({ vehicleFuels }) as Partial<Answers>) },
   { key: "storage", values: [["limited"], ["closets"], ["garage", "basement"], ["shed"], ["closets", "other_indoor"], ["none"]].map((storage) => ({ storage }) as Partial<Answers>).concat([{ shortOnSpace: true }, { storage: ["garage"], shortOnSpace: true }]) },
   { key: "approach", values: (["stay_home", "family_friends", "another_property", "hotel_shelter", "not_sure"] as const).map((approach) => ({ approach })) },
-  { key: "evac", values: [{ evacuation: { destination: "not_sure" } }, { evacuation: { destination: "public_shelter" } }, { evacuation: { destination: "friends_family", distanceMiles: 50 } }, { evacuation: { destination: "second_property", distanceMiles: 250 } }, { evacuation: { destination: "raw_land", distanceMiles: 120 } }, { evacuation: { destination: "hotel", distanceMiles: 25 } }] as Partial<Answers>[] },
+  { key: "evac", values: [{ evacuation: { destination: "not_sure" } }, { evacuation: { destination: "public_shelter" } }, { evacuation: { destination: "friends_family", distanceMiles: 50 } }, { evacuation: { destination: "second_property", distanceMiles: 250 } }, { evacuation: { destination: "raw_land", distanceMiles: 120 }, rawLand: true, rawLandPermission: true }, { evacuation: { destination: "hotel", distanceMiles: 25 } }] as Partial<Answers>[] },
   { key: "budget", values: (["under_500", "500_1500", "1500_5000", "5000_plus"] as const).map((budget) => ({ budget })) },
   { key: "owned", values: [{ ownedItems: [] }, { ownedItems: ["radio", "co-alarm"] }, { ownedItems: ["water-jug", "generator-small"] }, { haveAmounts: { "co-alarm": 1, food: 3 } }] },
   { key: "skills", values: [[], ["first_aid"], ["camping"], ["tools"], ["first_aid", "camping", "tools"]].map((skills) => ({ skills }) as Partial<Answers>) },
@@ -146,7 +146,7 @@ describe("pairwise: what people have (or don't) steers products, skills and cons
       if (!a.childrenAges.length) expect(offered(r, "morale-kit"), why).toBe(false);
       const slot = (g: string) => r.computed.budget.slots.some((x) => x.group === g);
       if (!drive) expect(slot("go-bag") || slot("shelter"), why).toBe(false);
-      if (a.evacuation.destination !== "raw_land") expect(slot("shelter") || offered(r, "raw-land-cabin"), why).toBe(false);
+      if (!usesRawLand(a)) expect(slot("shelter") || offered(r, "raw-land-cabin"), why).toBe(false);
       // vehicles
       if (drive) expect(/Fuel per vehicle/.test(t), why).toBe(a.vehicleFuels.length > 0);
       if (drive && !a.vehicleFuels.length) expect(t, why).toMatch(/No car: plan your ride now/);
@@ -154,7 +154,7 @@ describe("pairwise: what people have (or don't) steers products, skills and cons
       // skills: what they know changes what they're told to learn
       expect(t, why).toMatch(a.skills.includes("first_aid") ? /refresh CPR every 2 years/ : /take a Red Cross First Aid\/CPR class/);
       expect(t, why).toMatch(a.skills.includes("tools") ? /do the DIY jobs yourself/ : /show you the gas, water and main electrical shutoffs/);
-      if (a.evacuation.destination === "raw_land" || a.scenarioDays >= 30)
+      if (usesRawLand(a) || a.scenarioDays >= 30)
         expect(t, why).toMatch(a.skills.includes("camping") ? /check the gear you already own/ : /one night "camping" at home/);
       // considerations follow equipment
       if (a.heatSources.includes("wood")) expect(t, why).toMatch(/Wood stove: practice/);

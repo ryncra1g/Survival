@@ -3,8 +3,8 @@ import { createContext, createElement, useCallback, useContext, useEffect, useRe
 import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 
 export type LiveSpending = "essential" | "standard" | "premium";
-export type LiveState = { rev: number; ownedItems: string[]; haveAmounts?: Record<string, number>; spending?: LiveSpending; scenarioDays?: number; horizonMoved?: boolean; waterFilter?: "household" | "personal" | "both" | "none"; shortOnSpace?: boolean };
-type Settings = { spending?: LiveSpending; scenarioDays?: number; waterFilter?: LiveState["waterFilter"]; shortOnSpace?: boolean };
+export type LiveState = { rev: number; ownedItems: string[]; haveAmounts?: Record<string, number>; spending?: LiveSpending; scenarioDays?: number; horizonMoved?: boolean; waterFilter?: "household" | "personal" | "both" | "none"; shortOnSpace?: boolean; rawLand?: boolean; rawLandLegacy?: boolean };
+type Settings = { spending?: LiveSpending; scenarioDays?: number; waterFilter?: LiveState["waterFilter"]; shortOnSpace?: boolean; rawLand?: boolean };
 type Server = { owned: Set<string>; amounts: Record<string, number> };
 
 const fromState = (s?: Partial<LiveState>): Server => ({ owned: new Set(s?.ownedItems ?? []), amounts: { ...(s?.haveAmounts ?? {}) } });
@@ -30,9 +30,9 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
   const chain = useRef<Promise<void>>(Promise.resolve());
   const server = useRef<Server>(fromState(live));
   // The dashboard's Spending level and Go further horizon travel with the same version check.
-  const [settings, setSettings] = useState<Settings>({ spending: live?.spending, scenarioDays: live?.scenarioDays, waterFilter: live?.waterFilter, shortOnSpace: live?.shortOnSpace });
+  const [settings, setSettings] = useState<Settings>({ spending: live?.spending, scenarioDays: live?.scenarioDays, waterFilter: live?.waterFilter, shortOnSpace: live?.shortOnSpace, rawLand: live?.rawLand });
   const wantSet = useRef<Settings>({});
-  const serverSet = useRef<Settings>({ spending: live?.spending, scenarioDays: live?.scenarioDays, waterFilter: live?.waterFilter, shortOnSpace: live?.shortOnSpace });
+  const serverSet = useRef<Settings>({ spending: live?.spending, scenarioDays: live?.scenarioDays, waterFilter: live?.waterFilter, shortOnSpace: live?.shortOnSpace, rawLand: live?.rawLand });
 
   const view = () => {
     const o = new Set(server.current.owned);
@@ -52,9 +52,9 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
     if (live.rev < rev.current) return;
     rev.current = live.rev;
     server.current = fromState(live);
-    serverSet.current = { spending: live.spending, scenarioDays: live.scenarioDays, waterFilter: live.waterFilter, shortOnSpace: live.shortOnSpace };
+    serverSet.current = { spending: live.spending, scenarioDays: live.scenarioDays, waterFilter: live.waterFilter, shortOnSpace: live.shortOnSpace, rawLand: live.rawLand };
     if (wantOwned.current.size === 0 && wantAmount.current.size === 0 && Object.keys(wantSet.current).length === 0) {
-      setSettings({ spending: live.spending, scenarioDays: live.scenarioDays, waterFilter: live.waterFilter, shortOnSpace: live.shortOnSpace });
+      setSettings({ spending: live.spending, scenarioDays: live.scenarioDays, waterFilter: live.waterFilter, shortOnSpace: live.shortOnSpace, rawLand: live.rawLand });
       setOwned(new Set(live.ownedItems));
       setAmounts({ ...(live.haveAmounts ?? {}) });
     }
@@ -63,12 +63,12 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
   const send = useCallback(async () => {
     for (let attempt = 0; attempt < 4; attempt++) {
       const { o, a } = view();
-      const res = await fetch(`/api/plans/${planId}/recompute`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ rev: rev.current, ownedItems: [...o], haveAmounts: a, ...wantSet.current }) });
+      const res = await fetch(`/api/plans/${planId}/recompute`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ rev: rev.current, ownedItems: [...o], haveAmounts: a, ...wantSet.current, ...(wantSet.current.rawLand ? { rawLandPermission: true } : {}) }) });
       if (res.ok) {
         const j = (await res.json()) as LiveState;
         rev.current = j.rev;
         server.current = fromState(j);
-        serverSet.current = { spending: j.spending, scenarioDays: j.scenarioDays, waterFilter: j.waterFilter, shortOnSpace: j.shortOnSpace };
+        serverSet.current = { spending: j.spending, scenarioDays: j.scenarioDays, waterFilter: j.waterFilter, shortOnSpace: j.shortOnSpace, rawLand: j.rawLand };
         return;
       }
       if (res.status === 409) {
@@ -76,7 +76,7 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
         if (j.error === "stale" && typeof j.rev === "number") {
           rev.current = j.rev;
           server.current = fromState(j);
-          serverSet.current = { spending: j.spending, scenarioDays: j.scenarioDays, waterFilter: j.waterFilter, shortOnSpace: j.shortOnSpace };
+          serverSet.current = { spending: j.spending, scenarioDays: j.scenarioDays, waterFilter: j.waterFilter, shortOnSpace: j.shortOnSpace, rawLand: j.rawLand };
           continue; // re-apply our change on the latest list
         }
         throw new Error(j.error === "consent" ? "Your plan needs the latest Terms. Open Change my answers to update it." : "This plan can't be updated here. Use Change my answers.");

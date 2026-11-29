@@ -12,9 +12,9 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 | | |
 |---|---|
-| Inputs mapped (questionnaire answers and controls, built or closest-today) | 79 |
+| Inputs mapped (questionnaire answers and controls, built or closest-today) | 88 |
 | Per-slot gear choices mapped | 28 |
-| Planned inputs with no equivalent in the code yet | 7 |
+| Planned inputs with no equivalent in the code yet | 0 |
 | Catalog items | 73 (reached: 73) |
 | Reference links seen | 32 (without a FACTCHECK row: 0) |
 | **Flags** | **0** |
@@ -175,49 +175,49 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### a large dog
 
-- **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 37 gallons (6 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $702–$1,383. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 8 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
+- **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 37 gallons (6 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $702–$1,383. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +31 / −13 lines (e.g. + 1 large dog · + Store 3 days of water: 8 gallons · + …and 29 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×6
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; key amounts: + 37 gal water to store; − 28 gal water to store; amounts: + 37 gal water to store; − 28 gal water to store
 
 #### a cat
 
-- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 30 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 8 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
+- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 30 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +31 / −13 lines (e.g. + 1 small cat · + Store 3 days of water: 7 gallons · + …and 29 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; key amounts: + 30 gal water to store; − 28 gal water to store; amounts: + 30 gal water to store; − 28 gal water to store
 
 #### another kind of pet
 
-- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 29 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 8 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
+- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 29 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +31 / −13 lines (e.g. + 1 small other · + Store 3 days of water: 7 gallons · + …and 29 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; key amounts: + 29 gal water to store; − 28 gal water to store; amounts: + 29 gal water to store; − 28 gal water to store
 
 #### a medium dog
 
-- **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 33 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 8 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
+- **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 33 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +30 / −13 lines (e.g. + 1 medium dog · + Store 3 days of water: 8 gallons · + …and 28 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; key amounts: + 33 gal water to store; − 28 gal water to store; amounts: + 33 gal water to store; − 28 gal water to store
 
 #### pet on a special diet
 
-- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 31 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
+- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 31 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 10 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +31 / −13 lines (e.g. + 1 small dog · + Store 3 days of water: 7 gallons · + …and 29 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; key amounts: + 31 gal water to store; − 28 gal water to store; amounts: + 31 gal water to store; − 28 gal water to store
 
 #### pet takes medication
 
-- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 31 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
+- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 31 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 10 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +30 / −13 lines (e.g. + 1 small dog · + Store 3 days of water: 7 gallons · + …and 28 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
-- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 7 gallons; − Store 3 days of water: 6 gallons; key amounts: + 31 gal water to store; − 28 gal water to store; amounts: + 31 gal water to store; − 28 gal water to store
 
@@ -389,7 +389,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### no vehicle
 
-- **Recommendations:** + Buy your Phase 3 upgrades: 5 items, about $570–$1,370. · + Confirm your ride to your friends/family and a backup ride; save your county's evacuation-assistance number. · − Keep every gas vehicle at least half full. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Fuel or charge vehicles. · − Jump starter, tire inflator, tow strap · − …and 5 more
+- **Recommendations:** + Buy your Phase 3 upgrades: 5 items, about $570–$1,370. · + Confirm your ride to your friends/family and a backup ride; save your county's evacuation-assistance number. · + Pick one way to leave without a car: a ride from family or friends, or public transit. Then ask them now. · − Keep every gas vehicle at least half full. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Fuel or charge vehicles. · − Keep a list in the glove box of what to load: go-bags, documents, medicines, water, chargers, pet carriers. · − …and 6 more
 - **Other plan text:** +7 / −20 lines (e.g. + Your fallback is a friend or family member's home, about 120 miles away. With n… · + No car: plan your ride now · + …and 5 more · − Gasoline · − Your fallback is a friend or family member's home, about 120 miles away. Leave… · − …and 18 more)
 - **Supplies to buy:** − `vehicle-kit` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); storm list: + Check on elderly or disabled neighbors.; − Fuel or charge vehicles.
@@ -445,40 +445,38 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### approach: hotel or shelter
 
-- **Recommendations:** + Know your options for a hotel or a public shelter: hotels outside your area, and your nearest shelter. · − Agree with the family or friends you'd stay with: when you'd come, what to bring, and who else could host you…
-- **Other plan text:** +2 / −1 lines (e.g. + Hotel or public shelter · + Find an open shelter (American Red Cross) · − Family or friends)
-- **References:** + Find an open shelter (American Red Cross) (https://www.redcross.org/get-help/disaster-relief-and-recovery-services/find-an-open-shelter.html) · FACTCHECK EV-4
+- **Recommendations:** + Know your hotel options: hotels or motels outside your area, called ahead. · − Agree with the family or friends you'd stay with: when you'd come, what to bring, and who else could host you…
+- **Other plan text:** +1 / −1 lines (e.g. + Hotel or motel · − Family or friends)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 #### approach: not sure yet
 
-- **Recommendations:** + Decide where you'd go if you had to leave home: family or friends, a hotel, or a public shelter. · − Agree with the family or friends you'd stay with: when you'd come, what to bring, and who else could host you…
+- **Recommendations:** + Decide where you'd go if you had to leave home: family or friends, or a hotel or motel. A public shelter is a… · − Agree with the family or friends you'd stay with: when you'd come, what to bring, and who else could host you…
 - **Other plan text:** +1 / −1 lines (e.g. + Not sure yet · − Family or friends)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 #### go to: second property, ~120 mi
 
-- **Recommendations:** + Drive the route to your second property and back; note fuel stops and alternates. · − Drive the route to your friends/family and back; note fuel stops and alternates.
+- **Recommendations:** + Drive the route to your second property and back; note fuel stops and alternates. · + Another home you own: check what is there, so you only pack what is missing. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Friend or relative: ask now whether you could stay, for how long and where to meet.
 - **Other plan text:** +3 / −3 lines (e.g. + Second property, ~120 miles · + Second property (~120 mi): address on paper in each go-bag · + …and 1 more · − Friends/family, ~120 miles · − Friends/family (~120 mi): address on paper in each go-bag · − …and 1 more)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 #### go to: hotel, ~120 mi
 
-- **Recommendations:** + List 2–3 hotels or motels in different directions from home, and call ahead before you leave. · + Drive the route to your hotel or motel and back; note fuel stops and alternates. · − Drive the route to your friends/family and back; note fuel stops and alternates.
+- **Recommendations:** + List 2–3 hotels or motels in different directions from home, and call ahead before you leave. · + Drive the route to your hotel or motel and back; note fuel stops and alternates. · + Hotel or motel: list 2 or 3 in different directions and call ahead. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Friend or relative: ask now whether you could stay, for how long and where to meet.
 - **Other plan text:** +3 / −3 lines (e.g. + Hotel or motel, ~120 miles · + Hotel or motel (~120 mi): address on paper in each go-bag · + …and 1 more · − Friends/family, ~120 miles · − Friends/family (~120 mi): address on paper in each go-bag · − …and 1 more)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 #### go to: public shelter
 
-- **Recommendations:** + Find your nearest public shelter and how you'd get there; shelters open when officials announce them. · + Buy your Phase 3 upgrades: 4 items, about $490–$1,130. · − Pack a go-bag for each person (see the Evacuation section). · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − If hurricane warning and you're in an evacuation zone or a mobile/weak structure: Leave before the warning wi… · − If no heat, house below 45°F, and no restoration estimate: Relocate while roads are passable. · − …and 8 more
-- **Other plan text:** +10 / −50 lines (e.g. + Public shelter · + Find an open shelter (American Red Cross) · + …and 8 more · − Friends/family, ~120 miles · − If Indoor temperature drops below 45°F with no safe heat source, then Go to you… · − …and 48 more)
-- **References:** + Find an open shelter (American Red Cross) (https://www.redcross.org/get-help/disaster-relief-and-recovery-services/find-an-open-shelter.html) · FACTCHECK EV-4
+- **Recommendations:** + Find your nearest public shelter and how you'd get there; shelters open when officials announce them. · + Buy your Phase 3 upgrades: 4 items, about $490–$1,130. · − Pack a go-bag for each person (see the Evacuation section). · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Friend or relative: ask now whether you could stay, for how long and where to meet. · − If hurricane warning and you're in an evacuation zone or a mobile/weak structure: Leave before the warning wi… · − …and 9 more
+- **Other plan text:** +9 / −50 lines (e.g. + Public shelter · + If Indoor temperature drops below 45°F with no safe heat source, then Go to a w… · + …and 7 more · − Friends/family, ~120 miles · − If Indoor temperature drops below 45°F with no safe heat source, then Go to you… · − …and 48 more)
 - **Supplies to buy:** − `go-bag` (no longer relevant to this household) · − `vehicle-kit` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 #### go to: not sure
 
-- **Recommendations:** + Choose a backup destination outside your area, and write down its address and how to get there. · + Buy your Phase 3 upgrades: 4 items, about $490–$1,130. · − Pack a go-bag for each person (see the Evacuation section). · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − If hurricane warning and you're in an evacuation zone or a mobile/weak structure: Leave before the warning wi… · − If no heat, house below 45°F, and no restoration estimate: Relocate while roads are passable. · − …and 8 more
+- **Recommendations:** + Choose a backup destination outside your area, and write down its address and how to get there. · + Buy your Phase 3 upgrades: 4 items, about $490–$1,130. · + Not sure yet? Start with two: a friend or relative outside your area, and a hotel or motel in another directi… · − Pack a go-bag for each person (see the Evacuation section). · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Friend or relative: ask now whether you could stay, for how long and where to meet. · − If hurricane warning and you're in an evacuation zone or a mobile/weak structure: Leave before the warning wi… · − …and 9 more
 - **Other plan text:** +8 / −50 lines (e.g. + Not sure yet · + If Indoor temperature drops below 45°F with no safe heat source, then Go to a w… · + …and 6 more · − Friends/family, ~120 miles · − If Indoor temperature drops below 45°F with no safe heat source, then Go to you… · − …and 48 more)
 - **Supplies to buy:** − `go-bag` (no longer relevant to this household) · − `vehicle-kit` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
@@ -486,6 +484,65 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 #### distance ~500 mi
 
 - **Other plan text:** +6 / −6 lines (e.g. + Friends/family, ~500 miles · + Friends/family (~500 mi): address on paper in each go-bag · + …and 4 more · − Friends/family, ~120 miles · − Friends/family (~120 mi): address on paper in each go-bag · − …and 4 more)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
+### 10. If you have to leave (places you could go)
+
+#### a friend's or relative's home, ~25 mi
+
+- **Other plan text:** +5 / −6 lines (e.g. + Friends/family, ~25 miles · + Friends/family (~25 mi): address on paper in each go-bag · + …and 3 more · − Friends/family, ~120 miles · − Friends/family (~120 mi): address on paper in each go-bag · − …and 4 more)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
+#### another home I own, ~120 mi
+
+- **Recommendations:** + Get your other property ready to use: keys, how to turn on utilities, and supplies kept there. · + Drive the route to your second property and back; note fuel stops and alternates. · + Another home you own: check what is there, so you only pack what is missing. · − Agree with the family or friends you'd stay with: when you'd come, what to bring, and who else could host you… · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Friend or relative: ask now whether you could stay, for how long and where to meet.
+- **Other plan text:** +4 / −4 lines (e.g. + Another property · + Second property, ~120 miles · + …and 2 more · − Family or friends · − Friends/family, ~120 miles · − …and 2 more)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
+#### a hotel or motel, ~25 mi
+
+- **Recommendations:** + Know your hotel options: hotels or motels outside your area, called ahead. · + List 2–3 hotels or motels in different directions from home, and call ahead before you leave. · + Drive the route to your hotel or motel and back; note fuel stops and alternates. · + Hotel or motel: list 2 or 3 in different directions and call ahead. · − Agree with the family or friends you'd stay with: when you'd come, what to bring, and who else could host you… · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Friend or relative: ask now whether you could stay, for how long and where to meet.
+- **Other plan text:** +6 / −7 lines (e.g. + Hotel or motel · + Hotel or motel, ~25 miles · + …and 4 more · − Family or friends · − Friends/family, ~120 miles · − …and 5 more)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
+#### friend and hotel; hotel first, ~25 mi
+
+- **Recommendations:** + Know your hotel options: hotels or motels outside your area, called ahead. · + List 2–3 hotels or motels in different directions from home, and call ahead before you leave. · + Drive the route to your hotel or motel and back; note fuel stops and alternates. · + Hotel or motel: list 2 or 3 in different directions and call ahead. · − Agree with the family or friends you'd stay with: when you'd come, what to bring, and who else could host you… · − Drive the route to your friends/family and back; note fuel stops and alternates.
+- **Other plan text:** +6 / −7 lines (e.g. + Hotel or motel · + Hotel or motel, ~25 miles · + …and 4 more · − Family or friends · − Friends/family, ~120 miles · − …and 5 more)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
+#### not sure yet (starter list)
+
+- **Recommendations:** + Decide where you'd go if you had to leave home: family or friends, or a hotel or motel. A public shelter is a… · + Choose a backup destination outside your area, and write down its address and how to get there. · + Buy your Phase 3 upgrades: 4 items, about $490–$1,130. · + Not sure yet? Start with two: a friend or relative outside your area, and a hotel or motel in another directi… · − Pack a go-bag for each person (see the Evacuation section). · − Agree with the family or friends you'd stay with: when you'd come, what to bring, and who else could host you… · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Friend or relative: ask now whether you could stay, for how long and where to meet. · − …and 10 more
+- **Other plan text:** +8 / −51 lines (e.g. + Not sure yet · + If Indoor temperature drops below 45°F with no safe heat source, then Go to a w… · + …and 6 more · − Family or friends · − Friends/family, ~120 miles · − …and 49 more)
+- **Supplies to buy:** − `go-bag` (no longer relevant to this household) · − `vehicle-kit` (no longer relevant to this household)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
+#### no vehicle: a ride from family or friends
+
+- **Recommendations:** + Buy your Phase 3 upgrades: 5 items, about $570–$1,370. · + Confirm your ride to your friends/family and a backup ride; save your county's evacuation-assistance number. · + Ask whoever will give you a ride to commit now, and agree on a pickup point and a backup ride. · − Keep every gas vehicle at least half full. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Fuel or charge vehicles. · − Keep a list in the glove box of what to load: go-bags, documents, medicines, water, chargers, pet carriers. · − …and 6 more
+- **Other plan text:** +7 / −20 lines (e.g. + Your fallback is a friend or family member's home, about 120 miles away. With n… · + No car: plan your ride now · + …and 5 more · − Gasoline · − Your fallback is a friend or family member's home, about 120 miles away. Leave… · − …and 18 more)
+- **Supplies to buy:** − `vehicle-kit` (no longer relevant to this household)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); storm list: + Check on elderly or disabled neighbors.; − Fuel or charge vehicles.
+
+#### no vehicle: public transit
+
+- **Recommendations:** + Buy your Phase 3 upgrades: 5 items, about $570–$1,370. · + Confirm your ride to your friends/family and a backup ride; save your county's evacuation-assistance number. · + Find out which transit routes run during an evacuation and where you would board, on your transit agency's em… · − Keep every gas vehicle at least half full. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Fuel or charge vehicles. · − Keep a list in the glove box of what to load: go-bags, documents, medicines, water, chargers, pet carriers. · − …and 6 more
+- **Other plan text:** +7 / −20 lines (e.g. + Your fallback is a friend or family member's home, about 120 miles away. With n… · + No car: plan your ride now · + …and 5 more · − Gasoline · − Your fallback is a friend or family member's home, about 120 miles away. Leave… · − …and 18 more)
+- **Supplies to buy:** − `vehicle-kit` (no longer relevant to this household)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); storm list: + Check on elderly or disabled neighbors.; − Fuel or charge vehicles.
+
+#### pets: checked at each place picked
+
+- **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 33 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Know your hotel options: hotels or motels outside your area, called ahead, with whether they accept pets. · + …and 14 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Agree with the family or friends you'd stay with: when you'd come, what to bring, and who else could host you… · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − …and 2 more
+- **Other plan text:** +36 / −20 lines (e.g. + 1 medium dog · + Hotel or motel · + …and 34 more · − no pets · − Family or friends · − …and 18 more)
+- **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
+- **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; front: + Store 3 days of water: 8 gallons; − Store 3 days of water: 6 gallons; key amounts: + 33 gal water to store; − 28 gal water to store; amounts: + 33 gal water to store; − 28 gal water to store
+
+#### distance 250+ mi
+
+- **Other plan text:** +6 / −6 lines (e.g. + Friends/family, ~250 miles · + Friends/family (~250 mi): address on paper in each go-bag · + …and 4 more · − Friends/family, ~120 miles · − Friends/family (~120 mi): address on paper in each go-bag · − …and 4 more)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 ### 11. Skills
@@ -574,6 +631,15 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 - **Recommendations:** + Finish stored water: 28 gallons (8 3.5-gal water bricks). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $742–$1,413. · + No suitable storage: keep the first 3 days of water and a go-bag, and buy the rest as soon as a storm or shor… · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Closets: water bricks or 7-gallon jugs on the floor, food in labelled bins on the top shelf, go-bags by the d…
 - **Other plan text:** +12 / −13 lines (e.g. + Short on space · + Stackable water bricks with spigot (compact) · + …and 10 more · − Closets · − 7-gallon water container · − …and 11 more)
 - **Supplies to buy:** + `water-compact-brick` [water/standard] ×8 (quantity: engine `water_bricks`; phase 1); replaces `water-jug` (same slot) · − `water-jug` (replaced by `water-compact-brick`)
+- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
+
+### Raw-land add-on (owned land or permission only)
+
+#### added on the dashboard, with the permission tick
+
+- **Recommendations:** + Buy your Phase 3 upgrades: 8 items, about $860–$2,110. · + Camping: spend one night "camping" at home: set up the tent, cook on the camp stove outdoors, filter a gallon… · + Land you own or have permission to use: only land that is yours or whose owner has said yes. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
+- **Other plan text:** +16 / −4 lines (e.g. + Tent + tarps · + A tent sized for your household (3-season, or 4-season for winter), 2 heavy tar… · + …and 14 more · − At the Standard spending level, the whole list comes to about $2,891. Phase 1 b… · − ~$1,120 · − …and 2 more)
+- **Supplies to buy:** + `tent` [shelter/standard] ×1 (quantity: fixed 1; phase 3) · + `raw-land-water` [-] ×1 (quantity: fixed 1; phase 3)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 ## Part 2: dashboard controls
@@ -669,29 +735,10 @@ Each level on the first household in which the slot is offered; compared with th
 - **Supplies to buy:** + `filter-gravity-bag` [filter/standard] ×1 (quantity: fixed 1; phase 1) · + `storage-kit` [-] ×6 (quantity: engine `food_buckets`; phase 2) · + `filter-spare` [-] ×1 (quantity: fixed 1; phase 3)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); key amounts: + 414,000 calories of food; + $1,200 cash on hand; − 64,400 calories of food; − $500 cash on hand; amounts: + 414,000 calories of food; + $1,200 cash on hand; − 64,400 calories of food; − $500 cash on hand
 
-### Raw-land add-on
-
-#### opened on the dashboard
-
-*Planned in PR 6. Closest today: go to: raw land, ~120 mi.* Offered on the dashboard on purpose; owned land or land with permission only.
-
-- **Recommendations:** + Buy your Phase 3 upgrades: 8 items, about $860–$2,110. · + Drive the route to your raw land and back; note fuel stops and alternates. · + Camping: spend one night "camping" at home: set up the tent, cook on the camp stove outdoors, filter a gallon… · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570. · − Drive the route to your friends/family and back; note fuel stops and alternates.
-- **Other plan text:** +37 / −17 lines (e.g. + Raw land, ~120 miles · + Raw land (~120 mi): address on paper in each go-bag · + …and 35 more · − Friends/family, ~120 miles · − Friends/family (~120 mi): address on paper in each go-bag · − …and 15 more)
-- **Required safety text:** + safety callout "Tents and fumes"
-- **Supplies to buy:** + `tent` [shelter/standard] ×1 (quantity: fixed 1; phase 3) · + `raw-land-water` [-] ×1 (quantity: fixed 1; phase 3)
-- **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
-
 ## Part 3: planned inputs with no equivalent in the code yet
 
 | Input | Group | Lands in | Note |
 |---|---|---|---|
-| places (select all): friend or relative / another home I own / hotel or motel / not sure yet | Places to go | PR 6 | Replaces approach + destination. |
-| which would you try first (when more than one) | Places to go | PR 6 | Sets the fuel and distance math. |
-| distance ~10 / ~25 / ~50 / ~120 / 250+ mi | Places to go | PR 6 | Closest today: distance ~120 and ~500 mi. |
-| no vehicle: how would you get there (ride from family or friends / public transit / not sure) | Places to go | PR 6 | Feeds the 'plan your ride now' card. |
-| pets: 'check that each place accepts pets' | Places to go | PR 6 | Added per place picked. |
-| not sure yet → starter list | Places to go | PR 6 | Closest today: go to: not sure. |
-| chapter for every household: car packing, per-person lists, kids and pets, documents and medication reminders, finding an open public shelter | Leaving home chapter | PR 6 | Today: the 'When you must leave' section. |
 
 ## Coverage
 
@@ -770,8 +817,8 @@ Each level on the first household in which the slot is offered; compared with th
 | `pet-kit` | – | 2 | fixed 1 | 4. Pets: a large dog; 4. Pets: a cat; 4. Pets: another kind of pet; 4. Pets: a medium dog |
 | `go-bag` | go-bag/standard | 3 | `adults` | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `vehicle-kit` | vehicle-kit/standard | 3 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
-| `tent` | shelter/standard | 3 | fixed 1 | Raw-land add-on: opened on the dashboard; gear choice shelter = standard |
-| `raw-land-water` | – | 3 | fixed 1 | Raw-land add-on: opened on the dashboard; gear choice shelter = essential; gear choice shelter = standard; gear choice shelter = premium |
+| `tent` | shelter/standard | 3 | fixed 1 | Raw-land add-on (owned land or permission only)…; gear choice shelter = standard |
+| `raw-land-water` | – | 3 | fixed 1 | Raw-land add-on (owned land or permission only)…; gear choice shelter = essential; gear choice shelter = standard; gear choice shelter = premium |
 
 ### Input values that change nothing
 

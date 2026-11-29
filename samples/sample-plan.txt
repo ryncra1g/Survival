@@ -274,7 +274,7 @@ NOTE: Medications: ReadyReport never gives medication doses. For any medicine �
 Find a First Aid/CPR class (American Red Cross): https://www.redcross.org/take-a-class
 Older adults and people with disabilities (Ready.gov): https://www.ready.gov/older-adults
 
-18. RECOMMENDED GEAR
+19. RECOMMENDED GEAR
 Buy to the spec, not the brand. The example models are just a starting point for comparing.
 
 - Carbon monoxide alarm × 4 (Typical $20–$40 each): UL 2034 listed, battery or plug-in with battery backup, digital readout; one per floor and outside each sleeping area
@@ -318,7 +318,7 @@ Buy to the spec, not the brand. The example models are just a starting point for
 - Water transport for off-grid site  (Typical $40–$90 each): 2–4 collapsible or rigid 5–7 gal containers dedicated to the vehicle/land site
 Catalog last reviewed: 2026-11-01. Check prices, recalls and current reviews before you buy.
 
-17. COST BY PHASE
+18. COST BY PHASE
 At the Standard spending level, the whole list comes to about $7,660. Phase 1 buys life safety first.
 
 Item | Qty | Est. cost | Note
@@ -374,7 +374,7 @@ Phase 3 — comfort, solar, comms |  |  |
   Phase 3 subtotal |  | ~$1,560 | 
 Total (midpoint estimate) |  | ~$7,660 | 
 Plus ongoing food build-up |  | ~$917 | Spread over grocery trips
-NOTE: Go cheaper or bigger, item by item: Your Spending level on the dashboard sets every item at once. Items with levels (water, power, filters, radios, go-bags, shelter, vehicle kit, food) can each be switched to Essential, Standard or Premium in Recommended gear. Totals update when you switch.
+NOTE: Go cheaper or bigger, item by item: Your Spending level sets every item at once. Items with levels (water, power, filters, radios, go-bags, shelter, vehicle kit, food) can each be switched in Recommended gear. Totals update when you switch.
 NOTE: What to cut first: If money is tight, delay water transport for off-grid site, kids comfort & activity kit, fire/water-resistant document pouch. Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.
 Low- and no-cost preparedness (Ready.gov): https://www.ready.gov/low-and-no-cost
 
@@ -428,62 +428,23 @@ SAFETY: Carbon monoxide: Never run a generator, grill, camp stove, charcoal or a
 Power outages (Ready.gov): https://www.ready.gov/power-outages
 Carbon monoxide safety (CDC): https://www.cdc.gov/carbon-monoxide/about/index.html
 
-== PEOPLE & PLANS ==
+== LEAVING HOME ==
 
-12. COMMUNICATIONS, CASH & DOCUMENTS
-Agree on how your household will reach each other, keep $1,200 in small bills, and keep copies of key documents in a waterproof pouch.
+16. LEAVING HOME
+Know where you'd go, how you'd get there and what to take. A public shelter is always your backup.
 
-Communications plan (fill in)
-Item | Plan
-Out-of-area contact | Name / phone: ____________
-Meeting place near home | ____________
-Meeting place outside neighborhood | ____________
-Fallback location | Raw land (~120 mi): address on paper in each go-bag
-School/daycare pickup | Who picks up, and the school's emergency plan
-- Text, don't call — texts get through congested networks.
-- NOAA weather radio for alerts when cell and internet are down.
-- FRS/GMRS radios to reach your household and neighbors within a few miles (GMRS needs an FCC license, no exam).
-- Cash: $1,200 ($600 per adult) in small bills; card readers fail in outages.
-- Documents: copies of IDs, insurance policies, deeds/leases, medication list, pet records, and photos of your home's contents — in a waterproof pouch, plus an encrypted cloud copy.
-Sign up for NY-Alert (New York State): https://alert.ny.gov/sign-up-ny-alert
-Make a plan (Ready.gov): https://www.ready.gov/plan
+[ ] Keep a list in the glove box of what to load: go-bags, documents, medicines, water, chargers, pet carriers. (Evacuation (Ready.gov): https://www.ready.gov/evacuation)
+[ ] Give each person a short list: clothes for a few days, a charger, glasses or hearing-aid batteries, and a child's comfort item. (Build a kit (Ready.gov): https://www.ready.gov/kit)
+[ ] Keep copies of IDs and insurance in one pouch, with photos on your phone, and daily medicines in their original containers. Ask your pharmacist about early refills. (Build a kit (Ready.gov): https://www.ready.gov/kit)
+[ ] Ask your county which shelters take pets. Not all do. (Prepare your pets (Ready.gov): https://www.ready.gov/pets)
+[ ] A public shelter is always your backup. They open only when officials announce them: check county alerts and the American Red Cross shelter finder. Shelters provide the basics only: bring bedding and personal items. (Find an open shelter (American Red Cross): https://www.redcross.org/get-help/disaster-relief-and-recovery-services/find-an-open-shelter.html)
+[ ] Land you own or have permission to use: only land that is yours or whose owner has said yes. (Evacuation (Ready.gov): https://www.ready.gov/evacuation)
+Plan your evacuation (Ready.gov): https://www.ready.gov/evacuation
+Find an open shelter (American Red Cross): https://www.redcross.org/get-help/disaster-relief-and-recovery-services/find-an-open-shelter.html
+Build a kit (Ready.gov): https://www.ready.gov/kit
 
-13. SECURITY & NEIGHBORS
-Keep a low profile and build a small neighbor pod. Neighbors who look out for each other are the best security in a long outage.
-
-- Low profile: don't post about your supplies; keep stored items out of sight; use curtains at night if you have lights when others don't.
-- Chain and lock the generator outdoors, in its safe spot 20+ ft from the house; it's loud and noticeable.
-- Lock doors and windows; keep exterior lights on a battery or solar motion light.
-- Neighbor pod: swap numbers with 3–5 nearby households, share skills (medical, tools, childcare), and check on older neighbors.
-- If you feel unsafe, leave and call 911. Supplies can be replaced; people can't.
-Make a plan (Ready.gov): https://www.ready.gov/plan
-
-14. KIDS & MORALE
-Kids cope better when they have a routine and a job. Keep things predictable and give them a role in the plan.
-
-[ ] Keep meal, nap and bedtime routines as close to normal as you can. (Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning)
-[ ] Give each child a 'job' (flashlight checker, water helper) so they feel useful. (Build a kit (Ready.gov): https://www.ready.gov/kit)
-[ ] Comfort kit: favorite stuffed animal/blanket, books, cards, coloring, glow sticks. (Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning)
-[ ] Put an ID card in each child's go-bag/pocket: name, parent phone numbers, out-of-area contact. (Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning)
-[ ] Practice the plan as a game: 'lights-out dinner', a family meeting-place walk. (Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning)
-[ ] Talk simply and honestly; limit news exposure; ask how they're feeling. (Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning)
-[ ] Toddlers: baby gates and covers near any heater or stove; extra outfits and sleep sacks for cold nights. (Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning)
-Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning
-
-15. PETS
-Store 54 pounds of pet food and add 0.35 gallons of water a day for your pets. Keep records and a carrier ready.
-
-Pet | Food for scenario | Water/day
-1 medium dog | 54 lb | 0.35 gal
-[ ] Vaccination records and a recent photo of each pet (in the documents pouch). (Prepare your pets (Ready.gov): https://www.ready.gov/pets)
-[ ] Leash, harness, crate/carrier, collapsible bowls, waste bags or litter. (Prepare your pets (Ready.gov): https://www.ready.gov/pets)
-[ ] Microchip details up to date. (Prepare your pets (Ready.gov): https://www.ready.gov/pets)
-[ ] Know which shelters and hotels on your route accept pets. (Prepare your pets (Ready.gov): https://www.ready.gov/pets)
-NOTE: Pet medications: ReadyReport never gives medication doses. For any medicine — for people or pets — follow the label or your doctor, pharmacist or vet.
-Prepare your pets (Ready.gov): https://www.ready.gov/pets
-
-16. WHEN YOU MUST LEAVE
-Your fallback is your raw land, about 120 miles away. Leave early on clear triggers and keep go-bags ready. Your trip needs about 7.2 gallons: fill up completely as soon as a storm or evacuation warning is issued.
+17. WHEN YOU MUST LEAVE
+Your fallback is your land, about 120 miles away. Leave early on clear triggers and keep go-bags ready. Your trip needs about 7.2 gallons: fill up completely as soon as a storm or evacuation warning is issued.
 
 SAFETY: Official evacuation orders override this plan: Official evacuation orders override this plan. If officials tell you to leave, go, using the routes they give.
 [ ] Add your backup destination: name, address and how to get there, printed for each go-bag. (Evacuation (Ready.gov): https://www.ready.gov/evacuation)
@@ -536,7 +497,60 @@ SAFETY: Tents and fumes: Never use a heater, stove, grill or generator inside a 
 Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM): https://suffolkcountyny.gov/Departments/FRES/Office-of-Emergency-Management/Storm-Surge-Zone-Interactive-Map
 Plan your evacuation (Ready.gov): https://www.ready.gov/evacuation
 
-19. MAINTENANCE CALENDAR
+== PEOPLE & PLANS ==
+
+12. COMMUNICATIONS, CASH & DOCUMENTS
+Agree on how your household will reach each other, keep $1,200 in small bills, and keep copies of key documents in a waterproof pouch.
+
+Communications plan (fill in)
+Item | Plan
+Out-of-area contact | Name / phone: ____________
+Meeting place near home | ____________
+Meeting place outside neighborhood | ____________
+Fallback location | Raw land (~120 mi): address on paper in each go-bag
+School/daycare pickup | Who picks up, and the school's emergency plan
+- Text, don't call — texts get through congested networks.
+- NOAA weather radio for alerts when cell and internet are down.
+- FRS/GMRS radios to reach your household and neighbors within a few miles (GMRS needs an FCC license, no exam).
+- Cash: $1,200 ($600 per adult) in small bills; card readers fail in outages.
+- Documents: copies of IDs, insurance policies, deeds/leases, medication list, pet records, and photos of your home's contents — in a waterproof pouch, plus an encrypted cloud copy.
+Sign up for NY-Alert (New York State): https://alert.ny.gov/sign-up-ny-alert
+Make a plan (Ready.gov): https://www.ready.gov/plan
+
+13. SECURITY & NEIGHBORS
+Keep a low profile and build a small neighbor pod. Neighbors who look out for each other are the best security in a long outage.
+
+- Low profile: don't post about your supplies; keep stored items out of sight; use curtains at night if you have lights when others don't.
+- Chain and lock the generator outdoors, in its safe spot 20+ ft from the house; it's loud and noticeable.
+- Lock doors and windows; keep exterior lights on a battery or solar motion light.
+- Neighbor pod: swap numbers with 3–5 nearby households, share skills (medical, tools, childcare), and check on older neighbors.
+- If you feel unsafe, leave and call 911. Supplies can be replaced; people can't.
+Make a plan (Ready.gov): https://www.ready.gov/plan
+
+14. KIDS & MORALE
+Kids cope better when they have a routine and a job. Keep things predictable and give them a role in the plan.
+
+[ ] Keep meal, nap and bedtime routines as close to normal as you can. (Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning)
+[ ] Give each child a 'job' (flashlight checker, water helper) so they feel useful. (Build a kit (Ready.gov): https://www.ready.gov/kit)
+[ ] Comfort kit: favorite stuffed animal/blanket, books, cards, coloring, glow sticks. (Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning)
+[ ] Put an ID card in each child's go-bag/pocket: name, parent phone numbers, out-of-area contact. (Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning)
+[ ] Practice the plan as a game: 'lights-out dinner', a family meeting-place walk. (Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning)
+[ ] Talk simply and honestly; limit news exposure; ask how they're feeling. (Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning)
+[ ] Toddlers: baby gates and covers near any heater or stove; extra outfits and sleep sacks for cold nights. (Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning)
+Planning with kids (Ready.gov): https://www.ready.gov/kids/family-emergency-planning
+
+15. PETS
+Store 54 pounds of pet food and add 0.35 gallons of water a day for your pets. Keep records and a carrier ready.
+
+Pet | Food for scenario | Water/day
+1 medium dog | 54 lb | 0.35 gal
+[ ] Vaccination records and a recent photo of each pet (in the documents pouch). (Prepare your pets (Ready.gov): https://www.ready.gov/pets)
+[ ] Leash, harness, crate/carrier, collapsible bowls, waste bags or litter. (Prepare your pets (Ready.gov): https://www.ready.gov/pets)
+[ ] Microchip details up to date. (Prepare your pets (Ready.gov): https://www.ready.gov/pets)
+NOTE: Pet medications: ReadyReport never gives medication doses. For any medicine — for people or pets — follow the label or your doctor, pharmacist or vet.
+Prepare your pets (Ready.gov): https://www.ready.gov/pets
+
+20. MAINTENANCE CALENDAR
 Preparedness only works if it's maintained. Put these on your calendar now.
 
 When | Task

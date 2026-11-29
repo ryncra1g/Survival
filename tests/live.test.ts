@@ -138,7 +138,7 @@ describe("POST /api/plans/[id]/recompute", () => {
     const planBefore = JSON.stringify((await store.getPlan(planId))!.plan);
     const res = await post(planId, { rev: rev - 1, ownedItems: ["radio"] });
     expect(res.status).toBe(409);
-    expect(await res.json()).toEqual({ error: "stale", rev, ownedItems: owned, haveAmounts: {}, spending: "standard", scenarioDays: 14, waterFilter: "none", shortOnSpace: false });
+    expect(await res.json()).toEqual({ error: "stale", rev, ownedItems: owned, haveAmounts: {}, spending: "standard", scenarioDays: 14, waterFilter: "none", shortOnSpace: false, rawLand: false });
     expect(JSON.stringify((await store.getPlan(planId))!.plan)).toBe(planBefore);
     expect(await revNow()).toBe(rev);
   });
@@ -302,6 +302,33 @@ describe("POST /api/plans/[id]/recompute", () => {
     expect(await stale.json()).toMatchObject({ error: "stale", shortOnSpace: true });
     expect((await post(planId, { rev, ownedItems: [], shortOnSpace: "yes" })).status).toBe(400);
     await post(planId, { rev, ownedItems: [], shortOnSpace: false });
+  });
+
+  it("Raw land add-on: needs the permission tick; never public land; off clears both; older raw-land answers count", async () => {
+    as(NONCE);
+    let rev = await revNow();
+    const tags = async () => ((await store.getPlan(planId))!.computed_quantities as { tags: string[] }).tags;
+    // without the permission tick the request is refused and nothing changes
+    expect((await post(planId, { rev, ownedItems: [], rawLand: true })).status).toBe(400);
+    expect((await post(planId, { rev, ownedItems: [], rawLand: true, rawLandPermission: false })).status).toBe(400);
+    expect(await tags()).not.toContain("raw_land");
+    expect(await revNow()).toBe(rev);
+    let res = await post(planId, { rev, ownedItems: [], rawLand: true, rawLandPermission: true });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ rawLand: true });
+    expect(await tags()).toContain("raw_land");
+    expect((await store.getQuestionnaire(qId))!.answers).toMatchObject({ rawLand: true, rawLandPermission: true });
+    rev++;
+    const stale = await post(planId, { rev: rev - 1, ownedItems: [], rawLand: false });
+    expect(await stale.json()).toMatchObject({ error: "stale", rawLand: true });
+    res = await post(planId, { rev, ownedItems: [], rawLand: false });
+    expect(await res.json()).toMatchObject({ rawLand: false });
+    expect((await store.getQuestionnaire(qId))!.answers).toMatchObject({ rawLand: false, rawLandPermission: false });
+    expect(await tags()).not.toContain("raw_land");
+    rev++;
+    // omitting it keeps what is stored
+    expect((await post(planId, { rev, ownedItems: [] })).status).toBe(200);
+    expect((await store.getQuestionnaire(qId))!.answers).toMatchObject({ rawLand: false });
   });
 
   it("does not rebuild under a consent that no longer covers the plan", async () => {
