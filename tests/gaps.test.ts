@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SEED_CATALOG } from "@/lib/catalog/seed";
 import { documentStrings, lintDocument } from "@/lib/safety/linter";
+import { GAP_TEXT } from "@/lib/plan/gapText";
 import { HOWTO } from "@/lib/zip/resources";
 import { PATHWAY_BASE as BASE } from "./fixtures/pathwayVariants";
 import { buildPlan } from "./helpers/build";
@@ -20,18 +21,7 @@ const steps = (doc: PlanDocument, sectionId: string) =>
 const texts = (doc: PlanDocument, sectionId: string) => steps(doc, sectionId).map((i) => i.text);
 const linkOf = (doc: PlanDocument, sectionId: string, re: RegExp) => steps(doc, sectionId).find((i) => re.test(i.text))?.link?.url;
 
-const TEXTS = {
-  petCarrier: "No car? A carrier, or a leash and harness, for each pet, kept by the door, is how your pet travels.",
-  petRide: "Tell whoever is giving you a ride that you're bringing a pet, before you need the ride.",
-  petTransit: "Check your transit system's rules for pets now, so you know what you would need (a carrier, for example).",
-  building: "Tell building management that someone in your home relies on powered medical equipment, and ask what the building does for residents when the power is out.",
-  utility: "Ask your electric utility whether it keeps a medical-priority list, and sign up if it does.",
-  elevators: "Plan for elevators being out: decide how you would leave your building and get back in, and who could help you on the stairs.",
-  support: "Set up your personal support network: a neighbor or building contact who will check on you, who knows where your supplies are and what help you need.",
-  paratransit: "Ask your local transit provider and your emergency management office about accessible transportation (paratransit) for evacuation, and whether you need to sign up ahead of time.",
-  formula: "Infant formula: choose ready-to-feed formula when you can. It needs no mixing and no water.",
-  kitBin: "Keep formula, bottles, diapers and wipes together in one labeled bin or bag next to your water, so you can find it fast and grab it if you leave.",
-};
+const TEXTS = GAP_TEXT;
 
 describe("gap fixes (FACTCHECK GAP-1 to GAP-6)", () => {
   it("G1: no vehicle + pets: carrier and leash by the door, tell your ride, check transit pet rules; not with a car, not without pets", async () => {
@@ -48,8 +38,8 @@ describe("gap fixes (FACTCHECK GAP-1 to GAP-6)", () => {
     expect(texts(d, "power")).toContain(TEXTS.building);
     expect(texts(d, "evacuation")).toContain(TEXTS.elevators);
     expect(lintDocument(d)).toEqual([]);
-    // The first step already covers the utility's medical registry, so the extra "priority list" line isn't repeated.
-    expect(texts(d, "power")).not.toContain(TEXTS.utility);
+    // The utility's medical-priority list is the first Priority-list step for every household with a powered device.
+    expect(texts(d, "priorities").some((t) => /register with your electric utility's medical-needs \/ life-support registry/.test(t))).toBe(true);
     // A house with a device doesn't get the building lines; an apartment without one doesn't get the elevator line.
     expect(texts((await buildPlan(A({ poweredDevices: ["oxygen"] }))).document, "power")).not.toContain(TEXTS.building);
     expect(texts((await buildPlan(A({ homeType: "apartment", floors: 1 }))).document, "evacuation")).not.toContain(TEXTS.elevators);
@@ -86,6 +76,18 @@ describe("gap fixes (FACTCHECK GAP-1 to GAP-6)", () => {
       expect(row, t).toContain("needs owner fact-check");
     }
     for (const l of [HOWTO.disability, HOWTO.infantFormula]) expect(FACTCHECK, l.url).toContain(l.url);
+  });
+
+  it("short on space: the water steps' Buy options resolve to the compact container the plan offers (never to a bulky one it doesn't)", async () => {
+    const d = (await buildPlan(A({ storage: ["limited"], adults: 4, childrenAges: [3, 7] }))).document;
+    const inPlan = new Set(d.sections.flatMap((s) => s.blocks).flatMap((b) => (b.type === "products" ? b.items.map((i) => i.itemId) : [])));
+    const waterSteps = d.sections.flatMap((s) => s.blocks).flatMap((b) => (b.type === "checklist" ? b.items : [])).filter((i) => /water/i.test(i.text) && i.buy?.some((id) => id.startsWith("water-")));
+    expect(waterSteps.length).toBeGreaterThan(0);
+    for (const step of waterSteps) {
+      const offered = (step.buy ?? []).filter((id) => inPlan.has(id));
+      expect(offered.length, step.text).toBeGreaterThan(0);
+      for (const id of offered) expect(["water-compact-brick", "water-compact-brick-basic", "water-bricks", "tub-bladder"], `${step.text}: ${id}`).toContain(id);
+    }
   });
 
   it("the compact water is catalog data: two new items tagged short_on_space; the bulky containers are excluded when it applies", () => {

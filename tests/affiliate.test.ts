@@ -54,7 +54,7 @@ describe("affiliate links", () => {
     expect(e.html).not.toContain("/go/co-alarm");
     expect(e.html).toContain("https://app.example/plan/abc#priorities");
     expect(e.html).not.toContain("amazon.com");
-    expect(Buffer.byteLength(e.html)).toBeLessThan(100_000);
+    expect(Buffer.byteLength(e.html)).toBeLessThan(101_000); // Gmail clips at about 102 KB (102,400 bytes)
   });
 });
 
