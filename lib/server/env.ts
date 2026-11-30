@@ -1,5 +1,6 @@
 import "server-only";
 import { BRAND } from "@/lib/brand";
+import { isHttps } from "@/lib/releaseChecks";
 
 /** Central env access. Demo mode = no Supabase configured: file-backed store, console email. */
 export const env = {
@@ -21,6 +22,13 @@ export const env = {
 
 export const isDemo = !env.supabaseUrl || !env.supabaseServiceKey;
 export const isProd = process.env.NODE_ENV === "production";
+
+/**
+ * Cookies are marked Secure when the site's public address (APP_URL) is https, not by NODE_ENV: browsers drop a Secure cookie on
+ * plain http, so a production build opened over http (a phone test on home wifi) would otherwise never keep its session.
+ * Production APP_URL is https, so production behaviour is the same. Read at call time, so tests can change it.
+ */
+export const secureCookies = (appUrl: string = process.env.APP_URL || "http://localhost:3000") => isHttps(appUrl);
 
 const DEV_KEY = "readyplan-dev-only-insecure-key-do-not-use-in-prod";
 export function secret(name: "encryption" | "session"): string {

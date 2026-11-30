@@ -9,6 +9,10 @@ description: Run ReadyPlan's full pre-release check (types, unit + safety tests,
    If it's unset or "ReadyPlan" (the working name, already used by another emergency-planning app), STOP: a
    production deploy is not allowed. Everything else below can still run for a preview.
 
+0b. **Address check:** the production `APP_URL` must start with `https://` (session cookies are Secure only on https; see `lib/server/env.ts`).
+   Run `APP_URL=<the production APP_URL> npx tsx scripts/check-app-url.ts` (PowerShell: `$env:APP_URL="<the production APP_URL>"; npx tsx scripts/check-app-url.ts`). If it prints FAIL, STOP: a production deploy is not allowed.
+   (The local smoke loop below uses http://localhost and is not the production address.)
+
 Run these in order from the repo root. Stop at the first failure, show its output, and fix it (or report it) before continuing.
 
 1. `npm run lint` — type-check must be clean.

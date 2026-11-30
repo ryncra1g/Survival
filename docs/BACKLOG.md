@@ -542,3 +542,9 @@ owner:
 - **UX-30** (DA-17, P3, Suggested): the accounts-track inventory page shows every item with a status, quantity and date.
   Suggested: list items as plain rows and open the details only for the ones marked Have, Bought or Low. A one-line
   intro ("You only need to change what you already have…") was added for now.
+
+### Cookies blocked (found in the phone test, 2026-11-29)
+- **CK-1** (P2, Suggested): if the session cookie isn't stored (cookies blocked, or a browser that drops it), "Build my plan" ends on
+  "We can't find that page". Suggested: before building, check that the cookie was kept (set it on the start call and read it back) and,
+  if not, show a clear "Your browser is blocking cookies" message with what to change, instead of a dead end. Not built yet. The Secure
+  flag no longer depends on NODE_ENV (it follows APP_URL), which fixes the http-address case but not a browser that blocks cookies.

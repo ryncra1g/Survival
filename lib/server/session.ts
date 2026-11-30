@@ -2,7 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { z } from "zod";
 import { hmac, hmacEqual, randomToken } from "./crypto";
-import { env, isProd } from "./env";
+import { env, isProd, secureCookies } from "./env";
 
 /**
  * Signed session cookie (HMAC-SHA256). Three scopes:
@@ -58,9 +58,11 @@ export async function getSession(): Promise<Session | null> {
 
 export async function setSession(uid: string, scope: Session["scope"], nonce = randomToken(12)): Promise<Session> {
   const s: Session = { uid, nonce, scope, exp: Date.now() + DAYS[scope] * 86_400_000 };
+  const secure = secureCookies();
+  if (isProd && !secure) console.warn("[session] APP_URL is not https: the session cookie is not marked Secure. Set APP_URL to the https address.");
   (await cookies()).set(NAME, encodeSession(s), {
     httpOnly: true,
-    secure: isProd,
+    secure,
     sameSite: "lax",
     path: "/",
     maxAge: DAYS[scope] * 86_400,
