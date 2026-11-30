@@ -35,7 +35,7 @@ export function shortBlocks(blocks: Block[], diyTips = false, maxSteps = MAX_STE
     if (b.type === "paragraph" || b.type === "ifthen" || (b.type === "tips" && diyTips)) out.push(b);
     else if (b.type === "checklist" && checklists++ < 2) {
       out.push({ ...b, items: b.items.slice(0, maxSteps) });
-      if (b.items.length > maxSteps) out.push({ type: "paragraph", text: `${b.items.length - maxSteps} more ${b.items.length - maxSteps === 1 ? "step is" : "steps are"} in the full plan.` });
+      if (b.items.length > maxSteps) out.push({ type: "paragraph", text: `+${b.items.length - maxSteps} more in your full plan` });
     }
   }
   return out;
@@ -65,8 +65,10 @@ export interface ShortPlan {
   current: StageKey;
   /** Sections left out of the print, for the "the rest is online" line. */
   omitted: number;
-  /** What the print leaves to the full plan, by title, so the "online" line can name it. */
+  /** What the print leaves to the full plan that applies to this household (sections it has), by name, for the "also in your full plan" line. */
   omittedTitles: string[];
+  /** The plan goes further than 2 weeks (Go further): the short plan covers at most 2 weeks, so those items are in the full plan. */
+  goFurther: boolean;
 }
 
 export function shortPlan(doc: PlanDocument, current: StageKey = defaultStage(doc.overview)): ShortPlan {
@@ -75,19 +77,38 @@ export function shortPlan(doc: PlanDocument, current: StageKey = defaultStage(do
   const staying = pick(STAYING_HOME);
   const leaving = pick(LEAVING_HOME);
   const stages = doc.overview?.stages ?? [];
-  const cur = stages.find((s) => s.key === current) ?? stages.find((s) => s.key === "w2");
+  // The short plan covers at most 2 weeks: a Go further list is in the full plan.
+  const shown = stages.filter((x) => x.key !== "far");
+  const cur = shown.find((x) => x.key === current) ?? shown.find((x) => x.key === "w2");
   return {
     first: firstScreen(doc),
     stats: doc.overview?.stats ?? [],
     staying,
     leaving,
     safety: safetyCallouts(doc),
-    stages: cur ? [cur, ...stages.filter((s) => s.key !== cur.key)] : stages,
+    stages: cur ? [cur, ...shown.filter((x) => x.key !== cur.key)] : shown,
     current: (cur?.key as StageKey) ?? "w2",
     omitted: doc.sections.length - staying.length - leaving.length,
-    omittedTitles: doc.sections.filter((s) => ![...STAYING_HOME, ...LEAVING_HOME].includes(s.id as never) && s.id !== "priorities" && s.id !== "snapshot" && s.id !== "gear" && s.id !== "budget").map((s) => s.title),
+    omittedTitles: doc.sections.filter((x) => !PRINTED.has(x.id)).map((x) => OMITTED_NAME[x.id] ?? x.title.toLowerCase()),
+    goFurther: stages.some((x) => x.key === "far"),
   };
 }
+
+/** Sections the short plan prints or replaces (the first 3, key amounts and shopping list stand in for these). Everything else that the household has is "also in your full plan". */
+const PRINTED = new Set<string>([...STAYING_HOME, ...LEAVING_HOME, "priorities", "snapshot", "gear", "budget"]);
+const OMITTED_NAME: Record<string, string> = {
+  hazards: "your area's hazards",
+  cooking: "cooking",
+  sanitation: "sanitation",
+  comms: "communications",
+  security: "security",
+  kids: "kids",
+  pets: "pets",
+  "getting-around": "getting around",
+  maintenance: "maintenance",
+};
+export const alsoInFullPlan = (titles: string[]) => (titles.length ? `Also in your full plan: ${titles.join(", ")}.` : "");
+export const GO_FURTHER_LINE = "Your Go further items are in the full plan.";
 
 /** The one line that says where the rest is. */
 export const FULL_PLAN_LINE = "This is your short plan. The full plan, with every section and the complete shopping list, is online";

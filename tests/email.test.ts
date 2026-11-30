@@ -28,6 +28,40 @@ describe("emails", () => {
     }
   });
 
+  it("the HTML and the plain-text email say the same things: where the rest is, what applies, Go further, and +N more", async () => {
+    const r = await generatePlan(LARGEST, C, SEED_CATALOG, { useLlm: false, now: new Date("2026-11-18") });
+    const e = renderPlanEmail(r.document, { ...meta, planUrl: "https://app.example/plan/x", pdfAttached: true });
+    const sp = shortPlan(r.document);
+    for (const out of [e.html, e.text]) {
+      expect(out).toContain("Your Go further items are in the full plan.");
+      const also = "Also in your full plan: " + sp.omittedTitles.join(", ") + ".";
+      expect(out).toContain(out === e.html ? also.replace(/'/g, "&#39;") : also);
+      expect(out).toContain("+"); // checklists cut for length end with "+N more in your full plan"
+      expect(out).toMatch(/\+\d+ more in your full plan/);
+    }
+    expect(e.text).toContain("SHOPPING LIST: 2 WEEKS");
+    expect(e.html).toContain("Shopping list: 2 weeks");
+    expect(Buffer.byteLength(e.text)).toBeLessThan(EMAIL_HARD_LIMIT);
+  });
+
+  it("the plain-text email follows the same compact rules and size limit as the HTML", async () => {
+    const r = await generatePlan(LARGEST, C, SEED_CATALOG, { useLlm: false, now: new Date("2026-11-18") });
+    const grown = {
+      ...r.document,
+      sections: r.document.sections.map((s) => ({ ...s, blocks: s.blocks.map((b) => (b.type === "checklist" ? { ...b, items: Array.from({ length: 9 }, () => b.items).flat().slice(0, 60) } : b)) })),
+    };
+    const m = { ...meta, planUrl: "https://app.example/plan/x", pdfAttached: true };
+    const normal = renderShortEmail(grown, m, false);
+    const compact = renderPlanEmail(grown, m, true);
+    expect(Buffer.byteLength(compact.text)).toBeLessThan(Buffer.byteLength(normal.text));
+    expect(compact.text).toContain("The item-by-item list is in your plan online.");
+    expect(compact.html).toContain("The item-by-item list is in your plan online.");
+    expect(normal.text).not.toContain("The item-by-item list is in your plan online.");
+    // the same rules for both: the same sections, the same cut, the same limit
+    for (const out of [compact.html, compact.text]) expect(out).toMatch(/\+\d+ more in your full plan/);
+    expect(Buffer.byteLength(compact.text)).toBeLessThan(EMAIL_HARD_LIMIT);
+  });
+
   it("past the limit, the email shrinks itself (fewer steps, no item-by-item list) instead of being clipped", async () => {
     const r = await generatePlan(LARGEST, C, SEED_CATALOG, { useLlm: false, now: new Date("2026-11-18") });
     // a plan that has grown: the same sections with a lot more steps and rules

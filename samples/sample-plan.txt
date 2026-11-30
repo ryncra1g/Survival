@@ -18,7 +18,7 @@ Everything else can wait.
     Make water safe to drink (EPA): https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water
 
 Open your plan: https://example.com/plan/sample
-This is your short plan. The full plan, with every section and the complete shopping list, is online.
+This is your short plan. The full plan, with every section and the complete shopping list, is online. Also in your full plan: your area's hazards, cooking, sanitation, communications, security, kids, pets, maintenance. Your Go further items are in the full plan.
 
 ReadyReport provides general preparedness guidance, not professional, medical, legal or electrical advice. Follow official instructions from local emergency management. Quantities are planning estimates. Prices and products change — check current specs, recalls and reviews before you buy.
 
@@ -40,7 +40,7 @@ When an outage or storm is coming, run this checklist. Once it hits, use the if/
 [ ] Get cash and refill prescriptions if you can.
 [ ] Fuel or charge vehicles.
 [ ] Test-start the generator outdoors; stage fuel and cords.
-3 more steps are in the full plan.
++3 more in your full plan
 IF A CO alarm sounds or anyone has headache, dizziness or nausea -> Everyone outside to fresh air now. Call 911. Don't go back in until responders say it's safe.
 IF Power is out more than 4 hours -> Discard refrigerated perishables that rose above 40°F. Keep the freezer closed (a full freezer holds about 48 hours).
 IF A boil-water notice is issued or tap water looks/smells wrong -> Use stored water; disinfect any other water (see Water).
@@ -135,13 +135,12 @@ SAFETY: Cook outdoors only: Grills, camp stoves and charcoal give off carbon mon
 SAFETY: Official evacuation orders override this plan: Official evacuation orders override this plan. If officials tell you to leave, go, using the routes they give.
 SAFETY: Tents and fumes: Never use a heater, stove, grill or generator inside a tent or vehicle. Cook and run generators in the open, away from where people sleep.
 
-== SHOPPING LIST: 90 DAYS ==
-39 items to buy, about $6,017–$11,133.
+== SHOPPING LIST: 2 WEEKS ==
+36 items to buy, about $4,366–$9,242.
 - Carbon monoxide alarm x 4 ($80–$160)
 - 7-gallon water container x 8 ($160–$280)
 - First aid kit ($30–$80)
 - Bathtub water bladder ($25–$40)
-- Gravity bag filter ($90–$140)
 - Unscented household bleach ($4–$8)
 - Headlamps + LED lanterns x 4 ($60–$120)
 - AA/AAA battery stock ($20–$40)
@@ -156,12 +155,11 @@ SAFETY: Tents and fumes: Never use a heater, stove, grill or generator inside a 
 - Pipe insulation & faucet covers ($20–$50)
 - Dual-fuel inverter generator ($900–$1,500)
 - Generator cord + outdoor extension cords ($60–$120)
-- 5-gallon gas cans + stabilizer x 6 ($180–$270)
+- 5-gallon gas cans + stabilizer x 4 ($120–$180)
 - Generator inlet + interlock (electrician-installed) ($500–$1,500)
 - Flood kit ($50–$150)
 - 20-lb propane cylinders x 2 ($100–$140)
 - Multi-day cooler ($40–$90)
-- Food storage buckets x 8 ($160–$280)
 - Emergency toilet kit ($25–$50)
 - Window protection ($150–$600)
 - Battery backup sump pump ($250–$500)
@@ -171,13 +169,11 @@ SAFETY: Tents and fumes: Never use a heater, stove, grill or generator inside a 
 - Fire/water-resistant document pouch ($20–$60)
 - Water treatment tablets (chlorine dioxide) ($10–$20)
 - Kids comfort & activity kit ($20–$50)
-- Spare filter elements or cartridges ($20–$60)
 - Go-bag backpack x 2 ($80–$240)
 - Vehicle emergency kit ($100–$200)
 - Tent + tarps ($150–$450)
 - Water transport for off-grid site ($40–$90)
 3 days: 36 items, about $3,908–$8,664.
-2 weeks: 36 items, about $4,366–$9,242.
 
 Sources:
 - Ready.gov — Build a Kit & Make a Plan: https://www.ready.gov/kit

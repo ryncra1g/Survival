@@ -2889,7 +2889,7 @@
           "items": [
             {
               "id": "leave-shelter-69",
-              "text": "A public shelter is always your backup. They open only when officials announce them: check county alerts and the American Red Cross shelter finder. Shelters provide the basics only: bring bedding and personal items.",
+              "text": "A public shelter is always your backup. They open only when officials announce them: check county alerts and the American Red Cross shelter finder. Shelters may not have cots or bedding at first: bring bedding and personal items.",
               "link": {
                 "label": "Find an open shelter (American Red Cross)",
                 "url": "https://www.redcross.org/get-help/disaster-relief-and-recovery-services/find-an-open-shelter.html"

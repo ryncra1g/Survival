@@ -6,7 +6,7 @@ import { CO_RULE } from "@/lib/safety/required";
 import { pdfSafe } from "./PlanPdf";
 import { BRAND } from "@/lib/brand";
 import { firstScreen } from "@/lib/plan/nextSteps";
-import { shortPlan, type StageKey } from "@/lib/plan/short";
+import { GO_FURTHER_LINE, shortPlan, type StageKey } from "@/lib/plan/short";
 import { usdRange } from "@/lib/plan/format";
 
 /**
@@ -76,8 +76,9 @@ export function FridgeChecklist({ doc, level = FRIDGE_LEVELS[0], stage, planUrl 
   const s = styles(level.f);
   const { first, heading, amounts, day0, ifThen, contacts } = fridgeContent(doc, level);
   // The shopping list's current stage and where the rest is. No product links of any kind on this sheet.
-  const cur = shortPlan(doc, stage).stages[0];
-  const listLine = cur ? `Your shopping list (${cur.label}): ${cur.gear.filter((g) => !g.later).length} items, about ${usdRange(cur.totalLow, cur.totalHigh)}. The full plan is online${planUrl ? `: ${planUrl}` : "."}` : "";
+  const sp = shortPlan(doc, stage);
+  const cur = sp.stages[0];
+  const listLine = cur ? `Your shopping list (${cur.label}): ${cur.gear.filter((g) => !g.later).length} items, about ${usdRange(cur.totalLow, cur.totalHigh)}.${sp.goFurther ? ` ${GO_FURTHER_LINE}` : ""} The full plan is online${planUrl ? `: ${planUrl}` : "."}` : "";
   const Top = ({ back }: { back?: boolean }) => (
     <View style={s.top}>
       <Text style={s.title}>Emergency checklist</Text>

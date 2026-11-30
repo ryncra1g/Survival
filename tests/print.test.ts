@@ -43,8 +43,15 @@ describe("the short plan PDF", () => {
     expect(t).toContain("Safety");
     expect(safetyCallouts(doc).length).toBeGreaterThan(0);
     for (const c of safetyCallouts(doc)) expect(t).toContain(squash(c.title));
-    expect(t).toContain(`Shopping list: ${sp.stages[0].label}`); // the plan's own list; this plan goes further (90 days)
-    expect(sp.stages[0].key).toBe("far");
+    // the short plan covers at most 2 weeks; this plan goes further (90 days), so one line says those items are in the full plan
+    expect(sp.stages[0].key).toBe("w2");
+    expect(sp.goFurther).toBe(true);
+    expect(t).toContain("Shopping list: 2 weeks");
+    expect(t).toContain("Your Go further items are in the full plan.");
+    expect(t).not.toContain("Shopping list: 90 days");
+    // what the household has but the short plan leaves out, by name
+    expect(sp.omittedTitles).toEqual(expect.arrayContaining(["pets", "kids", "communications"]));
+    expect(t).toContain("Also in your full plan: " + sp.omittedTitles.join(", ") + ".");
     // where the rest is
     expect(t).toContain("The full plan, with every section and the complete shopping list, is online");
     expect(t.replace(/ /g, "")).toContain("https://app.example/plan/abc"); // the address wraps in pieces
@@ -77,12 +84,26 @@ describe("the short plan PDF", () => {
     expect(stageChoice({ "stage-far": true }, doc.overview)).toBe("w2"); // no Go further list in a 2-week plan
     // a plan that goes further defaults to its Go further list, like the dashboard
     const far = (await buildPlan(LARGEST)).document;
-    expect(await text(await renderPlanPdf(far))).toContain("Shopping list: 90 days");
-    expect(stageChoice({}, far.overview)).toBe("far");
+    // the short PDF covers at most 2 weeks, even with Go further saved or chosen, and says where the rest is; the full PDF is the complete plan
+    for (const stage of [undefined, "far"] as const) {
+      const t = await text(await renderPlanPdf(far, { stage }));
+      expect(t).toContain("Shopping list: 2 weeks");
+      expect(t).toContain("Your Go further items are in the full plan.");
+    }
+    expect(await text(await renderPlanPdf(doc))).not.toContain("Go further items");
+    expect(stageChoice({}, far.overview)).toBe("far"); // the dashboard's default
     expect(stageChoice({ "stage-far": true }, far.overview)).toBe("far");
     expect(stageChoice({}, doc.overview)).toBe("w2");
     expect(stageChoice(undefined, doc.overview)).toBe("w2");
   }, 120_000);
+
+  it("names only what applies: a household with no pets or kids is not told about them", async () => {
+    const { document: doc } = await buildPlan({ ...LARGEST, pets: [], childrenAges: [], toddlerNeeds: [] });
+    const sp = shortPlan(doc);
+    expect(sp.omittedTitles).not.toContain("pets");
+    expect(sp.omittedTitles).not.toContain("kids");
+    expect(sp.omittedTitles).toContain("communications");
+  }, 60_000);
 
   it("every persona's short plan is 12 pages or fewer and keeps the first-steps rules", async () => {
     for (const p of PERSONAS) {

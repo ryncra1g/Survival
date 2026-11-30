@@ -7,7 +7,7 @@ export const LEAVE_TEXT = {
   car: "Keep a list in the glove box of what to load: go-bags, documents, medicines, water, chargers, pet carriers.",
   perPerson: "Give each person a short list: clothes for a few days, a charger, glasses or hearing-aid batteries, and a child's comfort item.",
   docs: "Keep copies of IDs and insurance in one pouch, with photos on your phone, and daily medicines in their original containers. Ask your pharmacist about early refills.",
-  shelter: "A public shelter is always your backup. They open only when officials announce them: check county alerts and the American Red Cross shelter finder. Shelters provide the basics only: bring bedding and personal items.",
+  shelter: "A public shelter is always your backup. They open only when officials announce them: check county alerts and the American Red Cross shelter finder. Shelters may not have cots or bedding at first: bring bedding and personal items.",
   shelterPets: "Ask your county which shelters take pets. Not all do.",
   friends: "Friend or relative: ask now whether you could stay, for how long and where to meet.",
   second: "Another home you own: check what is there, so you only pack what is missing.",

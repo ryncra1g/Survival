@@ -8,7 +8,7 @@ import { CHAPTER_ICON, ICON_PATHS, SECTION_ICON, type IconName } from "@/lib/ico
 import { groupIntoChapters } from "@/lib/plan/chapters";
 import { firstScreen, howToText, REASSURANCE } from "@/lib/plan/nextSteps";
 import { STAGE } from "@/lib/plan/priority";
-import { FULL_PLAN_LINE, shortBlocks, shortPlan, type ShortPlan, type StageKey } from "@/lib/plan/short";
+import { alsoInFullPlan, FULL_PLAN_LINE, GO_FURTHER_LINE, shortBlocks, shortPlan, type ShortPlan, type StageKey } from "@/lib/plan/short";
 import { usdRange } from "@/lib/plan/format";
 
 /**
@@ -490,7 +490,8 @@ export function ShortPlanPdf({ doc, sp, planUrl, diyTips = false }: { doc: PlanD
           </View>
         ) : null}
 
-        {sp.omittedTitles.length ? <Text style={s.p}>Also in the full plan: {pdfSafe(sp.omittedTitles.join(", "))}.</Text> : null}
+        {sp.goFurther ? <Text style={s.p}>{GO_FURTHER_LINE}</Text> : null}
+        {sp.omittedTitles.length ? <Text style={s.p}>{pdfSafe(alsoInFullPlan(sp.omittedTitles))}</Text> : null}
         <Text style={[s.h2Text, { marginTop: 24, marginLeft: 0 }]}>Sources &amp; disclaimers</Text>
         <Text style={s.disclaimer}>{pdfSafe(doc.disclaimer)}</Text>
         {doc.sources.map((src) => (

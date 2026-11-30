@@ -226,6 +226,11 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
   // The current list is saved with the plan's ticks (stage-d3 / stage-w2 / stage-far), so the PDF, the fridge sheet and the
   // email use the same choice.
   const [stageKey, setStageKeyState] = useState<string | null>(() => (["d3", "w2", "far"] as const).find((k) => checks[`stage-${k}`]) ?? null);
+  // In the demo the ticks load from the browser after the first render: pick up a saved stage then.
+  useEffect(() => {
+    const saved = (["d3", "w2", "far"] as const).find((k) => checks[`stage-${k}`]);
+    if (saved) setStageKeyState((cur) => cur ?? saved);
+  }, [checks]);
   const setStageKey = (k: string | null) => {
     setStageKeyState(k);
     for (const sk of ["d3", "w2", "far"]) if (!!checks[`stage-${sk}`] !== (sk === k)) toggle(`stage-${sk}`);
