@@ -186,7 +186,7 @@ function controlInputs(): Input[] {
     answers: { ...BASE, spending: level },
   });
   return [
-    g("3 days", "scenario 72 hours", variant("scenario 72h")),
+    g("3 days", "scenario 3 days", variant("scenario 72h")),
     g("Go further (30 days)", "scenario 30 days", variant("scenario 30d")),
     g("Go further (90 days)", "scenario 90 days", variant("scenario 90d")),
     spend("essential"), spend("standard"), spend("premium"),

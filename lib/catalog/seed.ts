@@ -350,7 +350,7 @@ const seed: Seed[] = [
   },
   {
     id: "go-bag-kit", category: "Evacuation", name: "Premium pre-packed go-bag",
-    spec: "Pre-packed 72-hour kit in a weatherproof pack: water filter, stove (outdoor use), shelter, first aid, light, power bank",
+    spec: "Pre-packed 3-day kit in a weatherproof pack: water filter, stove (outdoor use), shelter, first aid, light, power bank",
     models: ["Uncharted Supply Co. The Seventy2", "Preppi PREPPI72"], priceLow: 300, priceHigh: 450, tier: 3, phase: 3, priority: 7,
     qty: "adults", tags: ["evacuation"], group: "go-bag", level: "premium",
   },

@@ -26,7 +26,7 @@ export const AI_COPIED = "Copied. Paste it into your AI assistant to get started
 /** Health topics never leave the plan in this summary. */
 export const HEALTH_WORDS = /\b(cpap|bipap|oxygen|nebuli[sz]er|medic(al|ation|ine)s?|prescri\w*|pharmac\w*|insulin|dialysis|mobility|wheelchair|powered device|health|diagnos\w*|dose|dosing|dosage)\b/i;
 
-const DAYS: Record<number, string> = { 3: "72 hours", 14: "2 weeks", 30: "30 days", 90: "90 days" };
+const DAYS: Record<number, string> = { 3: "3 days", 14: "2 weeks", 30: "30 days", 90: "90 days" };
 
 /** Drop clauses about health (e.g. "medication lists") but keep the rest of a schedule line. */
 function withoutHealth(task: string): string {

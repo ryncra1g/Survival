@@ -29,7 +29,7 @@ describe("water", () => {
     expect(w.threeDayGal).toBe(12); // ceil(11.55)
   });
 
-  it("72-hour single adult stores everything, no filtration", () => {
+  it("3-day single adult stores everything, no filtration", () => {
     const w = computeWater(at({ adults: 1, scenarioDays: 3 }), C);
     expect(w.dailyGal).toBe(1);
     expect(w.storedGal).toBe(3);
