@@ -93,7 +93,7 @@ export function Dashboard({ priority, affiliate = false, top }: { priority: Prio
   return (
     // On phones the title and 3 cards fill exactly one screen, so everything else starts below the fold. Only with 3
     // cards: with fewer (or everything done) the page just flows on, with no empty screen (code review).
-    <div className={shown.length >= 3 ? "max-sm:min-h-[calc(100svh-5.25rem)]" : ""} data-testid="first-screen">
+    <div className={shown.length >= 3 ? "max-sm:min-h-[calc(100svh-12rem)]" : ""} data-testid="first-screen">
     {top}
     <section aria-labelledby="dash-h" className="mt-3" data-testid="dashboard">
       <h2 id="dash-h" className="sr-only">Your plan at a glance</h2>

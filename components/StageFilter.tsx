@@ -1,4 +1,6 @@
 "use client";
+import { useContext } from "react";
+import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import { useChecks } from "./ChecksContext";
 import { useLive, type LiveState } from "./useLiveOwned";
 import { usdRange } from "@/lib/plan/format";
@@ -10,10 +12,14 @@ import type { Overview } from "@/lib/plan/document";
  * copy of the filter (one at the top of each section) agrees.
  */
 export function useStageChoice() {
-  const { checks, toggle } = useChecks();
+  const { checks, toggle, afterSave } = useChecks();
+  // The plan page shows the selected stage (its amounts and day counts), so once the choice is saved the page is refreshed.
+  const router = useContext(AppRouterContext);
   const stageKey = (["d3", "w2", "far"] as const).find((k) => checks[`stage-${k}`]) ?? null;
   const setStageKey = (k: string | null) => {
-    for (const sk of ["d3", "w2", "far"]) if (!!checks[`stage-${sk}`] !== (sk === k)) toggle(`stage-${sk}`);
+    let changed = false;
+    for (const sk of ["d3", "w2", "far"]) if (!!checks[`stage-${sk}`] !== (sk === k)) { toggle(`stage-${sk}`, true); changed = true; }
+    if (changed && router) afterSave(() => router.refresh());
   };
   return { stageKey, setStageKey };
 }

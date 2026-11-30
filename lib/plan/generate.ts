@@ -6,7 +6,6 @@ import type { RuleConstants } from "@/lib/rules/constants";
 import { lintDocument } from "@/lib/safety/linter";
 import { writeSummaries } from "@/lib/llm/writer";
 import { assembleDocument, buildDraft, gearLines, planTotals } from "./build";
-import { LEAVING_HOME, shortBlocks, STAYING_HOME } from "./short";
 import type { PlanDocument } from "./document";
 import type { OnStage } from "./stages";
 import { lookupZip } from "@/lib/zip/profile";
@@ -70,7 +69,7 @@ export async function generatePlan(
         print = {
           subtitle: doc2.subtitle,
           stats: doc2.overview!.stats,
-          sections: [...STAYING_HOME, ...LEAVING_HOME].flatMap((id) => doc2.sections.filter((x) => x.id === id)).map((x) => ({ ...x, blocks: shortBlocks(x.blocks, true) })),
+          sections: doc2.sections,
         };
       }
       return { key, label, days, gear, ...planTotals(cp), ...(print ? { print } : {}) };

@@ -1,7 +1,8 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
-type Ctx = { checks: Record<string, boolean>; toggle: (id: string) => void };
+/** `toggle(id, true)` saves right away (a choice the page itself depends on, like the stage); `afterSave(fn)` runs fn once, when the next save has landed. */
+type Ctx = { checks: Record<string, boolean>; toggle: (id: string, immediate?: boolean) => void; afterSave: (fn: () => void) => void };
 const ChecksCtx = createContext<Ctx | null>(null);
 
 /**
@@ -21,13 +22,20 @@ export function ChecksProvider({ planId, initial = {}, sync = false, children }:
   }, [key, sync]);
 
   const pending = useRef<Record<string, boolean> | null>(null);
+  const after = useRef<(() => void)[]>([]);
   const save = useCallback(
     (keepalive: boolean) => {
       const body = pending.current;
       if (!body) return;
       pending.current = null;
+      // Callbacks waiting on a save (the stage refresh) belong to this one: it carries the choice they were registered for.
+      const waiting = after.current.splice(0);
       if (timer.current) clearTimeout(timer.current);
-      fetch(`/api/plans/${planId}/checks`, { method: "PUT", keepalive, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ checks: body }) }).catch(() => {});
+      fetch(`/api/plans/${planId}/checks`, { method: "PUT", keepalive, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ checks: body }) })
+        .then((r) => {
+          if (r.ok && !keepalive) waiting.forEach((fn) => fn()); // only once the choice is saved
+        })
+        .catch(() => {});
     },
     [planId],
   );
@@ -40,7 +48,7 @@ export function ChecksProvider({ planId, initial = {}, sync = false, children }:
   }, [save, sync]);
 
   const toggle = useCallback(
-    (id: string) => {
+    (id: string, immediate = false) => {
       setChecks((prev) => {
         const next = { ...prev, [id]: !prev[id] };
         try {
@@ -49,14 +57,15 @@ export function ChecksProvider({ planId, initial = {}, sync = false, children }:
         if (sync) {
           if (timer.current) clearTimeout(timer.current);
           pending.current = next;
-          timer.current = setTimeout(() => save(false), 400);
+          timer.current = setTimeout(() => save(false), immediate ? 0 : 400);
         }
         return next;
       });
     },
     [key, save, sync],
   );
-  return <ChecksCtx.Provider value={{ checks, toggle }}>{children}</ChecksCtx.Provider>;
+  const afterSave = useCallback((fn: () => void) => void after.current.push(fn), []);
+  return <ChecksCtx.Provider value={{ checks, toggle, afterSave }}>{children}</ChecksCtx.Provider>;
 }
 
 export function useChecks(): Ctx {

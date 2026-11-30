@@ -15,6 +15,9 @@ async function quickPlan(page: Page): Promise<string> {
   await page.getByRole("button", { name: "Build my free plan" }).click();
   await expect(page).toHaveURL(/\/q\//);
   const id = page.url().split("/q/")[1];
+  // Leave the questionnaire page first: its draft autosave (empty here) must not land after the build and replace the answers.
+  await page.goto("/help");
+  await page.waitForTimeout(500);
   const r = await page.request.post(`/api/questionnaire/${id}/generate`, { data: { answers: SAMPLE, consent: { terms: true, health: true } }, headers: O });
   expect(r.status()).toBe(200);
   return (await r.json()).planId;
@@ -287,6 +290,7 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   const waterBox = await page.locator("details#water").boundingBox();
   expect(waterBox!.width).toBeGreaterThan(300); // an opened card spans the full row
   await page.locator("details#water > summary").click();
+  await page.getByRole("tab", { name: "Do now" }).click(); // the dashboard is the first thing in Do now
   await page.getByTestId("more-this-stage-toggle").click();
   await page.getByTestId("dashboard").getByRole("link", { name: /full priority list/ }).click();
   await expect(page.locator("details#priorities")).toHaveAttribute("open", ""); // a link to a card shows its section and opens it
@@ -505,8 +509,7 @@ test("à la carte: switch a gear item's level from the plan", async ({ page }) =
   await expect(water.getByTestId("compare-current-total")).toHaveText(/^Your gear list now: \$[\d,]+–\$[\d,]+\. Prices are estimates\.$/);
   const premiumWater = water.getByRole("button", { name: /Switch to Premium: Stackable water bricks/ });
   await premiumWater.click();
-  await expect(page).toHaveURL(/\/plan\/[0-9a-f-]{36}#gear/);
-  expect(page.url()).not.toContain(planId);
+  await expect(page).toHaveURL(new RegExp(`/plan/(?!${planId})[0-9a-f-]{36}#gear`)); // the rebuilt plan is a new plan (waits for the redirect)
   await expect(page.locator("details#gear").getByText("Stackable water bricks").first()).toBeVisible();
   await expect(page.locator("details#gear [aria-current=true]").filter({ hasText: "Premium" }).first()).toBeVisible();
 });

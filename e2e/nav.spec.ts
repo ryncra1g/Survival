@@ -142,7 +142,14 @@ test.describe("phone, 375px: bottom tab bar", () => {
       await expect(filter).toBeVisible();
       const p = (await panel.boundingBox())!;
       const f = (await filter.boundingBox())!;
-      expect(f.y - p.y, `${t.label}: the filter is at the top of the section`).toBeLessThan(120);
+      if (t.id === "do-now") {
+        // Do now opens with the first screen (Start with these 3); its filter comes right after it, before the overview
+        const cards = page.getByTestId("first-screen");
+        const c = (await cards.boundingBox())!;
+        expect(f.y, "Do now: the filter follows the first screen").toBeGreaterThanOrEqual(c.y + c.height - 1);
+        const overview = (await page.getByTestId("plan-overview").first().boundingBox())!;
+        expect(overview.y).toBeGreaterThan(f.y);
+      } else expect(f.y - p.y, `${t.label}: the filter is at the top of the section`).toBeLessThan(120);
       await expect(filter.getByRole("group", { name: "Stage" }).getByRole("button")).not.toHaveCount(0);
     }
     // choosing a stage in one section is the choice in every section
@@ -150,6 +157,17 @@ test.describe("phone, 375px: bottom tab bar", () => {
     await page.locator("#ch-supplies").getByTestId("stage-filter").getByRole("button", { name: "3 days" }).click();
     await page.getByRole("tab", { name: "People" }).click();
     await expect(page.locator("#ch-people-plans").getByTestId("stage-filter").getByRole("button", { name: "3 days" })).toHaveAttribute("aria-pressed", "true");
+    // the cards follow the stage: the header line, and the water card's amount, are the 3-day ones (the plan is saved and refreshed)
+    await expect(page.getByRole("heading", { level: 1 }).locator("xpath=following-sibling::*[1]")).toContainText("72 hours", { timeout: 15_000 });
+    await page.getByRole("tab", { name: "Supplies" }).click();
+    await expect(page.locator("details#water").getByTestId("card-key")).toContainText("12 gal");
+    await expect(page.locator("details#water")).not.toContainText("54 gal");
+    await page.reload(); // the choice is saved with the plan
+    await expect(page.getByRole("heading", { level: 1 }).locator("xpath=following-sibling::*[1]")).toContainText("72 hours");
+    await expect(page.locator("details#water").getByTestId("card-key")).toContainText("12 gal");
+    await page.locator("#ch-supplies").getByTestId("stage-filter").getByRole("button", { name: "2 weeks" }).click();
+    await expect(page.locator("details#water").getByTestId("card-key")).toContainText("54 gal", { timeout: 15_000 });
+    await expect(page.getByRole("heading", { level: 1 }).locator("xpath=following-sibling::*[1]")).toContainText("2 weeks");
   });
 
   test("keyboard and screen readers: tab roles, labels and arrow keys", async () => {
@@ -182,6 +200,16 @@ test.describe("desktop, 1024px: one sticky row at the top", () => {
 
   test("one row that never wraps, sticky while scrolling, with the full names", async () => {
     await page.setViewportSize(SIZE);
+    // first load, nothing scrolled: the tab row is right under the site header, in view, and the overview is the first content of Do now
+    await page.goto(`/plan/${planId}`);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const nav0 = (await page.getByTestId("plan-nav").boundingBox())!;
+    const headerBottom = await page.evaluate(() => document.querySelector("header")!.getBoundingClientRect().bottom);
+    expect(nav0.y - headerBottom, "the row is right under the site header").toBeLessThanOrEqual(16);
+    expect(nav0.y + nav0.height, "the row is on the first screen").toBeLessThanOrEqual(SIZE.height);
+    for (const id of ["dashboard", "plan-overview"]) await expect(page.locator("#ch-do-now").getByTestId(id)).toBeVisible();
+    const dash = (await page.getByTestId("dashboard").boundingBox())!;
+    expect(dash.y, "Start with these 3 comes after the row").toBeGreaterThan(nav0.y + nav0.height - 1);
     await page.goto(`/plan/${planId}#supplies`);
     await page.getByRole("button", { name: "Expand all" }).click();
     const tabs = page.getByRole("tablist", { name: "Plan sections" }).getByRole("tab");

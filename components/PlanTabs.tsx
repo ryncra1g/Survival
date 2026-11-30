@@ -23,7 +23,7 @@ const chapterOf = (chapters: NavChapter[], raw: string) =>
  * reload, Back and a shared link keep it; a link to a card (#water) opens the section that holds it, and the card. Without
  * JavaScript every section is shown (the server marks the others hidden, and a noscript rule shows them).
  */
-export function PlanTabs({ chapters, panels }: { chapters: NavChapter[]; panels: Record<string, ReactNode> }) {
+export function PlanTabs({ chapters, panels, header }: { chapters: NavChapter[]; panels: Record<string, ReactNode>; header?: ReactNode }) {
   const [active, setActive] = useState(chapters[0]?.id ?? "");
   const top = useRef<HTMLDivElement>(null);
   const tabs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -95,11 +95,10 @@ export function PlanTabs({ chapters, panels }: { chapters: NavChapter[]; panels:
 
   const setAll = (open: boolean) => document.querySelectorAll<HTMLDetailsElement>("details[data-section]").forEach((d) => (d.open = open));
   return (
-    <div data-plan-nav className="mt-6">
+    <div data-plan-nav>
       <noscript>
         <style>{"[data-panel]{display:block !important}"}</style>
       </noscript>
-      <div ref={top} className="scroll-mt-4 md:scroll-mt-16" />
       <nav
         aria-label="Plan sections"
         data-testid="plan-nav"
@@ -134,6 +133,8 @@ export function PlanTabs({ chapters, panels }: { chapters: NavChapter[]; panels:
           })}
         </div>
       </nav>
+      {header && <div className="mt-4">{header}</div>}
+      <div ref={top} className="scroll-mt-4 md:scroll-mt-16" />
       <div className="no-print mt-2 flex justify-end gap-4 text-sm">
         <button type="button" className="underline min-h-[44px] px-1" onClick={() => setAll(true)}>Expand all</button>
         <button type="button" className="underline min-h-[44px] px-1" onClick={() => setAll(false)}>Collapse all</button>

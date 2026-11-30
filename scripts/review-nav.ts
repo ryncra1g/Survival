@@ -68,6 +68,16 @@ async function makePlan(page: Page): Promise<string> {
   await page.evaluate((y) => window.scrollTo(0, y), Math.floor(total / 2));
   await page.waitForTimeout(300);
   await page.screenshot({ path: `${OUT}/desktop-3-sticky-middle.png` });
+  // the stage filter changes the cards: Supplies with 3 days selected (the plan is saved and refreshed)
+  await page.goto(`/plan/${id}#supplies`);
+  await page.locator("#ch-supplies").getByTestId("stage-filter").getByRole("button", { name: "3 days" }).click();
+  await page.waitForTimeout(2500);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: `${OUT}/desktop-4-supplies-3days.png` });
+  await page.goto(`/plan/${id}#do-now`);
+  await page.waitForTimeout(800);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: `${OUT}/desktop-5-do-now-3days.png` });
   await browser.close();
   console.log("wrote", OUT);
 })();
