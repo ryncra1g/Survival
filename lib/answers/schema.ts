@@ -306,7 +306,7 @@ export function storageOptions(a: Pick<Answers, "hasGarage" | "hasBasement" | "h
 }
 
 export const LABELS = {
-  scenarioDays: { 3: "72 hours", 14: "2 weeks", 30: "30 days", 90: "90 days" } as Record<number, string>,
+  scenarioDays: { 3: "3 days", 14: "2 weeks", 30: "30 days", 90: "90 days" } as Record<number, string>,
   heat: {
     natural_gas: "Natural gas",
     oil: "Heating oil",

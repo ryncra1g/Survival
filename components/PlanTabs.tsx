@@ -36,14 +36,15 @@ export function PlanTabs({ chapters, panels, header }: { chapters: NavChapter[];
   const go = useCallback(() => {
     const raw = hashId();
     if (!raw) return setActive(latest.current[0]?.id ?? "");
-    const ch = chapterOf(latest.current, raw);
+    // A section or card id, or any other place on the page (like #email): the tab that holds it.
+    const ch = chapterOf(latest.current, raw) ?? document.getElementById(raw)?.closest("[data-panel]")?.getAttribute("data-chapter") ?? undefined;
     if (!ch) return;
     setActive(ch);
     // Once the section is showing (its card is hidden until then): open the card and bring it, or the section, into view.
     requestAnimationFrame(() => {
       const card = document.getElementById(raw);
       if (card instanceof HTMLDetailsElement) card.open = true;
-      if (card instanceof HTMLDetailsElement) card.scrollIntoView();
+      if (card && card.id !== `ch-${ch}`) card.scrollIntoView();
       else top.current?.scrollIntoView();
     });
   }, []);

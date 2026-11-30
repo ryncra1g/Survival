@@ -85,7 +85,7 @@ Each gear "slot" has up to three levels. The budget sets the default, and people
 | Battery (house) | — | 1–2 kWh station | 3–4 kWh expandable station |
 | Water filter | Squeeze filter | Gravity bag | Countertop gravity system |
 | Two-way comms | FRS walkie-talkies | GMRS radios | Satellite messenger |
-| Go-bag (fallback households) | Backpack you own + missing pieces | 30–40 L pack | Pre-packed premium 72-hour kit |
+| Go-bag (fallback households) | Backpack you own + missing pieces | 30–40 L pack | Pre-packed premium 3-day kit |
 | Shelter (raw land) | Tarp kit | Family tent | Canvas bell/cabin tent |
 | Vehicle kit (fallback + car) | Basic kit | Jump starter, inflator, strap | Recovery + rooftop cargo kit |
 | Food | Bulk staples you store yourself | — | Freeze-dried 25-year food |

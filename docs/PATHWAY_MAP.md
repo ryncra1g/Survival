@@ -710,10 +710,10 @@ Each level on the first household in which the slot is offered; compared with th
 
 #### 3 days
 
-*Planned in PR 2. Closest today: scenario 72 hours.* The duration question goes away; stages become a dashboard filter.
+*Planned in PR 2. Closest today: scenario 3 days.* The duration question goes away; stages become a dashboard filter.
 
 - **Recommendations:** + Set aside $200 in small bills. · + Finish stored water: 6 gallons (1 7-gal jug). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $602–$1,208. · + Build a 3-day pantry from the food list (about 14 thousand calories). · + Containers for 6 gallons, filled and sealed. · − Set aside $500 in small bills. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Build a 2-week pantry from the food list (about 65 thousand calories). · − Containers for 28 gallons, filled and sealed.
-- **Other plan text:** +39 / −42 lines (e.g. + 2 people · Long Island · 72 hours · Standard spending · + This plan covers 2 people in the Long Island area for a 72-hour disruption. Eve… · + …and 37 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 40 more)
+- **Other plan text:** +39 / −42 lines (e.g. + 2 people · Long Island · 3 days · Standard spending · + This plan covers 2 people in the Long Island area for a 3-day disruption. Every… · + …and 37 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 40 more)
 - **Supplies to buy:** Δ `water-jug` ×4→×1
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); key amounts: + 6 gal water to store; + 13,800 calories of food; + $200 cash on hand; − 28 gal water to store; − 64,400 calories of food; − $500 cash on hand; amounts: + 6 gal water to store; + 13,800 calories of food; + $200 cash on hand; − 28 gal water to store; − 64,400 calories of food; − $500 cash on hand
 

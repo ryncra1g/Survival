@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
-import { ACCOUNT_ITEMS, menuItems } from "@/lib/menu";
+import { ACCOUNT_ITEMS, menuItems, planIdFromPath, planMenuItems } from "@/lib/menu";
 
 const labels = (s: Parameters<typeof menuItems>[0]) => menuItems(s).map((i) => i.label);
 
@@ -34,5 +34,20 @@ describe("site menu (D9)", () => {
 describe("accounts-track menu pages (D1–D4, D12)", () => {
   it("every accounts-track link points to a page that exists", () => {
     for (const a of ACCOUNT_ITEMS) expect(existsSync(`app/${a.href.replace(/^\//, "")}/page.tsx`), a.href).toBe(true);
+  });
+});
+
+describe("the plan's own actions in the site menu", () => {
+  const id = "3f2b1c4d-0000-4000-8000-000000000001";
+  it("finds a plan id in a plan path, and nothing in other paths", () => {
+    expect(planIdFromPath(`/plan/${id}`)).toBe(id);
+    expect(planIdFromPath(`/plan/${id}/places`)).toBe(id);
+    for (const p of ["/", "/plan", "/plan/not-an-id", `/plans/${id}`, `/account/plan/${id}`, null, undefined]) expect(planIdFromPath(p as string), String(p)).toBeNull();
+  });
+  it("lists Save, the PDFs, the fridge checklist and Print; Save only while no email is saved", () => {
+    expect(planMenuItems(id, true).map((i) => i.label)).toEqual(["Save my plan", "Download PDF (short plan)", "Download the full plan", "Fridge checklist", "Print"]);
+    expect(planMenuItems(id, false).map((i) => i.label)).toEqual(["Download PDF (short plan)", "Download the full plan", "Fridge checklist", "Print"]);
+    const links = planMenuItems(id, true).flatMap((i) => ("href" in i ? [i.href] : []));
+    expect(links).toEqual([`/plan/${id}#email`, `/api/plans/${id}/pdf`, `/api/plans/${id}/pdf?full=1`, `/api/plans/${id}/checklist`]);
   });
 });

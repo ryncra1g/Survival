@@ -47,7 +47,7 @@ const HOUSEHOLDS: { file: string; title: string; answers: Answers; tips?: boolea
   },
   {
     file: "5-elderly-winter",
-    title: "5. Elderly adult with mobility needs, stay home, winter storm, 72 hours",
+    title: "5. Elderly adult with mobility needs, stay home, winter storm, 3 days",
     answers: a({ zip: "55901", adults: 1, childrenAges: [], pets: [], elderlyOrMobility: true, approach: "stay_home", evacuation: { destination: "not_sure" }, storage: ["closets"], hasGarage: false, scenarioDays: 3, budget: "under_500" }),
   },
 ];

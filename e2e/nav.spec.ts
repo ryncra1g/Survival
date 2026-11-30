@@ -158,16 +158,48 @@ test.describe("phone, 375px: bottom tab bar", () => {
     await page.getByRole("tab", { name: "People" }).click();
     await expect(page.locator("#ch-people-plans").getByTestId("stage-filter").getByRole("button", { name: "3 days" })).toHaveAttribute("aria-pressed", "true");
     // the cards follow the stage: the header line, and the water card's amount, are the 3-day ones (the plan is saved and refreshed)
-    await expect(page.getByRole("heading", { level: 1 }).locator("xpath=following-sibling::*[1]")).toContainText("72 hours", { timeout: 15_000 });
+    await expect(page.getByRole("heading", { level: 1 }).locator("xpath=following-sibling::*[1]")).toContainText("3 days", { timeout: 15_000 });
     await page.getByRole("tab", { name: "Supplies" }).click();
     await expect(page.locator("details#water").getByTestId("card-key")).toContainText("12 gal");
     await expect(page.locator("details#water")).not.toContainText("54 gal");
     await page.reload(); // the choice is saved with the plan
-    await expect(page.getByRole("heading", { level: 1 }).locator("xpath=following-sibling::*[1]")).toContainText("72 hours");
+    await expect(page.getByRole("heading", { level: 1 }).locator("xpath=following-sibling::*[1]")).toContainText("3 days");
     await expect(page.locator("details#water").getByTestId("card-key")).toContainText("12 gal");
     await page.locator("#ch-supplies").getByTestId("stage-filter").getByRole("button", { name: "2 weeks" }).click();
     await expect(page.locator("details#water").getByTestId("card-key")).toContainText("54 gal", { timeout: 15_000 });
     await expect(page.getByRole("heading", { level: 1 }).locator("xpath=following-sibling::*[1]")).toContainText("2 weeks");
+  });
+
+  test("the site Menu has the plan's own actions from every tab", async () => {
+    await page.setViewportSize(SIZE);
+    for (const t of TABS) {
+      await page.goto(`/plan/${planId}#${t.id}`);
+      await page.getByTestId("site-menu").locator("summary").click();
+      const actions = page.getByTestId("menu-plan-actions");
+      for (const l of ["Save my plan", "Download PDF (short plan)", "Download the full plan", "Fridge checklist", "Print"]) await expect(actions.getByText(l, { exact: true }), `${t.label}: ${l}`).toBeVisible();
+      for (const l of ["Download PDF (short plan)", "Download the full plan", "Fridge checklist"]) {
+        const r = await page.request.get((await actions.getByRole("link", { name: l }).getAttribute("href"))!);
+        expect(r.status(), `${t.label}: ${l}`).toBe(200);
+        expect(r.headers()["content-type"]).toContain("application/pdf");
+      }
+      // the menu fits on screen with every item at least 44px tall
+      const box = (await page.getByTestId("site-menu").getByRole("navigation", { name: "Site menu" }).boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(SIZE.width);
+      for (const el of await actions.getByRole("link").all()) expect((await el.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      await page.keyboard.press("Escape");
+    }
+    // Save my plan, from a tab other than Do now, shows the Save box (and opens it)
+    await page.goto(`/plan/${planId}#power-heat`);
+    await page.getByTestId("site-menu").locator("summary").click();
+    await page.getByTestId("menu-plan-actions").getByRole("link", { name: "Save my plan" }).click();
+    await expect(page.getByRole("tab", { name: "Do now" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByTestId("save-bar")).toBeVisible();
+    await expect(page.getByTestId("save-bar")).toHaveAttribute("open", "");
+    // not on other pages
+    await page.goto("/help");
+    await page.getByTestId("site-menu").locator("summary").click();
+    await expect(page.getByTestId("menu-plan-actions")).toHaveCount(0);
   });
 
   test("keyboard and screen readers: tab roles, labels and arrow keys", async () => {

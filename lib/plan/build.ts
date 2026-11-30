@@ -233,7 +233,7 @@ export function buildTokens(cp: ComputedPlan): Record<string, string> {
   const f = cp.food;
   const p = cp.power;
   t["scenario.label"] = LABELS.scenarioDays[cp.answers.scenarioDays];
-  t["scenario.adj"] = { 3: "72-hour", 14: "2-week", 30: "30-day", 90: "90-day" }[cp.answers.scenarioDays];
+  t["scenario.adj"] = { 3: "3-day", 14: "2-week", 30: "30-day", 90: "90-day" }[cp.answers.scenarioDays];
   t["scenario.days"] = n(cp.answers.scenarioDays);
   t["household.people"] = n(cp.household.people);
   t["household.adults"] = n(cp.household.adults);
