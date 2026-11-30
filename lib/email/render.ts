@@ -195,7 +195,7 @@ export function renderShortEmail(doc: PlanDocument, meta: EmailMeta & { planUrl:
           .join("")
       : "";
   const safety = sp.safety.length ? `<h2 class="br" style="margin:28px 0 0;font-size:20px;color:${C.brand}">Safety</h2>${sp.safety.map((b) => block(b)).join("")}` : "";
-  const body = `<h1 style="margin:0 0 4px;font-size:24px;line-height:1.25">${esc(doc.title)}</h1><p style="margin:0">${muted(esc(doc.subtitle), 15)}</p>
+  const body = `<h1 style="margin:0 0 4px;font-size:24px;line-height:1.25">${esc(doc.title)}</h1><p style="margin:0">${muted(esc(sp.subtitle), 15)}</p>
 ${firstSteps(fs)}
 ${button(meta.planUrl, "Open your plan")}
 <p style="margin:0 0 8px">${muted(`${meta.pdfAttached ? "Attached: your short plan as a PDF, plus a two-sided checklist for the fridge. " : ""}${esc(FULL_PLAN_LINE)}. General guidance, not professional advice.`, 13)}</p>
@@ -207,15 +207,15 @@ ${shoppingHtml(sp, compact)}
 <p style="margin:20px 0 4px">${esc(FULL_PLAN_LINE)}: ${link(meta.planUrl, "open your plan")}.${sp.omittedTitles.length ? ` ${esc(alsoInFullPlan(sp.omittedTitles))}` : ""}${sp.goFurther ? ` ${esc(GO_FURTHER_LINE)}` : ""}</p>
 <h2 style="margin:28px 0 4px;font-size:17px">Sources &amp; disclaimers</h2><p style="margin:4px 0 8px">${muted(esc(doc.disclaimer), 13)}</p><ul style="margin:4px 0;padding-left:20px;font-size:14px">${doc.sources.map((s) => `<li>${link(s.url, s.name)}</li>`).join("")}</ul>`;
   return {
-    subject: planSubject(doc),
-    html: shell(doc.title, body, { ...meta, preheader: fs.items.length ? `${REASSURANCE} ${fs.title}.` : doc.subtitle }),
+    subject: planSubject(doc, sp.subtitle),
+    html: shell(doc.title, body, { ...meta, preheader: fs.items.length ? `${REASSURANCE} ${fs.title}.` : sp.subtitle }),
     text: planToText(doc, { ...meta, diyTips: meta.diyTips }, fs, compact),
   };
 }
 
 /** e.g. "Your 90-day emergency plan for Long Island is ready" */
-export function planSubject(doc: PlanDocument): string {
-  const [, region, scenario] = doc.subtitle.split(" · ");
+export function planSubject(doc: PlanDocument, subtitle: string = doc.subtitle): string {
+  const [, region, scenario] = subtitle.split(" · ");
   const adj: Record<string, string> = { "72 hours": "72-hour", "2 weeks": "2-week", "30 days": "30-day", "90 days": "90-day" };
   return region && scenario ? `Your ${adj[scenario] ?? scenario} emergency plan for ${region} is ready` : `Your ${BRAND.name} emergency plan`;
 }
@@ -224,7 +224,7 @@ export function planSubject(doc: PlanDocument): string {
 export function planToText(doc: PlanDocument, meta: EmailMeta & { planUrl: string; planId?: string; stage?: StageKey; diyTips?: boolean }, fs: First = firstScreen(doc), compact = false): string {
   const sp = shortPlan(doc, meta.stage);
   const first = fs.items;
-  const lines = [doc.title, doc.subtitle, ""];
+  const lines = [doc.title, sp.subtitle, ""];
   if (first.length) {
     lines.push(REASSURANCE, "", fs.title.toUpperCase());
     if (fs.note) lines.push(fs.note);

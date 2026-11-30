@@ -56,25 +56,24 @@ const styles = (f: number) =>
     listLine: { marginTop: 8 * f, fontSize: 9.5, color: muted, lineHeight: 1.3 },
   });
 
-const firstChecklist = (doc: PlanDocument, sectionId: string) =>
-  doc.sections.find((x) => x.id === sectionId)?.blocks.find((b): b is Extract<Block, { type: "checklist" }> => b.type === "checklist")?.items ?? [];
-const triggers = (doc: PlanDocument) => doc.sections.find((x) => x.id === "day0")?.blocks.find((x): x is Extract<Block, { type: "ifthen" }> => x.type === "ifthen")?.rows ?? [];
-
 /** What goes on the sheet, in order. Exported so tests can check it against the plan. */
-export function fridgeContent(doc: PlanDocument, level: Level = FRIDGE_LEVELS[0]) {
+export function fridgeContent(doc: PlanDocument, level: Level = FRIDGE_LEVELS[0], stage?: StageKey) {
+  // The amounts and the storm sheet are the printed stage's own (the rules for that many days), like the shopping list beside them.
+  const sp = shortPlan(doc, stage);
+  const day0Section = sp.staying.find((x) => x.id === "day0");
   const fs = firstScreen(doc);
   const first = fs.items.map((i) => i.title ?? i.text);
-  const amounts = (doc.overview?.stats ?? []).filter((st) => ["water", "food", "fuel", "cash"].includes(st.key)).map((st) => ({ value: st.value, label: st.label }));
-  const day0 = firstChecklist(doc, "day0").slice(0, level.storm).map((i) => i.text);
-  const ifThen = triggers(doc).slice(0, level.rules);
+  const amounts = sp.stats.filter((st) => ["water", "food", "fuel", "cash"].includes(st.key)).map((st) => ({ value: st.value, label: st.label }));
+  const day0 = (day0Section?.blocks.find((b): b is Extract<Block, { type: "checklist" }> => b.type === "checklist")?.items ?? []).slice(0, level.storm).map((i) => i.text);
+  const ifThen = (day0Section?.blocks.find((x): x is Extract<Block, { type: "ifthen" }> => x.type === "ifthen")?.rows ?? []).slice(0, level.rules);
   const pets = doc.sections.some((x) => x.id === "pets");
   const contacts = ["Out-of-area contact", "Meeting place near home", "Meeting place outside the neighborhood", "Doctor / pharmacy", ...(pets ? ["Vet"] : []), "Utility outage line"];
-  return { first, heading: fs.title, amounts, day0, ifThen, contacts };
+  return { first, heading: fs.title, amounts, day0, ifThen, contacts, subtitle: sp.subtitle };
 }
 
 export function FridgeChecklist({ doc, level = FRIDGE_LEVELS[0], stage, planUrl }: { doc: PlanDocument; level?: Level; stage?: StageKey; planUrl?: string }) {
   const s = styles(level.f);
-  const { first, heading, amounts, day0, ifThen, contacts } = fridgeContent(doc, level);
+  const { first, heading, amounts, day0, ifThen, contacts, subtitle } = fridgeContent(doc, level, stage);
   // The shopping list's current stage and where the rest is. No product links of any kind on this sheet.
   const sp = shortPlan(doc, stage);
   const cur = sp.stages[0];
@@ -82,7 +81,7 @@ export function FridgeChecklist({ doc, level = FRIDGE_LEVELS[0], stage, planUrl 
   const Top = ({ back }: { back?: boolean }) => (
     <View style={s.top}>
       <Text style={s.title}>Emergency checklist</Text>
-      <Text style={s.sub}>{back ? "Back · " : ""}{pdfSafe(doc.subtitle)}</Text>
+      <Text style={s.sub}>{back ? "Back · " : ""}{pdfSafe(subtitle)}</Text>
     </View>
   );
   return (

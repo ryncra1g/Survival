@@ -55,6 +55,8 @@ export function safetyCallouts(doc: PlanDocument): Extract<Block, { type: "callo
 }
 
 export interface ShortPlan {
+  /** The header's subtitle for the printed stage (its own horizon; "Go further in your full plan" when the plan goes further). */
+  subtitle: string;
   first: ReturnType<typeof firstScreen>;
   stats: Overview["stats"];
   staying: Section[];
@@ -74,23 +76,29 @@ export interface ShortPlan {
 export function shortPlan(doc: PlanDocument, current: StageKey = defaultStage(doc.overview)): ShortPlan {
   const byId = new Map(doc.sections.map((s) => [s.id, s]));
   const pick = (ids: readonly string[]) => ids.map((id) => byId.get(id)).filter((s): s is Section => !!s);
-  const staying = pick(STAYING_HOME);
-  const leaving = pick(LEAVING_HOME);
   const stages = doc.overview?.stages ?? [];
   // The short plan covers at most 2 weeks: a Go further list is in the full plan.
   const shown = stages.filter((x) => x.key !== "far");
   const cur = shown.find((x) => x.key === current) ?? shown.find((x) => x.key === "w2");
+  // The printed stage's own amounts, header and sections when it is not the plan's horizon; the plan itself when it is.
+  const own = cur?.print;
+  const fromPrint = (ids: readonly string[]) => (own ? ids.flatMap((id) => own.sections.filter((x) => x.id === id)) : pick(ids));
+  const staying = fromPrint(STAYING_HOME);
+  const leaving = fromPrint(LEAVING_HOME);
+  const goFurther = stages.some((x) => x.key === "far");
   return {
+    subtitle: `${own?.subtitle ?? doc.subtitle}${goFurther ? " · Go further in your full plan" : ""}`,
     first: firstScreen(doc),
-    stats: doc.overview?.stats ?? [],
+    stats: own?.stats ?? doc.overview?.stats ?? [],
     staying,
     leaving,
     safety: safetyCallouts(doc),
-    stages: cur ? [cur, ...shown.filter((x) => x.key !== cur.key)] : shown,
+    // The printed list, and only shorter ones beside it: nothing printed shows a horizon longer than the printed stage.
+    stages: cur ? [cur, ...shown.filter((x) => x.key !== cur.key && x.days < cur.days)] : shown,
     current: (cur?.key as StageKey) ?? "w2",
     omitted: doc.sections.length - staying.length - leaving.length,
     omittedTitles: doc.sections.filter((x) => !PRINTED.has(x.id)).map((x) => OMITTED_NAME[x.id] ?? x.title.toLowerCase()),
-    goFurther: stages.some((x) => x.key === "far"),
+    goFurther,
   };
 }
 

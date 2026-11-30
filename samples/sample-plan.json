@@ -5629,7 +5629,786 @@
           }
         ],
         "totalLow": 3908,
-        "totalHigh": 8664
+        "totalHigh": 8664,
+        "print": {
+          "subtitle": "4 people · Long Island · 72 hours · Standard spending",
+          "stats": [
+            {
+              "key": "water",
+              "value": "12 gal",
+              "label": "water to store",
+              "math": "3.85 gal/day × 3 days",
+              "anchor": "water"
+            },
+            {
+              "key": "food",
+              "value": "21,000",
+              "label": "calories of food",
+              "math": "7,000/day × 3 days",
+              "anchor": "food"
+            },
+            {
+              "key": "fuel",
+              "value": "3–4.8 gal",
+              "label": "gasoline per day",
+              "math": "12 generator hrs × 0.25–0.4 gal/hr",
+              "anchor": "power"
+            },
+            {
+              "key": "cash",
+              "value": "$200",
+              "label": "cash on hand",
+              "math": "$100 × 2 adults",
+              "anchor": "comms"
+            }
+          ],
+          "sections": [
+            {
+              "id": "day0",
+              "number": 3,
+              "title": "Day 0 checklist & decision triggers",
+              "summary": "When an outage or storm is coming, run this checklist. Once it hits, use the if/then table so decisions are made in advance, not under stress.",
+              "key": {
+                "value": "10",
+                "label": "steps when it happens"
+              },
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "day0-30",
+                      "text": "Check CO and smoke alarms; replace batteries if unsure.",
+                      "buy": [
+                        "co-alarm",
+                        "batteries"
+                      ],
+                      "link": {
+                        "label": "Carbon monoxide safety (CDC)",
+                        "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+                      }
+                    },
+                    {
+                      "id": "day0-31",
+                      "text": "Charge every phone, power bank and power station.",
+                      "buy": [
+                        "power-bank",
+                        "power-station-small",
+                        "power-station"
+                      ],
+                      "link": {
+                        "label": "Power outages (Ready.gov)",
+                        "url": "https://www.ready.gov/power-outages"
+                      }
+                    },
+                    {
+                      "id": "day0-32",
+                      "text": "Fill the bathtub water bladder and spare containers.",
+                      "buy": [
+                        "tub-bladder",
+                        "water-jug",
+                        "water-compact-brick",
+                        "water-bricks",
+                        "water-compact-brick-basic",
+                        "water-gallons",
+                        "water-drum"
+                      ],
+                      "link": {
+                        "label": "Make water safe to drink (EPA)",
+                        "url": "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water"
+                      }
+                    },
+                    {
+                      "id": "day0-33",
+                      "text": "Set fridge to its coldest setting; fill empty freezer space with water bottles.",
+                      "buy": [
+                        "thermometers",
+                        "coolers"
+                      ],
+                      "link": {
+                        "label": "Food safety in a power outage (FoodSafety.gov)",
+                        "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage"
+                      }
+                    },
+                    {
+                      "id": "day0-34",
+                      "text": "Get cash and refill prescriptions if you can.",
+                      "buy": [
+                        "docs-pouch"
+                      ],
+                      "link": {
+                        "label": "Older adults and people with disabilities (Ready.gov)",
+                        "url": "https://www.ready.gov/older-adults"
+                      }
+                    },
+                    {
+                      "id": "day0-35",
+                      "text": "Fuel or charge vehicles.",
+                      "buy": [
+                        "vehicle-kit",
+                        "vehicle-kit-basic"
+                      ],
+                      "link": {
+                        "label": "Plan your evacuation (Ready.gov)",
+                        "url": "https://www.ready.gov/evacuation"
+                      }
+                    },
+                    {
+                      "id": "day0-36",
+                      "text": "Test-start the generator outdoors; stage fuel and cords.",
+                      "buy": [
+                        "gas-cans",
+                        "gen-cord"
+                      ],
+                      "link": {
+                        "label": "Carbon monoxide safety (CDC)",
+                        "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "+3 more in your full plan"
+                },
+                {
+                  "type": "ifthen",
+                  "rows": [
+                    {
+                      "if": "A CO alarm sounds or anyone has headache, dizziness or nausea",
+                      "then": "Everyone outside to fresh air now. Call 911. Don't go back in until responders say it's safe."
+                    },
+                    {
+                      "if": "Power is out more than 4 hours",
+                      "then": "Discard refrigerated perishables that rose above 40°F. Keep the freezer closed (a full freezer holds about 48 hours)."
+                    },
+                    {
+                      "if": "A boil-water notice is issued or tap water looks/smells wrong",
+                      "then": "Use stored water; disinfect any other water (see Water)."
+                    },
+                    {
+                      "if": "Indoor temperature drops below 55°F",
+                      "then": "Move everyone into the warm room; close off the rest of the house."
+                    },
+                    {
+                      "if": "Indoor temperature drops below 45°F with no safe heat source",
+                      "then": "Go to your fallback location or a warming center."
+                    },
+                    {
+                      "if": "Outdoor temperature forecast below 20°F during an outage",
+                      "then": "Start the pipe-freeze protocol (see Heat & warmth)."
+                    },
+                    {
+                      "if": "Officials issue an evacuation order for your zone",
+                      "then": "Leave. Take go-bags and pets to your fallback location."
+                    },
+                    {
+                      "if": "Sewage backs up or toilets can't flush",
+                      "then": "Stop flushing; switch to the two-bucket toilet (see Sanitation)."
+                    },
+                    {
+                      "if": "A hurricane watch is issued",
+                      "then": "Do the Day 0 checklist; put up window protection; decide stay vs. go before the warning."
+                    }
+                  ],
+                  "kind": "know"
+                },
+                {
+                  "type": "tips",
+                  "compact": true,
+                  "tips": [
+                    {
+                      "id": "day0-now",
+                      "situation": "It's happening and you haven't bought anything yet.",
+                      "steps": [
+                        "Fill containers and the tub with water, and charge every phone.",
+                        "Keep the fridge and freezer closed."
+                      ],
+                      "source": {
+                        "label": "Ready.gov: Power outages",
+                        "url": "https://www.ready.gov/power-outages"
+                      }
+                    }
+                  ],
+                  "dontDo": [
+                    "Don't use candle or terracotta-pot heaters.",
+                    "Never use a grill or camp stove indoors or in a garage.",
+                    "Don't use a gas oven or stovetop to heat your home.",
+                    "Never run a car in an attached garage, even with the door open.",
+                    "Never plug a generator into a wall outlet."
+                  ],
+                  "kind": "know"
+                }
+              ]
+            },
+            {
+              "id": "water",
+              "number": 5,
+              "title": "Water",
+              "summary": "Your household uses about 3.85 gal of water a day. Store 12 gallons to cover the full 3 days.",
+              "key": {
+                "value": "12 gal",
+                "label": "water to store"
+              },
+              "blocks": [
+                {
+                  "type": "ifthen",
+                  "rows": [
+                    {
+                      "if": "Tap water is still running and no advisory",
+                      "then": "Use tap water first; save stored water."
+                    },
+                    {
+                      "if": "Boil-water notice",
+                      "then": "Boil or disinfect tap water, or use stored water."
+                    },
+                    {
+                      "if": "No tap water",
+                      "then": "Use stored water at 3.85 gal/day; use bathtub water for flushing."
+                    }
+                  ],
+                  "kind": "know"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "This plan never gives treatment amounts: follow the product label and CDC/EPA guidance.",
+                  "kind": "know"
+                },
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "water-kit-containers",
+                      "text": "Containers for 12 gallons, filled and sealed.",
+                      "buy": [
+                        "water-jug",
+                        "water-compact-brick",
+                        "water-bricks",
+                        "water-compact-brick-basic",
+                        "water-gallons",
+                        "water-drum"
+                      ],
+                      "link": {
+                        "label": "How to make water safe in an emergency (CDC)",
+                        "url": "https://www.cdc.gov/water-emergency/about/index.html"
+                      }
+                    },
+                    {
+                      "id": "water-kit-dispense",
+                      "text": "A way to get water out: the spigot on each jug, or a clean pitcher.",
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "water-kit-labels",
+                      "text": "Rotation labels: write the fill date on every container.",
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "water-kit-backup",
+                      "text": "A backup method: treatment tablets, plus unscented bleach, used as the labels direct.",
+                      "buy": [
+                        "water-tablets",
+                        "bleach"
+                      ],
+                      "link": {
+                        "label": "Make water safe to drink (EPA)",
+                        "url": "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                },
+                {
+                  "type": "tips",
+                  "tips": [
+                    {
+                      "id": "water-fill-now",
+                      "situation": "A storm is coming and you have no stored water.",
+                      "steps": [
+                        "Fill clean pots, pitchers and bottles with tap water for drinking while it's still safe.",
+                        "Fill the bathtub for flushing and washing, not for drinking."
+                      ],
+                      "source": {
+                        "label": "Ready.gov: Water",
+                        "url": "https://www.ready.gov/water"
+                      }
+                    },
+                    {
+                      "id": "water-boil",
+                      "situation": "You have no filter and no treatment tablets.",
+                      "steps": [
+                        "Let cloudy water settle, or strain it through a clean cloth.",
+                        "Boil it as CDC directs, let it cool, and store it in clean covered containers."
+                      ],
+                      "source": {
+                        "label": "CDC: Make water safe in an emergency",
+                        "url": "https://www.cdc.gov/water-emergency/about/index.html"
+                      }
+                    }
+                  ],
+                  "dontDo": [
+                    "Don't store drinking water in containers that held chemicals.",
+                    "Don't drink water that may have fuel or chemicals in it; boiling won't fix that."
+                  ],
+                  "kind": "know"
+                }
+              ]
+            },
+            {
+              "id": "food",
+              "number": 8,
+              "title": "Food",
+              "summary": "Your household needs about 7,000 calories a day — 21,000 for the full 72 hours. Your mix: all ready-to-eat. Eat perishables first, then pantry food, then bulk staples.",
+              "key": {
+                "value": "21,000",
+                "label": "calories of food"
+              },
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "store-basement",
+                      "text": "Basement: water and canned food on shelves at least a foot off the floor (your area floods); nothing you'd need in a flood down there.",
+                      "buy": [
+                        "water-drum",
+                        "storage-kit",
+                        "water-jug"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "store-garage",
+                      "text": "Garage: water jugs and bulk staples in sealed bins, away from the car's exhaust, chemicals and direct sun; not for anything that spoils in heat.",
+                      "buy": [
+                        "storage-kit",
+                        "water-jug",
+                        "water-drum"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                }
+              ]
+            },
+            {
+              "id": "heat",
+              "number": 6,
+              "title": "Heat & warmth",
+              "summary": "Winter is the most dangerous part of an outage in the Long Island area. Your plan uses a layered approach: keep the main heat running safely if you can, then shrink to one warm room, then relocate if it gets too cold.",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Your natural gas heat needs electricity for the blower, ignition or circulator pump. The safest way to keep it running is a generator (recommended below) connected through a licensed electrician's power inlet and interlock (or a transfer switch). Furnaces draw roughly 400–800 W running, so a 2,500 W+ inverter generator can handle it along with the fridge.",
+                  "kind": "know"
+                },
+                {
+                  "type": "ifthen",
+                  "rows": [
+                    {
+                      "if": "Furnace out and house above 55°F",
+                      "then": "Close up the house, layer up, wait."
+                    },
+                    {
+                      "if": "House below 55°F",
+                      "then": "Run the furnace from the generator via the inlet/interlock; or move to the warm room."
+                    },
+                    {
+                      "if": "Warm room still too cold",
+                      "then": "Use the indoor-rated propane heater in that room with the CO alarm, following its manual."
+                    },
+                    {
+                      "if": "House below 45°F and dropping",
+                      "then": "Relocate to a warming center, friends/family, or your fallback location."
+                    }
+                  ],
+                  "kind": "know"
+                },
+                {
+                  "type": "tips",
+                  "tips": [
+                    {
+                      "id": "heat-one-room",
+                      "situation": "The power is out in cold weather and you have no backup heat.",
+                      "steps": [
+                        "Pick one room to keep warm and close the doors to the rest.",
+                        "Cover windows and drafts with blankets or towels.",
+                        "Wear layers, and sleep under extra blankets together in that room."
+                      ],
+                      "source": {
+                        "label": "Ready.gov: Winter weather",
+                        "url": "https://www.ready.gov/winter-weather"
+                      }
+                    }
+                  ],
+                  "dontDo": [
+                    "Don't use candle or terracotta-pot heaters.",
+                    "Don't use a gas oven or stovetop to heat your home.",
+                    "Never use a grill or camp stove indoors or in a garage."
+                  ],
+                  "kind": "know"
+                }
+              ]
+            },
+            {
+              "id": "power",
+              "number": 7,
+              "title": "Power & fuel math",
+              "summary": "Plan on about 12 generator hours a day, burning 3–4.8 gallons of gasoline. Stored fuel of 10 gallons lasts about 2.1–3.3 days.",
+              "key": {
+                "value": "3–4.8 gal",
+                "label": "gasoline a day"
+              },
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "You don't have backup power yet. A dual-fuel inverter generator is the best value for your home; a battery power station covers quiet overnight loads.",
+                  "kind": "know"
+                },
+                {
+                  "type": "ifthen",
+                  "rows": [
+                    {
+                      "if": "Power out, short outage expected",
+                      "then": "Use power banks/power station; keep fridge closed."
+                    },
+                    {
+                      "if": "Power out more than 4 hours",
+                      "then": "Set the generator outdoors 20+ ft from the house, exhaust away; run fridge/freezer cycles."
+                    },
+                    {
+                      "if": "Generator needs refueling",
+                      "then": "Shut it off and let it cool for 15+ minutes before refueling."
+                    },
+                    {
+                      "if": "Rain or snow",
+                      "then": "Use a generator tent/cover rated for it, still in open air — never move it into the garage."
+                    },
+                    {
+                      "if": "Utility lines down near home",
+                      "then": "Stay 35+ ft away and call the utility."
+                    }
+                  ],
+                  "kind": "know"
+                },
+                {
+                  "type": "tips",
+                  "tips": [
+                    {
+                      "id": "light-flashlights",
+                      "situation": "The power is out and you have no lanterns or power bank.",
+                      "steps": [
+                        "Use flashlights for light, and keep phones for calls and alerts.",
+                        "Dim screens and turn on battery saver."
+                      ],
+                      "source": {
+                        "label": "Ready.gov: Power outages",
+                        "url": "https://www.ready.gov/power-outages"
+                      }
+                    }
+                  ],
+                  "dontDo": [
+                    "Never plug a generator into a wall outlet.",
+                    "Never run a car in an attached garage, even with the door open.",
+                    "Use flashlights, not candles: candles can start fires."
+                  ],
+                  "kind": "know"
+                }
+              ]
+            },
+            {
+              "id": "firstaid",
+              "number": 11,
+              "title": "First aid & medications",
+              "summary": "Keep a stocked first aid kit and a written list of everyone's medications and allergies. Talk to your doctor or pharmacist about keeping an extra supply.",
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "fa-46",
+                      "text": "First aid kit (bandages, gauze, tape, elastic wrap, gloves, shears, tweezers, thermometer).",
+                      "buy": [
+                        "first-aid"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "fa-47",
+                      "text": "Written list of each person's medications, doses as prescribed, allergies and doctors (keep with documents).",
+                      "buy": [
+                        "docs-pouch",
+                        "flood-kit"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "fa-48",
+                      "text": "Over-the-counter basics you already use (pain/fever reducer, allergy, stomach) — check expiration dates.",
+                      "buy": [
+                        "first-aid"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "fa-49",
+                      "text": "Extra glasses/contacts, hearing aid batteries.",
+                      "buy": [
+                        "batteries"
+                      ],
+                      "link": {
+                        "label": "Older adults and people with disabilities (Ready.gov)",
+                        "url": "https://www.ready.gov/older-adults"
+                      }
+                    },
+                    {
+                      "id": "fa-50",
+                      "text": "Children's versions of any OTC medicines you use, with the dosing tool that came in the box.",
+                      "buy": [
+                        "first-aid"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "fa-51",
+                      "text": "Take a Red Cross First Aid/CPR class.",
+                      "buy": [
+                        "first-aid"
+                      ],
+                      "link": {
+                        "label": "Find a First Aid/CPR class (American Red Cross)",
+                        "url": "https://www.redcross.org/take-a-class"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                }
+              ]
+            },
+            {
+              "id": "leaving-home",
+              "number": 16,
+              "title": "Leaving home",
+              "summary": "Know where you'd go, how you'd get there and what to take. A public shelter is always your backup.",
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "leave-62",
+                      "text": "Keep a list in the glove box of what to load: go-bags, documents, medicines, water, chargers, pet carriers.",
+                      "link": {
+                        "label": "Evacuation (Ready.gov)",
+                        "url": "https://www.ready.gov/evacuation"
+                      }
+                    },
+                    {
+                      "id": "leave-63",
+                      "text": "Give each person a short list: clothes for a few days, a charger, glasses or hearing-aid batteries, and a child's comfort item.",
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "leave-64",
+                      "text": "Keep copies of IDs and insurance in one pouch, with photos on your phone, and daily medicines in their original containers. Ask your pharmacist about early refills.",
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                },
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "leave-places-65",
+                      "text": "Ask your county which shelters take pets. Not all do.",
+                      "link": {
+                        "label": "Prepare your pets (Ready.gov)",
+                        "url": "https://www.ready.gov/pets"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                }
+              ]
+            },
+            {
+              "id": "evacuation",
+              "number": 17,
+              "title": "When you must leave",
+              "summary": "Your fallback is your land, about 120 miles away. Leave early on clear triggers and keep go-bags ready. Your trip needs about 7.2 gallons: fill up completely as soon as a storm or evacuation warning is issued.",
+              "key": {
+                "value": "7.2 gal",
+                "label": "fuel for the trip"
+              },
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "evac-destination",
+                      "text": "Add your backup destination: name, address and how to get there, printed for each go-bag.",
+                      "link": {
+                        "label": "Evacuation (Ready.gov)",
+                        "url": "https://www.ready.gov/evacuation"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                },
+                {
+                  "type": "ifthen",
+                  "rows": [
+                    {
+                      "if": "Mandatory evacuation order for your zone",
+                      "then": "Leave immediately."
+                    },
+                    {
+                      "if": "Hurricane warning and you're in an evacuation zone or a mobile/weak structure",
+                      "then": "Leave before the warning window closes — roads fill fast."
+                    },
+                    {
+                      "if": "No heat, house below 45°F, and no restoration estimate",
+                      "then": "Relocate while roads are passable."
+                    },
+                    {
+                      "if": "No water and no way to filter/collect",
+                      "then": "Relocate."
+                    },
+                    {
+                      "if": "Home damaged or unsafe (gas smell, structural damage, flooding)",
+                      "then": "Leave now; call 911/utility from a safe place."
+                    },
+                    {
+                      "if": "Roads closed or unsafe to drive",
+                      "then": "Shelter in place and use this plan's shelter-in-place sections."
+                    }
+                  ],
+                  "kind": "know"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Keep every gas vehicle at least half full. Your trip needs about 7.2 gallons: fill up completely as soon as a storm or evacuation warning is issued.",
+                  "kind": "know"
+                },
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "veh-68",
+                      "text": "Jump starter, tire inflator, tow strap",
+                      "buy": [
+                        "vehicle-kit",
+                        "vehicle-kit-premium",
+                        "vehicle-kit-basic"
+                      ],
+                      "link": {
+                        "label": "Plan your evacuation (Ready.gov)",
+                        "url": "https://www.ready.gov/evacuation"
+                      }
+                    },
+                    {
+                      "id": "veh-69",
+                      "text": "Paper road map with 2 routes marked",
+                      "buy": [
+                        "vehicle-kit",
+                        "vehicle-kit-premium",
+                        "vehicle-kit-basic"
+                      ],
+                      "link": {
+                        "label": "Plan your evacuation (Ready.gov)",
+                        "url": "https://www.ready.gov/evacuation"
+                      }
+                    },
+                    {
+                      "id": "veh-70",
+                      "text": "Blankets, water, snacks",
+                      "buy": [
+                        "food-freeze-dried",
+                        "go-bag",
+                        "go-bag-kit",
+                        "go-bag-basic"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "veh-71",
+                      "text": "Phone chargers",
+                      "buy": [
+                        "vehicle-kit",
+                        "vehicle-kit-premium",
+                        "vehicle-kit-basic"
+                      ],
+                      "link": {
+                        "label": "Plan your evacuation (Ready.gov)",
+                        "url": "https://www.ready.gov/evacuation"
+                      }
+                    },
+                    {
+                      "id": "veh-72",
+                      "text": "Flashlight, reflective triangles",
+                      "buy": [
+                        "lights",
+                        "quake-bedside",
+                        "batteries"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "veh-73",
+                      "text": "Never store spare gasoline inside the car cabin",
+                      "buy": [
+                        "gas-cans"
+                      ],
+                      "link": {
+                        "label": "Carbon monoxide safety (CDC)",
+                        "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "key": "w2",
@@ -6034,7 +6813,786 @@
           }
         ],
         "totalLow": 4366,
-        "totalHigh": 9242
+        "totalHigh": 9242,
+        "print": {
+          "subtitle": "4 people · Long Island · 2 weeks · Standard spending",
+          "stats": [
+            {
+              "key": "water",
+              "value": "54 gal",
+              "label": "water to store",
+              "math": "3.85 gal/day × 14 days",
+              "anchor": "water"
+            },
+            {
+              "key": "food",
+              "value": "98,000",
+              "label": "calories of food",
+              "math": "7,000/day × 14 days",
+              "anchor": "food"
+            },
+            {
+              "key": "fuel",
+              "value": "3–4.8 gal",
+              "label": "gasoline per day",
+              "math": "12 generator hrs × 0.25–0.4 gal/hr",
+              "anchor": "power"
+            },
+            {
+              "key": "cash",
+              "value": "$500",
+              "label": "cash on hand",
+              "math": "$250 × 2 adults",
+              "anchor": "comms"
+            }
+          ],
+          "sections": [
+            {
+              "id": "day0",
+              "number": 3,
+              "title": "Day 0 checklist & decision triggers",
+              "summary": "When an outage or storm is coming, run this checklist. Once it hits, use the if/then table so decisions are made in advance, not under stress.",
+              "key": {
+                "value": "10",
+                "label": "steps when it happens"
+              },
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "day0-30",
+                      "text": "Check CO and smoke alarms; replace batteries if unsure.",
+                      "buy": [
+                        "co-alarm",
+                        "batteries"
+                      ],
+                      "link": {
+                        "label": "Carbon monoxide safety (CDC)",
+                        "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+                      }
+                    },
+                    {
+                      "id": "day0-31",
+                      "text": "Charge every phone, power bank and power station.",
+                      "buy": [
+                        "power-bank",
+                        "power-station-small",
+                        "power-station"
+                      ],
+                      "link": {
+                        "label": "Power outages (Ready.gov)",
+                        "url": "https://www.ready.gov/power-outages"
+                      }
+                    },
+                    {
+                      "id": "day0-32",
+                      "text": "Fill the bathtub water bladder and spare containers.",
+                      "buy": [
+                        "tub-bladder",
+                        "water-jug",
+                        "water-compact-brick",
+                        "water-bricks",
+                        "water-compact-brick-basic",
+                        "water-gallons",
+                        "water-drum"
+                      ],
+                      "link": {
+                        "label": "Make water safe to drink (EPA)",
+                        "url": "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water"
+                      }
+                    },
+                    {
+                      "id": "day0-33",
+                      "text": "Set fridge to its coldest setting; fill empty freezer space with water bottles.",
+                      "buy": [
+                        "thermometers",
+                        "coolers"
+                      ],
+                      "link": {
+                        "label": "Food safety in a power outage (FoodSafety.gov)",
+                        "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage"
+                      }
+                    },
+                    {
+                      "id": "day0-34",
+                      "text": "Get cash and refill prescriptions if you can.",
+                      "buy": [
+                        "docs-pouch"
+                      ],
+                      "link": {
+                        "label": "Older adults and people with disabilities (Ready.gov)",
+                        "url": "https://www.ready.gov/older-adults"
+                      }
+                    },
+                    {
+                      "id": "day0-35",
+                      "text": "Fuel or charge vehicles.",
+                      "buy": [
+                        "vehicle-kit",
+                        "vehicle-kit-basic"
+                      ],
+                      "link": {
+                        "label": "Plan your evacuation (Ready.gov)",
+                        "url": "https://www.ready.gov/evacuation"
+                      }
+                    },
+                    {
+                      "id": "day0-36",
+                      "text": "Test-start the generator outdoors; stage fuel and cords.",
+                      "buy": [
+                        "gas-cans",
+                        "gen-cord"
+                      ],
+                      "link": {
+                        "label": "Carbon monoxide safety (CDC)",
+                        "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "+3 more in your full plan"
+                },
+                {
+                  "type": "ifthen",
+                  "rows": [
+                    {
+                      "if": "A CO alarm sounds or anyone has headache, dizziness or nausea",
+                      "then": "Everyone outside to fresh air now. Call 911. Don't go back in until responders say it's safe."
+                    },
+                    {
+                      "if": "Power is out more than 4 hours",
+                      "then": "Discard refrigerated perishables that rose above 40°F. Keep the freezer closed (a full freezer holds about 48 hours)."
+                    },
+                    {
+                      "if": "A boil-water notice is issued or tap water looks/smells wrong",
+                      "then": "Use stored water; disinfect any other water (see Water)."
+                    },
+                    {
+                      "if": "Indoor temperature drops below 55°F",
+                      "then": "Move everyone into the warm room; close off the rest of the house."
+                    },
+                    {
+                      "if": "Indoor temperature drops below 45°F with no safe heat source",
+                      "then": "Go to your fallback location or a warming center."
+                    },
+                    {
+                      "if": "Outdoor temperature forecast below 20°F during an outage",
+                      "then": "Start the pipe-freeze protocol (see Heat & warmth)."
+                    },
+                    {
+                      "if": "Officials issue an evacuation order for your zone",
+                      "then": "Leave. Take go-bags and pets to your fallback location."
+                    },
+                    {
+                      "if": "Sewage backs up or toilets can't flush",
+                      "then": "Stop flushing; switch to the two-bucket toilet (see Sanitation)."
+                    },
+                    {
+                      "if": "A hurricane watch is issued",
+                      "then": "Do the Day 0 checklist; put up window protection; decide stay vs. go before the warning."
+                    }
+                  ],
+                  "kind": "know"
+                },
+                {
+                  "type": "tips",
+                  "compact": true,
+                  "tips": [
+                    {
+                      "id": "day0-now",
+                      "situation": "It's happening and you haven't bought anything yet.",
+                      "steps": [
+                        "Fill containers and the tub with water, and charge every phone.",
+                        "Keep the fridge and freezer closed."
+                      ],
+                      "source": {
+                        "label": "Ready.gov: Power outages",
+                        "url": "https://www.ready.gov/power-outages"
+                      }
+                    }
+                  ],
+                  "dontDo": [
+                    "Don't use candle or terracotta-pot heaters.",
+                    "Never use a grill or camp stove indoors or in a garage.",
+                    "Don't use a gas oven or stovetop to heat your home.",
+                    "Never run a car in an attached garage, even with the door open.",
+                    "Never plug a generator into a wall outlet."
+                  ],
+                  "kind": "know"
+                }
+              ]
+            },
+            {
+              "id": "water",
+              "number": 5,
+              "title": "Water",
+              "summary": "Your household uses about 3.85 gal of water a day. Store 54 gallons to cover the full 14 days.",
+              "key": {
+                "value": "54 gal",
+                "label": "water to store"
+              },
+              "blocks": [
+                {
+                  "type": "ifthen",
+                  "rows": [
+                    {
+                      "if": "Tap water is still running and no advisory",
+                      "then": "Use tap water first; save stored water."
+                    },
+                    {
+                      "if": "Boil-water notice",
+                      "then": "Boil or disinfect tap water, or use stored water."
+                    },
+                    {
+                      "if": "No tap water",
+                      "then": "Use stored water at 3.85 gal/day; use bathtub water for flushing."
+                    }
+                  ],
+                  "kind": "know"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "This plan never gives treatment amounts: follow the product label and CDC/EPA guidance.",
+                  "kind": "know"
+                },
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "water-kit-containers",
+                      "text": "Containers for 54 gallons, filled and sealed.",
+                      "buy": [
+                        "water-jug",
+                        "water-compact-brick",
+                        "water-bricks",
+                        "water-compact-brick-basic",
+                        "water-gallons",
+                        "water-drum"
+                      ],
+                      "link": {
+                        "label": "How to make water safe in an emergency (CDC)",
+                        "url": "https://www.cdc.gov/water-emergency/about/index.html"
+                      }
+                    },
+                    {
+                      "id": "water-kit-dispense",
+                      "text": "A way to get water out: the spigot on each jug, or a clean pitcher.",
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "water-kit-labels",
+                      "text": "Rotation labels: write the fill date on every container.",
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "water-kit-backup",
+                      "text": "A backup method: treatment tablets, plus unscented bleach, used as the labels direct.",
+                      "buy": [
+                        "water-tablets",
+                        "bleach"
+                      ],
+                      "link": {
+                        "label": "Make water safe to drink (EPA)",
+                        "url": "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                },
+                {
+                  "type": "tips",
+                  "tips": [
+                    {
+                      "id": "water-fill-now",
+                      "situation": "A storm is coming and you have no stored water.",
+                      "steps": [
+                        "Fill clean pots, pitchers and bottles with tap water for drinking while it's still safe.",
+                        "Fill the bathtub for flushing and washing, not for drinking."
+                      ],
+                      "source": {
+                        "label": "Ready.gov: Water",
+                        "url": "https://www.ready.gov/water"
+                      }
+                    },
+                    {
+                      "id": "water-boil",
+                      "situation": "You have no filter and no treatment tablets.",
+                      "steps": [
+                        "Let cloudy water settle, or strain it through a clean cloth.",
+                        "Boil it as CDC directs, let it cool, and store it in clean covered containers."
+                      ],
+                      "source": {
+                        "label": "CDC: Make water safe in an emergency",
+                        "url": "https://www.cdc.gov/water-emergency/about/index.html"
+                      }
+                    }
+                  ],
+                  "dontDo": [
+                    "Don't store drinking water in containers that held chemicals.",
+                    "Don't drink water that may have fuel or chemicals in it; boiling won't fix that."
+                  ],
+                  "kind": "know"
+                }
+              ]
+            },
+            {
+              "id": "food",
+              "number": 8,
+              "title": "Food",
+              "summary": "Your household needs about 7,000 calories a day — 98,000 for the full 2 weeks. Your mix: all ready-to-eat. Eat perishables first, then pantry food, then bulk staples.",
+              "key": {
+                "value": "98,000",
+                "label": "calories of food"
+              },
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "store-basement",
+                      "text": "Basement: water and canned food on shelves at least a foot off the floor (your area floods); nothing you'd need in a flood down there.",
+                      "buy": [
+                        "water-drum",
+                        "storage-kit",
+                        "water-jug"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "store-garage",
+                      "text": "Garage: water jugs and bulk staples in sealed bins, away from the car's exhaust, chemicals and direct sun; not for anything that spoils in heat.",
+                      "buy": [
+                        "storage-kit",
+                        "water-jug",
+                        "water-drum"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                }
+              ]
+            },
+            {
+              "id": "heat",
+              "number": 6,
+              "title": "Heat & warmth",
+              "summary": "Winter is the most dangerous part of an outage in the Long Island area. Your plan uses a layered approach: keep the main heat running safely if you can, then shrink to one warm room, then relocate if it gets too cold.",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "Your natural gas heat needs electricity for the blower, ignition or circulator pump. The safest way to keep it running is a generator (recommended below) connected through a licensed electrician's power inlet and interlock (or a transfer switch). Furnaces draw roughly 400–800 W running, so a 2,500 W+ inverter generator can handle it along with the fridge.",
+                  "kind": "know"
+                },
+                {
+                  "type": "ifthen",
+                  "rows": [
+                    {
+                      "if": "Furnace out and house above 55°F",
+                      "then": "Close up the house, layer up, wait."
+                    },
+                    {
+                      "if": "House below 55°F",
+                      "then": "Run the furnace from the generator via the inlet/interlock; or move to the warm room."
+                    },
+                    {
+                      "if": "Warm room still too cold",
+                      "then": "Use the indoor-rated propane heater in that room with the CO alarm, following its manual."
+                    },
+                    {
+                      "if": "House below 45°F and dropping",
+                      "then": "Relocate to a warming center, friends/family, or your fallback location."
+                    }
+                  ],
+                  "kind": "know"
+                },
+                {
+                  "type": "tips",
+                  "tips": [
+                    {
+                      "id": "heat-one-room",
+                      "situation": "The power is out in cold weather and you have no backup heat.",
+                      "steps": [
+                        "Pick one room to keep warm and close the doors to the rest.",
+                        "Cover windows and drafts with blankets or towels.",
+                        "Wear layers, and sleep under extra blankets together in that room."
+                      ],
+                      "source": {
+                        "label": "Ready.gov: Winter weather",
+                        "url": "https://www.ready.gov/winter-weather"
+                      }
+                    }
+                  ],
+                  "dontDo": [
+                    "Don't use candle or terracotta-pot heaters.",
+                    "Don't use a gas oven or stovetop to heat your home.",
+                    "Never use a grill or camp stove indoors or in a garage."
+                  ],
+                  "kind": "know"
+                }
+              ]
+            },
+            {
+              "id": "power",
+              "number": 7,
+              "title": "Power & fuel math",
+              "summary": "Plan on about 12 generator hours a day, burning 3–4.8 gallons of gasoline. Stored fuel of 20 gallons lasts about 4.2–6.7 days.",
+              "key": {
+                "value": "3–4.8 gal",
+                "label": "gasoline a day"
+              },
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "You don't have backup power yet. A dual-fuel inverter generator is the best value for your home; a battery power station covers quiet overnight loads.",
+                  "kind": "know"
+                },
+                {
+                  "type": "ifthen",
+                  "rows": [
+                    {
+                      "if": "Power out, short outage expected",
+                      "then": "Use power banks/power station; keep fridge closed."
+                    },
+                    {
+                      "if": "Power out more than 4 hours",
+                      "then": "Set the generator outdoors 20+ ft from the house, exhaust away; run fridge/freezer cycles."
+                    },
+                    {
+                      "if": "Generator needs refueling",
+                      "then": "Shut it off and let it cool for 15+ minutes before refueling."
+                    },
+                    {
+                      "if": "Rain or snow",
+                      "then": "Use a generator tent/cover rated for it, still in open air — never move it into the garage."
+                    },
+                    {
+                      "if": "Utility lines down near home",
+                      "then": "Stay 35+ ft away and call the utility."
+                    }
+                  ],
+                  "kind": "know"
+                },
+                {
+                  "type": "tips",
+                  "tips": [
+                    {
+                      "id": "light-flashlights",
+                      "situation": "The power is out and you have no lanterns or power bank.",
+                      "steps": [
+                        "Use flashlights for light, and keep phones for calls and alerts.",
+                        "Dim screens and turn on battery saver."
+                      ],
+                      "source": {
+                        "label": "Ready.gov: Power outages",
+                        "url": "https://www.ready.gov/power-outages"
+                      }
+                    }
+                  ],
+                  "dontDo": [
+                    "Never plug a generator into a wall outlet.",
+                    "Never run a car in an attached garage, even with the door open.",
+                    "Use flashlights, not candles: candles can start fires."
+                  ],
+                  "kind": "know"
+                }
+              ]
+            },
+            {
+              "id": "firstaid",
+              "number": 11,
+              "title": "First aid & medications",
+              "summary": "Keep a stocked first aid kit and a written list of everyone's medications and allergies. Talk to your doctor or pharmacist about keeping an extra supply.",
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "fa-46",
+                      "text": "First aid kit (bandages, gauze, tape, elastic wrap, gloves, shears, tweezers, thermometer).",
+                      "buy": [
+                        "first-aid"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "fa-47",
+                      "text": "Written list of each person's medications, doses as prescribed, allergies and doctors (keep with documents).",
+                      "buy": [
+                        "docs-pouch",
+                        "flood-kit"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "fa-48",
+                      "text": "Over-the-counter basics you already use (pain/fever reducer, allergy, stomach) — check expiration dates.",
+                      "buy": [
+                        "first-aid"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "fa-49",
+                      "text": "Extra glasses/contacts, hearing aid batteries.",
+                      "buy": [
+                        "batteries"
+                      ],
+                      "link": {
+                        "label": "Older adults and people with disabilities (Ready.gov)",
+                        "url": "https://www.ready.gov/older-adults"
+                      }
+                    },
+                    {
+                      "id": "fa-50",
+                      "text": "Children's versions of any OTC medicines you use, with the dosing tool that came in the box.",
+                      "buy": [
+                        "first-aid"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "fa-51",
+                      "text": "Take a Red Cross First Aid/CPR class.",
+                      "buy": [
+                        "first-aid"
+                      ],
+                      "link": {
+                        "label": "Find a First Aid/CPR class (American Red Cross)",
+                        "url": "https://www.redcross.org/take-a-class"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                }
+              ]
+            },
+            {
+              "id": "leaving-home",
+              "number": 16,
+              "title": "Leaving home",
+              "summary": "Know where you'd go, how you'd get there and what to take. A public shelter is always your backup.",
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "leave-62",
+                      "text": "Keep a list in the glove box of what to load: go-bags, documents, medicines, water, chargers, pet carriers.",
+                      "link": {
+                        "label": "Evacuation (Ready.gov)",
+                        "url": "https://www.ready.gov/evacuation"
+                      }
+                    },
+                    {
+                      "id": "leave-63",
+                      "text": "Give each person a short list: clothes for a few days, a charger, glasses or hearing-aid batteries, and a child's comfort item.",
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "leave-64",
+                      "text": "Keep copies of IDs and insurance in one pouch, with photos on your phone, and daily medicines in their original containers. Ask your pharmacist about early refills.",
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                },
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "leave-places-65",
+                      "text": "Ask your county which shelters take pets. Not all do.",
+                      "link": {
+                        "label": "Prepare your pets (Ready.gov)",
+                        "url": "https://www.ready.gov/pets"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                }
+              ]
+            },
+            {
+              "id": "evacuation",
+              "number": 17,
+              "title": "When you must leave",
+              "summary": "Your fallback is your land, about 120 miles away. Leave early on clear triggers and keep go-bags ready. Your trip needs about 7.2 gallons: fill up completely as soon as a storm or evacuation warning is issued.",
+              "key": {
+                "value": "7.2 gal",
+                "label": "fuel for the trip"
+              },
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "evac-destination",
+                      "text": "Add your backup destination: name, address and how to get there, printed for each go-bag.",
+                      "link": {
+                        "label": "Evacuation (Ready.gov)",
+                        "url": "https://www.ready.gov/evacuation"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                },
+                {
+                  "type": "ifthen",
+                  "rows": [
+                    {
+                      "if": "Mandatory evacuation order for your zone",
+                      "then": "Leave immediately."
+                    },
+                    {
+                      "if": "Hurricane warning and you're in an evacuation zone or a mobile/weak structure",
+                      "then": "Leave before the warning window closes — roads fill fast."
+                    },
+                    {
+                      "if": "No heat, house below 45°F, and no restoration estimate",
+                      "then": "Relocate while roads are passable."
+                    },
+                    {
+                      "if": "No water and no way to filter/collect",
+                      "then": "Relocate."
+                    },
+                    {
+                      "if": "Home damaged or unsafe (gas smell, structural damage, flooding)",
+                      "then": "Leave now; call 911/utility from a safe place."
+                    },
+                    {
+                      "if": "Roads closed or unsafe to drive",
+                      "then": "Shelter in place and use this plan's shelter-in-place sections."
+                    }
+                  ],
+                  "kind": "know"
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Keep every gas vehicle at least half full. Your trip needs about 7.2 gallons: fill up completely as soon as a storm or evacuation warning is issued.",
+                  "kind": "know"
+                },
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "veh-68",
+                      "text": "Jump starter, tire inflator, tow strap",
+                      "buy": [
+                        "vehicle-kit",
+                        "vehicle-kit-premium",
+                        "vehicle-kit-basic"
+                      ],
+                      "link": {
+                        "label": "Plan your evacuation (Ready.gov)",
+                        "url": "https://www.ready.gov/evacuation"
+                      }
+                    },
+                    {
+                      "id": "veh-69",
+                      "text": "Paper road map with 2 routes marked",
+                      "buy": [
+                        "vehicle-kit",
+                        "vehicle-kit-premium",
+                        "vehicle-kit-basic"
+                      ],
+                      "link": {
+                        "label": "Plan your evacuation (Ready.gov)",
+                        "url": "https://www.ready.gov/evacuation"
+                      }
+                    },
+                    {
+                      "id": "veh-70",
+                      "text": "Blankets, water, snacks",
+                      "buy": [
+                        "food-freeze-dried",
+                        "go-bag",
+                        "go-bag-kit",
+                        "go-bag-basic"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "veh-71",
+                      "text": "Phone chargers",
+                      "buy": [
+                        "vehicle-kit",
+                        "vehicle-kit-premium",
+                        "vehicle-kit-basic"
+                      ],
+                      "link": {
+                        "label": "Plan your evacuation (Ready.gov)",
+                        "url": "https://www.ready.gov/evacuation"
+                      }
+                    },
+                    {
+                      "id": "veh-72",
+                      "text": "Flashlight, reflective triangles",
+                      "buy": [
+                        "lights",
+                        "quake-bedside",
+                        "batteries"
+                      ],
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
+                    },
+                    {
+                      "id": "veh-73",
+                      "text": "Never store spare gasoline inside the car cabin",
+                      "buy": [
+                        "gas-cans"
+                      ],
+                      "link": {
+                        "label": "Carbon monoxide safety (CDC)",
+                        "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "key": "far",

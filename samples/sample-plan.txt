@@ -1,5 +1,5 @@
 Your emergency plan
-4 people · Long Island · 90 days · Standard spending
+4 people · Long Island · 2 weeks · Standard spending · Go further in your full plan
 
 Your plan is ready. You don't need to do this all at once.
 
@@ -24,9 +24,9 @@ ReadyReport provides general preparedness guidance, not professional, medical, l
 
 == KEY AMOUNTS ==
 water to store: 54 gal (3.85 gal/day × 14 days)
-calories of food: 630,000 (7,000/day × 90 days)
+calories of food: 98,000 (7,000/day × 14 days)
 gasoline per day: 3–4.8 gal (12 generator hrs × 0.25–0.4 gal/hr)
-cash on hand: $1,200 ($600 × 2 adults)
+cash on hand: $500 ($250 × 2 adults)
 
 == STAYING HOME ==
 
@@ -52,21 +52,19 @@ IF Sewage backs up or toilets can't flush -> Stop flushing; switch to the two-bu
 IF A hurricane watch is issued -> Do the Day 0 checklist; put up window protection; decide stay vs. go before the warning.
 
 WATER
-Your household uses about 3.85 gal of water a day. Store 54 gallons (14 days). After that, filter and disinfect collected water for the remaining 76 days.
+Your household uses about 3.85 gal of water a day. Store 54 gallons to cover the full 14 days.
 
 IF Tap water is still running and no advisory -> Use tap water first; save stored water.
 IF Boil-water notice -> Boil or disinfect tap water, or use stored water.
 IF No tap water -> Use stored water at 3.85 gal/day; use bathtub water for flushing.
-IF Stored water runs low -> Collect rain or surface water, filter it, then disinfect it.
 This plan never gives treatment amounts: follow the product label and CDC/EPA guidance.
 [ ] Containers for 54 gallons, filled and sealed.
 [ ] A way to get water out: the spigot on each jug, or a clean pitcher.
 [ ] Rotation labels: write the fill date on every container.
-[ ] Spare filter elements or a backflush kit for your household filter.
 [ ] A backup method: treatment tablets, plus unscented bleach, used as the labels direct.
 
 FOOD
-Your household needs about 7,000 calories a day — 630,000 for the full 90 days. Your mix: 84% bulk staples, 16% ready-to-eat. Eat perishables first, then pantry food, then bulk staples.
+Your household needs about 7,000 calories a day — 98,000 for the full 2 weeks. Your mix: all ready-to-eat. Eat perishables first, then pantry food, then bulk staples.
 
 [ ] Basement: water and canned food on shelves at least a foot off the floor (your area floods); nothing you'd need in a flood down there.
 [ ] Garage: water jugs and bulk staples in sealed bins, away from the car's exhaust, chemicals and direct sun; not for anything that spoils in heat.
@@ -81,7 +79,7 @@ IF Warm room still too cold -> Use the indoor-rated propane heater in that room 
 IF House below 45°F and dropping -> Relocate to a warming center, friends/family, or your fallback location.
 
 POWER & FUEL MATH
-Plan on about 12 generator hours a day, burning 3–4.8 gallons of gasoline. Stored fuel of 30 gallons lasts about 6.3–10 days.
+Plan on about 12 generator hours a day, burning 3–4.8 gallons of gasoline. Stored fuel of 20 gallons lasts about 4.2–6.7 days.
 
 You don't have backup power yet. A dual-fuel inverter generator is the best value for your home; a battery power station covers quiet overnight loads.
 IF Power out, short outage expected -> Use power banks/power station; keep fridge closed.

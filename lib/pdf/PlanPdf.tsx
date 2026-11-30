@@ -34,12 +34,12 @@ const s = StyleSheet.create({
   h1: { fontSize: 24, fontFamily: "Helvetica-Bold", marginTop: 8, marginBottom: 4, lineHeight: 1.2 },
   sub: { fontSize: 11, color: muted, marginTop: 2, marginBottom: 4 },
   disclaimer: { fontSize: 9.5, color: muted, borderWidth: 1, borderColor: line, padding: 8, marginBottom: 10 },
-  reassure: { fontSize: 14, fontFamily: "Helvetica-Bold", marginTop: 18, marginBottom: 4, lineHeight: 1.35 },
-  start: { fontSize: 16, fontFamily: "Helvetica-Bold", marginTop: 12, marginBottom: 2 },
+  reassure: { fontSize: 14, fontFamily: "Helvetica-Bold", marginTop: 12, marginBottom: 2, lineHeight: 1.3 },
+  start: { fontSize: 16, fontFamily: "Helvetica-Bold", marginTop: 8, marginBottom: 2 },
   startNote: { fontSize: 11, color: muted, marginBottom: 6 },
-  card: { borderWidth: 1, borderColor: line, borderRadius: 6, padding: 10, marginVertical: 5 },
+  card: { borderWidth: 1, borderColor: line, borderRadius: 6, paddingVertical: 7, paddingHorizontal: 10, marginVertical: 3 },
   cardTitle: { fontSize: 12.5, fontFamily: "Helvetica-Bold", lineHeight: 1.35 },
-  how: { fontSize: 10.5, marginTop: 3 },
+  how: { fontSize: 10.5, marginTop: 2, lineHeight: 1.4 },
   howLabel: { fontFamily: "Helvetica-Bold", color: muted, fontSize: 8.5, letterSpacing: 0.4, marginTop: 5 },
   week: { fontSize: 14, fontFamily: "Helvetica-Bold", marginTop: 16, marginBottom: 4 },
   chapter: { flexDirection: "row", alignItems: "center", marginTop: 26, marginBottom: 2, paddingTop: 10, borderTopWidth: 2, borderTopColor: brand },
@@ -79,6 +79,23 @@ function SourceLine({ label, url, style }: { label: string; url: string; style?:
       {parts.map((p, i) => (
         <Text key={i} style={s.link}>{p}</Text>
       ))}
+    </View>
+  );
+}
+
+/**
+ * A source on the first page: the source's name as the link text, and the address in small type underneath, wrapping.
+ * (A long address no longer runs to several lines of body-size text, so all of "Start with these 3" fits on page 1.)
+ */
+function LinkLabel({ label, url, style }: { label: string; url: string; style?: { marginTop?: number } }) {
+  return (
+    <View style={style} wrap={false}>
+      <Text style={s.link}>{pdfSafe(label)}</Text>
+      <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+        {urlParts(url).map((p, i) => (
+          <Text key={i} style={{ fontSize: 7.5, color: muted, lineHeight: 1.25 }}>{p}</Text>
+        ))}
+      </View>
     </View>
   );
 }
@@ -255,7 +272,7 @@ function FirstPage({ fs, short = false }: { fs: ReturnType<typeof firstScreen>; 
             <Text style={s.howLabel}>HOW TO DO IT</Text>
             {howToText(it) ? <Text style={s.how}>{pdfSafe(howToText(it)!)}</Text> : null}
             {it.why ? <Text style={[s.how, { color: muted }]}>{pdfSafe(it.why)}</Text> : null}
-            {it.link ? <SourceLine label={it.link.label} url={it.link.url} style={{ marginTop: 3 }} /> : null}
+            {it.link ? <LinkLabel label={it.link.label} url={it.link.url} style={{ marginTop: 3 }} /> : null}
           </View>
           ) : null}
         </View>
@@ -428,7 +445,7 @@ export function ShortPlanPdf({ doc, sp, planUrl, diyTips = false }: { doc: PlanD
       <Page size="LETTER" style={s.page} wrap>
         <Text style={s.brand}>{BRAND.name}</Text>
         <Text style={s.h1}>{pdfSafe(doc.title)}</Text>
-        <Text style={s.sub}>{pdfSafe(doc.subtitle)} · Generated {doc.generatedAt.slice(0, 10)}</Text>
+        <Text style={s.sub}>{pdfSafe(sp.subtitle)} · Generated {doc.generatedAt.slice(0, 10)}</Text>
         <Text style={{ fontSize: 9.5, color: muted }}>General guidance, not professional advice. {pdfSafe(FULL_PLAN_LINE)}{planUrl ? ":" : "."}</Text>
         {planUrl ? <SourceLine label="Full plan" url={planUrl} style={{ marginTop: 2 }} /> : null}
         <FirstPage fs={sp.first} short />

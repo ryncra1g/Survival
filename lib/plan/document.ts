@@ -155,7 +155,30 @@ export const OverviewSchema = z.object({
     })
     .optional(),
   /** The shopping list at each stage (3 days, 2 weeks, and the optional Go further), each a full list for that horizon. */
-  stages: z.array(z.object({ key: z.string(), label: z.string(), days: z.number(), gear: z.array(GearLineSchema), totalLow: z.number(), totalHigh: z.number() })).optional(),
+  stages: z
+    .array(
+      z.object({
+        key: z.string(),
+        label: z.string(),
+        days: z.number(),
+        gear: z.array(GearLineSchema),
+        totalLow: z.number(),
+        totalHigh: z.number(),
+        /**
+         * What the short plan, the fridge sheet and the email print for this stage when it is not the plan's own horizon: the
+         * header, the key amounts and the staying-home and leaving-home sections, all built by the rules for this stage's days,
+         * so the printed amounts match the printed list. Absent for the plan's own horizon (the plan itself is that).
+         */
+        print: z
+          .object({
+            subtitle: z.string(),
+            stats: z.array(z.object({ key: z.string(), value: z.string(), label: z.string(), math: z.string(), anchor: z.string() })),
+            sections: z.array(SectionSchema),
+          })
+          .optional(),
+      }),
+    )
+    .optional(),
   /** Items the household said it already owns (not in the shopping list). Optional: older plans don't have it. */
   owned: z.array(z.object({ itemId: z.string(), name: z.string() })).optional(),
 });
