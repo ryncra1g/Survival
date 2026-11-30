@@ -110,7 +110,13 @@ table, .tabular { font-variant-numeric: tabular-nums; }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
 
+/* The plan's section tabs are a fixed bar at the bottom of a phone: keep the end of the page clear of it (and of the home bar). */
+@media (max-width: 767px) {
+  body:has([data-plan-nav]) { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+}
+
 @media print {
+  [data-panel][hidden] { display: block !important; }
   header, footer, .no-print { display: none !important; }
   body { background: #fff; color: #000; }
   .card { border: none; }

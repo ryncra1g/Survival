@@ -1,0 +1,216 @@
+import { devices, expect, test, type Page } from "@playwright/test";
+import fs from "node:fs";
+
+/**
+ * The plan's five sections as tabs. Phones (under 768px): a fixed bottom bar in one row. Larger screens: one sticky row at the top.
+ * The selected section is in the URL. The stage filter sits directly under the navigation, at the top of each section.
+ */
+const SAMPLE = JSON.parse(fs.readFileSync("samples/sample-answers.json", "utf8"));
+const O = { origin: "http://localhost:3100" };
+const TABS = [
+  { id: "do-now", label: "Do now", title: "Do now" },
+  { id: "supplies", label: "Supplies", title: "Supplies" },
+  { id: "power-heat", label: "Power", title: "Power & heat" },
+  { id: "leaving", label: "Leaving", title: "Leaving home" },
+  { id: "people-plans", label: "People", title: "People & plans" },
+];
+
+/** One plan and one page for the whole file (builds are limited per IP per hour, and the plan only opens in the browser that built it); each test sets its own screen size. */
+test.describe.configure({ mode: "serial" });
+let page: Page;
+let planId: string;
+test.beforeAll(async ({ browser }) => {
+  const ctx = await browser.newContext({ ...devices["iPhone 13"], baseURL: "http://localhost:3100" });
+  page = await ctx.newPage();
+  planId = await quickPlan(page);
+});
+test.afterAll(async () => page.context().close());
+
+async function quickPlan(page: Page): Promise<string> {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Build my free plan" }).click();
+  await expect(page).toHaveURL(/\/q\//);
+  const id = page.url().split("/q/")[1];
+  const r = await page.request.post(`/api/questionnaire/${id}/generate`, { data: { answers: SAMPLE, consent: { terms: true, health: true } }, headers: O });
+  expect(r.status()).toBe(200);
+  return (await r.json()).planId;
+}
+
+const navInView = async (page: Page) => {
+  const box = await page.getByTestId("plan-nav").boundingBox();
+  const h = page.viewportSize()!.height;
+  return !!box && box.y >= 0 && box.y + box.height <= h + 1;
+};
+
+test.describe("phone, 375px: bottom tab bar", () => {
+  const SIZE = { width: 375, height: 812 };
+
+  test("the bar is visible at the top, middle and bottom of a long section, in one row, with no wrapped label", async () => {
+    await page.setViewportSize(SIZE);
+    await page.goto(`/plan/${planId}#supplies`);
+    await page.getByRole("button", { name: "Expand all" }).click(); // make the section long
+    const tabs = page.getByRole("tablist", { name: "Plan sections" }).getByRole("tab");
+    await expect(tabs).toHaveCount(5);
+
+    const total = await page.evaluate(() => document.documentElement.scrollHeight);
+    expect(total).toBeGreaterThan(2500);
+    for (const y of [0, Math.floor(total / 2), total]) {
+      await page.evaluate((to) => window.scrollTo(0, to), y);
+      expect(await navInView(page), `nav visible at scroll ${y}`).toBe(true);
+    }
+
+    // one row: every tab at the same height on screen; each at least 44px; no label wraps onto a second line
+    const boxes = await tabs.evaluateAll((els) => els.map((el) => ({ r: el.getBoundingClientRect(), label: (el.querySelector("span:not([aria-hidden]):not(.hidden)") as HTMLElement | null) ?? el })).map(({ r, label }) => ({ y: r.y, w: r.width, h: r.height, lh: label.getBoundingClientRect().height })));
+    expect(new Set(boxes.map((b) => Math.round(b.y))).size).toBe(1);
+    for (const b of boxes) {
+      expect(b.w).toBeGreaterThanOrEqual(44);
+      expect(b.h).toBeGreaterThanOrEqual(44);
+    }
+    for (const t of TABS) {
+      const label = page.getByRole("tab", { name: t.label }).locator("span.md\\:hidden:not([aria-hidden])");
+      expect((await label.boundingBox())!.height, `${t.label} is on one line`).toBeLessThan(20);
+    }
+    // the bar is a single row of the five labels (the short ones), each with an icon
+    await expect(page.getByTestId("plan-nav").locator("svg")).toHaveCount(5);
+    // the end of the page is not hidden behind the bar
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const navTop = (await page.getByTestId("plan-nav").boundingBox())!.y;
+    const lastBottom = await page.evaluate(() => (document.querySelector("footer") ?? document.body).getBoundingClientRect().bottom);
+    expect(lastBottom).toBeLessThanOrEqual(navTop + 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  });
+
+  test("tapping each tab shows that section; the choice is marked and in the URL; reload and Back keep it", async () => {
+    await page.setViewportSize(SIZE);
+    await page.goto(`/plan/${planId}`);
+    const panel = (id: string) => page.locator(`#ch-${id}`);
+    await expect(panel("do-now")).toBeVisible(); // the first section shows by default
+    for (const t of TABS.slice(1)) {
+      await page.getByRole("tab", { name: t.label }).click();
+      await expect(page.getByRole("tab", { name: t.label })).toHaveAttribute("aria-selected", "true");
+      await expect(panel(t.id)).toBeVisible();
+      await expect(panel(t.id).getByRole("heading", { level: 2, name: t.title })).toBeVisible();
+      for (const other of TABS.filter((o) => o.id !== t.id)) await expect(panel(other.id)).toBeHidden();
+      await expect(page).toHaveURL(new RegExp(`#${t.id}$`));
+      // not by color alone: the selected tab has its own mark (the bar above it) as well as aria-selected
+      await expect(page.getByRole("tab", { name: t.label }).locator("span[aria-hidden]:not(.hidden)").first()).toBeVisible();
+      // the section starts at the top of the screen (the tap brings it into view)
+      expect((await panel(t.id).boundingBox())!.y).toBeLessThan(200);
+      expect(await navInView(page)).toBe(true);
+    }
+    // reload keeps the selected section; a shared link opens it
+    await page.reload();
+    await expect(page.getByRole("tab", { name: "People" })).toHaveAttribute("aria-selected", "true");
+    await expect(panel("people-plans")).toBeVisible();
+    await page.goto(`/plan/${planId}#power-heat`);
+    await expect(page.getByRole("tab", { name: "Power" })).toHaveAttribute("aria-selected", "true");
+    // Back goes to the section before
+    await page.getByRole("tab", { name: "Leaving" }).click();
+    await expect(panel("leaving")).toBeVisible();
+    await page.goBack();
+    await expect(panel("power-heat")).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Power" })).toHaveAttribute("aria-selected", "true");
+    // a link to a card shows its section, with the card open
+    await page.goto(`/plan/${planId}#water`);
+    await expect(page.getByRole("tab", { name: "Supplies" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("details#water")).toHaveAttribute("open", "");
+    await expect.poll(async () => (await page.locator("details#water").boundingBox())!.y).toBeLessThan(400); // scrolled to the card
+    // a mangled address does not break the page
+    await page.goto(`/plan/${planId}#%zz`);
+    await expect(page.getByRole("tab", { name: "Do now" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("rebuilding the plan keeps the selected section in the address", async () => {
+    await page.setViewportSize(SIZE);
+    await page.goto(`/plan/${planId}#supplies`);
+    await page.locator("details#water").evaluate((d) => ((d as HTMLDetailsElement).open = true));
+    await page.locator("details#water").getByTestId("water-filter-control").getByRole("button", { name: /^Household filter/ }).click();
+    await expect(page.locator("details#water").getByTestId("water-filter-control").getByRole("button", { name: /^Household filter/ })).toHaveAttribute("aria-pressed", "true");
+    await page.waitForTimeout(2000); // the plan is rebuilt and the page refreshed
+    await expect(page).toHaveURL(/#supplies$/);
+    await page.reload();
+    await expect(page.getByRole("tab", { name: "Supplies" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("the stage filter is directly under the heading at the top of every section and they agree", async () => {
+    await page.setViewportSize(SIZE);
+    await page.goto(`/plan/${planId}`);
+    for (const t of TABS) {
+      await page.getByRole("tab", { name: t.label }).click();
+      const panel = page.locator(`#ch-${t.id}`);
+      const filter = panel.getByTestId("stage-filter");
+      await expect(filter).toBeVisible();
+      const p = (await panel.boundingBox())!;
+      const f = (await filter.boundingBox())!;
+      expect(f.y - p.y, `${t.label}: the filter is at the top of the section`).toBeLessThan(120);
+      await expect(filter.getByRole("group", { name: "Stage" }).getByRole("button")).not.toHaveCount(0);
+    }
+    // choosing a stage in one section is the choice in every section
+    await page.getByRole("tab", { name: "Supplies" }).click();
+    await page.locator("#ch-supplies").getByTestId("stage-filter").getByRole("button", { name: "3 days" }).click();
+    await page.getByRole("tab", { name: "People" }).click();
+    await expect(page.locator("#ch-people-plans").getByTestId("stage-filter").getByRole("button", { name: "3 days" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("keyboard and screen readers: tab roles, labels and arrow keys", async () => {
+    await page.setViewportSize(SIZE);
+    await page.goto(`/plan/${planId}`);
+    const list = page.getByRole("tablist", { name: "Plan sections" });
+    await expect(list).toBeVisible();
+    for (const t of TABS) {
+      const tab = page.getByRole("tab", { name: t.label });
+      await expect(tab).toHaveAttribute("aria-controls", `ch-${t.id}`);
+      await expect(page.locator(`#ch-${t.id}`)).toHaveAttribute("role", "tabpanel");
+      await expect(page.locator(`#ch-${t.id}`)).toHaveAttribute("aria-labelledby", `tab-${t.id}`);
+    }
+    // only the selected tab is in the tab order; the arrow keys move between tabs
+    await page.getByRole("tab", { name: "Do now" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("tab", { name: "Supplies" })).toBeFocused();
+    await expect(page.getByRole("tab", { name: "Supplies" })).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("End");
+    await expect(page.getByRole("tab", { name: "People" })).toBeFocused();
+    await page.keyboard.press("ArrowRight"); // wraps
+    await expect(page.getByRole("tab", { name: "Do now" })).toBeFocused();
+    await page.keyboard.press("Home");
+    await expect(page.getByRole("tab", { name: "Do now" })).toHaveAttribute("aria-selected", "true");
+  });
+});
+
+test.describe("desktop, 1024px: one sticky row at the top", () => {
+  const SIZE = { width: 1024, height: 800 };
+
+  test("one row that never wraps, sticky while scrolling, with the full names", async () => {
+    await page.setViewportSize(SIZE);
+    await page.goto(`/plan/${planId}#supplies`);
+    await page.getByRole("button", { name: "Expand all" }).click();
+    const tabs = page.getByRole("tablist", { name: "Plan sections" }).getByRole("tab");
+    await expect(tabs).toHaveCount(5);
+    for (const t of TABS) await expect(page.getByRole("tab", { name: t.title })).toBeVisible();
+    const ys = await tabs.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().y)));
+    expect(new Set(ys).size).toBe(1);
+    for (const t of TABS) expect((await page.getByRole("tab", { name: t.title }).locator("span.md\\:inline").boundingBox())!.height, `${t.title} on one line`).toBeLessThan(26);
+    // sticky: after scrolling a long way, the row is still at the top of the screen
+    const total = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (const y of [Math.floor(total / 3), Math.floor((2 * total) / 3), total]) {
+      await page.evaluate((to) => window.scrollTo(0, to), y);
+      const top = (await page.getByTestId("plan-nav").boundingBox())!.y;
+      expect(top, `sticky at scroll ${y}`).toBeGreaterThanOrEqual(-1);
+      expect(top).toBeLessThan(10);
+    }
+    await page.getByRole("tab", { name: "People & plans" }).click();
+    await expect(page.locator("#ch-people-plans")).toBeVisible();
+    await expect(page).toHaveURL(/#people-plans$/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  });
+});
+
+test.describe("narrowest phones", () => {
+  const SIZE = { width: 320, height: 640 };
+  test("five labels still fit on one line at 320px", async () => {
+    await page.setViewportSize(SIZE);
+    await page.goto(`/plan/${planId}`);
+    for (const t of TABS) expect((await page.getByRole("tab", { name: t.label }).locator("span.md\\:hidden:not([aria-hidden])").boundingBox())!.height).toBeLessThan(20);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  });
+});

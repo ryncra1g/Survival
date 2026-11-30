@@ -22,7 +22,7 @@ describe("plan chapters (web)", () => {
   });
 
   it("chapter groupings match the design", () => {
-    expect(CHAPTERS.map((c) => [c.title, c.short])).toEqual([["Do now", "Do now"], ["Supplies", "Supplies"], ["Power & heat", "Power"], ["Leaving home", "Leave"], ["People & plans", "People"]]);
+    expect(CHAPTERS.map((c) => [c.title, c.short])).toEqual([["Do now", "Do now"], ["Supplies", "Supplies"], ["Power & heat", "Power"], ["Leaving home", "Leaving"], ["People & plans", "People"]]);
     expect(CHAPTERS.find((c) => c.id === "supplies")!.sections).toEqual(["water", "food", "cooking", "sanitation", "firstaid", "gear", "budget"]);
   });
 

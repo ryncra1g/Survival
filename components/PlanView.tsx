@@ -2,7 +2,8 @@ import type { Block, Overview, PlanDocument } from "@/lib/plan/document";
 import { Checklist } from "./Checklist";
 import { ChecksProvider } from "./ChecksContext";
 import { CompareOptions } from "./CompareOptions";
-import { SectionNav } from "./SectionNav";
+import { PlanTabs } from "./PlanTabs";
+import { StageFilter } from "./StageFilter";
 import { BuyIfNeeded } from "./BuyIfNeeded";
 import { Dashboard, PlanOverview, type PriorityStep } from "./Dashboard";
 import { LiveProvider, type LiveState } from "./useLiveOwned";
@@ -249,14 +250,18 @@ export function PlanView({
         <Dashboard priority={prioritySteps(doc, ctx)} affiliate={ctx.affiliate} top={top} />
         <PlanOverview overview={doc.overview} planId={planId} live={live} affiliate={ctx.affiliate} buyHref={Object.fromEntries([...ctx.products.keys()].map((id) => [id, ctx.href(id)]))} />
         {afterDashboard}
-        <SectionNav chapters={chapters.map((ch) => ({ id: ch.id, title: ch.title, short: ch.short, sections: ch.items.map((x) => ({ id: x.id, title: SHORT[x.id] ?? x.title })) }))} />
-        {chapters.map((ch) => (
-          <section key={ch.id} id={`ch-${ch.id}`} data-chapter={ch.id} aria-labelledby={`ch-${ch.id}-h`} className="scroll-mt-16 pt-8">
+        <PlanTabs
+          chapters={chapters.map((ch) => ({ id: ch.id, title: ch.title, short: ch.short, sections: ch.items.map((x) => ({ id: x.id, title: SHORT[x.id] ?? x.title })) }))}
+          panels={Object.fromEntries(
+            chapters.map((ch) => [
+              ch.id,
+              <>
             {/* Visual calm pass: one icon set (components/Icon.tsx), more room between chapters and cards, fewer borders. */}
             <h2 id={`ch-${ch.id}-h`} className="mt-4 flex items-center gap-2 text-2xl font-bold text-brand">
               <Icon name={CHAPTER_ICON[ch.id] ?? "checklist"} className="size-6" />
               {ch.title}
             </h2>
+            <StageFilter overview={doc.overview} planId={planId} live={live} />
             {/* D10: one card per section, 2 across on phones, with its key number. Tapping a card opens it full
                 width (grid-column 1 / -1); dense flow fills the gap it leaves. Works without JavaScript. */}
             <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 [grid-auto-flow:dense]" data-testid="section-cards">
@@ -316,8 +321,10 @@ export function PlanView({
               </details>
             ))}
             </div>
-          </section>
-        ))}
+          </>,
+            ]),
+          )}
+        />
         <section id="about" className="card p-4 my-4 scroll-mt-24 text-sm text-muted">
           <p>{doc.disclaimer}</p>
           {doc.affiliateDisclosure && <p className="mt-2"><strong>Affiliate disclosure:</strong> {doc.affiliateDisclosure}</p>}

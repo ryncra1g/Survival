@@ -411,3 +411,7 @@ lib/rules/engine.ts:426:  const oneWay = round(d / c.evacuation.assumedMpg, 1);
 ## PR 7: short plan, fridge sheet and email (docs/review/design-4)
 
 Images of the sample household: `short-plan-page1.png`, `short-plan-page2.png`, `short-plan-last-page.png` (the short PDF, 11 pages), `fridge-front.png` and `fridge-back.png` (still two pages; the front now shows the current shopping list and "the full plan is online"), and `plan-email-375-light.png` / `plan-email-375-dark.png` (the short email, about 30 KB). Regenerate with `npx tsx scripts/review-print.ts <dir>`; page counts and email sizes with `npx tsx scripts/print-sizes.ts`. design-3 shows the design before PR 7.
+
+## Dashboard navigation (docs/review/design-5)
+
+The plan's five sections (Do now, Supplies, Power & heat, Leaving home, People & plans) are tabs, one section at a time, with the selected one in the address (#supplies). Phones (375px): a fixed bottom bar in one row, icon and short label, with the selected tab marked by a bar above it as well as its colour. Larger screens: one sticky row at the top. The stage filter (3 days / 2 weeks / Go further) sits at the top of each section. Images: `phone-1-top`, `phone-2-supplies-top`, `phone-3-supplies-middle`, `phone-4-supplies-bottom`, `phone-5-power-heat`, `phone-6-leaving`, `phone-7-people-plans` (each light and dark) and `desktop-1-top`, `desktop-2-supplies`, `desktop-3-sticky-middle`. Made with `scripts/review-nav.ts`; checked by `e2e/nav.spec.ts`.
