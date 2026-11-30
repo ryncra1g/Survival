@@ -402,7 +402,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       {
         type: "bullets",
         items: [
-          `Water: ${n(c.water.adultGalPerDay, 2)} gal/adult/day, ${n(c.water.childGalPerDay, 2)} gal/child/day, plus pets by size. Store up to ${n(c.water.storedDaysCap)} days; filter/collect beyond that.`,
+          `Water: ${n(c.water.adultGalPerDay, 2)} gal/adult/day, ${n(c.water.childGalPerDay, 2)} gal/child/day, plus pets by size. ${a.scenarioDays < c.water.storedDaysCap ? `Store all ${a.scenarioDays} days.` : `Store up to ${n(c.water.storedDaysCap)} days; filter/collect beyond that.`}`,
           `Food: ${n(c.calories.adultPerDay)} kcal/adult/day; children by age band (${c.calories.childBands.map(([age, k]) => `≤${age}: ${n(k)}`).join(", ")}).`,
           `Toilet paper: ${n(c.sanitation.toiletPaperRollsPerPersonPerWeek)} roll/person/week. Diapers: ${n(c.diapers.perChildPerDay)}/day per child in diapers.`,
           // Only for households that own a generator or have one in this plan's gear (review 4).
@@ -476,12 +476,16 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   week.push(`Set aside ${usd(cp.cash.total)} in small bills.`);
   if (!apt) week.push({ title: "Find your water, gas and power shutoffs", text: "Find and label your main water shutoff, gas shutoff and electrical panel." });
   if (a.hasPrescriptions) week.push({ title: "Ask about extra prescriptions", text: "Ask your pharmacist or doctor how to keep an extra supply of daily prescriptions on hand." });
-  if (cp.diapers) week.push(`Buy 2 weeks of diapers (${n(cp.diapers.perDay * 14)}) and wipes.`);
+  // The pantry, diaper and pet-food steps cover 2 weeks, or the whole plan when that is shorter (the 3-day stage): never a longer horizon than the plan.
+  const kitDays = Math.min(14, a.scenarioDays);
+  const kitWords = kitDays === 14 ? "2 weeks" : `${kitDays} days`;
+  const kitAdj = kitDays === 14 ? "2-week" : `${kitDays}-day`;
+  if (cp.diapers) week.push(`Buy ${kitWords} of diapers (${n(cp.diapers.perDay * kitDays)}) and wipes.`);
   week.push(...vehicleFuelSteps(a.vehicleFuels));
 
   month.push({ text: lightWater ? `Finish stored water: ${n(w.storedGal)} gallons in ${liftable(c)} jugs or cases (about ${liftableLb(c)} lb each). ${KEEP_WATER_CLOSE}` : `Finish stored water: ${n(w.storedGal)} gallons (${w.drums ? `${plural(w.drums, "55-gal drum")} + ` : ""}${bigContainers}).`, buy: ["water-drum", "water-jug", "water-compact-brick", "water-bricks", "water-compact-brick-basic", "water-gallons"] });
   month.push(phaseStep(1, "Buy the rest of your Phase 1 (life safety) gear"));
-  month.push(`Build a 2-week pantry from the food list (about ${n(Math.ceil((cp.food.dailyKcal * 14) / 1000))} thousand calories).`);
+  month.push(`Build a ${kitAdj} pantry from the food list (about ${n(Math.ceil((cp.food.dailyKcal * kitDays) / 1000))} thousand calories).`);
   if (a.homeType === "townhouse")
     month.push({
       id: "month-townhouse",
@@ -492,7 +496,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   if (hasGen && cp.flags.furnaceNeedsPower && !apt)
     month.push("Get a licensed electrician's quote for a generator power inlet + interlock (or transfer switch) so the generator can safely run your furnace.");
   if (winter && !apt) month.push({ text: "Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines).", buy: ["pipe-insulation"] });
-  if (cp.pets) month.push({ text: "Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any.", buy: ["pet-kit"] });
+  if (cp.pets) month.push({ text: `Stock ${kitWords} of pet food; ask your vet how to keep extra medication on hand if your pet takes any.`, buy: ["pet-kit"] });
   if (cp.evacuation) month.push({ text: prof.wildfire === "high" ? "Check your go-bag against the go-bag list (see the Evacuation section)." : solo ? "Pack your go-bag (see the Evacuation section)." : "Pack a go-bag for each person (see the Evacuation section).", buy: ["go-bag", "go-bag-kit", "go-bag-basic"] });
   if (atLeast(prof.hurricane, "moderate")) month.push({ text: "Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait).", link: FEMA_FLOOD_MAP });
   // D4: the preferred approach and where they could go. Fixed ids, so other checklist ids don't shift.

@@ -16,7 +16,7 @@ export const CHAPTERS: Chapter[] = [
   { id: "do-now", title: "Do now", short: "Do now", sections: ["priorities", "day0", "hazards"] },
   { id: "supplies", title: "Supplies", short: "Supplies", sections: ["water", "food", "cooking", "sanitation", "firstaid", "gear", "budget"] },
   { id: "power-heat", title: "Power & heat", short: "Power", sections: ["heat", "power"] },
-  { id: "leaving", title: "Leaving home", short: "Leave", sections: ["leaving-home", "evacuation", "getting-around"] },
+  { id: "leaving", title: "Leaving home", short: "Leaving", sections: ["leaving-home", "evacuation", "getting-around"] },
   { id: "people-plans", title: "People & plans", short: "People", sections: ["comms", "security", "kids", "pets", "maintenance", "snapshot"] },
 ];
 

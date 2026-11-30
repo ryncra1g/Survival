@@ -11,7 +11,12 @@ import { firstScreen } from "./nextSteps";
 /** The stages, and which one is "current" (the household's choice on the dashboard; the plan's own 2 weeks by default). */
 export type StageKey = "d3" | "w2" | "far";
 export const STAGE_CHECK_PREFIX = "stage-";
-export const defaultStage = (overview?: Overview): StageKey => ((overview?.stages ?? []).some((s) => s.key === "far") ? "far" : "w2");
+export const defaultStage = (overview?: Overview): StageKey => {
+  const stages = overview?.stages ?? [];
+  // The plan's own horizon: the stage with no per-stage data of its own (Go further, else 2 weeks, else 3 days for an old 3-day plan).
+  const own = (["far", "w2", "d3"] as const).find((k) => stages.some((s) => s.key === k && !s.print));
+  return own && stages.some((s) => s.print) ? own : stages.some((s) => s.key === "far") ? "far" : "w2";
+};
 /** The dashboard keeps the choice in the plan's saved ticks as stage-d3 / stage-w2 / stage-far (no migration needed). */
 export function stageChoice(checks: Record<string, boolean> | undefined, overview?: Overview): StageKey {
   const stages = overview?.stages ?? [];

@@ -25,6 +25,7 @@ test("accounts on: tabs, food card, tips, inventory feeds the shopping list", as
   await expect(page.getByTestId("food-mix-card")).toBeVisible();
   await expect(page.getByTestId("save-bar")).toContainText("Your plan and inventory are saved on this device for 30 days.");
   // DIY tips appear with the flag on
+  await page.getByRole("tab", { name: "Supplies" }).click();
   await page.locator("details#water > summary").click();
   await expect(page.locator("details#water").getByTestId("diy-tips")).toContainText("Don't do this");
   // Inventory: mark the CO alarm as "Have"; it leaves the shopping list

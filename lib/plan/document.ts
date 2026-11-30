@@ -166,8 +166,8 @@ export const OverviewSchema = z.object({
         totalHigh: z.number(),
         /**
          * What the short plan, the fridge sheet and the email print for this stage when it is not the plan's own horizon: the
-         * header, the key amounts and the staying-home and leaving-home sections, all built by the rules for this stage's days,
-         * so the printed amounts match the printed list. Absent for the plan's own horizon (the plan itself is that).
+         * header, the key amounts and every section, all built by the rules for this stage's days. The dashboard shows the
+         * selected stage from this too, so what is on screen, printed and emailed agree. Absent for the plan's own horizon (the plan itself is that).
          */
         print: z
           .object({

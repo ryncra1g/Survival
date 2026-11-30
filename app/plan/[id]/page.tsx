@@ -19,6 +19,8 @@ import type { PlanDocument } from "@/lib/plan/document";
 import { isId } from "@/lib/ids";
 import { isShortOnSpace, rawLandUnconfirmed, spendingOf, usesRawLand } from "@/lib/answers/schema";
 import { revOf } from "@/lib/plan/rev";
+import { docForStage } from "@/lib/plan/stage";
+import { stageChoice } from "@/lib/plan/short";
 import { loadPlanFor } from "@/lib/server/access";
 import { getSession } from "@/lib/server/session";
 import { store } from "@/lib/server/store";
@@ -33,10 +35,12 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
   const plan = await loadPlanFor(session, id);
   if (!plan) notFound();
   const user = plan.user_id ? await store.getUser(plan.user_id) : null;
-  const doc = plan.plan as PlanDocument;
+  // The selected stage (3 days, 2 weeks, Go further) is saved with the plan's ticks, so the page, the PDF, the fridge sheet and the email agree.
+  const fullDoc = plan.plan as PlanDocument;
+  const doc = docForStage(fullDoc, stageChoice(plan.checks, fullDoc.overview));
   const confirmed = !!user?.double_opt_in_at;
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
-  const aiText = aiSummary(doc, (plan.computed_quantities as ComputedPlan).answers);
+  const aiText = aiSummary(fullDoc, (plan.computed_quantities as ComputedPlan).answers);
 
   // Email status: none yet → optional capture; given but unconfirmed → resend; confirmed → sent.
   const emailStatus = !user ? (
@@ -62,7 +66,7 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
   const foodLevels = doc.sections.find((s) => s.id === "food")?.blocks.find((b) => b.type === "levelchoice");
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6">
+    <div className="mx-auto max-w-3xl px-4 py-6 md:pt-2">
       {accounts && (
         <nav aria-label="Your plan" className="no-print mb-4 grid grid-cols-3 gap-1 rounded-xl border border-line bg-surface p-1" data-testid="plan-tabs">
           <a href={`/plan/${plan.id}`} aria-current="page" className="flex min-h-[44px] items-center justify-center rounded-lg bg-brand px-2 py-2 text-center text-sm font-semibold text-brand-ink">Overview</a>

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import type { Overview } from "@/lib/plan/document";
 import { gotId } from "./BuyIfNeeded";
 import { useChecks } from "./ChecksContext";
+import { useStageChoice } from "./StageFilter";
 import { spaceLine } from "@/lib/plan/spaceLine";
 import { useLive, type LiveState } from "./useLiveOwned";
 import { Chevron } from "./Chevron";
@@ -92,7 +93,7 @@ export function Dashboard({ priority, affiliate = false, top }: { priority: Prio
   return (
     // On phones the title and 3 cards fill exactly one screen, so everything else starts below the fold. Only with 3
     // cards: with fewer (or everything done) the page just flows on, with no empty screen (code review).
-    <div className={shown.length >= 3 ? "max-sm:min-h-[calc(100svh-5.25rem)]" : ""} data-testid="first-screen">
+    <div className={shown.length >= 3 ? "max-sm:min-h-[calc(100svh-12rem)]" : ""} data-testid="first-screen">
     {top}
     <section aria-labelledby="dash-h" className="mt-3" data-testid="dashboard">
       <h2 id="dash-h" className="sr-only">Your plan at a glance</h2>
@@ -225,16 +226,8 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
   const horizon = stages.find((s) => s.days === horizonDays);
   // The current list is saved with the plan's ticks (stage-d3 / stage-w2 / stage-far), so the PDF, the fridge sheet and the
   // email use the same choice.
-  const [stageKey, setStageKeyState] = useState<string | null>(() => (["d3", "w2", "far"] as const).find((k) => checks[`stage-${k}`]) ?? null);
-  // In the demo the ticks load from the browser after the first render: pick up a saved stage then.
-  useEffect(() => {
-    const saved = (["d3", "w2", "far"] as const).find((k) => checks[`stage-${k}`]);
-    if (saved) setStageKeyState((cur) => cur ?? saved);
-  }, [checks]);
-  const setStageKey = (k: string | null) => {
-    setStageKeyState(k);
-    for (const sk of ["d3", "w2", "far"]) if (!!checks[`stage-${sk}`] !== (sk === k)) toggle(`stage-${sk}`);
-  };
+  // Derived from the ticks, so the filter at the top of each section and this list always agree (and a saved stage restores in the demo).
+  const { stageKey, setStageKey } = useStageChoice();
   const stage = stages.find((s) => s.key === stageKey) ?? horizon;
   const editable = !stage || stage.days === horizonDays;
   const gear = stage?.gear ?? overview?.gear ?? [];
@@ -344,15 +337,7 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
           {overview.budget && <p className="mt-2 tabular text-sm" data-testid="running-total">Whole list at this level: about {usdRange(overview.budget.totalLow, overview.budget.totalHigh)}</p>}
           {stages.length > 0 && (
             <>
-              <h3 className="mt-4 text-sm font-semibold">Show the list for</h3>
-              <div role="group" aria-label="Stage" className="mt-1 flex flex-wrap gap-2">
-                {stages.map((s) => (
-                  <button key={s.key} type="button" aria-pressed={stage?.key === s.key} onClick={() => setStageKey(s.key)} className={`min-h-[44px] rounded-lg border px-3 text-sm font-semibold ${stage?.key === s.key ? "border-brand bg-brand-soft text-brand" : "border-line"}`}>
-                    {s.key === "far" ? `Go further: ${s.label}` : s.label}
-                  </button>
-                ))}
-              </div>
-              <p className="mt-1 text-sm text-muted">Each stage includes the one before it.</p>
+              <p className="mt-4 text-sm text-muted">Choose which list to show (3 days, 2 weeks or Go further) at the top of each section below.</p>
               <div className="mt-2 flex flex-wrap gap-2" data-testid="go-further">
                 {farDays === 0 ? (
                   <>

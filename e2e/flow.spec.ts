@@ -15,6 +15,9 @@ async function quickPlan(page: Page): Promise<string> {
   await page.getByRole("button", { name: "Build my free plan" }).click();
   await expect(page).toHaveURL(/\/q\//);
   const id = page.url().split("/q/")[1];
+  // Leave the questionnaire page first: its draft autosave (empty here) must not land after the build and replace the answers.
+  await page.goto("/help");
+  await page.waitForTimeout(500);
   const r = await page.request.post(`/api/questionnaire/${id}/generate`, { data: { answers: SAMPLE, consent: { terms: true, health: true } }, headers: O });
   expect(r.status()).toBe(200);
   return (await r.json()).planId;
@@ -208,8 +211,9 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await spend.getByRole("button", { name: "Premium" }).click();
   await expect(spend.getByRole("button", { name: "Premium" })).toHaveAttribute("aria-pressed", "true");
   await expect(spend.getByTestId("running-total")).not.toHaveText(before);
-  await spend.getByRole("button", { name: "3 days" }).click();
-  await expect(spend.getByRole("button", { name: "3 days" })).toHaveAttribute("aria-pressed", "true");
+  const stageFilter = () => page.locator("[data-panel]:not([hidden])").getByTestId("stage-filter"); // directly under the navigation, at the top of each section
+  await stageFilter().getByRole("button", { name: "3 days" }).click();
+  await expect(stageFilter().getByRole("button", { name: "3 days" })).toHaveAttribute("aria-pressed", "true");
   // the shorter lists are views: marking what you have is done on the plan's own list
   if (!(await page.locator("#shopping").evaluate((e) => (e as HTMLDetailsElement).open))) await page.getByTestId("plan-overview").getByText("Shopping list").click();
   await expect(page.getByTestId("view-only")).toBeVisible();
@@ -217,12 +221,12 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   // the list you chose (3 days) is saved with the plan, so the PDF, fridge sheet and email use it, and it survives a reload
   await page.waitForTimeout(1500);
   await page.reload();
-  await expect(page.getByTestId("spending").getByRole("button", { name: "3 days" })).toHaveAttribute("aria-pressed", "true");
+  await expect(stageFilter().getByRole("button", { name: "3 days" })).toHaveAttribute("aria-pressed", "true");
   await spend.getByRole("button", { name: "Go further: plan for 30 days" }).click();
-  await expect(spend.getByRole("button", { name: "Go further: 30 days" })).toBeVisible();
+  await expect(stageFilter().getByRole("button", { name: "Go further: 30 days" })).toBeVisible();
   await page.reload();
   await expect(page.getByTestId("spending").getByRole("button", { name: "Premium" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByTestId("spending").getByRole("button", { name: "Go further: 30 days" })).toBeVisible();
+  await expect(stageFilter().getByRole("button", { name: "Go further: 30 days" })).toBeVisible();
   await expect(page.locator("body")).not.toContainText(/over your budget|when budget allows/i);
   await page.getByTestId("spending").getByRole("button", { name: "Back to 2 weeks" }).click();
   await page.getByTestId("spending").getByRole("button", { name: "Essential" }).click();
@@ -257,14 +261,15 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await expect(page.getByTestId("raw-land-addon").getByRole("button", { name: "Remove land from my plan" })).toBeVisible();
   await page.getByTestId("raw-land-addon").getByRole("button", { name: "Remove land from my plan" }).click();
   await expect(page.getByTestId("raw-land-addon").getByRole("button", { name: "Add land to my plan" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Plan sections" }).getByRole("link", { name: "Leave" })).toBeVisible();
+  await expect(page.getByRole("tablist", { name: "Plan sections" }).getByRole("tab", { name: "Leaving" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Your area's hazards/ })).toBeVisible(); // the first section (Do now) is showing
+  await page.getByRole("tab", { name: "Supplies" }).click();
 
   // D10: the plan below is a card grid per chapter (2 across on a phone), each card with its key number
   await expect(page.locator("details[data-section][open]")).toHaveCount(0);
   await expect(page.locator("details#water").getByTestId("card-key")).toContainText("54 gal");
   await expect(page.locator("details#water").getByTestId("card-key")).toContainText("water to store");
-  await expect(page.getByRole("heading", { name: /Your area's hazards/ })).toBeVisible();
-  const cols = await page.getByTestId("section-cards").first().evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+  const cols = await page.locator("[data-panel]:not([hidden])").getByTestId("section-cards").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
   expect(cols).toBe(2);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   // D8: content kinds are labelled
@@ -285,16 +290,19 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   const waterBox = await page.locator("details#water").boundingBox();
   expect(waterBox!.width).toBeGreaterThan(300); // an opened card spans the full row
   await page.locator("details#water > summary").click();
+  await page.getByRole("tab", { name: "Do now" }).click(); // the dashboard is the first thing in Do now
   await page.getByTestId("more-this-stage-toggle").click();
   await page.getByTestId("dashboard").getByRole("link", { name: /full priority list/ }).click();
-  await expect(page.locator("details#priorities")).toHaveAttribute("open", "");
-  const nav = page.getByRole("navigation", { name: "Plan sections" });
-  await nav.getByRole("link", { name: "Supplies" }).click();
-  await expect(nav.getByRole("link", { name: "Supplies" })).toHaveAttribute("aria-current", "true");
+  await expect(page.locator("details#priorities")).toHaveAttribute("open", ""); // a link to a card shows its section and opens it
+  await expect(page.getByRole("tab", { name: "Do now" })).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("tab", { name: "Supplies" }).click();
+  await expect(page.getByRole("tab", { name: "Supplies" })).toHaveAttribute("aria-selected", "true");
+  await expect(page).toHaveURL(/#supplies$/);
   await page.locator("details#gear > summary").click();
   await expect(page.locator("details#gear")).toHaveAttribute("open", "");
-  await page.goto(`${planUrl}#water`); // a link to a section opens its card
+  await page.goto(`${planUrl}#water`); // a link to a card shows its section and opens it
   await expect(page.locator("details#water")).toHaveAttribute("open", "");
+  await page.getByRole("tab", { name: "Do now" }).click();
 
   // Ticks are saved to the plan, not just this browser (the dashboard tick above shows in the full list too)
   await page.locator("details#priorities").evaluate((d) => ((d as HTMLDetailsElement).open = true));
@@ -471,6 +479,7 @@ test("sample plan is public", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "See a sample plan" }).click();
   await expect(page).toHaveURL(/\/sample/);
+  await page.getByRole("tab", { name: "Supplies" }).click();
   await expect(page.locator("details#water").getByTestId("card-key")).toContainText("54 gal");
 });
 
@@ -500,8 +509,7 @@ test("à la carte: switch a gear item's level from the plan", async ({ page }) =
   await expect(water.getByTestId("compare-current-total")).toHaveText(/^Your gear list now: \$[\d,]+–\$[\d,]+\. Prices are estimates\.$/);
   const premiumWater = water.getByRole("button", { name: /Switch to Premium: Stackable water bricks/ });
   await premiumWater.click();
-  await expect(page).toHaveURL(/\/plan\/[0-9a-f-]{36}#gear/);
-  expect(page.url()).not.toContain(planId);
+  await expect(page).toHaveURL(new RegExp(`/plan/(?!${planId})[0-9a-f-]{36}#gear`)); // the rebuilt plan is a new plan (waits for the redirect)
   await expect(page.locator("details#gear").getByText("Stackable water bricks").first()).toBeVisible();
   await expect(page.locator("details#gear [aria-current=true]").filter({ hasText: "Premium" }).first()).toBeVisible();
 });
