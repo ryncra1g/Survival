@@ -322,7 +322,8 @@ export async function buildPathwayMap(): Promise<{ markdown: string; flags: Flag
   const slotRuns: { slot: string; level: string; label: string; against: Answers; answers: Answers; isDefault: boolean }[] = [];
   for (const slot of GEAR_SLOTS) {
     let home: { label: string; a: Answers } | undefined, homePlan: Plan | undefined;
-    for (const h of households) { const r = await plan(h.a); if ([...r.computed.budget.picks, ...r.computed.budget.deferred].some((p) => p.item.group === slot)) { home = h; homePlan = r; break; } }
+    // Run on the Go further list (90 days): every level of a slot is on it (a stage tag puts some levels on the longer lists only).
+    for (const h0 of households) { const h = { label: `${h0.label}, Go further`, a: { ...h0.a, scenarioDays: 90 } as Answers }; const r = await plan(h.a); if ([...r.computed.budget.picks, ...r.computed.budget.deferred].some((p) => p.item.group === slot)) { home = h; homePlan = r; break; } }
     if (!home || !homePlan) continue;
     const current = new Set([...homePlan.computed.budget.picks].filter((p) => p.item.group === slot).map((p) => p.item.level));
     const existing = new Set(SEED_CATALOG.filter((i) => i.group === slot).map((i) => i.level));

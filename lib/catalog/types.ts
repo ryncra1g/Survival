@@ -42,6 +42,19 @@ export const CATALOG_TAGS = [
   "bike",
 ] as const;
 
+/**
+ * Which list an item first appears in: "d3" (the 3-day list), "w2" (2 weeks and longer) or "far" (Go further only). A list includes
+ * everything tagged for the shorter lists before it. A product decision (what a household needs from day 1, whatever the length),
+ * not a safety claim: safety text travels with its item, and owned items keep their safety text in every stage.
+ * Stored in the item's `tags` as "stage:w2" / "stage:far" (lib/catalog/db.ts), so it needs no database column.
+ */
+export const STAGES = ["d3", "w2", "far"] as const;
+export type StageTag = (typeof STAGES)[number];
+const STAGE_RANK: Record<StageTag, number> = { d3: 0, w2: 1, far: 2 };
+export const stageRank = (s: StageTag | undefined) => STAGE_RANK[s ?? "d3"];
+/** The list a plan of this many days is: 3 days, 2 weeks (14), or Go further (more). */
+export const horizonStage = (days: number): StageTag => (days <= 3 ? "d3" : days <= 14 ? "w2" : "far");
+
 export const CatalogItemSchema = z.object({
   id: z.string().min(1),
   category: z.string().min(1),
@@ -59,6 +72,8 @@ export const CatalogItemSchema = z.object({
   qty: z.union([z.number().int().positive(), z.string()]),
   tags: z.array(z.string()),
   essential: z.boolean().default(false),
+  /** First list the item appears in (see STAGES). Default: the 3-day list. */
+  stage: z.enum(STAGES).default("d3"),
   /** Items sharing a group are alternatives (a "slot"): the engine picks one level; people can switch à la carte. */
   group: z.string().optional(),
   /** Level within a group: essential (cheapest that does the job), standard, premium. */

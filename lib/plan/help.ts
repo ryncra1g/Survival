@@ -29,7 +29,7 @@ const STEP_RULES: Rule[] = [
   [/CO alarms/i, () => ({ buy: ["co-alarm"], link: HOWTO.co })],
   [/Buy the generator/i, () => ({ buy: GENS, link: HOWTO.co })],
   [/sanitation kit/i, () => ({ buy: ["toilet-kit"], link: HOWTO.kit })],
-  [/window protection/i, () => ({ buy: ["window-protection"], link: HOWTO.hazards })],
+  [/window protection/i, () => ({ buy: ["window-plywood", "window-protection"], link: HOWTO.hazards })],
   [/pipe-freeze/i, () => ({ buy: ["pipe-insulation"], link: HOWTO.winter })],
   [/go-bag for each person|Pack your go-bag/i, () => ({ buy: GO_BAG, see: s("Go-bag list", "evacuation") })],
   [/(weeks|days) of pet food/i, () => ({ buy: ["pet-kit"], link: HOWTO.pets })],
@@ -89,7 +89,7 @@ const STEP_RULES: Rule[] = [
   // Skills
   [/Camping:/i, () => ({ buy: ["tent", "camp-stove", ...FILTERS], link: HOWTO.kit })],
   [/Medical device:/i, () => ({ buy: ["med-battery"], link: HOWTO.olderAdults })],
-  [/Tools: do the DIY/i, () => ({ buy: ["pipe-insulation", "quake-kit", "window-protection"], link: HOWTO.kit })],
+  [/Tools: do the DIY/i, () => ({ buy: ["pipe-insulation", "quake-kit", "window-plywood", "window-protection"], link: HOWTO.kit })],
   [/Water: filter and disinfect/i, () => ({ buy: [...FILTERS, "bleach"], link: HOWTO.waterSafety })],
   [/Well: learn to switch/i, () => ({ buy: ["well-switch"], link: HOWTO.powerOutages })],
   [/Wood stove/i, () => ({ buy: ["firewood", "co-alarm"], link: HOWTO.co })],

@@ -9,8 +9,8 @@ import type { CatalogItem } from "./types";
  */
 const R = "2026-11-01";
 
-type Seed = Omit<CatalogItem, "affiliateUrl" | "notes" | "active" | "essential" | "reviewedAt"> &
-  Partial<Pick<CatalogItem, "essential" | "notes" | "reviewedAt">>;
+type Seed = Omit<CatalogItem, "affiliateUrl" | "notes" | "active" | "essential" | "reviewedAt" | "stage"> &
+  Partial<Pick<CatalogItem, "essential" | "notes" | "reviewedAt" | "stage">>;
 
 const seed: Seed[] = [
   // ---------------- Phase 1: life safety ----------------
@@ -33,7 +33,7 @@ const seed: Seed[] = [
     qty: "water_gallons", tags: ["!short_on_space"], essential: true, group: "water", level: "essential",
   },
   {
-    id: "water-drum", category: "Water", name: "55-gallon water drum kit",
+    id: "water-drum", stage: "w2", category: "Water", name: "55-gallon water drum kit",
     spec: "Food-grade blue HDPE drum with bung wrench and siphon/hand pump; keep off bare concrete",
     models: ["Augason Farms 55-gallon kit", "Emergency Essentials 55-gal barrel"], priceLow: 90, priceHigh: 160, tier: 2, phase: 1, priority: 3,
     qty: "water_drums", tags: ["large_storage"],
@@ -61,13 +61,13 @@ const seed: Seed[] = [
     models: ["Your filter maker's replacement elements"], priceLow: 20, priceHigh: 60, tier: 2, phase: 3, priority: 7, qty: 1, tags: ["filter_kit"],
   },
   {
-    id: "filter-basic", category: "Water", name: "Hollow-fiber water filter",
+    id: "filter-basic", stage: "far", category: "Water", name: "Hollow-fiber water filter",
     spec: "0.1-micron hollow fiber (removes bacteria & protozoa; boil or disinfect for viruses); gravity or squeeze",
     models: ["Sawyer Squeeze", "LifeStraw Family 2.0"], priceLow: 35, priceHigh: 90, tier: 1, phase: 1, priority: 6,
     qty: 1, tags: ["needs_filter"], group: "filter", level: "essential", essential: true,
   },
   {
-    id: "filter-gravity", category: "Water", name: "Countertop gravity filter",
+    id: "filter-gravity", stage: "far", category: "Water", name: "Countertop gravity filter",
     spec: "Gravity system with independent test results (NSF/ANSI 53 or P231 where available), ≥2 gal/hour",
     models: ["Berkey-style gravity system", "LifeStraw Community"], priceLow: 250, priceHigh: 450, tier: 3, phase: 3, priority: 4,
     qty: 1, tags: ["needs_filter"], group: "filter", level: "premium",
@@ -134,7 +134,7 @@ const seed: Seed[] = [
     qty: 1, tags: ["medical_device"], essential: true,
   },
   {
-    id: "well-switch", category: "Power", name: "Manual transfer switch for well pump",
+    id: "well-switch", stage: "w2", category: "Power", name: "Manual transfer switch for well pump",
     spec: "Manual transfer switch sized for the well pump circuit (often 240 V); installed by a licensed electrician",
     models: ["Reliance Controls 31406CRK", "Generac 6853"], priceLow: 400, priceHigh: 1200, tier: 2, phase: 1, priority: 2,
     qty: 1, tags: ["well"], notes: "Range includes typical install cost",
@@ -177,55 +177,55 @@ const seed: Seed[] = [
   },
   // ---------------- Phase 2: power + food ----------------
   {
-    id: "generator-dual", category: "Power", name: "Dual-fuel inverter generator",
+    id: "generator-dual", stage: "w2", category: "Power", name: "Dual-fuel inverter generator",
     spec: "3,500–4,500 W running, inverter (clean power), gasoline + propane, built-in CO auto-shutoff, ≤ 65 dBA",
     models: ["Champion 4500W dual-fuel inverter", "Westinghouse iGen4500DF"], priceLow: 900, priceHigh: 1500, tier: 3, phase: 2, priority: 2,
     qty: 1, tags: ["recommend_generator"], group: "generator", level: "standard",
   },
   {
-    id: "generator-small", category: "Power", name: "Small inverter generator",
+    id: "generator-small", stage: "w2", category: "Power", name: "Small inverter generator",
     spec: "2,200–2,500 W inverter with CO auto-shutoff (runs fridge, furnace blower via inlet, charging)",
     models: ["Champion 2500W inverter", "Honda EU2200i"], priceLow: 550, priceHigh: 1200, tier: 2, phase: 2, priority: 3,
     qty: 1, tags: ["recommend_generator"], group: "generator", level: "essential", notes: "Picked instead of the dual-fuel model when the budget is tighter",
   },
   {
-    id: "inlet-interlock", category: "Power", name: "Generator inlet + interlock (electrician-installed)",
+    id: "inlet-interlock", stage: "w2", category: "Power", name: "Generator inlet + interlock (electrician-installed)",
     spec: "Power inlet box + panel interlock kit or transfer switch, installed by a licensed electrician (permit where required)",
     models: ["Reliance Controls PB30 inlet", "Panel-maker interlock kit"], priceLow: 500, priceHigh: 1500, tier: 2, phase: 2, priority: 3,
     qty: 1, requiresGroup: "generator", tags: ["has_generator", "fuel_furnace", "house_or_townhouse"], notes: "Range includes typical install cost",
   },
   {
-    id: "gen-cord", category: "Power", name: "Generator cord + outdoor extension cords",
+    id: "gen-cord", stage: "w2", category: "Power", name: "Generator cord + outdoor extension cords",
     spec: "L14-30 generator cord (for an inlet) or 12-gauge outdoor-rated extension cords long enough to keep the generator 20+ ft from the house",
     models: ["Conntek L14-30 25 ft", "Southwire 12/3 outdoor cord"], priceLow: 60, priceHigh: 120, tier: 1, phase: 2, priority: 5,
     qty: 1, bundle: true, requiresGroup: "generator", tags: ["has_generator", "house_or_townhouse"],
   },
   {
-    id: "gas-cans", category: "Fuel", name: "5-gallon gas cans + stabilizer",
+    id: "gas-cans", stage: "w2", category: "Fuel", name: "5-gallon gas cans + stabilizer",
     spec: "Approved 5-gal cans + fuel stabilizer; store in a detached shed or well-ventilated area away from ignition sources",
     models: ["Scepter SmartControl 5 gal", "STA-BIL Storage"], priceLow: 30, priceHigh: 45, tier: 1, phase: 2, priority: 6,
     qty: "gas_cans", bundle: true, requiresGroup: "generator", tags: ["has_generator", "house_or_townhouse"],
   },
   {
-    id: "propane-20", category: "Fuel", name: "20-lb propane cylinders",
+    id: "propane-20", stage: "w2", category: "Fuel", name: "20-lb propane cylinders",
     spec: "Filled 20-lb cylinders with OPD valves; store outdoors upright",
     models: ["Blue Rhino exchange", "Worthington 20 lb"], priceLow: 50, priceHigh: 70, tier: 2, phase: 2, priority: 7,
     qty: 2, requiresGroup: "generator", tags: ["has_generator", "house_or_townhouse"],
   },
   {
-    id: "power-station", category: "Power", name: "Portable power station",
+    id: "power-station", stage: "w2", category: "Power", name: "Portable power station",
     spec: "1–2 kWh LiFePO4, pure sine wave, ≥1,500 W output; runs lights, phones, router, fans indoors with no fumes",
     models: ["EcoFlow DELTA 2", "Anker SOLIX C1000"], priceLow: 400, priceHigh: 900, tier: 2, phase: 2, priority: 3,
     qty: 1, tags: ["apartment"], group: "battery-apt", level: "standard",
   },
   {
-    id: "camp-stove", category: "Cooking", name: "Two-burner propane camp stove (outdoor use only)",
+    id: "camp-stove", stage: "w2", category: "Cooking", name: "Two-burner propane camp stove (outdoor use only)",
     spec: "Two-burner propane stove with wind guards; for outdoor use only, 20+ ft from doors and windows",
     models: ["Coleman Classic 2-burner", "Camp Chef Everest 2X"], priceLow: 50, priceHigh: 150, tier: 1, phase: 2, priority: 8,
     qty: 1, tags: ["needs_alt_cooking", "house_or_townhouse"],
   },
   {
-    id: "coolers", category: "Food", name: "Multi-day cooler",
+    id: "coolers", stage: "w2", category: "Food", name: "Multi-day cooler",
     spec: "Rotomolded or 5-day-rated cooler, 45–70 qt",
     models: ["Coleman Xtreme 70 qt", "Igloo MaxCold"], priceLow: 40, priceHigh: 90, tier: 1, phase: 2, priority: 9, qty: 1, tags: [],
   },
@@ -241,19 +241,25 @@ const seed: Seed[] = [
     models: ["Reliance Luggable Loo", "Camco bucket toilet seat"], priceLow: 25, priceHigh: 50, tier: 1, phase: 2, priority: 11, qty: 1, tags: [],
   },
   {
-    id: "window-protection", category: "Storm", name: "Window protection",
-    spec: "Pre-cut 5/8\" exterior plywood with clips, or code-approved storm panels",
-    models: ["PlyLox window clips", "Storm panel kits"], priceLow: 150, priceHigh: 600, tier: 2, phase: 2, priority: 12,
-    qty: 1, tags: ["hurricane", "house_or_townhouse"],
+    id: "window-plywood", category: "Storm", name: "Window protection (plywood or film)",
+    spec: "Pre-cut 5/8\" exterior plywood with clips, or impact-rated window film, sized to your windows",
+    models: ["PlyLox window clips", "Security window film"], priceLow: 150, priceHigh: 300, tier: 1, phase: 2, priority: 12,
+    qty: 1, tags: ["hurricane", "house_or_townhouse"], group: "window", level: "essential",
   },
   {
-    id: "sump-backup", category: "Storm", name: "Battery backup sump pump",
+    id: "window-protection", stage: "w2", category: "Storm", name: "Window protection (storm panels or shutters)",
+    spec: "Code-approved storm panels, accordion or roll-down shutters",
+    models: ["Storm panel kits", "Accordion shutters"], priceLow: 300, priceHigh: 600, tier: 2, phase: 2, priority: 12,
+    qty: 1, tags: ["hurricane", "house_or_townhouse"], group: "window", level: "standard",
+  },
+  {
+    id: "sump-backup", stage: "w2", category: "Storm", name: "Battery backup sump pump",
     spec: "Battery backup sump pump with alarm and deep-cycle battery",
     models: ["Basement Watchdog Big Dog", "Wayne ESP25"], priceLow: 250, priceHigh: 500, tier: 2, phase: 2, priority: 13,
     qty: 1, tags: ["flood_basement"],
   },
   {
-    id: "firewood", category: "Heat", name: "Seasoned firewood",
+    id: "firewood", stage: "w2", category: "Heat", name: "Seasoned firewood",
     spec: "Seasoned hardwood (<20% moisture), stored off the ground and covered; chimney inspected yearly",
     models: ["Local supplier (by the cord)"], priceLow: 250, priceHigh: 450, tier: 1, phase: 2, priority: 1,
     qty: 1, tags: ["wood_heat", "winter"],
@@ -300,32 +306,32 @@ const seed: Seed[] = [
     qty: "water_bricks", tags: ["short_on_space"], group: "water", level: "standard",
   },
   {
-    id: "generator-standby", category: "Power", name: "Whole-home standby generator (professionally installed)",
+    id: "generator-standby", stage: "far", category: "Power", name: "Whole-home standby generator (professionally installed)",
     spec: "14–24 kW standby unit on a pad outdoors, natural gas or propane, automatic transfer switch, installed with permits by licensed electrician and plumber",
     models: ["Generac Guardian 22 kW", "Kohler 20RESCL"], priceLow: 9000, priceHigh: 18000, tier: 4, phase: 2, priority: 2,
     qty: 1, tags: ["recommend_generator", "house_or_townhouse"], group: "generator", level: "premium",
     excludes: ["gas-cans", "gen-cord", "propane-20", "inlet-interlock"], notes: "Range includes typical installation",
   },
   {
-    id: "power-station-small", category: "Power", name: "Small power station",
+    id: "power-station-small", stage: "w2", category: "Power", name: "Small power station",
     spec: "300–700 Wh LiFePO4 with AC outlets; phones, lights, router and a fan for a day or two",
     models: ["Jackery Explorer 300 Plus", "EcoFlow River 2 Pro"], priceLow: 200, priceHigh: 450, tier: 1, phase: 2, priority: 3,
     qty: 1, tags: ["apartment"], group: "battery-apt", level: "essential",
   },
   {
-    id: "power-station-large", category: "Power", name: "Large expandable power station",
+    id: "power-station-large", stage: "far", category: "Power", name: "Large expandable power station",
     spec: "3–4 kWh expandable LiFePO4, 3,000 W+ output; runs a fridge, CPAP and lights for days, pairs with solar",
     models: ["EcoFlow DELTA Pro", "Anker SOLIX F3800"], priceLow: 2200, priceHigh: 3800, tier: 4, phase: 2, priority: 3,
     qty: 1, tags: ["apartment"], group: "battery-apt", level: "premium",
   },
   {
-    id: "power-station-house-large", category: "Power", name: "Large expandable power station (quiet hours)",
+    id: "power-station-house-large", stage: "far", category: "Power", name: "Large expandable power station (quiet hours)",
     spec: "3–4 kWh expandable LiFePO4; covers overnight loads silently and pairs with solar panels",
     models: ["EcoFlow DELTA Pro", "Anker SOLIX F3800"], priceLow: 2200, priceHigh: 3800, tier: 4, phase: 3, priority: 1,
     qty: 1, tags: ["house_or_townhouse", "!owns_solar"], group: "battery-house", level: "premium",
   },
   {
-    id: "filter-gravity-bag", category: "Water", name: "Gravity bag filter",
+    id: "filter-gravity-bag", stage: "far", category: "Water", name: "Gravity bag filter",
     spec: "Hang-and-forget gravity bag, 0.2-micron hollow fiber, filters several liters per minute for a whole household",
     models: ["Platypus GravityWorks 4L", "Sawyer Gravity system"], priceLow: 90, priceHigh: 140, tier: 2, phase: 1, priority: 6,
     qty: 1, tags: ["needs_filter"], group: "filter", level: "standard",
@@ -337,7 +343,7 @@ const seed: Seed[] = [
     qty: 1, tags: [], group: "two-way", level: "essential",
   },
   {
-    id: "sat-messenger", category: "Communications", name: "Satellite messenger",
+    id: "sat-messenger", stage: "far", category: "Communications", name: "Satellite messenger",
     spec: "Two-way satellite texting and SOS with no cell service; needs a monthly plan (about $15–65/mo)",
     models: ["Garmin inReach Mini 2", "ZOLEO"], priceLow: 200, priceHigh: 400, tier: 3, phase: 3, priority: 3,
     qty: 1, tags: [], group: "two-way", level: "premium",
@@ -349,19 +355,19 @@ const seed: Seed[] = [
     qty: "adults", tags: ["evacuation"], group: "go-bag", level: "essential",
   },
   {
-    id: "go-bag-kit", category: "Evacuation", name: "Premium pre-packed go-bag",
+    id: "go-bag-kit", stage: "w2", category: "Evacuation", name: "Premium pre-packed go-bag",
     spec: "Pre-packed 3-day kit in a weatherproof pack: water filter, stove (outdoor use), shelter, first aid, light, power bank",
     models: ["Uncharted Supply Co. The Seventy2", "Preppi PREPPI72"], priceLow: 300, priceHigh: 450, tier: 3, phase: 3, priority: 7,
     qty: "adults", tags: ["evacuation"], group: "go-bag", level: "premium",
   },
   {
-    id: "tarp-shelter", category: "Evacuation", name: "Tarp shelter kit",
+    id: "tarp-shelter", stage: "w2", category: "Evacuation", name: "Tarp shelter kit",
     spec: "Two 10×12 ft heavy tarps, 100 ft paracord, stakes, ground cloth; quick rain-and-wind shelter",
     models: ["Any heavy-duty poly tarp kit"], priceLow: 50, priceHigh: 100, tier: 1, phase: 3, priority: 9,
     qty: 1, tags: ["raw_land"], group: "shelter", level: "essential",
   },
   {
-    id: "canvas-tent", category: "Evacuation", name: "Canvas bell or cabin tent",
+    id: "canvas-tent", stage: "far", category: "Evacuation", name: "Canvas bell or cabin tent",
     spec: "Four-season canvas tent for long stays, breathable and warmer than nylon; sized for the whole household",
     models: ["White Duck Regatta bell tent", "Kodiak Canvas Flex-Bow"], priceLow: 600, priceHigh: 1400, tier: 3, phase: 3, priority: 9,
     qty: 1, tags: ["raw_land"], group: "shelter", level: "premium",
@@ -373,7 +379,7 @@ const seed: Seed[] = [
     qty: 1, tags: ["vehicles", "evacuation"], group: "vehicle-kit", level: "essential",
   },
   {
-    id: "vehicle-kit-premium", category: "Evacuation", name: "Recovery + cargo kit",
+    id: "vehicle-kit-premium", stage: "w2", category: "Evacuation", name: "Recovery + cargo kit",
     spec: "Lithium jump starter, 12 V compressor, traction boards, recovery strap and shackles, rooftop cargo box for gear",
     models: ["MAXTRAX traction boards", "Thule Force XT cargo box"], priceLow: 700, priceHigh: 1500, tier: 3, phase: 3, priority: 8,
     qty: 1, tags: ["vehicles", "evacuation"], group: "vehicle-kit", level: "premium",
@@ -386,26 +392,26 @@ const seed: Seed[] = [
   },
   // ---------------- Luxury track ----------------
   {
-    id: "raw-land-cabin", category: "Evacuation", name: "Small cabin or insulated shed on your land",
+    id: "raw-land-cabin", stage: "far", category: "Evacuation", name: "Small cabin or insulated shed on your land",
     spec: "Prefab shed or tiny cabin on piers with a rain-catchment barrel and a bucket-toilet corner; check local zoning and permits first",
     models: ["Local shed builder or prefab kit"], priceLow: 8000, priceHigh: 25000, tier: 4, phase: 3, priority: 20,
     qty: 1, tags: ["raw_land"], notes: "Luxury option; no Buy link",
   },
   // ---------------- Phase 3: comfort, solar, comms ----------------
   {
-    id: "solar-panel", category: "Power", name: "Portable solar panel",
+    id: "solar-panel", stage: "far", category: "Power", name: "Portable solar panel",
     spec: "200–400 W folding panel matched to your power station's input (voltage/connector)",
     models: ["EcoFlow 220W bifacial", "Jackery SolarSaga 200W"], priceLow: 300, priceHigh: 650, tier: 3, phase: 3, priority: 2,
     qty: 1, tags: ["!owns_solar"],
   },
   {
-    id: "power-station-house", category: "Power", name: "Portable power station (quiet hours)",
+    id: "power-station-house", stage: "w2", category: "Power", name: "Portable power station (quiet hours)",
     spec: "1–2 kWh LiFePO4, pure sine wave; covers overnight fridge/phone/CPAP loads so the generator can be off",
     models: ["EcoFlow DELTA 2", "Jackery Explorer 1000 v2"], priceLow: 400, priceHigh: 900, tier: 3, phase: 3, priority: 1,
     qty: 1, tags: ["house_or_townhouse", "!owns_solar"], group: "battery-house", level: "standard",
   },
   {
-    id: "gmrs", category: "Communications", name: "GMRS/FRS handheld radios",
+    id: "gmrs", stage: "w2", category: "Communications", name: "GMRS/FRS handheld radios",
     spec: "Pair of FRS (license-free) or GMRS radios (FCC license, no exam) for neighborhood/family comms",
     models: ["Midland GXT1000VP4", "Motorola Talkabout T470"], priceLow: 60, priceHigh: 150, tier: 2, phase: 3, priority: 3,
     qty: 1, tags: [], group: "two-way", level: "standard",
@@ -436,18 +442,19 @@ const seed: Seed[] = [
     models: ["NOCO Boost GB40", "AstroAI tire inflator"], priceLow: 100, priceHigh: 200, tier: 1, phase: 3, priority: 8, qty: 1, tags: ["vehicles", "evacuation"], group: "vehicle-kit", level: "standard",
   },
   {
-    id: "tent", category: "Evacuation", name: "Tent + tarps",
+    id: "tent", stage: "w2", category: "Evacuation", name: "Tent + tarps",
     spec: "A tent sized for your household (3-season, or 4-season for winter), 2 heavy tarps, paracord, stakes",
     models: ["Coleman Skydome 6", "REI Base Camp 6"], priceLow: 150, priceHigh: 450, tier: 2, phase: 3, priority: 9, qty: 1, tags: ["raw_land"], group: "shelter", level: "standard",
   },
   {
-    id: "raw-land-water", category: "Evacuation", name: "Water transport for off-grid site",
+    id: "raw-land-water", stage: "w2", category: "Evacuation", name: "Water transport for off-grid site",
     spec: "2–4 collapsible or rigid 5–7 gal containers dedicated to the vehicle/land site",
     models: ["Reliance Aqua-Tainer 7 gal", "Scepter 5 gal"], priceLow: 40, priceHigh: 90, tier: 1, phase: 3, priority: 10, qty: 1, tags: ["raw_land"],
   },
 ];
 
 export const SEED_CATALOG: CatalogItem[] = seed.map((s) => ({
+  stage: "d3",
   essential: false,
   notes: "",
   reviewedAt: R,

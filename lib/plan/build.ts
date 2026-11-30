@@ -510,7 +510,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   if (pw.generatorStatus === "owned_portable") d60.push("Service your generator (oil, plug, fresh stabilized fuel) and test-run it under load outdoors.");
   if (w.filterDays > 0) d60.push({ text: `Set up water filtration + collection for days ${n(w.storedDays + 1)}–${n(a.scenarioDays)} (${n(w.filterGal)} gallons).`, buy: ["filter-gravity", "filter-gravity-bag", "filter-basic"] });
   d60.push({ text: "Assemble the sanitation kit (two-bucket toilet, bags, absorbent).", buy: ["toilet-kit"] });
-  if (atLeast(prof.hurricane, "moderate") && !apt) d60.push({ text: "Pre-cut and label window protection.", buy: ["window-protection"] });
+  if (atLeast(prof.hurricane, "moderate") && !apt) d60.push({ text: "Pre-cut and label window protection.", buy: ["window-plywood", "window-protection"] });
   if (d60.length < 3) d60.push("Rotate the first stored water and check expiration dates.");
   // After the filler check: this step has its own id, and must not change which counter-numbered steps exist.
   if (gearPhaseItems(cp, 2).length) d60.push(phaseStep(2, "Buy your Phase 2 (power & comfort) gear", "d60-phase2"));
@@ -883,7 +883,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
     powerBlocks.push({ type: "paragraph", text: "You don't have backup power yet. A dual-fuel inverter generator is the best value for your home; a battery power station covers quiet overnight loads." });
   if (pw.generatorStatus === "owned_standby") powerBlocks.push({ type: "paragraph", text: "Your standby generator covers most needs. Keep it serviced yearly and confirm fuel supply (natural gas can be interrupted in earthquakes/floods; propane tanks need refill planning)." });
   if (pw.generatorStatus === "solar_battery") powerBlocks.push({ type: "paragraph", text: "Your solar/battery system is quiet and fume-free. Confirm it can island (run when the grid is down) and which circuits it backs up." });
-  if (pw.generatorStatus !== "owned_standby" && !apt) {
+  if (pw.generatorStatus !== "owned_standby" && !apt && !pw.generatorLater) {
     powerBlocks.push({
       type: "table",
       caption: `Fuel math at ${n(pw.hoursPerDay)} hours/day (${pw.hoursBasis})`,
@@ -932,6 +932,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       { if: "Utility lines down near home", then: "Stay 35+ ft away and call the utility." },
     ],
   });
+  // The back-feed rule is general safety text: it stays in every plan, at every stage.
   if (!apt) powerBlocks.push({ type: "callout", tone: "danger", title: "Connecting a generator to your house", text: TRANSFER_RULE });
   powerBlocks.push({ type: "callout", tone: "danger", title: "Carbon monoxide", text: CO_RULE });
   S.push({
@@ -940,9 +941,11 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
     summaryTemplate:
       apt
         ? "In an apartment, batteries are your power plan: they're quiet and give off no fumes. Charge everything at the first warning."
-        : pw.generatorStatus === "owned_standby"
-          ? "Your standby generator is your main power plan; keep it serviced and know your fuel supply."
-          : "Plan on about {{power.hoursPerDay}} generator hours a day, burning {{power.gasPerDay}} gallons of gasoline. Stored fuel of {{power.storedGas}} gallons lasts about {{power.storedGasDays}} days.",
+        : pw.generatorLater
+          ? "Your 3-day list covers power banks and lights. Generators are on the longer lists."
+          : pw.generatorStatus === "owned_standby"
+            ? "Your standby generator is your main power plan; keep it serviced and know your fuel supply."
+            : "Plan on about {{power.hoursPerDay}} generator hours a day, burning {{power.gasPerDay}} gallons of gasoline. Stored fuel of {{power.storedGas}} gallons lasts about {{power.storedGasDays}} days.",
     facts: [`Backup power today: ${LABELS.backupPower[a.backupPower]}`],
     blocks: powerBlocks,
   });

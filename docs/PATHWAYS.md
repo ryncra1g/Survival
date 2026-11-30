@@ -193,3 +193,13 @@ Each gear "slot" has up to three levels. The budget sets the default, and people
   permission to use. The route refuses it without the tick; public land is never offered. An older "raw land" answer still counts.
   No weapons, tactical or bug-out content (tested).
 - Tests: `tests/leaving.test.ts` (11), route test, 10 new variants, map inputs, e2e (places, first choice, distance, raw-land add-on).
+
+## Stage tags: what is in the 3-day, 2-week and Go further lists
+
+Each catalog item has a stage tag, the first list it appears in (`stage` in `lib/catalog/seed.ts`, kept in the item's tags as `stage:w2` / `stage:far` in the database, so no column was added). A list includes everything from the shorter lists, and no item appears before its stage (`tests/stagetags.test.ts`).
+
+- **3 days (from day 1, whatever the length):** CO alarms, water containers (and the bladder, bleach, tablets), lights, batteries, weather radio, first aid, fire extinguishers, thermometers, power bank, the 3-day kit tote, the toilet kit; hazard and need kits (winter heat and sleeping bags, powered-device battery, quake, smoke, flood, pet, kids, documents, go-bag, basic vehicle kit, bike kit, cooling fans, FRS radios, window protection in plywood or film); food items are unchanged.
+- **2 weeks:** generator, its cord, fuel cans, propane and inlet; power stations; firewood; the water drum; the well transfer switch; sump pump; cooler; camp stove; GMRS radios; tent and tarps; storm panels or shutters; premium go-bag and vehicle kit.
+- **Go further:** standby generator, large power stations, solar panel, satellite messenger, water filters (they need the longer plan already), canvas tent, cabin.
+- A generator the household owns: its accessories and all of its safety text stay on every list. A recommended generator is not recommended in the 3-day plan (no generator buying advice, fuel math or inlet advice; the back-feed and connection safety rules stay).
+- Stage tags are product decisions, not safety claims (docs/BUILD_LOG.md).

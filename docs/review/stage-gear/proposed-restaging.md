@@ -1,3 +1,5 @@
+> This was the proposal (approximate totals: the old lists with the moved items removed). The owner's changes and the real engine's totals are in `result.md`; the new lists are in `new-lists.md`.
+
 ## Sample household
 
 | List | Now: items | Now: total | Proposed: items | Proposed: total |

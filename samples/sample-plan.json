@@ -780,6 +780,7 @@
               "id": "d60-21",
               "text": "Pre-cut and label window protection.",
               "buy": [
+                "window-plywood",
                 "window-protection"
               ],
               "link": {
@@ -789,7 +790,7 @@
             },
             {
               "id": "d60-phase2",
-              "text": "Buy your Phase 2 (power & comfort) gear: 12 items, about $2,445–$5,300.",
+              "text": "Buy your Phase 2 (power & comfort) gear: 12 items, about $2,595–$5,300.",
               "buy": [
                 "generator-dual",
                 "gen-cord",
@@ -3525,9 +3526,9 @@
       "id": "budget",
       "number": 18,
       "title": "Cost by phase",
-      "summary": "At the Standard spending level, the whole list comes to about $7,660. Phase 1 buys life safety first.",
+      "summary": "At the Standard spending level, the whole list comes to about $7,735. Phase 1 buys life safety first.",
       "key": {
-        "value": "$6,017–$11,133",
+        "value": "$6,167–$11,133",
         "label": "whole gear list"
       },
       "blocks": [
@@ -3739,9 +3740,9 @@
               ""
             ],
             [
-              "  Window protection",
+              "  Window protection (storm panels or shutters)",
               "",
-              "$150–$600",
+              "$300–$600",
               ""
             ],
             [
@@ -3759,7 +3760,7 @@
             [
               "  Phase 2 subtotal",
               "",
-              "~$4,412",
+              "~$4,487",
               ""
             ],
             [
@@ -3843,7 +3844,7 @@
             [
               "Total (midpoint estimate)",
               "",
-              "~$7,660",
+              "~$7,735",
               ""
             ],
             [
@@ -4363,17 +4364,36 @@
             },
             {
               "itemId": "window-protection",
-              "name": "Window protection",
+              "name": "Window protection (storm panels or shutters)",
               "category": "Storm",
-              "spec": "Pre-cut 5/8\" exterior plywood with clips, or code-approved storm panels",
+              "spec": "Code-approved storm panels, accordion or roll-down shutters",
               "models": [
-                "PlyLox window clips",
-                "Storm panel kits"
+                "Storm panel kits",
+                "Accordion shutters"
               ],
-              "price": "Typical $150–$600 each",
+              "price": "Typical $300–$600 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "group": "window",
+              "levels": [
+                {
+                  "level": "essential",
+                  "name": "Window protection (plywood or film)",
+                  "price": "$150–$300",
+                  "selected": false,
+                  "low": 150,
+                  "high": 300
+                },
+                {
+                  "level": "standard",
+                  "name": "Window protection (storm panels or shutters)",
+                  "price": "$300–$600",
+                  "selected": true,
+                  "low": 300,
+                  "high": 600
+                }
+              ],
               "later": false
             },
             {
@@ -4760,7 +4780,7 @@
   "overview": {
     "budget": {
       "label": "Standard",
-      "totalLow": 6017,
+      "totalLow": 6167,
       "totalHigh": 11133
     },
     "stats": [
@@ -5082,12 +5102,12 @@
       },
       {
         "itemId": "window-protection",
-        "name": "Window protection",
+        "name": "Window protection (storm panels or shutters)",
         "qty": 1,
         "need": 1,
         "have": 0,
         "phase": 2,
-        "low": 150,
+        "low": 300,
         "high": 600,
         "later": false
       },
@@ -5408,50 +5428,6 @@
             "later": false
           },
           {
-            "itemId": "generator-dual",
-            "name": "Dual-fuel inverter generator",
-            "qty": 1,
-            "need": 1,
-            "have": 0,
-            "phase": 2,
-            "low": 900,
-            "high": 1500,
-            "later": false
-          },
-          {
-            "itemId": "gen-cord",
-            "name": "Generator cord + outdoor extension cords",
-            "qty": 1,
-            "need": 1,
-            "have": 0,
-            "phase": 2,
-            "low": 60,
-            "high": 120,
-            "later": false
-          },
-          {
-            "itemId": "gas-cans",
-            "name": "5-gallon gas cans + stabilizer",
-            "qty": 2,
-            "need": 2,
-            "have": 0,
-            "phase": 2,
-            "low": 60,
-            "high": 90,
-            "later": false
-          },
-          {
-            "itemId": "inlet-interlock",
-            "name": "Generator inlet + interlock (electrician-installed)",
-            "qty": 1,
-            "need": 1,
-            "have": 0,
-            "phase": 2,
-            "low": 500,
-            "high": 1500,
-            "later": false
-          },
-          {
             "itemId": "flood-kit",
             "name": "Flood kit",
             "qty": 1,
@@ -5460,28 +5436,6 @@
             "phase": 2,
             "low": 50,
             "high": 150,
-            "later": false
-          },
-          {
-            "itemId": "propane-20",
-            "name": "20-lb propane cylinders",
-            "qty": 2,
-            "need": 2,
-            "have": 0,
-            "phase": 2,
-            "low": 100,
-            "high": 140,
-            "later": false
-          },
-          {
-            "itemId": "coolers",
-            "name": "Multi-day cooler",
-            "qty": 1,
-            "need": 1,
-            "have": 0,
-            "phase": 2,
-            "low": 40,
-            "high": 90,
             "later": false
           },
           {
@@ -5496,25 +5450,14 @@
             "later": false
           },
           {
-            "itemId": "window-protection",
-            "name": "Window protection",
+            "itemId": "window-plywood",
+            "name": "Window protection (plywood or film)",
             "qty": 1,
             "need": 1,
             "have": 0,
             "phase": 2,
             "low": 150,
-            "high": 600,
-            "later": false
-          },
-          {
-            "itemId": "sump-backup",
-            "name": "Battery backup sump pump",
-            "qty": 1,
-            "need": 1,
-            "have": 0,
-            "phase": 2,
-            "low": 250,
-            "high": 500,
+            "high": 300,
             "later": false
           },
           {
@@ -5529,25 +5472,14 @@
             "later": false
           },
           {
-            "itemId": "power-station-house",
-            "name": "Portable power station (quiet hours)",
+            "itemId": "frs-radios",
+            "name": "FRS walkie-talkies",
             "qty": 1,
             "need": 1,
             "have": 0,
             "phase": 3,
-            "low": 400,
-            "high": 900,
-            "later": false
-          },
-          {
-            "itemId": "gmrs",
-            "name": "GMRS/FRS handheld radios",
-            "qty": 1,
-            "need": 1,
-            "have": 0,
-            "phase": 3,
-            "low": 60,
-            "high": 150,
+            "low": 25,
+            "high": 45,
             "later": false
           },
           {
@@ -5604,32 +5536,10 @@
             "low": 100,
             "high": 200,
             "later": false
-          },
-          {
-            "itemId": "tent",
-            "name": "Tent + tarps",
-            "qty": 1,
-            "need": 1,
-            "have": 0,
-            "phase": 3,
-            "low": 150,
-            "high": 450,
-            "later": false
-          },
-          {
-            "itemId": "raw-land-water",
-            "name": "Water transport for off-grid site",
-            "qty": 1,
-            "need": 1,
-            "have": 0,
-            "phase": 3,
-            "low": 40,
-            "high": 90,
-            "later": false
           }
         ],
-        "totalLow": 3908,
-        "totalHigh": 8664,
+        "totalLow": 1373,
+        "totalHigh": 2879,
         "print": {
           "subtitle": "4 people · Long Island · 3 days · Standard spending",
           "stats": [
@@ -5646,13 +5556,6 @@
               "label": "calories of food",
               "math": "7,000/day × 3 days",
               "anchor": "food"
-            },
-            {
-              "key": "fuel",
-              "value": "3–4.8 gal",
-              "label": "gasoline per day",
-              "math": "12 generator hrs × 0.25–0.4 gal/hr",
-              "anchor": "power"
             },
             {
               "key": "cash",
@@ -5783,8 +5686,7 @@
                   "items": [
                     "Water: 1 gal/adult/day, 0.75 gal/child/day, plus pets by size. Store all 3 days.",
                     "Food: 2,300 kcal/adult/day; children by age band (≤0: 800, ≤3: 1,000, ≤8: 1,400, ≤13: 1,800, ≤17: 2,200).",
-                    "Toilet paper: 1 roll/person/week. Diapers: 6/day per child in diapers.",
-                    "Generator: 12 hours/day (furnace/boiler blower + ignition in cold weather, plus fridge and charging); inverter generator burns 0.25–0.4 gal gasoline/hour at ~half load."
+                    "Toilet paper: 1 roll/person/week. Diapers: 6/day per child in diapers."
                   ],
                   "kind": "know"
                 }
@@ -6262,17 +6164,6 @@
                     },
                     {
                       "id": "month-12",
-                      "text": "Get a licensed electrician's quote for a generator power inlet + interlock (or transfer switch) so the generator can safely run your furnace.",
-                      "buy": [
-                        "inlet-interlock"
-                      ],
-                      "link": {
-                        "label": "Power outages (Ready.gov)",
-                        "url": "https://www.ready.gov/power-outages"
-                      }
-                    },
-                    {
-                      "id": "month-13",
                       "text": "Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines).",
                       "buy": [
                         "pipe-insulation"
@@ -6283,7 +6174,7 @@
                       }
                     },
                     {
-                      "id": "month-14",
+                      "id": "month-13",
                       "text": "Stock 3 days of pet food; ask your vet how to keep extra medication on hand if your pet takes any.",
                       "buy": [
                         "pet-kit"
@@ -6294,7 +6185,7 @@
                       }
                     },
                     {
-                      "id": "month-15",
+                      "id": "month-14",
                       "text": "Pack a go-bag for each person (see the Evacuation section).",
                       "buy": [
                         "go-bag",
@@ -6307,7 +6198,7 @@
                       }
                     },
                     {
-                      "id": "month-16",
+                      "id": "month-15",
                       "text": "Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait).",
                       "link": {
                         "label": "Look up your flood zone (FEMA Flood Map Service Center)",
@@ -6334,23 +6225,7 @@
                   "type": "checklist",
                   "items": [
                     {
-                      "id": "d60-17",
-                      "text": "Buy the generator and fuel storage; test-run it outdoors, 20+ ft from the house, under load.",
-                      "buy": [
-                        "generator-dual",
-                        "generator-small",
-                        "gas-cans",
-                        "power-station-large",
-                        "power-station",
-                        "power-station-small"
-                      ],
-                      "link": {
-                        "label": "Carbon monoxide safety (CDC)",
-                        "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
-                      }
-                    },
-                    {
-                      "id": "d60-18",
+                      "id": "d60-16",
                       "text": "Assemble the sanitation kit (two-bucket toilet, bags, absorbent).",
                       "buy": [
                         "toilet-kit"
@@ -6361,9 +6236,10 @@
                       }
                     },
                     {
-                      "id": "d60-19",
+                      "id": "d60-17",
                       "text": "Pre-cut and label window protection.",
                       "buy": [
+                        "window-plywood",
                         "window-protection"
                       ],
                       "link": {
@@ -6372,19 +6248,28 @@
                       }
                     },
                     {
-                      "id": "d60-phase2",
-                      "text": "Buy your Phase 2 (power & comfort) gear: 11 items, about $2,165–$4,840.",
+                      "id": "d60-18",
+                      "text": "Rotate the first stored water and check expiration dates.",
                       "buy": [
-                        "generator-dual",
-                        "gen-cord",
-                        "gas-cans",
-                        "inlet-interlock",
+                        "water-jug",
+                        "water-compact-brick",
+                        "water-bricks",
+                        "water-compact-brick-basic",
+                        "water-gallons",
+                        "water-drum"
+                      ],
+                      "link": {
+                        "label": "Make water safe to drink (EPA)",
+                        "url": "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water"
+                      }
+                    },
+                    {
+                      "id": "d60-phase2",
+                      "text": "Buy your Phase 2 (power & comfort) gear: 4 items, about $255–$600.",
+                      "buy": [
                         "flood-kit",
-                        "propane-20",
-                        "coolers",
                         "toilet-kit",
-                        "window-protection",
-                        "sump-backup",
+                        "window-plywood",
                         "pet-kit"
                       ],
                       "see": {
@@ -6393,18 +6278,15 @@
                       }
                     },
                     {
-                      "id": "d90-20",
-                      "text": "Buy your Phase 3 upgrades: 9 items, about $880–$2,160.",
+                      "id": "d90-19",
+                      "text": "Buy your Phase 3 upgrades: 6 items, about $255–$615.",
                       "buy": [
-                        "power-station-house",
-                        "gmrs",
+                        "frs-radios",
                         "docs-pouch",
                         "water-tablets",
                         "morale-kit",
                         "go-bag",
-                        "vehicle-kit",
-                        "tent",
-                        "raw-land-water"
+                        "vehicle-kit"
                       ],
                       "see": {
                         "label": "Open your shopping list",
@@ -6412,7 +6294,7 @@
                       }
                     },
                     {
-                      "id": "d90-21",
+                      "id": "d90-20",
                       "text": "Run a 'lights-out weekend': live off your plan for 24–48 hours and fix what breaks.",
                       "buy": [
                         "lights",
@@ -6424,7 +6306,7 @@
                       }
                     },
                     {
-                      "id": "d90-22",
+                      "id": "d90-21",
                       "text": "Drive the route to your raw land and back; note fuel stops and alternates.",
                       "buy": [
                         "vehicle-kit",
@@ -6437,7 +6319,7 @@
                       }
                     },
                     {
-                      "id": "d90-23",
+                      "id": "d90-22",
                       "text": "Put the maintenance calendar on your phone.",
                       "see": {
                         "label": "Maintenance calendar",
@@ -6456,7 +6338,7 @@
                   "type": "checklist",
                   "items": [
                     {
-                      "id": "skill-24",
+                      "id": "skill-23",
                       "text": "First aid: take a Red Cross First Aid/CPR class (about 3 hours, often online + one session).",
                       "buy": [
                         "first-aid"
@@ -6467,7 +6349,7 @@
                       }
                     },
                     {
-                      "id": "skill-25",
+                      "id": "skill-24",
                       "text": "Shutoffs: have a handy neighbor or your utility show you the gas, water and main electrical shutoffs, and label them.",
                       "buy": [
                         "quake-kit"
@@ -6478,7 +6360,7 @@
                       }
                     },
                     {
-                      "id": "skill-26",
+                      "id": "skill-25",
                       "text": "Camping: spend one night \"camping\" at home: set up the tent, cook on the camp stove outdoors, filter a gallon of water.",
                       "buy": [
                         "tent",
@@ -6493,19 +6375,7 @@
                       }
                     },
                     {
-                      "id": "skill-27",
-                      "text": "Generator: practice starting it, plugging in the fridge outdoors, and refueling only after a 15-minute cool-down.",
-                      "buy": [
-                        "gas-cans",
-                        "gen-cord"
-                      ],
-                      "link": {
-                        "label": "Carbon monoxide safety (CDC)",
-                        "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
-                      }
-                    },
-                    {
-                      "id": "skill-28",
+                      "id": "skill-26",
                       "text": "Pets: practice getting each pet into its carrier or on a leash in under 2 minutes.",
                       "buy": [
                         "pet-kit"
@@ -6516,7 +6386,7 @@
                       }
                     },
                     {
-                      "id": "skill-29",
+                      "id": "skill-27",
                       "text": "Kids: walk to your meeting place together and make it a game.",
                       "buy": [
                         "morale-kit"
@@ -6552,7 +6422,7 @@
               "title": "Day 0 checklist & decision triggers",
               "summary": "When an outage or storm is coming, run this checklist. Once it hits, use the if/then table so decisions are made in advance, not under stress.",
               "key": {
-                "value": "10",
+                "value": "9",
                 "label": "steps when it happens"
               },
               "blocks": [
@@ -6560,7 +6430,7 @@
                   "type": "checklist",
                   "items": [
                     {
-                      "id": "day0-30",
+                      "id": "day0-28",
                       "text": "Check CO and smoke alarms; replace batteries if unsure.",
                       "buy": [
                         "co-alarm",
@@ -6572,7 +6442,7 @@
                       }
                     },
                     {
-                      "id": "day0-31",
+                      "id": "day0-29",
                       "text": "Charge every phone, power bank and power station.",
                       "buy": [
                         "power-bank",
@@ -6585,7 +6455,7 @@
                       }
                     },
                     {
-                      "id": "day0-32",
+                      "id": "day0-30",
                       "text": "Fill the bathtub water bladder and spare containers.",
                       "buy": [
                         "tub-bladder",
@@ -6602,7 +6472,7 @@
                       }
                     },
                     {
-                      "id": "day0-33",
+                      "id": "day0-31",
                       "text": "Set fridge to its coldest setting; fill empty freezer space with water bottles.",
                       "buy": [
                         "thermometers",
@@ -6614,7 +6484,7 @@
                       }
                     },
                     {
-                      "id": "day0-34",
+                      "id": "day0-32",
                       "text": "Get cash and refill prescriptions if you can.",
                       "buy": [
                         "docs-pouch"
@@ -6625,7 +6495,7 @@
                       }
                     },
                     {
-                      "id": "day0-35",
+                      "id": "day0-33",
                       "text": "Fuel or charge vehicles.",
                       "buy": [
                         "vehicle-kit",
@@ -6637,19 +6507,7 @@
                       }
                     },
                     {
-                      "id": "day0-36",
-                      "text": "Test-start the generator outdoors; stage fuel and cords.",
-                      "buy": [
-                        "gas-cans",
-                        "gen-cord"
-                      ],
-                      "link": {
-                        "label": "Carbon monoxide safety (CDC)",
-                        "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
-                      }
-                    },
-                    {
-                      "id": "day0-37",
+                      "id": "day0-34",
                       "text": "Set up your warm room before the cold arrives (see Heat & warmth).",
                       "buy": [
                         "buddy-heater",
@@ -6661,7 +6519,7 @@
                       }
                     },
                     {
-                      "id": "day0-38",
+                      "id": "day0-35",
                       "text": "Bring pets inside and stage their food, meds and carrier.",
                       "buy": [
                         "pet-kit"
@@ -6672,7 +6530,7 @@
                       }
                     },
                     {
-                      "id": "day0-39",
+                      "id": "day0-36",
                       "text": "Check on elderly or disabled neighbors.",
                       "buy": [
                         "frs-radios",
@@ -6796,7 +6654,7 @@
                   "type": "checklist",
                   "items": [
                     {
-                      "id": "hz-hurricane-high-risk--40",
+                      "id": "hz-hurricane-high-risk--37",
                       "text": "Look up your evacuation zone (county emergency site).",
                       "buy": [
                         "radio"
@@ -6807,7 +6665,7 @@
                       }
                     },
                     {
-                      "id": "hz-hurricane-high-risk--41",
+                      "id": "hz-hurricane-high-risk--38",
                       "text": "Photograph your home and belongings for insurance.",
                       "buy": [
                         "docs-pouch"
@@ -6818,7 +6676,7 @@
                       }
                     },
                     {
-                      "id": "hz-hurricane-high-risk--42",
+                      "id": "hz-hurricane-high-risk--39",
                       "text": "Know where to shut off power, gas and water.",
                       "buy": [
                         "quake-kit"
@@ -6858,7 +6716,7 @@
                   "type": "checklist",
                   "items": [
                     {
-                      "id": "hz-flooding-high-risk--43",
+                      "id": "hz-flooding-high-risk--40",
                       "text": "Check whether you're in a flood zone at FEMA's Flood Map Service Center.",
                       "buy": [
                         "flood-kit"
@@ -6869,7 +6727,7 @@
                       }
                     },
                     {
-                      "id": "hz-flooding-high-risk--44",
+                      "id": "hz-flooding-high-risk--41",
                       "text": "Flood damage usually isn't covered by homeowners insurance; flood policies have a 30-day wait.",
                       "buy": [
                         "flood-kit"
@@ -6880,7 +6738,7 @@
                       }
                     },
                     {
-                      "id": "hz-flooding-high-risk--45",
+                      "id": "hz-flooding-high-risk--42",
                       "text": "Keep documents and valuables in waterproof bins up high.",
                       "buy": [
                         "docs-pouch",
@@ -7203,11 +7061,6 @@
               "summary": "Winter is the most dangerous part of an outage in the Long Island area. Your plan uses a layered approach: keep the main heat running safely if you can, then shrink to one warm room, then relocate if it gets too cold.",
               "blocks": [
                 {
-                  "type": "paragraph",
-                  "text": "Your natural gas heat needs electricity for the blower, ignition or circulator pump. The safest way to keep it running is a generator (recommended below) connected through a licensed electrician's power inlet and interlock (or a transfer switch). Furnaces draw roughly 400–800 W running, so a 2,500 W+ inverter generator can handle it along with the fridge.",
-                  "kind": "know"
-                },
-                {
                   "type": "callout",
                   "tone": "warning",
                   "title": "Backup heater rules",
@@ -7260,7 +7113,7 @@
                     },
                     {
                       "if": "House below 55°F",
-                      "then": "Run the furnace from the generator via the inlet/interlock; or move to the warm room."
+                      "then": "Move to the warm room."
                     },
                     {
                       "if": "Warm room still too cold",
@@ -7332,81 +7185,14 @@
               "id": "power",
               "number": 7,
               "title": "Power & fuel math",
-              "summary": "Plan on about 12 generator hours a day, burning 3–4.8 gallons of gasoline. Stored fuel of 10 gallons lasts about 2.1–3.3 days.",
-              "key": {
-                "value": "3–4.8 gal",
-                "label": "gasoline a day"
-              },
+              "summary": "Your 3-day list covers power banks and lights. Generators are on the longer lists.",
               "blocks": [
-                {
-                  "type": "paragraph",
-                  "text": "You don't have backup power yet. A dual-fuel inverter generator is the best value for your home; a battery power station covers quiet overnight loads.",
-                  "kind": "know"
-                },
-                {
-                  "type": "table",
-                  "caption": "Fuel math at 12 hours/day (furnace/boiler blower + ignition in cold weather, plus fridge and charging)",
-                  "columns": [
-                    "Fuel",
-                    "Per day",
-                    "Runtime"
-                  ],
-                  "rows": [
-                    [
-                      "5 gal gasoline",
-                      "3–4.8 gal",
-                      "1–1.7 days"
-                    ],
-                    [
-                      "20 gal gasoline",
-                      "3–4.8 gal",
-                      "4.2–6.7 days"
-                    ],
-                    [
-                      "40 gal gasoline",
-                      "3–4.8 gal",
-                      "8.3–13.3 days"
-                    ],
-                    [
-                      "One 20-lb propane tank",
-                      "4.2–7.2 gal",
-                      "0.7–1.1 days"
-                    ],
-                    [
-                      "One 100-lb propane cylinder",
-                      "4.2–7.2 gal",
-                      "3.3–5.6 days"
-                    ]
-                  ],
-                  "kind": "know"
-                },
-                {
-                  "type": "bullets",
-                  "items": [
-                    "Recommended stored gasoline for your scenario: 10 gal (2 5-gal cans) = 2.1–3.3 days of runtime.",
-                    "Stretch fuel: run in blocks (for example 2 hours on, 2 off) — a full fridge stays cold for hours between runs.",
-                    "Gasoline goes stale: add stabilizer and rotate into your cars every 12 months. Propane doesn't go stale, so it's better for long storage."
-                  ],
-                  "kind": "know"
-                },
                 {
                   "type": "ifthen",
                   "rows": [
                     {
                       "if": "Power out, short outage expected",
                       "then": "Use power banks/power station; keep fridge closed."
-                    },
-                    {
-                      "if": "Power out more than 4 hours",
-                      "then": "Set the generator outdoors 20+ ft from the house, exhaust away; run fridge/freezer cycles."
-                    },
-                    {
-                      "if": "Generator needs refueling",
-                      "then": "Shut it off and let it cool for 15+ minutes before refueling."
-                    },
-                    {
-                      "if": "Rain or snow",
-                      "then": "Use a generator tent/cover rated for it, still in open air — never move it into the garage."
                     },
                     {
                       "if": "Utility lines down near home",
@@ -7821,10 +7607,6 @@
                       "then": "Safe to refreeze or cook."
                     },
                     {
-                      "if": "Running a generator",
-                      "then": "Run fridge/freezer 1–2 hours at a time; keep doors shut between runs."
-                    },
-                    {
                       "if": "Cooler use",
                       "then": "Keep it in the shade and packed with ice; check with a thermometer."
                     }
@@ -7977,7 +7759,7 @@
                   "type": "checklist",
                   "items": [
                     {
-                      "id": "fa-46",
+                      "id": "fa-43",
                       "text": "First aid kit (bandages, gauze, tape, elastic wrap, gloves, shears, tweezers, thermometer).",
                       "buy": [
                         "first-aid"
@@ -7988,7 +7770,7 @@
                       }
                     },
                     {
-                      "id": "fa-47",
+                      "id": "fa-44",
                       "text": "Written list of each person's medications, doses as prescribed, allergies and doctors (keep with documents).",
                       "buy": [
                         "docs-pouch",
@@ -8000,7 +7782,7 @@
                       }
                     },
                     {
-                      "id": "fa-48",
+                      "id": "fa-45",
                       "text": "Over-the-counter basics you already use (pain/fever reducer, allergy, stomach) — check expiration dates.",
                       "buy": [
                         "first-aid"
@@ -8011,7 +7793,7 @@
                       }
                     },
                     {
-                      "id": "fa-49",
+                      "id": "fa-46",
                       "text": "Extra glasses/contacts, hearing aid batteries.",
                       "buy": [
                         "batteries"
@@ -8022,7 +7804,7 @@
                       }
                     },
                     {
-                      "id": "fa-50",
+                      "id": "fa-47",
                       "text": "Children's versions of any OTC medicines you use, with the dosing tool that came in the box.",
                       "buy": [
                         "first-aid"
@@ -8033,7 +7815,7 @@
                       }
                     },
                     {
-                      "id": "fa-51",
+                      "id": "fa-48",
                       "text": "Take a Red Cross First Aid/CPR class.",
                       "buy": [
                         "first-aid"
@@ -8154,7 +7936,6 @@
                   "type": "bullets",
                   "items": [
                     "Low profile: don't post about your supplies; keep stored items out of sight; use curtains at night if you have lights when others don't.",
-                    "Chain and lock the generator outdoors, in its safe spot 20+ ft from the house; it's loud and noticeable.",
                     "Lock doors and windows; keep exterior lights on a battery or solar motion light.",
                     "Neighbor pod: swap numbers with 3–5 nearby households, share skills (medical, tools, childcare), and check on older neighbors.",
                     "If you feel unsafe, leave and call 911. Supplies can be replaced; people can't."
@@ -8191,7 +7972,7 @@
                   "type": "checklist",
                   "items": [
                     {
-                      "id": "kids-52",
+                      "id": "kids-49",
                       "text": "Keep meal, nap and bedtime routines as close to normal as you can.",
                       "buy": [
                         "morale-kit"
@@ -8202,7 +7983,7 @@
                       }
                     },
                     {
-                      "id": "kids-53",
+                      "id": "kids-50",
                       "text": "Give each child a 'job' (flashlight checker, water helper) so they feel useful.",
                       "buy": [
                         "lights",
@@ -8215,7 +7996,7 @@
                       }
                     },
                     {
-                      "id": "kids-54",
+                      "id": "kids-51",
                       "text": "Comfort kit: favorite stuffed animal/blanket, books, cards, coloring, glow sticks.",
                       "buy": [
                         "morale-kit"
@@ -8226,7 +8007,7 @@
                       }
                     },
                     {
-                      "id": "kids-55",
+                      "id": "kids-52",
                       "text": "Put an ID card in each child's go-bag/pocket: name, parent phone numbers, out-of-area contact.",
                       "buy": [
                         "morale-kit"
@@ -8237,7 +8018,7 @@
                       }
                     },
                     {
-                      "id": "kids-56",
+                      "id": "kids-53",
                       "text": "Practice the plan as a game: 'lights-out dinner', a family meeting-place walk.",
                       "buy": [
                         "morale-kit"
@@ -8248,7 +8029,7 @@
                       }
                     },
                     {
-                      "id": "kids-57",
+                      "id": "kids-54",
                       "text": "Talk simply and honestly; limit news exposure; ask how they're feeling.",
                       "buy": [
                         "morale-kit"
@@ -8259,7 +8040,7 @@
                       }
                     },
                     {
-                      "id": "kids-58",
+                      "id": "kids-55",
                       "text": "Toddlers: baby gates and covers near any heater or stove; extra outfits and sleep sacks for cold nights.",
                       "buy": [
                         "sleep-system",
@@ -8318,7 +8099,7 @@
                   "type": "checklist",
                   "items": [
                     {
-                      "id": "pets-59",
+                      "id": "pets-56",
                       "text": "Vaccination records and a recent photo of each pet (in the documents pouch).",
                       "buy": [
                         "pet-kit"
@@ -8329,7 +8110,7 @@
                       }
                     },
                     {
-                      "id": "pets-60",
+                      "id": "pets-57",
                       "text": "Leash, harness, crate/carrier, collapsible bowls, waste bags or litter.",
                       "buy": [
                         "pet-kit"
@@ -8340,7 +8121,7 @@
                       }
                     },
                     {
-                      "id": "pets-61",
+                      "id": "pets-58",
                       "text": "Microchip details up to date.",
                       "buy": [
                         "pet-kit"
@@ -8385,7 +8166,7 @@
                   "type": "checklist",
                   "items": [
                     {
-                      "id": "leave-62",
+                      "id": "leave-59",
                       "text": "Keep a list in the glove box of what to load: go-bags, documents, medicines, water, chargers, pet carriers.",
                       "link": {
                         "label": "Evacuation (Ready.gov)",
@@ -8393,7 +8174,7 @@
                       }
                     },
                     {
-                      "id": "leave-63",
+                      "id": "leave-60",
                       "text": "Give each person a short list: clothes for a few days, a charger, glasses or hearing-aid batteries, and a child's comfort item.",
                       "link": {
                         "label": "Build a kit (Ready.gov)",
@@ -8401,7 +8182,7 @@
                       }
                     },
                     {
-                      "id": "leave-64",
+                      "id": "leave-61",
                       "text": "Keep copies of IDs and insurance in one pouch, with photos on your phone, and daily medicines in their original containers. Ask your pharmacist about early refills.",
                       "link": {
                         "label": "Build a kit (Ready.gov)",
@@ -8415,7 +8196,7 @@
                   "type": "checklist",
                   "items": [
                     {
-                      "id": "leave-places-65",
+                      "id": "leave-places-62",
                       "text": "Ask your county which shelters take pets. Not all do.",
                       "link": {
                         "label": "Prepare your pets (Ready.gov)",
@@ -8429,7 +8210,7 @@
                   "type": "checklist",
                   "items": [
                     {
-                      "id": "leave-shelter-66",
+                      "id": "leave-shelter-63",
                       "text": "A public shelter is always your backup. They open only when officials announce them: check county alerts and the American Red Cross shelter finder. Shelters may not have cots or bedding at first: bring bedding and personal items.",
                       "link": {
                         "label": "Find an open shelter (American Red Cross)",
@@ -8443,7 +8224,7 @@
                   "type": "checklist",
                   "items": [
                     {
-                      "id": "leave-land-67",
+                      "id": "leave-land-64",
                       "text": "Land you own or have permission to use: only land that is yours or whose owner has said yes.",
                       "link": {
                         "label": "Evacuation (Ready.gov)",
@@ -8616,45 +8397,19 @@
                   "caption": "Go-bag: pick a level for each (Essential, Standard or Premium)",
                   "items": [
                     {
-                      "itemId": "gmrs",
-                      "name": "GMRS/FRS handheld radios",
+                      "itemId": "frs-radios",
+                      "name": "FRS walkie-talkies",
                       "category": "Communications",
-                      "spec": "Pair of FRS (license-free) or GMRS radios (FCC license, no exam) for neighborhood/family comms",
+                      "spec": "License-free FRS pair, AA or rechargeable, for household use within about a mile",
                       "models": [
-                        "Midland GXT1000VP4",
-                        "Motorola Talkabout T470"
+                        "Motorola Talkabout T110",
+                        "Cobra RX100"
                       ],
-                      "price": "Typical $60–$150 each",
+                      "price": "Typical $25–$45 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
                       "group": "two-way",
-                      "levels": [
-                        {
-                          "level": "essential",
-                          "name": "FRS walkie-talkies",
-                          "price": "$25–$45",
-                          "selected": false,
-                          "low": 25,
-                          "high": 45
-                        },
-                        {
-                          "level": "standard",
-                          "name": "GMRS/FRS handheld radios",
-                          "price": "$60–$150",
-                          "selected": true,
-                          "low": 60,
-                          "high": 150
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Satellite messenger",
-                          "price": "$200–$400",
-                          "selected": false,
-                          "low": 200,
-                          "high": 400
-                        }
-                      ],
                       "later": false
                     },
                     {
@@ -8687,14 +8442,6 @@
                           "selected": true,
                           "low": 80,
                           "high": 240
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Premium pre-packed go-bag",
-                          "price": "$600–$900",
-                          "selected": false,
-                          "low": 600,
-                          "high": 900
                         }
                       ],
                       "later": false
@@ -8729,73 +8476,8 @@
                           "selected": true,
                           "low": 100,
                           "high": 200
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Recovery + cargo kit",
-                          "price": "$700–$1,500",
-                          "selected": false,
-                          "low": 700,
-                          "high": 1500
                         }
                       ],
-                      "later": false
-                    },
-                    {
-                      "itemId": "tent",
-                      "name": "Tent + tarps",
-                      "category": "Evacuation",
-                      "spec": "A tent sized for your household (3-season, or 4-season for winter), 2 heavy tarps, paracord, stakes",
-                      "models": [
-                        "Coleman Skydome 6",
-                        "REI Base Camp 6"
-                      ],
-                      "price": "Typical $150–$450 each",
-                      "qty": "",
-                      "buyable": true,
-                      "emailSafe": false,
-                      "group": "shelter",
-                      "levels": [
-                        {
-                          "level": "essential",
-                          "name": "Tarp shelter kit",
-                          "price": "$50–$100",
-                          "selected": false,
-                          "low": 50,
-                          "high": 100
-                        },
-                        {
-                          "level": "standard",
-                          "name": "Tent + tarps",
-                          "price": "$150–$450",
-                          "selected": true,
-                          "low": 150,
-                          "high": 450
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Canvas bell or cabin tent",
-                          "price": "$600–$1,400",
-                          "selected": false,
-                          "low": 600,
-                          "high": 1400
-                        }
-                      ],
-                      "later": false
-                    },
-                    {
-                      "itemId": "raw-land-water",
-                      "name": "Water transport for off-grid site",
-                      "category": "Evacuation",
-                      "spec": "2–4 collapsible or rigid 5–7 gal containers dedicated to the vehicle/land site",
-                      "models": [
-                        "Reliance Aqua-Tainer 7 gal",
-                        "Scepter 5 gal"
-                      ],
-                      "price": "Typical $40–$90 each",
-                      "qty": "",
-                      "buyable": true,
-                      "emailSafe": false,
                       "later": false
                     }
                   ],
@@ -8810,7 +8492,7 @@
                   "type": "checklist",
                   "items": [
                     {
-                      "id": "veh-68",
+                      "id": "veh-65",
                       "text": "Jump starter, tire inflator, tow strap",
                       "buy": [
                         "vehicle-kit",
@@ -8823,7 +8505,7 @@
                       }
                     },
                     {
-                      "id": "veh-69",
+                      "id": "veh-66",
                       "text": "Paper road map with 2 routes marked",
                       "buy": [
                         "vehicle-kit",
@@ -8836,7 +8518,7 @@
                       }
                     },
                     {
-                      "id": "veh-70",
+                      "id": "veh-67",
                       "text": "Blankets, water, snacks",
                       "buy": [
                         "food-freeze-dried",
@@ -8850,7 +8532,7 @@
                       }
                     },
                     {
-                      "id": "veh-71",
+                      "id": "veh-68",
                       "text": "Phone chargers",
                       "buy": [
                         "vehicle-kit",
@@ -8863,7 +8545,7 @@
                       }
                     },
                     {
-                      "id": "veh-72",
+                      "id": "veh-69",
                       "text": "Flashlight, reflective triangles",
                       "buy": [
                         "lights",
@@ -8876,7 +8558,7 @@
                       }
                     },
                     {
-                      "id": "veh-73",
+                      "id": "veh-70",
                       "text": "Never store spare gasoline inside the car cabin",
                       "buy": [
                         "gas-cans"
@@ -8898,7 +8580,7 @@
                   "type": "checklist",
                   "items": [
                     {
-                      "id": "gobag-74",
+                      "id": "gobag-71",
                       "text": "Water (1 L) and filter bottle",
                       "buy": [
                         "water-jug",
@@ -8917,7 +8599,7 @@
                       }
                     },
                     {
-                      "id": "gobag-75",
+                      "id": "gobag-72",
                       "text": "3 days of snacks",
                       "buy": [
                         "food-freeze-dried",
@@ -8931,7 +8613,7 @@
                       }
                     },
                     {
-                      "id": "gobag-76",
+                      "id": "gobag-73",
                       "text": "Change of clothes, rain layer, hat, gloves",
                       "buy": [
                         "go-bag",
@@ -8944,7 +8626,7 @@
                       }
                     },
                     {
-                      "id": "gobag-77",
+                      "id": "gobag-74",
                       "text": "Headlamp + batteries",
                       "buy": [
                         "lights",
@@ -8957,7 +8639,7 @@
                       }
                     },
                     {
-                      "id": "gobag-78",
+                      "id": "gobag-75",
                       "text": "Medications (7-day supply), glasses",
                       "buy": [
                         "docs-pouch"
@@ -8968,7 +8650,7 @@
                       }
                     },
                     {
-                      "id": "gobag-79",
+                      "id": "gobag-76",
                       "text": "Copies of ID and medication list",
                       "buy": [
                         "docs-pouch"
@@ -8979,7 +8661,7 @@
                       }
                     },
                     {
-                      "id": "gobag-80",
+                      "id": "gobag-77",
                       "text": "Cash in small bills",
                       "buy": [
                         "docs-pouch"
@@ -8990,7 +8672,7 @@
                       }
                     },
                     {
-                      "id": "gobag-81",
+                      "id": "gobag-78",
                       "text": "Whistle, mask, hand sanitizer",
                       "buy": [
                         "go-bag",
@@ -9003,7 +8685,7 @@
                       }
                     },
                     {
-                      "id": "gobag-82",
+                      "id": "gobag-79",
                       "text": "Child ID card and comfort item",
                       "buy": [
                         "morale-kit"
@@ -9014,7 +8696,7 @@
                       }
                     },
                     {
-                      "id": "gobag-83",
+                      "id": "gobag-80",
                       "text": "Pet food, leash, records",
                       "buy": [
                         "pet-kit"
@@ -9066,9 +8748,9 @@
               "id": "budget",
               "number": 18,
               "title": "Cost by phase",
-              "summary": "At the Standard spending level, the whole list comes to about $6,288. Phase 1 buys life safety first.",
+              "summary": "At the Standard spending level, the whole list comes to about $2,128. Phase 1 buys life safety first.",
               "key": {
-                "value": "$3,908–$8,664",
+                "value": "$1,373–$2,879",
                 "label": "whole gear list"
               },
               "blocks": [
@@ -9220,45 +8902,9 @@
                       ""
                     ],
                     [
-                      "  Dual-fuel inverter generator",
-                      "",
-                      "$900–$1,500",
-                      ""
-                    ],
-                    [
-                      "  Generator cord + outdoor extension cords",
-                      "",
-                      "$60–$120",
-                      ""
-                    ],
-                    [
-                      "  5-gallon gas cans + stabilizer",
-                      "× 2",
-                      "$60–$90",
-                      ""
-                    ],
-                    [
-                      "  Generator inlet + interlock (electrician-installed)",
-                      "",
-                      "$500–$1,500",
-                      ""
-                    ],
-                    [
                       "  Flood kit",
                       "",
                       "$50–$150",
-                      ""
-                    ],
-                    [
-                      "  20-lb propane cylinders",
-                      "× 2",
-                      "$100–$140",
-                      ""
-                    ],
-                    [
-                      "  Multi-day cooler",
-                      "",
-                      "$40–$90",
                       ""
                     ],
                     [
@@ -9268,15 +8914,9 @@
                       ""
                     ],
                     [
-                      "  Window protection",
+                      "  Window protection (plywood or film)",
                       "",
-                      "$150–$600",
-                      ""
-                    ],
-                    [
-                      "  Battery backup sump pump",
-                      "",
-                      "$250–$500",
+                      "$150–$300",
                       ""
                     ],
                     [
@@ -9288,7 +8928,7 @@
                     [
                       "  Phase 2 subtotal",
                       "",
-                      "~$3,569",
+                      "~$494",
                       ""
                     ],
                     [
@@ -9298,15 +8938,9 @@
                       ""
                     ],
                     [
-                      "  Portable power station (quiet hours)",
+                      "  FRS walkie-talkies",
                       "",
-                      "$400–$900",
-                      ""
-                    ],
-                    [
-                      "  GMRS/FRS handheld radios",
-                      "",
-                      "$60–$150",
+                      "$25–$45",
                       ""
                     ],
                     [
@@ -9340,27 +8974,15 @@
                       ""
                     ],
                     [
-                      "  Tent + tarps",
-                      "",
-                      "$150–$450",
-                      ""
-                    ],
-                    [
-                      "  Water transport for off-grid site",
-                      "",
-                      "$40–$90",
-                      ""
-                    ],
-                    [
                       "  Phase 3 subtotal",
                       "",
-                      "~$1,520",
+                      "~$435",
                       ""
                     ],
                     [
                       "Total (midpoint estimate)",
                       "",
-                      "~$6,288",
+                      "~$2,128",
                       ""
                     ]
                   ],
@@ -9377,7 +8999,7 @@
                   "type": "callout",
                   "tone": "info",
                   "title": "What to cut first",
-                  "text": "If money is tight, delay water transport for off-grid site, kids comfort & activity kit, fire/water-resistant document pouch. Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.",
+                  "text": "If money is tight, delay kids comfort & activity kit, fire/water-resistant document pouch, pet go-kit. Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.",
                   "kind": "know"
                 },
                 {
@@ -9399,7 +9021,7 @@
               "title": "Recommended gear",
               "summary": "Buy to the spec, not the brand. The example models are just a starting point for comparing.",
               "key": {
-                "value": "36",
+                "value": "26",
                 "label": "items"
               },
               "blocks": [
@@ -9669,93 +9291,6 @@
                       "later": false
                     },
                     {
-                      "itemId": "generator-dual",
-                      "name": "Dual-fuel inverter generator",
-                      "category": "Power",
-                      "spec": "3,500–4,500 W running, inverter (clean power), gasoline + propane, built-in CO auto-shutoff, ≤ 65 dBA",
-                      "models": [
-                        "Champion 4500W dual-fuel inverter",
-                        "Westinghouse iGen4500DF"
-                      ],
-                      "price": "Typical $900–$1,500 each",
-                      "qty": "",
-                      "buyable": true,
-                      "emailSafe": false,
-                      "group": "generator",
-                      "levels": [
-                        {
-                          "level": "essential",
-                          "name": "Small inverter generator",
-                          "price": "$670–$1,410",
-                          "selected": false,
-                          "low": 670,
-                          "high": 1410
-                        },
-                        {
-                          "level": "standard",
-                          "name": "Dual-fuel inverter generator",
-                          "price": "$1,020–$1,710",
-                          "selected": true,
-                          "low": 1020,
-                          "high": 1710
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Whole-home standby generator (professionally installed)",
-                          "price": "$9,000–$18,000",
-                          "selected": false,
-                          "low": 9000,
-                          "high": 18000
-                        }
-                      ],
-                      "later": false
-                    },
-                    {
-                      "itemId": "gen-cord",
-                      "name": "Generator cord + outdoor extension cords",
-                      "category": "Power",
-                      "spec": "L14-30 generator cord (for an inlet) or 12-gauge outdoor-rated extension cords long enough to keep the generator 20+ ft from the house",
-                      "models": [
-                        "Conntek L14-30 25 ft",
-                        "Southwire 12/3 outdoor cord"
-                      ],
-                      "price": "Typical $60–$120 each",
-                      "qty": "",
-                      "buyable": true,
-                      "emailSafe": false,
-                      "later": false
-                    },
-                    {
-                      "itemId": "gas-cans",
-                      "name": "5-gallon gas cans + stabilizer",
-                      "category": "Fuel",
-                      "spec": "Approved 5-gal cans + fuel stabilizer; store in a detached shed or well-ventilated area away from ignition sources",
-                      "models": [
-                        "Scepter SmartControl 5 gal",
-                        "STA-BIL Storage"
-                      ],
-                      "price": "Typical $30–$45 each",
-                      "qty": "× 2",
-                      "buyable": true,
-                      "emailSafe": false,
-                      "later": false
-                    },
-                    {
-                      "itemId": "inlet-interlock",
-                      "name": "Generator inlet + interlock (electrician-installed)",
-                      "category": "Power",
-                      "spec": "Power inlet box + panel interlock kit or transfer switch, installed by a licensed electrician (permit where required)",
-                      "models": [
-                        "Reliance Controls PB30 inlet",
-                        "Panel-maker interlock kit"
-                      ],
-                      "price": "Typical $500–$1,500 each",
-                      "qty": "",
-                      "buyable": true,
-                      "emailSafe": false,
-                      "later": false
-                    },
-                    {
                       "itemId": "flood-kit",
                       "name": "Flood kit",
                       "category": "Flood",
@@ -9765,36 +9300,6 @@
                         "Sterilite latching totes"
                       ],
                       "price": "Typical $50–$150 each",
-                      "qty": "",
-                      "buyable": true,
-                      "emailSafe": false,
-                      "later": false
-                    },
-                    {
-                      "itemId": "propane-20",
-                      "name": "20-lb propane cylinders",
-                      "category": "Fuel",
-                      "spec": "Filled 20-lb cylinders with OPD valves; store outdoors upright",
-                      "models": [
-                        "Blue Rhino exchange",
-                        "Worthington 20 lb"
-                      ],
-                      "price": "Typical $50–$70 each",
-                      "qty": "× 2",
-                      "buyable": true,
-                      "emailSafe": false,
-                      "later": false
-                    },
-                    {
-                      "itemId": "coolers",
-                      "name": "Multi-day cooler",
-                      "category": "Food",
-                      "spec": "Rotomolded or 5-day-rated cooler, 45–70 qt",
-                      "models": [
-                        "Coleman Xtreme 70 qt",
-                        "Igloo MaxCold"
-                      ],
-                      "price": "Typical $40–$90 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -9816,33 +9321,19 @@
                       "later": false
                     },
                     {
-                      "itemId": "window-protection",
-                      "name": "Window protection",
+                      "itemId": "window-plywood",
+                      "name": "Window protection (plywood or film)",
                       "category": "Storm",
-                      "spec": "Pre-cut 5/8\" exterior plywood with clips, or code-approved storm panels",
+                      "spec": "Pre-cut 5/8\" exterior plywood with clips, or impact-rated window film, sized to your windows",
                       "models": [
                         "PlyLox window clips",
-                        "Storm panel kits"
+                        "Security window film"
                       ],
-                      "price": "Typical $150–$600 each",
+                      "price": "Typical $150–$300 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
-                      "later": false
-                    },
-                    {
-                      "itemId": "sump-backup",
-                      "name": "Battery backup sump pump",
-                      "category": "Storm",
-                      "spec": "Battery backup sump pump with alarm and deep-cycle battery",
-                      "models": [
-                        "Basement Watchdog Big Dog",
-                        "Wayne ESP25"
-                      ],
-                      "price": "Typical $250–$500 each",
-                      "qty": "",
-                      "buyable": true,
-                      "emailSafe": false,
+                      "group": "window",
                       "later": false
                     },
                     {
@@ -9861,79 +9352,19 @@
                       "later": false
                     },
                     {
-                      "itemId": "power-station-house",
-                      "name": "Portable power station (quiet hours)",
-                      "category": "Power",
-                      "spec": "1–2 kWh LiFePO4, pure sine wave; covers overnight fridge/phone/CPAP loads so the generator can be off",
-                      "models": [
-                        "EcoFlow DELTA 2",
-                        "Jackery Explorer 1000 v2"
-                      ],
-                      "price": "Typical $400–$900 each",
-                      "qty": "",
-                      "buyable": true,
-                      "emailSafe": false,
-                      "group": "battery-house",
-                      "levels": [
-                        {
-                          "level": "standard",
-                          "name": "Portable power station (quiet hours)",
-                          "price": "$400–$900",
-                          "selected": true,
-                          "low": 400,
-                          "high": 900
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Large expandable power station (quiet hours)",
-                          "price": "$2,200–$3,800",
-                          "selected": false,
-                          "low": 2200,
-                          "high": 3800
-                        }
-                      ],
-                      "later": false
-                    },
-                    {
-                      "itemId": "gmrs",
-                      "name": "GMRS/FRS handheld radios",
+                      "itemId": "frs-radios",
+                      "name": "FRS walkie-talkies",
                       "category": "Communications",
-                      "spec": "Pair of FRS (license-free) or GMRS radios (FCC license, no exam) for neighborhood/family comms",
+                      "spec": "License-free FRS pair, AA or rechargeable, for household use within about a mile",
                       "models": [
-                        "Midland GXT1000VP4",
-                        "Motorola Talkabout T470"
+                        "Motorola Talkabout T110",
+                        "Cobra RX100"
                       ],
-                      "price": "Typical $60–$150 each",
+                      "price": "Typical $25–$45 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
                       "group": "two-way",
-                      "levels": [
-                        {
-                          "level": "essential",
-                          "name": "FRS walkie-talkies",
-                          "price": "$25–$45",
-                          "selected": false,
-                          "low": 25,
-                          "high": 45
-                        },
-                        {
-                          "level": "standard",
-                          "name": "GMRS/FRS handheld radios",
-                          "price": "$60–$150",
-                          "selected": true,
-                          "low": 60,
-                          "high": 150
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Satellite messenger",
-                          "price": "$200–$400",
-                          "selected": false,
-                          "low": 200,
-                          "high": 400
-                        }
-                      ],
                       "later": false
                     },
                     {
@@ -10010,14 +9441,6 @@
                           "selected": true,
                           "low": 80,
                           "high": 240
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Premium pre-packed go-bag",
-                          "price": "$600–$900",
-                          "selected": false,
-                          "low": 600,
-                          "high": 900
                         }
                       ],
                       "later": false
@@ -10052,73 +9475,8 @@
                           "selected": true,
                           "low": 100,
                           "high": 200
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Recovery + cargo kit",
-                          "price": "$700–$1,500",
-                          "selected": false,
-                          "low": 700,
-                          "high": 1500
                         }
                       ],
-                      "later": false
-                    },
-                    {
-                      "itemId": "tent",
-                      "name": "Tent + tarps",
-                      "category": "Evacuation",
-                      "spec": "A tent sized for your household (3-season, or 4-season for winter), 2 heavy tarps, paracord, stakes",
-                      "models": [
-                        "Coleman Skydome 6",
-                        "REI Base Camp 6"
-                      ],
-                      "price": "Typical $150–$450 each",
-                      "qty": "",
-                      "buyable": true,
-                      "emailSafe": false,
-                      "group": "shelter",
-                      "levels": [
-                        {
-                          "level": "essential",
-                          "name": "Tarp shelter kit",
-                          "price": "$50–$100",
-                          "selected": false,
-                          "low": 50,
-                          "high": 100
-                        },
-                        {
-                          "level": "standard",
-                          "name": "Tent + tarps",
-                          "price": "$150–$450",
-                          "selected": true,
-                          "low": 150,
-                          "high": 450
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Canvas bell or cabin tent",
-                          "price": "$600–$1,400",
-                          "selected": false,
-                          "low": 600,
-                          "high": 1400
-                        }
-                      ],
-                      "later": false
-                    },
-                    {
-                      "itemId": "raw-land-water",
-                      "name": "Water transport for off-grid site",
-                      "category": "Evacuation",
-                      "spec": "2–4 collapsible or rigid 5–7 gal containers dedicated to the vehicle/land site",
-                      "models": [
-                        "Reliance Aqua-Tainer 7 gal",
-                        "Scepter 5 gal"
-                      ],
-                      "price": "Typical $40–$90 each",
-                      "qty": "",
-                      "buyable": true,
-                      "emailSafe": false,
                       "later": false
                     }
                   ],
@@ -10137,7 +9495,7 @@
               "title": "Maintenance calendar",
               "summary": "Preparedness only works if it's maintained. Put these on your calendar now.",
               "key": {
-                "value": "7",
+                "value": "6",
                 "label": "maintenance tasks"
               },
               "blocks": [
@@ -10151,10 +9509,6 @@
                     [
                       "Monthly",
                       "Test CO and smoke alarms."
-                    ],
-                    [
-                      "Monthly",
-                      "Run the generator under load outdoors for 20 minutes."
                     ],
                     [
                       "Every 6 months",
@@ -10468,12 +9822,12 @@
           },
           {
             "itemId": "window-protection",
-            "name": "Window protection",
+            "name": "Window protection (storm panels or shutters)",
             "qty": 1,
             "need": 1,
             "have": 0,
             "phase": 2,
-            "low": 150,
+            "low": 300,
             "high": 600,
             "later": false
           },
@@ -10599,7 +9953,7 @@
             "later": false
           }
         ],
-        "totalLow": 4366,
+        "totalLow": 4516,
         "totalHigh": 9242,
         "print": {
           "subtitle": "4 people · Long Island · 2 weeks · Standard spending",
@@ -11335,6 +10689,7 @@
                       "id": "d60-19",
                       "text": "Pre-cut and label window protection.",
                       "buy": [
+                        "window-plywood",
                         "window-protection"
                       ],
                       "link": {
@@ -11344,7 +10699,7 @@
                     },
                     {
                       "id": "d60-phase2",
-                      "text": "Buy your Phase 2 (power & comfort) gear: 11 items, about $2,225–$4,930.",
+                      "text": "Buy your Phase 2 (power & comfort) gear: 11 items, about $2,375–$4,930.",
                       "buy": [
                         "generator-dual",
                         "gen-cord",
@@ -13616,14 +12971,6 @@
                           "selected": true,
                           "low": 60,
                           "high": 150
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Satellite messenger",
-                          "price": "$200–$400",
-                          "selected": false,
-                          "low": 200,
-                          "high": 400
                         }
                       ],
                       "later": false
@@ -13742,14 +13089,6 @@
                           "selected": true,
                           "low": 150,
                           "high": 450
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Canvas bell or cabin tent",
-                          "price": "$600–$1,400",
-                          "selected": false,
-                          "low": 600,
-                          "high": 1400
                         }
                       ],
                       "later": false
@@ -14037,9 +13376,9 @@
               "id": "budget",
               "number": 18,
               "title": "Cost by phase",
-              "summary": "At the Standard spending level, the whole list comes to about $6,806. Phase 1 buys life safety first.",
+              "summary": "At the Standard spending level, the whole list comes to about $6,881. Phase 1 buys life safety first.",
               "key": {
-                "value": "$4,366–$9,242",
+                "value": "$4,516–$9,242",
                 "label": "whole gear list"
               },
               "blocks": [
@@ -14239,9 +13578,9 @@
                       ""
                     ],
                     [
-                      "  Window protection",
+                      "  Window protection (storm panels or shutters)",
                       "",
-                      "$150–$600",
+                      "$300–$600",
                       ""
                     ],
                     [
@@ -14259,7 +13598,7 @@
                     [
                       "  Phase 2 subtotal",
                       "",
-                      "~$3,886",
+                      "~$3,961",
                       ""
                     ],
                     [
@@ -14331,7 +13670,7 @@
                     [
                       "Total (midpoint estimate)",
                       "",
-                      "~$6,806",
+                      "~$6,881",
                       ""
                     ]
                   ],
@@ -14669,14 +14008,6 @@
                           "selected": true,
                           "low": 1080,
                           "high": 1800
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Whole-home standby generator (professionally installed)",
-                          "price": "$9,000–$18,000",
-                          "selected": false,
-                          "low": 9000,
-                          "high": 18000
                         }
                       ],
                       "later": false
@@ -14788,17 +14119,36 @@
                     },
                     {
                       "itemId": "window-protection",
-                      "name": "Window protection",
+                      "name": "Window protection (storm panels or shutters)",
                       "category": "Storm",
-                      "spec": "Pre-cut 5/8\" exterior plywood with clips, or code-approved storm panels",
+                      "spec": "Code-approved storm panels, accordion or roll-down shutters",
                       "models": [
-                        "PlyLox window clips",
-                        "Storm panel kits"
+                        "Storm panel kits",
+                        "Accordion shutters"
                       ],
-                      "price": "Typical $150–$600 each",
+                      "price": "Typical $300–$600 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "group": "window",
+                      "levels": [
+                        {
+                          "level": "essential",
+                          "name": "Window protection (plywood or film)",
+                          "price": "$150–$300",
+                          "selected": false,
+                          "low": 150,
+                          "high": 300
+                        },
+                        {
+                          "level": "standard",
+                          "name": "Window protection (storm panels or shutters)",
+                          "price": "$300–$600",
+                          "selected": true,
+                          "low": 300,
+                          "high": 600
+                        }
+                      ],
                       "later": false
                     },
                     {
@@ -14845,24 +14195,6 @@
                       "buyable": true,
                       "emailSafe": false,
                       "group": "battery-house",
-                      "levels": [
-                        {
-                          "level": "standard",
-                          "name": "Portable power station (quiet hours)",
-                          "price": "$400–$900",
-                          "selected": true,
-                          "low": 400,
-                          "high": 900
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Large expandable power station (quiet hours)",
-                          "price": "$2,200–$3,800",
-                          "selected": false,
-                          "low": 2200,
-                          "high": 3800
-                        }
-                      ],
                       "later": false
                     },
                     {
@@ -14895,14 +14227,6 @@
                           "selected": true,
                           "low": 60,
                           "high": 150
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Satellite messenger",
-                          "price": "$200–$400",
-                          "selected": false,
-                          "low": 200,
-                          "high": 400
                         }
                       ],
                       "later": false
@@ -15065,14 +14389,6 @@
                           "selected": true,
                           "low": 150,
                           "high": 450
-                        },
-                        {
-                          "level": "premium",
-                          "name": "Canvas bell or cabin tent",
-                          "price": "$600–$1,400",
-                          "selected": false,
-                          "low": 600,
-                          "high": 1400
                         }
                       ],
                       "later": false
@@ -15461,12 +14777,12 @@
           },
           {
             "itemId": "window-protection",
-            "name": "Window protection",
+            "name": "Window protection (storm panels or shutters)",
             "qty": 1,
             "need": 1,
             "have": 0,
             "phase": 2,
-            "low": 150,
+            "low": 300,
             "high": 600,
             "later": false
           },
@@ -15603,7 +14919,7 @@
             "later": false
           }
         ],
-        "totalLow": 6017,
+        "totalLow": 6167,
         "totalHigh": 11133
       }
     ],

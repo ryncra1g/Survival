@@ -13,9 +13,9 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 | | |
 |---|---|
 | Inputs mapped (questionnaire answers and controls, built or closest-today) | 88 |
-| Per-slot gear choices mapped | 28 |
+| Per-slot gear choices mapped | 30 |
 | Planned inputs with no equivalent in the code yet | 0 |
-| Catalog items | 73 (reached: 73) |
+| Catalog items | 74 (reached: 74) |
 | Reference links seen | 32 (without a FACTCHECK row: 0) |
 | **Flags** | **0** |
 | – input values that change nothing | 0 |
@@ -33,30 +33,30 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 #### wildfire rated high (ZIP 59001, MT)
 
 - **Recommendations:** + Your area's biggest risks are wildfire and winter storms. This week, know your evacuation zone and route, and… · + Buy the rest of your Phase 1 (life safety) gear: 19 items, about $842–$1,693. · + Check your go-bag against the go-bag list (see the Evacuation section). · + Buy your Phase 2 (power & comfort) gear: 2 items, about $65–$140. · + Strap the water heater and anchor tall furniture and TVs. · + …and 12 more · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Pack a go-bag for each person (see the Evacuation section). · − Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait). · − Pre-cut and label window protection. · − …and 9 more
-- **Other plan text:** +41 / −34 lines (e.g. + 2 people · Montana · 2 weeks · Standard spending · + This plan covers 2 people in the Montana area for a 2-week disruption. Every qu… · + …and 39 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 32 more)
+- **Other plan text:** +40 / −34 lines (e.g. + 2 people · Montana · 2 weeks · Standard spending · + This plan covers 2 people in the Montana area for a 2-week disruption. Every qu… · + …and 38 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 32 more)
 - **References:** + Wildfires (Ready.gov) (https://www.ready.gov/wildfires) · FACTCHECK HZ-1 · + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · FACTCHECK LINK-10 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State)
 - **Supplies to buy:** + `quake-kit` [-] ×1 (quantity: fixed 1; phase 1) · + `quake-bedside` [-] ×2 (quantity: engine `adults`; phase 1) · + `smoke-masks` [-] ×1 (quantity: fixed 1; phase 1) · − `flood-kit` (no longer relevant to this household) · − `window-protection` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Get ready for wildfire and winter storms; − Get ready for hurricanes and flooding; front: + Get ready for wildfire and winter storms; − Get ready for hurricanes and flooding
 
 #### hurricane not rated high (ZIP 01001, MA)
 
-- **Recommendations:** + Buy your Phase 2 (power & comfort) gear: 2 items, about $65–$140. · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait). · − Pre-cut and label window protection. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − If a hurricane watch is issued: Do the Day 0 checklist; put up window protection; decide stay vs. go before t… · − …and 7 more
-- **Other plan text:** +12 / −35 lines (e.g. + 2 people · Massachusetts · 2 weeks · Standard spending · + This plan covers 2 people in the Massachusetts area for a 2-week disruption. Ev… · + …and 10 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 33 more)
+- **Recommendations:** + Buy your Phase 2 (power & comfort) gear: 2 items, about $65–$140. · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait). · − Pre-cut and label window protection. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − If a hurricane watch is issued: Do the Day 0 checklist; put up window protection; decide stay vs. go before t… · − …and 7 more
+- **Other plan text:** +11 / −35 lines (e.g. + 2 people · Massachusetts · 2 weeks · Standard spending · + This plan covers 2 people in the Massachusetts area for a 2-week disruption. Ev… · + …and 9 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 33 more)
 - **References:** + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · FACTCHECK LINK-10 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State)
 - **Supplies to buy:** − `flood-kit` (no longer relevant to this household) · − `window-protection` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Turn on emergency alerts; − Get ready for hurricanes and flooding; front: + Turn on emergency alerts; − Get ready for hurricanes and flooding
 
 #### flood not rated high (ZIP 01001, MA)
 
-- **Recommendations:** + Buy your Phase 2 (power & comfort) gear: 2 items, about $65–$140. · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait). · − Pre-cut and label window protection. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − If a hurricane watch is issued: Do the Day 0 checklist; put up window protection; decide stay vs. go before t… · − …and 7 more
-- **Other plan text:** +12 / −35 lines (e.g. + 2 people · Massachusetts · 2 weeks · Standard spending · + This plan covers 2 people in the Massachusetts area for a 2-week disruption. Ev… · + …and 10 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 33 more)
+- **Recommendations:** + Buy your Phase 2 (power & comfort) gear: 2 items, about $65–$140. · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait). · − Pre-cut and label window protection. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − If a hurricane watch is issued: Do the Day 0 checklist; put up window protection; decide stay vs. go before t… · − …and 7 more
+- **Other plan text:** +11 / −35 lines (e.g. + 2 people · Massachusetts · 2 weeks · Standard spending · + This plan covers 2 people in the Massachusetts area for a 2-week disruption. Ev… · + …and 9 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 33 more)
 - **References:** + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · FACTCHECK LINK-10 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State)
 - **Supplies to buy:** − `flood-kit` (no longer relevant to this household) · − `window-protection` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Turn on emergency alerts; − Get ready for hurricanes and flooding; front: + Turn on emergency alerts; − Get ready for hurricanes and flooding
 
 #### tornado rated high (ZIP 35001, AL)
 
-- **Recommendations:** + Your area's biggest risks are tornadoes and extreme heat. This week, pick your tornado shelter spot; decide w… · + Look up your hurricane evacuation zone and the route out, and decide where you'd go. · + Buy the rest of your Phase 1 (life safety) gear: 12 items, about $432–$833. · + Buy your Phase 2 (power & comfort) gear: 4 items, about $245–$820. · + Pick your shelter spot and practice getting there in under a minute. · + …and 8 more · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines). · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Set up your warm room before the cold arrives (see Heat & warmth). · − …and 8 more
+- **Recommendations:** + Your area's biggest risks are tornadoes and extreme heat. This week, pick your tornado shelter spot; decide w… · + Look up your hurricane evacuation zone and the route out, and decide where you'd go. · + Buy the rest of your Phase 1 (life safety) gear: 12 items, about $432–$833. · + Buy your Phase 2 (power & comfort) gear: 4 items, about $395–$820. · + Pick your shelter spot and practice getting there in under a minute. · + …and 8 more · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines). · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − Set up your warm room before the cold arrives (see Heat & warmth). · − …and 8 more
 - **Other plan text:** +41 / −74 lines (e.g. + 2 people · Alabama · 2 weeks · Standard spending · + This plan covers 2 people in the Alabama area for a 2-week disruption. Every qu… · + …and 39 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 72 more)
 - **Required safety text:** − required text `INDOOR_HEATER_RULE`
 - **References:** + Severe weather and tornadoes (Ready.gov) (https://www.ready.gov/severe-weather) · FACTCHECK LINK-17 · + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · FACTCHECK LINK-10 · + Extreme heat (Ready.gov) (https://www.ready.gov/heat) · FACTCHECK HZ-3 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State) · − Winter weather (Ready.gov)
@@ -66,7 +66,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 #### earthquake rated high (ZIP 38001, TN)
 
 - **Recommendations:** + Your area's biggest risks are tornadoes, earthquakes and extreme heat. This week, pick your tornado shelter s… · + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $492–$963. · + Buy your Phase 2 (power & comfort) gear: 3 items, about $95–$220. · + Strap the water heater and anchor tall furniture and TVs. · + Keep a shutoff wrench by the gas meter and learn how to use it. · + …and 14 more · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines). · − Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait). · − Pre-cut and label window protection. · − …and 18 more
-- **Other plan text:** +53 / −87 lines (e.g. + 2 people · Memphis (New Madrid zone) · 2 weeks · Standard spending · + This plan covers 2 people in the Memphis (New Madrid zone) area for a 2-week di… · + …and 51 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 85 more)
+- **Other plan text:** +53 / −88 lines (e.g. + 2 people · Memphis (New Madrid zone) · 2 weeks · Standard spending · + This plan covers 2 people in the Memphis (New Madrid zone) area for a 2-week di… · + …and 51 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 86 more)
 - **Required safety text:** − required text `INDOOR_HEATER_RULE`
 - **References:** + Severe weather and tornadoes (Ready.gov) (https://www.ready.gov/severe-weather) · FACTCHECK LINK-17 · + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · FACTCHECK LINK-10 · + Extreme heat (Ready.gov) (https://www.ready.gov/heat) · FACTCHECK HZ-3 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State) · − Winter weather (Ready.gov)
 - **Supplies to buy:** + `quake-kit` [-] ×1 (quantity: fixed 1; phase 1) · + `quake-bedside` [-] ×2 (quantity: engine `adults`; phase 1) · + `fans-cooling` [-] ×1 (quantity: fixed 1; phase 2) · − `buddy-heater` (no longer relevant to this household) · − `propane-1lb` (no longer relevant to this household) · − `sleep-system` (no longer relevant to this household) · − `pipe-insulation` (no longer relevant to this household) · − `flood-kit` (no longer relevant to this household) · − `window-protection` (no longer relevant to this household)
@@ -74,7 +74,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### heat rated high (ZIP 00601, PR)
 
-- **Recommendations:** + Your area's biggest risks are hurricanes, flooding and extreme heat. This week, look up your hurricane evacua… · + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $492–$963. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$970. · + Strap the water heater and anchor tall furniture and TVs. · + Keep a shutoff wrench by the gas meter and learn how to use it. · + …and 10 more · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines). · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Set up your warm room before the cold arrives (see Heat & warmth). · − …and 8 more
+- **Recommendations:** + Your area's biggest risks are hurricanes, flooding and extreme heat. This week, look up your hurricane evacua… · + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $492–$963. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $445–$970. · + Strap the water heater and anchor tall furniture and TVs. · + Keep a shutoff wrench by the gas meter and learn how to use it. · + …and 10 more · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines). · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − Set up your warm room before the cold arrives (see Heat & warmth). · − …and 8 more
 - **Other plan text:** +48 / −70 lines (e.g. + 2 people · Puerto Rico / USVI · 2 weeks · Standard spending · + This plan covers 2 people in the Puerto Rico / USVI area for a 2-week disruptio… · + …and 46 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 68 more)
 - **Required safety text:** − required text `INDOOR_HEATER_RULE`
 - **References:** + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · FACTCHECK LINK-10 · + Extreme heat (Ready.gov) (https://www.ready.gov/heat) · FACTCHECK HZ-3 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State) · − Winter weather (Ready.gov)
@@ -83,8 +83,8 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### winter rated high (ZIP 03001, NH)
 
-- **Recommendations:** + Your area's biggest risk is winter storms. This week, choose a warm room and a safe way to heat it if the pow… · + Buy your Phase 2 (power & comfort) gear: 2 items, about $65–$140. · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait). · − Pre-cut and label window protection. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − If a hurricane watch is issued: Do the Day 0 checklist; put up window protection; decide stay vs. go before t… · − …and 7 more
-- **Other plan text:** +12 / −33 lines (e.g. + 2 people · New Hampshire · 2 weeks · Standard spending · + This plan covers 2 people in the New Hampshire area for a 2-week disruption. Ev… · + …and 10 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 31 more)
+- **Recommendations:** + Your area's biggest risk is winter storms. This week, choose a warm room and a safe way to heat it if the pow… · + Buy your Phase 2 (power & comfort) gear: 2 items, about $65–$140. · − Your area's biggest risks are hurricanes and flooding. This week, look up your hurricane evacuation zone and… · − Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait). · − Pre-cut and label window protection. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − If a hurricane watch is issued: Do the Day 0 checklist; put up window protection; decide stay vs. go before t… · − …and 7 more
+- **Other plan text:** +11 / −33 lines (e.g. + 2 people · New Hampshire · 2 weeks · Standard spending · + This plan covers 2 people in the New Hampshire area for a 2-week disruption. Ev… · + …and 9 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 31 more)
 - **References:** + How to get emergency alerts (Ready.gov) (https://www.ready.gov/alerts) · FACTCHECK LINK-10 · − Storm surge zone map (Suffolk County OEM; Nassau residents: check with Nassau County OEM) · − Sign up for NY-Alert (New York State)
 - **Supplies to buy:** − `flood-kit` (no longer relevant to this household) · − `window-protection` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Get ready for winter storms; − Get ready for hurricanes and flooding; front: + Get ready for winter storms; − Get ready for hurricanes and flooding
@@ -175,7 +175,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### a large dog
 
-- **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 37 gallons (6 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $702–$1,383. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
+- **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 37 gallons (6 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $702–$1,383. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $445–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +31 / −13 lines (e.g. + 1 large dog · + Store 3 days of water: 8 gallons · + …and 29 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
 - **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×6
@@ -183,7 +183,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### a cat
 
-- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 30 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
+- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 30 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $445–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +31 / −13 lines (e.g. + 1 small cat · + Store 3 days of water: 7 gallons · + …and 29 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
 - **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
@@ -191,7 +191,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### another kind of pet
 
-- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 29 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
+- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 29 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $445–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +31 / −13 lines (e.g. + 1 small other · + Store 3 days of water: 7 gallons · + …and 29 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
 - **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
@@ -199,7 +199,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### a medium dog
 
-- **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 33 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
+- **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 33 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $445–$990. · + …and 9 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +30 / −13 lines (e.g. + 1 medium dog · + Store 3 days of water: 8 gallons · + …and 28 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
 - **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
@@ -207,7 +207,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### pet on a special diet
 
-- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 31 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 10 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
+- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 31 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $445–$990. · + …and 10 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +31 / −13 lines (e.g. + 1 small dog · + Store 3 days of water: 7 gallons · + …and 29 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
 - **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
@@ -215,7 +215,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### pet takes medication
 
-- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 31 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$990. · + …and 10 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Containers for 28 gallons, filled and sealed.
+- **Recommendations:** + Store your first 3 days of water: 7 gallons. · + Finish stored water: 31 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $445–$990. · + …and 10 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − Containers for 28 gallons, filled and sealed.
 - **Other plan text:** +30 / −13 lines (e.g. + 1 small dog · + Store 3 days of water: 7 gallons · + …and 28 more · − no pets · − Store 3 days of water: 6 gallons · − …and 11 more)
 - **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
@@ -232,28 +232,28 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 #### CPAP/BiPAP
 
 - **Recommendations:** + Most important: Call your medical-device supplier about battery backup, and register with your electric utili… · + Buy the rest of your Phase 1 (life safety) gear: 17 items, about $912–$2,113. · + Medical device: switch it to battery power and time how long the battery lasts. · + If medical-device battery drops below half with no restoration time: Call your provider, then go to a hospita… · + If medical-device power can't be maintained: Go to a location with power now. · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313.
-- **Other plan text:** +14 / −4 lines (e.g. + Medical device: call about battery backup · + Battery backup for powered medical device · + …and 12 more · − At the Standard spending level, the whole list comes to about $2,891. Phase 1 b… · − ~$1,000 · − …and 2 more)
+- **Other plan text:** +14 / −4 lines (e.g. + Medical device: call about battery backup · + Battery backup for powered medical device · + …and 12 more · − At the Standard spending level, the whole list comes to about $2,966. Phase 1 b… · − ~$1,000 · − …and 2 more)
 - **Supplies to buy:** + `med-battery` [-] ×1 (quantity: fixed 1; phase 1)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Medical device: call about battery backup; − Store 3 days of water: 6 gallons; front: + Medical device: call about battery backup; − Store 3 days of water: 6 gallons; if/then: + Medical-device battery drops below half with no restoration…; − Officials issue an evacuation order for your zone
 
 #### oxygen concentrator
 
 - **Recommendations:** + Most important: Call your medical-device supplier about battery backup, and register with your electric utili… · + Buy the rest of your Phase 1 (life safety) gear: 17 items, about $912–$2,113. · + Medical device: switch it to battery power and time how long the battery lasts. · + If medical-device battery drops below half with no restoration time: Call your provider, then go to a hospita… · + If medical-device power can't be maintained: Go to a location with power now. · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313.
-- **Other plan text:** +14 / −4 lines (e.g. + Medical device: call about battery backup · + Battery backup for powered medical device · + …and 12 more · − At the Standard spending level, the whole list comes to about $2,891. Phase 1 b… · − ~$1,000 · − …and 2 more)
+- **Other plan text:** +14 / −4 lines (e.g. + Medical device: call about battery backup · + Battery backup for powered medical device · + …and 12 more · − At the Standard spending level, the whole list comes to about $2,966. Phase 1 b… · − ~$1,000 · − …and 2 more)
 - **Supplies to buy:** + `med-battery` [-] ×1 (quantity: fixed 1; phase 1)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Medical device: call about battery backup; − Store 3 days of water: 6 gallons; front: + Medical device: call about battery backup; − Store 3 days of water: 6 gallons; if/then: + Medical-device battery drops below half with no restoration…; − Officials issue an evacuation order for your zone
 
 #### nebulizer
 
 - **Recommendations:** + Most important: Call your medical-device supplier about battery backup, and register with your electric utili… · + Buy the rest of your Phase 1 (life safety) gear: 17 items, about $912–$2,113. · + Medical device: switch it to battery power and time how long the battery lasts. · + If medical-device battery drops below half with no restoration time: Call your provider, then go to a hospita… · + If medical-device power can't be maintained: Go to a location with power now. · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313.
-- **Other plan text:** +14 / −4 lines (e.g. + Medical device: call about battery backup · + Battery backup for powered medical device · + …and 12 more · − At the Standard spending level, the whole list comes to about $2,891. Phase 1 b… · − ~$1,000 · − …and 2 more)
+- **Other plan text:** +14 / −4 lines (e.g. + Medical device: call about battery backup · + Battery backup for powered medical device · + …and 12 more · − At the Standard spending level, the whole list comes to about $2,966. Phase 1 b… · − ~$1,000 · − …and 2 more)
 - **Supplies to buy:** + `med-battery` [-] ×1 (quantity: fixed 1; phase 1)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Medical device: call about battery backup; − Store 3 days of water: 6 gallons; front: + Medical device: call about battery backup; − Store 3 days of water: 6 gallons; if/then: + Medical-device battery drops below half with no restoration…; − Officials issue an evacuation order for your zone
 
 #### other powered device
 
 - **Recommendations:** + Most important: Call your medical-device supplier about battery backup, and register with your electric utili… · + Buy the rest of your Phase 1 (life safety) gear: 17 items, about $912–$2,113. · + Medical device: switch it to battery power and time how long the battery lasts. · + If medical-device battery drops below half with no restoration time: Call your provider, then go to a hospita… · + If medical-device power can't be maintained: Go to a location with power now. · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313.
-- **Other plan text:** +14 / −4 lines (e.g. + Medical device: call about battery backup · + Battery backup for powered medical device · + …and 12 more · − At the Standard spending level, the whole list comes to about $2,891. Phase 1 b… · − ~$1,000 · − …and 2 more)
+- **Other plan text:** +14 / −4 lines (e.g. + Medical device: call about battery backup · + Battery backup for powered medical device · + …and 12 more · − At the Standard spending level, the whole list comes to about $2,966. Phase 1 b… · − ~$1,000 · − …and 2 more)
 - **Supplies to buy:** + `med-battery` [-] ×1 (quantity: fixed 1; phase 1)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Medical device: call about battery backup; − Store 3 days of water: 6 gallons; front: + Medical device: call about battery backup; − Store 3 days of water: 6 gallons; if/then: + Medical-device battery drops below half with no restoration…; − Officials issue an evacuation order for your zone
 
@@ -267,8 +267,8 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### apartment
 
-- **Recommendations:** + Buy the rest of your Phase 1 (life safety) gear: 13 items, about $512–$1,013. · + Buy your Phase 2 (power & comfort) gear: 3 items, about $465–$1,040. · + Buy your Phase 3 upgrades: 5 items, about $270–$670. · + Fill spare containers and pots with tap water. · − Find and label your main water shutoff, gas shutoff and electrical panel. · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines). · − Pre-cut and label window protection. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − …and 3 more
-- **Other plan text:** +19 / −65 lines (e.g. + Apartment, 2 floors · + Optional · + …and 17 more · − House, 2 floors · − Find your water, gas and power shutoffs · − …and 63 more)
+- **Recommendations:** + Buy the rest of your Phase 1 (life safety) gear: 13 items, about $512–$1,013. · + Buy your Phase 2 (power & comfort) gear: 3 items, about $465–$1,040. · + Buy your Phase 3 upgrades: 5 items, about $270–$670. · + Fill spare containers and pots with tap water. · − Find and label your main water shutoff, gas shutoff and electrical panel. · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines). · − Pre-cut and label window protection. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − …and 3 more
+- **Other plan text:** +17 / −64 lines (e.g. + Apartment, 2 floors · + Optional · + …and 15 more · − House, 2 floors · − Find your water, gas and power shutoffs · − …and 62 more)
 - **Required safety text:** + safety callout "Generators and apartments" · − safety callout "Connecting a generator to your house" · + required text `APARTMENT_GENERATOR_RULE` · − required text `INDOOR_HEATER_RULE` · − required text `TRANSFER_RULE`
 - **Supplies to buy:** + `power-station` [battery-apt/standard] ×1 (quantity: fixed 1; phase 2) · − `buddy-heater` (no longer relevant to this household) · − `propane-1lb` (no longer relevant to this household) · − `pipe-insulation` (no longer relevant to this household) · − `flood-kit` (no longer relevant to this household) · − `window-protection` (no longer relevant to this household) · − `power-station-house` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); storm list: + Fill spare containers and pots with tap water.; − Fill the bathtub water bladder and spare containers.
@@ -289,22 +289,22 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### has a basement
 
-- **Recommendations:** + Test or install CO alarms: 4 (one per level plus outside sleeping areas). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $712–$1,413. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $515–$1,390. · − Test or install CO alarms: 3 (one per level plus outside sleeping areas). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890.
+- **Recommendations:** + Test or install CO alarms: 4 (one per level plus outside sleeping areas). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $712–$1,413. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $665–$1,390. · − Test or install CO alarms: 3 (one per level plus outside sleeping areas). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890.
 - **Other plan text:** +15 / −8 lines (e.g. + House, 2 floors, basement · + Test or install CO alarms: 4 · + …and 13 more · − House, 2 floors · − Test or install CO alarms: 3 · − …and 6 more)
 - **Supplies to buy:** + `sump-backup` [-] ×1 (quantity: fixed 1; phase 2) · Δ `co-alarm` ×3→×4 · Δ `extinguisher` ×2→×3
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Test or install CO alarms: 4; − Test or install CO alarms: 3; front: + Test or install CO alarms: 4; − Test or install CO alarms: 3
 
 #### has a garage
 
-- **Recommendations:** + Get a licensed electrician's quote for a generator power inlet + interlock (or transfer switch) so the genera… · + Buy the generator and fuel storage; test-run it outdoors, 20+ ft from the house, under load. · + Buy your Phase 2 (power & comfort) gear: 9 items, about $1,945–$4,330. · + Generator: practice starting it, plugging in the fridge outdoors, and refueling only after a 15-minute cool-d… · + Test-start the generator outdoors; stage fuel and cords. · + …and 4 more · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890.
-- **Other plan text:** +45 / −5 lines (e.g. + House, 2 floors, garage · + Generator: 12 hours/day (furnace/boiler blower + ignition in cold weather, plus… · + …and 43 more · − House, 2 floors · − If House below 55°F, then Move to the warm room. · − …and 3 more)
+- **Recommendations:** + Get a licensed electrician's quote for a generator power inlet + interlock (or transfer switch) so the genera… · + Buy the generator and fuel storage; test-run it outdoors, 20+ ft from the house, under load. · + Buy your Phase 2 (power & comfort) gear: 9 items, about $2,095–$4,330. · + Generator: practice starting it, plugging in the fridge outdoors, and refueling only after a 15-minute cool-d… · + Test-start the generator outdoors; stage fuel and cords. · + …and 4 more · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890.
+- **Other plan text:** +44 / −5 lines (e.g. + House, 2 floors, garage · + Generator: 12 hours/day (furnace/boiler blower + ignition in cold weather, plus… · + …and 42 more · − House, 2 floors · − If House below 55°F, then Move to the warm room. · − …and 3 more)
 - **Supplies to buy:** + `generator-dual` [generator/standard] ×1 (quantity: fixed 1; phase 2) · + `gen-cord` [-] ×1 (quantity: fixed 1; phase 2) · + `gas-cans` [-] ×4 (quantity: engine `gas_cans`; phase 2) · + `inlet-interlock` [-] ×1 (quantity: fixed 1; phase 2) · + `propane-20` [-] ×2 (quantity: fixed 2; phase 2)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); key amounts: + 3–4.8 gal gasoline per day; storm list: + Test-start the generator outdoors; stage fuel and cords.; − Set up your warm room before the cold arrives (see Heat & w…; amounts: + 3–4.8 gal gasoline per day
 
 #### has a yard
 
-- **Recommendations:** + Get a licensed electrician's quote for a generator power inlet + interlock (or transfer switch) so the genera… · + Buy the generator and fuel storage; test-run it outdoors, 20+ ft from the house, under load. · + Buy your Phase 2 (power & comfort) gear: 9 items, about $1,945–$4,330. · + Generator: practice starting it, plugging in the fridge outdoors, and refueling only after a 15-minute cool-d… · + Test-start the generator outdoors; stage fuel and cords. · + …and 4 more · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890.
-- **Other plan text:** +45 / −5 lines (e.g. + House, 2 floors, yard · + Generator: 12 hours/day (furnace/boiler blower + ignition in cold weather, plus… · + …and 43 more · − House, 2 floors · − If House below 55°F, then Move to the warm room. · − …and 3 more)
+- **Recommendations:** + Get a licensed electrician's quote for a generator power inlet + interlock (or transfer switch) so the genera… · + Buy the generator and fuel storage; test-run it outdoors, 20+ ft from the house, under load. · + Buy your Phase 2 (power & comfort) gear: 9 items, about $2,095–$4,330. · + Generator: practice starting it, plugging in the fridge outdoors, and refueling only after a 15-minute cool-d… · + Test-start the generator outdoors; stage fuel and cords. · + …and 4 more · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890.
+- **Other plan text:** +44 / −5 lines (e.g. + House, 2 floors, yard · + Generator: 12 hours/day (furnace/boiler blower + ignition in cold weather, plus… · + …and 42 more · − House, 2 floors · − If House below 55°F, then Move to the warm room. · − …and 3 more)
 - **Supplies to buy:** + `generator-dual` [generator/standard] ×1 (quantity: fixed 1; phase 2) · + `gen-cord` [-] ×1 (quantity: fixed 1; phase 2) · + `gas-cans` [-] ×4 (quantity: engine `gas_cans`; phase 2) · + `inlet-interlock` [-] ×1 (quantity: fixed 1; phase 2) · + `propane-20` [-] ×2 (quantity: fixed 2; phase 2)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); key amounts: + 3–4.8 gal gasoline per day; storm list: + Test-start the generator outdoors; stage fuel and cords.; − Set up your warm room before the cold arrives (see Heat & w…; amounts: + 3–4.8 gal gasoline per day
 
@@ -336,7 +336,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### heat: wood
 
-- **Recommendations:** + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $532–$1,063. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $515–$1,340. · + Wood stove: practice a clean fire and safe ash disposal (metal can, outside, away from the house). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890.
+- **Recommendations:** + Buy the rest of your Phase 1 (life safety) gear: 14 items, about $532–$1,063. · + Buy your Phase 2 (power & comfort) gear: 5 items, about $665–$1,340. · + Wood stove: practice a clean fire and safe ash disposal (metal can, outside, away from the house). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890.
 - **Other plan text:** +23 / −27 lines (e.g. + Wood / Gas · + Your wood stove is your best no-power heat. Have the chimney inspected yearly,… · + …and 21 more · − Natural gas / Gas · − Indoor-rated portable propane heater · − …and 25 more)
 - **Required safety text:** − required text `INDOOR_HEATER_RULE`
 - **Supplies to buy:** + `firewood` [-] ×1 (quantity: fixed 1; phase 2) · − `buddy-heater` (no longer relevant to this household) · − `propane-1lb` (no longer relevant to this household)
@@ -344,14 +344,14 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### stove: electric
 
-- **Recommendations:** + Buy your Phase 2 (power & comfort) gear: 5 items, about $315–$1,040. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890.
+- **Recommendations:** + Buy your Phase 2 (power & comfort) gear: 5 items, about $465–$1,040. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890.
 - **Other plan text:** +10 / −5 lines (e.g. + Natural gas / Electric · + Your electric stove won't work without power. Cook on a propane camp stove or g… · + …and 8 more · − Natural gas / Gas · − A gas range usually works in an outage if you light the burners with a match (c… · − …and 3 more)
 - **Supplies to buy:** + `camp-stove` [-] ×1 (quantity: fixed 1; phase 2)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 #### stove: induction
 
-- **Recommendations:** + Buy your Phase 2 (power & comfort) gear: 5 items, about $315–$1,040. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890.
+- **Recommendations:** + Buy your Phase 2 (power & comfort) gear: 5 items, about $465–$1,040. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890.
 - **Other plan text:** +10 / −5 lines (e.g. + Natural gas / Induction · + Your induction stove won't work without power. Cook on a propane camp stove or… · + …and 8 more · − Natural gas / Gas · − A gas range usually works in an outage if you light the burners with a match (c… · − …and 3 more)
 - **Supplies to buy:** + `camp-stove` [-] ×1 (quantity: fixed 1; phase 2)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
@@ -359,7 +359,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 #### water: private well
 
 - **Recommendations:** + Most important: Your well pump needs power. Find out its voltage and starting watts (label or well contractor… · + Buy the rest of your Phase 1 (life safety) gear: 17 items, about $1,062–$2,513. · + Well: learn to switch the pump to backup power with the transfer switch. · + If well pump has no power: Switch to stored water now; ration flushing; power the pump only through the trans… · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313.
-- **Other plan text:** +14 / −4 lines (e.g. + Private well · + Find out what your well pump needs · + …and 12 more · − Municipal · − At the Standard spending level, the whole list comes to about $2,891. Phase 1 b… · − …and 2 more)
+- **Other plan text:** +14 / −4 lines (e.g. + Private well · + Find out what your well pump needs · + …and 12 more · − Municipal · − At the Standard spending level, the whole list comes to about $2,966. Phase 1 b… · − …and 2 more)
 - **Supplies to buy:** + `well-switch` [-] ×1 (quantity: fixed 1; phase 1)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3: + Find out what your well pump needs; − Store 3 days of water: 6 gallons; front: + Find out what your well pump needs; − Store 3 days of water: 6 gallons; if/then: + Well pump has no power; − Officials issue an evacuation order for your zone
 
@@ -367,7 +367,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### backup power: portable generator
 
-- **Recommendations:** + Get a licensed electrician's quote for a generator power inlet + interlock (or transfer switch) so the genera… · + Service your generator (oil, plug, fresh stabilized fuel) and test-run it under load outdoors. · + Buy your Phase 2 (power & comfort) gear: 8 items, about $1,045–$2,830. · + Generator: practice starting it, plugging in the fridge outdoors, and refueling only after a 15-minute cool-d… · + Test-start the generator outdoors; stage fuel and cords. · + …and 4 more · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890.
+- **Recommendations:** + Get a licensed electrician's quote for a generator power inlet + interlock (or transfer switch) so the genera… · + Service your generator (oil, plug, fresh stabilized fuel) and test-run it under load outdoors. · + Buy your Phase 2 (power & comfort) gear: 8 items, about $1,195–$2,830. · + Generator: practice starting it, plugging in the fridge outdoors, and refueling only after a 15-minute cool-d… · + Test-start the generator outdoors; stage fuel and cords. · + …and 4 more · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890.
 - **Other plan text:** +36 / −5 lines (e.g. + Portable generator · + Generator: 12 hours/day (furnace/boiler blower + ignition in cold weather, plus… · + …and 34 more · − None · − If House below 55°F, then Move to the warm room. · − …and 3 more)
 - **Supplies to buy:** + `inlet-interlock` [-] ×1 (quantity: fixed 1; phase 2) · + `gen-cord` [-] ×1 (quantity: fixed 1; phase 2) · + `gas-cans` [-] ×4 (quantity: engine `gas_cans`; phase 2) · + `propane-20` [-] ×2 (quantity: fixed 2; phase 2)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); key amounts: + 3–4.8 gal gasoline per day; storm list: + Test-start the generator outdoors; stage fuel and cords.; − Set up your warm room before the cold arrives (see Heat & w…; amounts: + 3–4.8 gal gasoline per day
@@ -383,7 +383,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 #### backup power: solar + battery
 
 - **Recommendations:** + Buy your Phase 3 upgrades: 5 items, about $270–$670. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
-- **Other plan text:** +5 / −11 lines (e.g. + Solar / battery · + Your solar/battery system is quiet and fume-free. Confirm it can island (run wh… · + …and 3 more · − None · − At the Standard spending level, the whole list comes to about $2,891. Phase 1 b… · − …and 9 more)
+- **Other plan text:** +5 / −10 lines (e.g. + Solar / battery · + Your solar/battery system is quiet and fume-free. Confirm it can island (run wh… · + …and 3 more · − None · − At the Standard spending level, the whole list comes to about $2,966. Phase 1 b… · − …and 8 more)
 - **Supplies to buy:** − `power-station-house` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
@@ -423,8 +423,8 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### bike (optional)
 
-- **Recommendations:** + Buy your Phase 2 (power & comfort) gear: 5 items, about $295–$960. · + Keep a patch kit, a spare tube and a hand pump with your bike, and a front and rear light and a lock. Charge… · + Carry water and your phone. Don't ride in a storm, or when it is dangerously hot or cold. · + Stay off flooded streets and away from downed power lines and fallen trees. Never ride through moving water:… · + Tell someone where you're going and when you expect to be back. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890.
-- **Other plan text:** +16 / −4 lines (e.g. + Bike · + Yes · + …and 14 more · − At the Standard spending level, the whole list comes to about $2,891. Phase 1 b… · − ~$771 · − …and 2 more)
+- **Recommendations:** + Buy your Phase 2 (power & comfort) gear: 5 items, about $445–$960. · + Keep a patch kit, a spare tube and a hand pump with your bike, and a front and rear light and a lock. Charge… · + Carry water and your phone. Don't ride in a storm, or when it is dangerously hot or cold. · + Stay off flooded streets and away from downed power lines and fallen trees. Never ride through moving water:… · + Tell someone where you're going and when you expect to be back. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890.
+- **Other plan text:** +16 / −4 lines (e.g. + Bike · + Yes · + …and 14 more · − At the Standard spending level, the whole list comes to about $2,966. Phase 1 b… · − ~$846 · − …and 2 more)
 - **References:** + Floods (Ready.gov) (https://www.ready.gov/floods) · FACTCHECK HZ-2, BIKE-4
 - **Supplies to buy:** + `bike-kit` [-] ×1 (quantity: fixed 1; phase 2)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
@@ -534,7 +534,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### pets: checked at each place picked
 
-- **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 33 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Know your hotel options: hotels or motels outside your area, called ahead, with whether they accept pets. · + …and 14 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Agree with the family or friends you'd stay with: when you'd come, what to bring, and who else could host you… · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − …and 2 more
+- **Recommendations:** + Store your first 3 days of water: 8 gallons. · + Finish stored water: 33 gallons (5 7-gal jugs). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $682–$1,348. · + Stock 2 weeks of pet food; ask your vet how to keep extra medication on hand if your pet takes any. · + Know your hotel options: hotels or motels outside your area, called ahead, with whether they accept pets. · + …and 14 more · − Store your first 3 days of water: 6 gallons. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Agree with the family or friends you'd stay with: when you'd come, what to bring, and who else could host you… · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − …and 2 more
 - **Other plan text:** +36 / −20 lines (e.g. + 1 medium dog · + Hotel or motel · + …and 34 more · − no pets · − Family or friends · − …and 18 more)
 - **References:** + Prepare your pets (Ready.gov) (https://www.ready.gov/pets) · FACTCHECK GAP-1a, LINK-15, LEAVE-5, LEAVE-9, LEAVE-10
 - **Supplies to buy:** + `pet-kit` [-] ×1 (quantity: fixed 1; phase 2) · Δ `water-jug` ×4→×5
@@ -554,8 +554,8 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### camping
 
-- **Recommendations:** + Set aside $800 in small bills. · + Buy the rest of your Phase 1 (life safety) gear: 17 items, about $752–$1,453. · + Complete the full 30 days food list: 81 lb of bulk staples plus the rest of your food mix. · + Set up water filtration + collection for days 15–30 (32 gallons). · + Buy your Phase 2 (power & comfort) gear: 5 items, about $305–$960. · + …and 5 more · − Set aside $500 in small bills. · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
-- **Other plan text:** +68 / −42 lines (e.g. + 2 people · Long Island · 30 days · Standard spending · + This plan covers 2 people in the Long Island area for a 30-day disruption. Ever… · + …and 66 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 40 more)
+- **Recommendations:** + Set aside $800 in small bills. · + Buy the rest of your Phase 1 (life safety) gear: 17 items, about $752–$1,453. · + Complete the full 30 days food list: 81 lb of bulk staples plus the rest of your food mix. · + Set up water filtration + collection for days 15–30 (32 gallons). · + Buy your Phase 2 (power & comfort) gear: 5 items, about $455–$960. · + …and 5 more · − Set aside $500 in small bills. · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
+- **Other plan text:** +71 / −43 lines (e.g. + 2 people · Long Island · 30 days · Standard spending · + This plan covers 2 people in the Long Island area for a 30-day disruption. Ever… · + …and 69 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 41 more)
 - **Supplies to buy:** + `filter-gravity-bag` [filter/standard] ×1 (quantity: fixed 1; phase 1) · + `storage-kit` [-] ×2 (quantity: engine `food_buckets`; phase 2) · + `filter-spare` [-] ×1 (quantity: fixed 1; phase 3)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); amounts: + 138,000 calories of food; + $800 cash on hand; − 64,400 calories of food; − $500 cash on hand
 
@@ -568,9 +568,9 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### Spending: essential
 
-- **Recommendations:** + Finish stored water: 28 gallons (28 gallon jugs or refilled 2-liter bottles). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $610–$1,215. · + Buy your Phase 2 (power & comfort) gear: 3 items, about $115–$290. · + Buy your Phase 3 upgrades: 5 items, about $130–$275. · + Set aside for later: 1 item in your shopping list, about $400–$900. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
-- **Other plan text:** +30 / −37 lines (e.g. + 2 people · Long Island · 2 weeks · Essential spending · + Items default to the Essential level. Change the Spending level on the dashboar… · + …and 28 more · − 2 people · Long Island · 2 weeks · Standard spending · − Standard · − …and 35 more)
-- **Supplies to buy:** + `water-gallons` [water/essential] ×28 (quantity: engine `water_gallons`; phase 1); replaces `water-jug` (same slot) · + `frs-radios` [two-way/essential] ×1 (quantity: fixed 1; phase 3); replaces `gmrs` (same slot) · + `go-bag-basic` [go-bag/essential] ×2 (quantity: engine `adults`; phase 3); replaces `go-bag` (same slot) · + `vehicle-kit-basic` [vehicle-kit/essential] ×1 (quantity: fixed 1; phase 3); replaces `vehicle-kit` (same slot) · − `water-jug` (replaced by `water-gallons`) · − `window-protection` (no longer relevant to this household) · − `gmrs` (replaced by `frs-radios`) · − `go-bag` (replaced by `go-bag-basic`) · − `vehicle-kit` (replaced by `vehicle-kit-basic`) · Δ `power-station-house` ×1→×1, included→deferred
+- **Recommendations:** + Finish stored water: 28 gallons (28 gallon jugs or refilled 2-liter bottles). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $610–$1,215. · + Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$590. · + Buy your Phase 3 upgrades: 5 items, about $130–$275. · + Set aside for later: 1 item in your shopping list, about $400–$900. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
+- **Other plan text:** +34 / −35 lines (e.g. + 2 people · Long Island · 2 weeks · Essential spending · + Items default to the Essential level. Change the Spending level on the dashboar… · + …and 32 more · − 2 people · Long Island · 2 weeks · Standard spending · − Standard · − …and 33 more)
+- **Supplies to buy:** + `water-gallons` [water/essential] ×28 (quantity: engine `water_gallons`; phase 1); replaces `water-jug` (same slot) · + `window-plywood` [window/essential] ×1 (quantity: fixed 1; phase 2); replaces `window-protection` (same slot) · + `frs-radios` [two-way/essential] ×1 (quantity: fixed 1; phase 3); replaces `gmrs` (same slot) · + `go-bag-basic` [go-bag/essential] ×2 (quantity: engine `adults`; phase 3); replaces `go-bag` (same slot) · + `vehicle-kit-basic` [vehicle-kit/essential] ×1 (quantity: fixed 1; phase 3); replaces `vehicle-kit` (same slot) · − `water-jug` (replaced by `water-gallons`) · − `window-protection` (replaced by `window-plywood`) · − `gmrs` (replaced by `frs-radios`) · − `go-bag` (replaced by `go-bag-basic`) · − `vehicle-kit` (replaced by `vehicle-kit-basic`) · Δ `power-station-house` ×1→×1, included→deferred
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 #### Spending: standard
@@ -579,17 +579,17 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### Spending: premium
 
-- **Recommendations:** + Finish stored water: 28 gallons (8 3.5-gal water bricks). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $782–$1,453. · + Buy your Phase 3 upgrades: 7 items, about $4,030–$7,330. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
-- **Other plan text:** +41 / −34 lines (e.g. + 2 people · Long Island · 2 weeks · Premium spending · + Premium · + …and 39 more · − 2 people · Long Island · 2 weeks · Standard spending · − Standard · − …and 32 more)
-- **Supplies to buy:** + `water-bricks` [water/premium] ×8 (quantity: engine `water_bricks`; phase 1); replaces `water-jug` (same slot) · + `power-station-house-large` [battery-house/premium] ×1 (quantity: fixed 1; phase 3); replaces `power-station-house` (same slot) · + `solar-panel` [-] ×1 (quantity: fixed 1; phase 3) · + `sat-messenger` [two-way/premium] ×1 (quantity: fixed 1; phase 3); replaces `gmrs` (same slot) · + `go-bag-kit` [go-bag/premium] ×2 (quantity: engine `adults`; phase 3); replaces `go-bag` (same slot) · + `vehicle-kit-premium` [vehicle-kit/premium] ×1 (quantity: fixed 1; phase 3); replaces `vehicle-kit` (same slot) · − `water-jug` (replaced by `water-bricks`) · − `power-station-house` (replaced by `power-station-house-large`) · − `gmrs` (replaced by `sat-messenger`) · − `go-bag` (replaced by `go-bag-kit`) · − `vehicle-kit` (replaced by `vehicle-kit-premium`)
+- **Recommendations:** + Finish stored water: 28 gallons (8 3.5-gal water bricks). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $782–$1,453. · + Buy your Phase 3 upgrades: 6 items, about $1,790–$3,530. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
+- **Other plan text:** +24 / −23 lines (e.g. + 2 people · Long Island · 2 weeks · Premium spending · + Premium · + …and 22 more · − 2 people · Long Island · 2 weeks · Standard spending · − Standard · − …and 21 more)
+- **Supplies to buy:** + `water-bricks` [water/premium] ×8 (quantity: engine `water_bricks`; phase 1); replaces `water-jug` (same slot) · + `go-bag-kit` [go-bag/premium] ×2 (quantity: engine `adults`; phase 3); replaces `go-bag` (same slot) · + `vehicle-kit-premium` [vehicle-kit/premium] ×1 (quantity: fixed 1; phase 3); replaces `vehicle-kit` (same slot) · − `water-jug` (replaced by `water-bricks`) · − `go-bag` (replaced by `go-bag-kit`) · − `vehicle-kit` (replaced by `vehicle-kit-premium`)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 ### Water filter (Water card)
 
 #### household filter
 
-- **Recommendations:** + Set aside $800 in small bills. · + Complete the full 30 days food list: 81 lb of bulk staples plus the rest of your food mix. · + Set up water filtration + collection for days 15–30 (32 gallons). · + Buy your Phase 2 (power & comfort) gear: 5 items, about $305–$960. · + Buy your Phase 3 upgrades: 7 items, about $690–$1,630. · + …and 4 more · − Set aside $500 in small bills. · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
-- **Other plan text:** +62 / −43 lines (e.g. + 2 people · Long Island · 30 days · Standard spending · + This plan covers 2 people in the Long Island area for a 30-day disruption. Ever… · + …and 60 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 41 more)
+- **Recommendations:** + Set aside $800 in small bills. · + Complete the full 30 days food list: 81 lb of bulk staples plus the rest of your food mix. · + Set up water filtration + collection for days 15–30 (32 gallons). · + Buy your Phase 2 (power & comfort) gear: 5 items, about $455–$960. · + Buy your Phase 3 upgrades: 7 items, about $690–$1,630. · + …and 4 more · − Set aside $500 in small bills. · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
+- **Other plan text:** +65 / −44 lines (e.g. + 2 people · Long Island · 30 days · Standard spending · + This plan covers 2 people in the Long Island area for a 30-day disruption. Ever… · + …and 63 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 42 more)
 - **Supplies to buy:** + `storage-kit` [-] ×2 (quantity: engine `food_buckets`; phase 2) · + `filter-spare` [-] ×1 (quantity: fixed 1; phase 3)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); amounts: + 138,000 calories of food; + $800 cash on hand; − 64,400 calories of food; − $500 cash on hand
 
@@ -601,8 +601,8 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### both
 
-- **Recommendations:** + Set aside $800 in small bills. · + Complete the full 30 days food list: 81 lb of bulk staples plus the rest of your food mix. · + Set up water filtration + collection for days 15–30 (32 gallons). · + Buy your Phase 2 (power & comfort) gear: 5 items, about $305–$960. · + Buy your Phase 3 upgrades: 7 items, about $690–$1,630. · + …and 5 more · − Set aside $500 in small bills. · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570. · − Water (1 L) and filter bottle
-- **Other plan text:** +63 / −43 lines (e.g. + 2 people · Long Island · 30 days · Standard spending · + This plan covers 2 people in the Long Island area for a 30-day disruption. Ever… · + …and 61 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 41 more)
+- **Recommendations:** + Set aside $800 in small bills. · + Complete the full 30 days food list: 81 lb of bulk staples plus the rest of your food mix. · + Set up water filtration + collection for days 15–30 (32 gallons). · + Buy your Phase 2 (power & comfort) gear: 5 items, about $455–$960. · + Buy your Phase 3 upgrades: 7 items, about $690–$1,630. · + …and 5 more · − Set aside $500 in small bills. · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570. · − Water (1 L) and filter bottle
+- **Other plan text:** +66 / −44 lines (e.g. + 2 people · Long Island · 30 days · Standard spending · + This plan covers 2 people in the Long Island area for a 30-day disruption. Ever… · + …and 64 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 42 more)
 - **Supplies to buy:** + `storage-kit` [-] ×2 (quantity: engine `food_buckets`; phase 2) · + `filter-spare` [-] ×1 (quantity: fixed 1; phase 3)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); amounts: + 138,000 calories of food; + $800 cash on hand; − 64,400 calories of food; − $500 cash on hand
 
@@ -638,7 +638,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 #### added on the dashboard, with the permission tick
 
 - **Recommendations:** + Buy your Phase 3 upgrades: 8 items, about $860–$2,110. · + Camping: spend one night "camping" at home: set up the tent, cook on the camp stove outdoors, filter a gallon… · + Land you own or have permission to use: only land that is yours or whose owner has said yes. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
-- **Other plan text:** +16 / −4 lines (e.g. + Tent + tarps · + A tent sized for your household (3-season, or 4-season for winter), 2 heavy tar… · + …and 14 more · − At the Standard spending level, the whole list comes to about $2,891. Phase 1 b… · − ~$1,120 · − …and 2 more)
+- **Other plan text:** +15 / −4 lines (e.g. + Tent + tarps · + A tent sized for your household (3-season, or 4-season for winter), 2 heavy tar… · + …and 13 more · − At the Standard spending level, the whole list comes to about $2,966. Phase 1 b… · − ~$1,120 · − …and 2 more)
 - **Supplies to buy:** + `tent` [shelter/standard] ×1 (quantity: fixed 1; phase 3) · + `raw-land-water` [-] ×1 (quantity: fixed 1; phase 3)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
@@ -648,63 +648,68 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 Each level on the first household in which the slot is offered; compared with that household's own plan.
 
-#### water (on the base household)
+#### water (on the base household, Go further)
 
 - **essential**: + `water-gallons` [water/essential] ×28 (quantity: engine `water_gallons`; phase 1); replaces `water-jug` (same slot) · − `water-jug` (replaced by `water-gallons`)
 - **standard** (already this household's level): (no difference)
 - **premium**: + `water-bricks` [water/premium] ×8 (quantity: engine `water_bricks`; phase 1); replaces `water-jug` (same slot) · − `water-jug` (replaced by `water-bricks`)
 
-#### generator (on Dana)
+#### generator (on Dana, Go further)
 
 - **essential**: + `generator-small` [generator/essential] ×1 (quantity: fixed 1; phase 2); replaces `generator-dual` (same slot) · − `generator-dual` (replaced by `generator-small`)
 - **standard** (already this household's level): (no difference)
 - **premium**: + `generator-standby` [generator/premium] ×1 (quantity: fixed 1; phase 2); replaces `generator-dual` (same slot); excludes `gas-cans`, `gen-cord`, `propane-20`, `inlet-interlock` · − `generator-dual` (replaced by `generator-standby`) · − `gen-cord` (excluded by `generator-standby`) · − `gas-cans` (excluded by `generator-standby`) · − `inlet-interlock` (excluded by `generator-standby`) · − `propane-20` (excluded by `generator-standby`)
 
-#### battery-apt (on Priya)
+#### battery-apt (on Priya, Go further)
 
 - **essential** (already this household's level): (no difference)
 - **standard**: + `power-station` [battery-apt/standard] ×1 (quantity: fixed 1; phase 2); replaces `power-station-small` (same slot) · − `power-station-small` (replaced by `power-station`)
 - **premium**: + `power-station-large` [battery-apt/premium] ×1 (quantity: fixed 1; phase 2); replaces `power-station-small` (same slot) · − `power-station-small` (replaced by `power-station-large`)
 
-#### battery-house (on the base household)
+#### battery-house (on the base household, Go further)
 
 - **standard** (already this household's level): (no difference)
 - **premium**: + `power-station-house-large` [battery-house/premium] ×1 (quantity: fixed 1; phase 3); replaces `power-station-house` (same slot) · − `power-station-house` (replaced by `power-station-house-large`)
 
-#### filter (on Walt)
+#### filter (on the base household, Go further)
 
-- **essential**: + `filter-basic` [filter/essential] ×1 (quantity: fixed 1; phase 1); replaces `filter-gravity` (same slot) · − `filter-gravity` (replaced by `filter-basic`)
-- **standard**: + `filter-gravity-bag` [filter/standard] ×1 (quantity: fixed 1; phase 1); replaces `filter-gravity` (same slot) · − `filter-gravity` (replaced by `filter-gravity-bag`)
-- **premium** (already this household's level): (no difference)
+- **essential**: + `filter-basic` [filter/essential] ×1 (quantity: fixed 1; phase 1); replaces `filter-gravity-bag` (same slot) · − `filter-gravity-bag` (replaced by `filter-basic`)
+- **standard** (already this household's level): (no difference)
+- **premium**: + `filter-gravity` [filter/premium] ×1 (quantity: fixed 1; phase 3); replaces `filter-gravity-bag` (same slot) · − `filter-gravity-bag` (replaced by `filter-gravity`)
 
-#### two-way (on the base household)
+#### two-way (on the base household, Go further)
 
 - **essential**: + `frs-radios` [two-way/essential] ×1 (quantity: fixed 1; phase 3); replaces `gmrs` (same slot) · − `gmrs` (replaced by `frs-radios`)
 - **standard** (already this household's level): (no difference)
 - **premium**: + `sat-messenger` [two-way/premium] ×1 (quantity: fixed 1; phase 3); replaces `gmrs` (same slot) · − `gmrs` (replaced by `sat-messenger`)
 
-#### go-bag (on the base household)
+#### go-bag (on the base household, Go further)
 
 - **essential**: + `go-bag-basic` [go-bag/essential] ×2 (quantity: engine `adults`; phase 3); replaces `go-bag` (same slot) · − `go-bag` (replaced by `go-bag-basic`)
 - **standard** (already this household's level): (no difference)
 - **premium**: + `go-bag-kit` [go-bag/premium] ×2 (quantity: engine `adults`; phase 3); replaces `go-bag` (same slot) · − `go-bag` (replaced by `go-bag-kit`)
 
-#### shelter (on Hank)
+#### shelter (on Hank, Go further)
 
 - **essential**: + `tarp-shelter` [shelter/essential] ×1 (quantity: fixed 1; phase 3); replaces `canvas-tent` (same slot) · − `canvas-tent` (replaced by `tarp-shelter`)
 - **standard**: + `tent` [shelter/standard] ×1 (quantity: fixed 1; phase 3); replaces `canvas-tent` (same slot) · − `canvas-tent` (replaced by `tent`)
 - **premium** (already this household's level): (no difference)
 
-#### vehicle-kit (on the base household)
+#### vehicle-kit (on the base household, Go further)
 
 - **essential**: + `vehicle-kit-basic` [vehicle-kit/essential] ×1 (quantity: fixed 1; phase 3); replaces `vehicle-kit` (same slot) · − `vehicle-kit` (replaced by `vehicle-kit-basic`)
 - **standard** (already this household's level): (no difference)
 - **premium**: + `vehicle-kit-premium` [vehicle-kit/premium] ×1 (quantity: fixed 1; phase 3); replaces `vehicle-kit` (same slot) · − `vehicle-kit` (replaced by `vehicle-kit-premium`)
 
-#### food (on Walt)
+#### food (on Walt, Go further)
 
 - **premium** (already this household's level): − `storage-kit` (no longer relevant to this household) · Δ `food-freeze-dried` ×2→×7
 - **mix** (already this household's level): (no difference)
+
+#### window (on the base household, Go further)
+
+- **essential**: + `window-plywood` [window/essential] ×1 (quantity: fixed 1; phase 2); replaces `window-protection` (same slot) · − `window-protection` (replaced by `window-plywood`)
+- **standard** (already this household's level): (no difference)
 
 ### Stage filter: 3 days / 2 weeks / Go further
 
@@ -712,17 +717,17 @@ Each level on the first household in which the slot is offered; compared with th
 
 *Planned in PR 2. Closest today: scenario 3 days.* The duration question goes away; stages become a dashboard filter.
 
-- **Recommendations:** + Set aside $200 in small bills. · + Finish stored water: 6 gallons (1 7-gal jug). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $602–$1,208. · + Build a 3-day pantry from the food list (about 14 thousand calories). · + Containers for 6 gallons, filled and sealed. · − Set aside $500 in small bills. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Build a 2-week pantry from the food list (about 65 thousand calories). · − Containers for 28 gallons, filled and sealed.
-- **Other plan text:** +39 / −42 lines (e.g. + 2 people · Long Island · 3 days · Standard spending · + This plan covers 2 people in the Long Island area for a 3-day disruption. Every… · + …and 37 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 40 more)
-- **Supplies to buy:** Δ `water-jug` ×4→×1
+- **Recommendations:** + Set aside $200 in small bills. · + Finish stored water: 6 gallons (1 7-gal jug). · + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $602–$1,208. · + Build a 3-day pantry from the food list (about 14 thousand calories). · + Buy your Phase 2 (power & comfort) gear: 3 items, about $225–$500. · + …and 2 more · − Set aside $500 in small bills. · − Finish stored water: 28 gallons (4 7-gal jugs). · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Build a 2-week pantry from the food list (about 65 thousand calories). · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − …and 2 more
+- **Other plan text:** +51 / −70 lines (e.g. + 2 people · Long Island · 3 days · Standard spending · + This plan covers 2 people in the Long Island area for a 3-day disruption. Every… · + …and 49 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 68 more)
+- **Supplies to buy:** + `window-plywood` [window/essential] ×1 (quantity: fixed 1; phase 2); replaces `window-protection` (same slot) · + `frs-radios` [two-way/essential] ×1 (quantity: fixed 1; phase 3); replaces `gmrs` (same slot) · − `coolers` (no longer relevant to this household) · − `window-protection` (replaced by `window-plywood`) · − `power-station-house` (no longer relevant to this household) · − `gmrs` (replaced by `frs-radios`) · Δ `water-jug` ×4→×1
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); key amounts: + 6 gal water to store; + 13,800 calories of food; + $200 cash on hand; − 28 gal water to store; − 64,400 calories of food; − $500 cash on hand; amounts: + 6 gal water to store; + 13,800 calories of food; + $200 cash on hand; − 28 gal water to store; − 64,400 calories of food; − $500 cash on hand
 
 #### Go further (30 days)
 
 *Planned in PR 2. Closest today: scenario 30 days.* The duration question goes away; stages become a dashboard filter.
 
-- **Recommendations:** + Set aside $800 in small bills. · + Buy the rest of your Phase 1 (life safety) gear: 17 items, about $752–$1,453. · + Complete the full 30 days food list: 81 lb of bulk staples plus the rest of your food mix. · + Set up water filtration + collection for days 15–30 (32 gallons). · + Buy your Phase 2 (power & comfort) gear: 5 items, about $305–$960. · + …and 5 more · − Set aside $500 in small bills. · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
-- **Other plan text:** +68 / −42 lines (e.g. + 2 people · Long Island · 30 days · Standard spending · + This plan covers 2 people in the Long Island area for a 30-day disruption. Ever… · + …and 66 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 40 more)
+- **Recommendations:** + Set aside $800 in small bills. · + Buy the rest of your Phase 1 (life safety) gear: 17 items, about $752–$1,453. · + Complete the full 30 days food list: 81 lb of bulk staples plus the rest of your food mix. · + Set up water filtration + collection for days 15–30 (32 gallons). · + Buy your Phase 2 (power & comfort) gear: 5 items, about $455–$960. · + …and 5 more · − Set aside $500 in small bills. · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
+- **Other plan text:** +71 / −43 lines (e.g. + 2 people · Long Island · 30 days · Standard spending · + This plan covers 2 people in the Long Island area for a 30-day disruption. Ever… · + …and 69 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 41 more)
 - **Supplies to buy:** + `filter-gravity-bag` [filter/standard] ×1 (quantity: fixed 1; phase 1) · + `storage-kit` [-] ×2 (quantity: engine `food_buckets`; phase 2) · + `filter-spare` [-] ×1 (quantity: fixed 1; phase 3)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); amounts: + 138,000 calories of food; + $800 cash on hand; − 64,400 calories of food; − $500 cash on hand
 
@@ -730,8 +735,8 @@ Each level on the first household in which the slot is offered; compared with th
 
 *Planned in PR 2. Closest today: scenario 90 days.* The duration question goes away; stages become a dashboard filter.
 
-- **Recommendations:** + Set aside $1,200 in small bills. · + Buy the rest of your Phase 1 (life safety) gear: 17 items, about $752–$1,453. · + Complete the full 90 days food list: 363 lb of bulk staples plus the rest of your food mix. · + Set up water filtration + collection for days 15–90 (152 gallons). · + Buy your Phase 2 (power & comfort) gear: 5 items, about $385–$1,100. · + …and 5 more · − Set aside $500 in small bills. · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $265–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
-- **Other plan text:** +83 / −49 lines (e.g. + 2 people · Long Island · 90 days · Standard spending · + This plan covers 2 people in the Long Island area for a 90-day disruption. Ever… · + …and 81 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 47 more)
+- **Recommendations:** + Set aside $1,200 in small bills. · + Buy the rest of your Phase 1 (life safety) gear: 17 items, about $752–$1,453. · + Complete the full 90 days food list: 363 lb of bulk staples plus the rest of your food mix. · + Set up water filtration + collection for days 15–90 (152 gallons). · + Buy your Phase 2 (power & comfort) gear: 5 items, about $535–$1,100. · + …and 5 more · − Set aside $500 in small bills. · − Buy the rest of your Phase 1 (life safety) gear: 16 items, about $662–$1,313. · − Rotate the first stored water and check expiration dates. · − Buy your Phase 2 (power & comfort) gear: 4 items, about $415–$890. · − Buy your Phase 3 upgrades: 6 items, about $670–$1,570.
+- **Other plan text:** +86 / −50 lines (e.g. + 2 people · Long Island · 90 days · Standard spending · + This plan covers 2 people in the Long Island area for a 90-day disruption. Ever… · + …and 84 more · − 2 people · Long Island · 2 weeks · Standard spending · − This plan covers 2 people in the Long Island area for a 2-week disruption. Ever… · − …and 48 more)
 - **Supplies to buy:** + `filter-gravity-bag` [filter/standard] ×1 (quantity: fixed 1; phase 1) · + `storage-kit` [-] ×6 (quantity: engine `food_buckets`; phase 2) · + `filter-spare` [-] ×1 (quantity: fixed 1; phase 3)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); amounts: + 414,000 calories of food; + $1,200 cash on hand; − 64,400 calories of food; − $500 cash on hand
 
@@ -754,7 +759,7 @@ Each level on the first household in which the slot is offered; compared with th
 | `bleach` | – | 1 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `water-tablets` | – | 3 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `filter-spare` | – | 3 | fixed 1 | 11. Skills: camping; Stage filter: 3 days / 2 weeks / Go further: Go…; Stage filter: 3 days / 2 weeks / Go further: Go…; Water filter (Water card): household filter |
-| `filter-basic` | filter/essential | 1 | fixed 1 | gear choice filter = essential |
+| `filter-basic` | filter/essential | 1 | fixed 1 | gear choice battery-apt = essential; gear choice battery-apt = standard; gear choice battery-apt = premium; gear choice filter = essential |
 | `filter-gravity` | filter/premium | 3 | fixed 1 | gear choice filter = premium; gear choice food = premium; gear choice food = mix; persona Walt |
 | `lights` | – | 1 | `people` | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `batteries` | – | 1 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
@@ -767,7 +772,7 @@ Each level on the first household in which the slot is offered; compared with th
 | `sleep-system` | – | 1 | `people` | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `pipe-insulation` | – | 1 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `med-battery` | – | 1 | fixed 1 | 5. Medical needs: CPAP/BiPAP; 5. Medical needs: oxygen concentrator; 5. Medical needs: nebulizer; 5. Medical needs: other powered device |
-| `well-switch` | – | 1 | fixed 1 | 7. Heat, cooking and water: water: private well; gear choice filter = essential; gear choice filter = standard; gear choice filter = premium |
+| `well-switch` | – | 1 | fixed 1 | 7. Heat, cooking and water: water: private well; gear choice food = premium; gear choice food = mix; persona Walt |
 | `power-bank` | – | 1 | `adults` | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `quake-kit` | – | 1 | fixed 1 | 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: earthquake rated high (ZIP 38…; 1. Where is home: heat rated high (ZIP 00601, P…; gear choice shelter = essential |
 | `quake-bedside` | – | 1 | `adults` | 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: earthquake rated high (ZIP 38…; 1. Where is home: heat rated high (ZIP 00601, P…; gear choice shelter = essential |
@@ -785,31 +790,32 @@ Each level on the first household in which the slot is offered; compared with th
 | `coolers` | – | 2 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `storage-kit` | – | 2 | `food_buckets` | 11. Skills: camping; Stage filter: 3 days / 2 weeks / Go further: Go…; Stage filter: 3 days / 2 weeks / Go further: Go…; Water filter (Water card): household filter |
 | `toilet-kit` | – | 2 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
-| `window-protection` | – | 2 | fixed 1 | base household; 1. Where is home: tornado rated high (ZIP 35001…; 1. Where is home: heat rated high (ZIP 00601, P…; 2. Who lives with you: one adult (solo) |
+| `window-plywood` | window/essential | 2 | fixed 1 | Stage filter: 3 days / 2 weeks / Go further: 3…; Spending level (sets every gear slot at once):…; gear choice window = essential |
+| `window-protection` | window/standard | 2 | fixed 1 | base household; 1. Where is home: tornado rated high (ZIP 35001…; 1. Where is home: heat rated high (ZIP 00601, P…; 2. Who lives with you: one adult (solo) |
 | `sump-backup` | – | 2 | fixed 1 | 6. Your home: has a basement; gear choice generator = essential; gear choice generator = standard; gear choice generator = premium |
-| `firewood` | – | 2 | fixed 1 | 7. Heat, cooking and water: heat: wood; gear choice filter = essential; gear choice filter = standard; gear choice filter = premium |
+| `firewood` | – | 2 | fixed 1 | 7. Heat, cooking and water: heat: wood; gear choice shelter = essential; gear choice shelter = standard; gear choice shelter = premium |
 | `fans-cooling` | – | 2 | fixed 1 | 1. Where is home: tornado rated high (ZIP 35001…; 1. Where is home: earthquake rated high (ZIP 38…; 1. Where is home: heat rated high (ZIP 00601, P…; persona Ray & June |
-| `water-bricks` | water/premium | 1 | `water_bricks` | Spending level (sets every gear slot at once):…; gear choice water = premium; gear choice filter = essential; gear choice filter = standard |
+| `water-bricks` | water/premium | 1 | `water_bricks` | Spending level (sets every gear slot at once):…; gear choice water = premium; gear choice shelter = essential; gear choice shelter = standard |
 | `home-kit-tote` | – | 1 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `bike-kit` | – | 2 | fixed 1 | 8. Power: bike (optional) |
 | `water-compact-brick-basic` | water/essential | 1 | `water_bricks` | gear choice battery-apt = essential; gear choice battery-apt = standard; gear choice battery-apt = premium; persona Priya |
 | `water-compact-brick` | water/standard | 1 | `water_bricks` | Short on space (switch): on (the switch); Short on space (switch): on: an old 'very limit…; Short on space (switch): on: an old 'no suitabl… |
 | `generator-standby` | generator/premium | 2 | fixed 1 | gear choice generator = premium |
-| `power-station-small` | battery-apt/essential | 2 | fixed 1 | gear choice battery-apt = essential; persona Priya |
+| `power-station-small` | battery-apt/essential | 2 | fixed 1 | gear choice battery-apt = essential |
 | `power-station-large` | battery-apt/premium | 2 | fixed 1 | gear choice battery-apt = premium |
-| `power-station-house-large` | battery-house/premium | 3 | fixed 1 | Spending level (sets every gear slot at once):…; gear choice battery-house = premium; gear choice filter = essential; gear choice filter = standard |
-| `filter-gravity-bag` | filter/standard | 1 | fixed 1 | 11. Skills: camping; Stage filter: 3 days / 2 weeks / Go further: Go…; Stage filter: 3 days / 2 weeks / Go further: Go…; gear choice filter = standard |
-| `frs-radios` | two-way/essential | 3 | fixed 1 | Spending level (sets every gear slot at once):…; gear choice battery-apt = essential; gear choice battery-apt = standard; gear choice battery-apt = premium |
-| `sat-messenger` | two-way/premium | 3 | fixed 1 | Spending level (sets every gear slot at once):…; gear choice filter = essential; gear choice filter = standard; gear choice filter = premium |
+| `power-station-house-large` | battery-house/premium | 3 | fixed 1 | gear choice battery-house = premium; gear choice shelter = essential; gear choice shelter = standard; gear choice shelter = premium |
+| `filter-gravity-bag` | filter/standard | 1 | fixed 1 | 11. Skills: camping; Stage filter: 3 days / 2 weeks / Go further: Go…; Stage filter: 3 days / 2 weeks / Go further: Go…; gear choice water = essential |
+| `frs-radios` | two-way/essential | 3 | fixed 1 | Stage filter: 3 days / 2 weeks / Go further: 3…; Spending level (sets every gear slot at once):…; gear choice battery-apt = essential; gear choice battery-apt = standard |
+| `sat-messenger` | two-way/premium | 3 | fixed 1 | gear choice two-way = premium; gear choice shelter = essential; gear choice shelter = standard; gear choice shelter = premium |
 | `go-bag-basic` | go-bag/essential | 3 | `adults` | Spending level (sets every gear slot at once):…; gear choice go-bag = essential |
 | `go-bag-kit` | go-bag/premium | 3 | `adults` | Spending level (sets every gear slot at once):…; gear choice go-bag = premium; gear choice shelter = essential; gear choice shelter = standard |
 | `tarp-shelter` | shelter/essential | 3 | fixed 1 | gear choice shelter = essential |
 | `canvas-tent` | shelter/premium | 3 | fixed 1 | gear choice shelter = premium; persona Hank |
 | `vehicle-kit-basic` | vehicle-kit/essential | 3 | fixed 1 | Spending level (sets every gear slot at once):…; gear choice vehicle-kit = essential |
 | `vehicle-kit-premium` | vehicle-kit/premium | 3 | fixed 1 | Spending level (sets every gear slot at once):…; gear choice shelter = essential; gear choice shelter = standard; gear choice shelter = premium |
-| `food-freeze-dried` | food/premium | 2 | `freeze_dried_units` | gear choice filter = essential; gear choice filter = standard; gear choice filter = premium; gear choice shelter = essential |
+| `food-freeze-dried` | food/premium | 2 | `freeze_dried_units` | gear choice shelter = essential; gear choice shelter = standard; gear choice shelter = premium; gear choice food = premium |
 | `raw-land-cabin` | – | 3 | fixed 1 | gear choice shelter = essential; gear choice shelter = standard; gear choice shelter = premium; persona Hank |
-| `solar-panel` | – | 3 | fixed 1 | Spending level (sets every gear slot at once):…; gear choice filter = essential; gear choice filter = standard; gear choice filter = premium |
+| `solar-panel` | – | 3 | fixed 1 | gear choice shelter = essential; gear choice shelter = standard; gear choice shelter = premium; gear choice food = premium |
 | `power-station-house` | battery-house/standard | 3 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `gmrs` | two-way/standard | 3 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |
 | `docs-pouch` | – | 3 | fixed 1 | base household; 1. Where is home: wildfire rated high (ZIP 5900…; 1. Where is home: hurricane not rated high (ZIP…; 1. Where is home: flood not rated high (ZIP 010… |

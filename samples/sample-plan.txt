@@ -134,7 +134,7 @@ SAFETY: Official evacuation orders override this plan: Official evacuation order
 SAFETY: Tents and fumes: Never use a heater, stove, grill or generator inside a tent or vehicle. Cook and run generators in the open, away from where people sleep.
 
 == SHOPPING LIST: 2 WEEKS ==
-36 items to buy, about $4,366–$9,242.
+36 items to buy, about $4,516–$9,242.
 - Carbon monoxide alarm x 4 ($80–$160)
 - 7-gallon water container x 8 ($160–$280)
 - First aid kit ($30–$80)
@@ -159,7 +159,7 @@ SAFETY: Tents and fumes: Never use a heater, stove, grill or generator inside a 
 - 20-lb propane cylinders x 2 ($100–$140)
 - Multi-day cooler ($40–$90)
 - Emergency toilet kit ($25–$50)
-- Window protection ($150–$600)
+- Window protection (storm panels or shutters) ($300–$600)
 - Battery backup sump pump ($250–$500)
 - Pet go-kit ($30–$100)
 - Portable power station (quiet hours) ($400–$900)
@@ -171,7 +171,7 @@ SAFETY: Tents and fumes: Never use a heater, stove, grill or generator inside a 
 - Vehicle emergency kit ($100–$200)
 - Tent + tarps ($150–$450)
 - Water transport for off-grid site ($40–$90)
-3 days: 36 items, about $3,908–$8,664.
+3 days: 26 items, about $1,373–$2,879.
 
 Sources:
 - Ready.gov — Build a Kit & Make a Plan: https://www.ready.gov/kit

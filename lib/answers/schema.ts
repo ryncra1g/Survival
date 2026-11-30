@@ -47,7 +47,7 @@ export type DriveDestination = (typeof DRIVE_DESTINATIONS)[number];
 export const WaterFilter = z.enum(["household", "personal", "both", "none"]);
 
 /** À la carte gear slots a person can set to essential / standard / premium. */
-export const GEAR_SLOTS = ["water", "generator", "battery-apt", "battery-house", "filter", "two-way", "go-bag", "shelter", "vehicle-kit", "food"] as const;
+export const GEAR_SLOTS = ["water", "generator", "battery-apt", "battery-house", "filter", "two-way", "go-bag", "shelter", "vehicle-kit", "food", "window"] as const;
 export const GearLevel = z.enum(["essential", "standard", "premium"]);
 
 export const PetGroup = z.object({

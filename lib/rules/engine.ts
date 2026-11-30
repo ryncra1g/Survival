@@ -1,5 +1,5 @@
 import { hasHouseholdFilter, hasPersonalFilter, isDrive, isShortOnSpace, spendingOf, usesRawLand, type Answers, type DriveDestination } from "@/lib/answers/schema";
-import type { CatalogItem } from "@/lib/catalog/types";
+import { horizonStage, stageRank, type CatalogItem } from "@/lib/catalog/types";
 import { atLeast, lookupZip, type ZipProfile } from "@/lib/zip/profile";
 import { DEFAULT_BUCKET_LBS, type RuleConstants } from "./constants";
 
@@ -340,6 +340,8 @@ export interface FuelRow {
 }
 export interface PowerResult {
   generatorStatus: "owned_portable" | "owned_standby" | "recommended" | "not_recommended" | "solar_battery";
+  /** A generator would be recommended, but it is a 2-week item and this is the 3-day list: no generator text, fuel math or inlet advice. */
+  generatorLater?: boolean;
   generatorSiteOk: boolean;
   hoursPerDay: number;
   hoursPerDayNonWinter: number;
@@ -674,6 +676,10 @@ export function computeBudget(
   for (const it of ownedItems) for (const ex of it.excludes ?? []) excluded.add(ex);
   const candidates = catalog.filter((it) => {
     if (!it.active || !tagsMatch(it, tags)) return false;
+    // Not before its stage (3 days, 2 weeks, Go further). Accessories for a generator the household already owns (fuel cans, cord,
+    // inlet) are needed from day 1, so they are on every list.
+    const stage = it.tags.includes("has_generator") && tags.has("owns_generator") ? "d3" : it.stage;
+    if (stageRank(stage) > stageRank(horizonStage(a.scenarioDays))) return false;
     if (ownedIds.has(it.id) || (it.group && ownedGroups.has(it.group))) return false;
     if (isStale(it, now, c)) {
       staleHidden.push(it.id);
@@ -918,7 +924,11 @@ export function computePlan(a: Answers, c: RuleConstants, catalog: CatalogItem[]
   const formula = computeFormula(a, c, h);
   const sanitation = computeSanitation(a, c, h);
   const pets = computePets(a, c);
-  const power = computePower(a, c, profile, { furnaceNeedsPower });
+  const power0 = computePower(a, c, profile, { furnaceNeedsPower });
+  // A generator is a 2-week item (its stage tag): the 3-day list does not recommend one, so it has no generator text, fuel or inlet
+  // advice either (text travels with its item). A generator the household owns keeps all of its safety text in every stage.
+  const generatorStage = catalog.filter((i) => i.active && i.group === "generator").sort((x, y) => stageRank(x.stage) - stageRank(y.stage))[0]?.stage;
+  const power: PowerResult = power0.generatorStatus === "recommended" && stageRank(generatorStage) > stageRank(horizonStage(a.scenarioDays)) ? { ...power0, generatorStatus: "not_recommended", generatorLater: true } : power0;
   const heat = heatStrategy(a, profile, power, furnaceNeedsPower);
   const tags = computeTags(a, profile, power, h, furnaceNeedsPower);
   const evacuation = computeEvac(a, c);
