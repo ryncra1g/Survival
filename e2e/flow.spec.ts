@@ -214,6 +214,10 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   if (!(await page.locator("#shopping").evaluate((e) => (e as HTMLDetailsElement).open))) await page.getByTestId("plan-overview").getByText("Shopping list").click();
   await expect(page.getByTestId("view-only")).toBeVisible();
   await expect(page.locator("#shopping").getByRole("checkbox").first()).toBeDisabled();
+  // the list you chose (3 days) is saved with the plan, so the PDF, fridge sheet and email use it, and it survives a reload
+  await page.waitForTimeout(1500);
+  await page.reload();
+  await expect(page.getByTestId("spending").getByRole("button", { name: "3 days" })).toHaveAttribute("aria-pressed", "true");
   await spend.getByRole("button", { name: "Go further: plan for 30 days" }).click();
   await expect(spend.getByRole("button", { name: "Go further: 30 days" })).toBeVisible();
   await page.reload();
@@ -323,12 +327,20 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
     const r = await page.request.get(planUrl.replace("/plan/", "/api/plans/") + "/" + p);
     expect((await r.body()).subarray(0, 4).toString()).toBe("%PDF");
   }
+  // The PDF is the short plan by default; ?full=1 is "Download the full plan" (the complete one, so much bigger).
+  const base = planUrl.replace("/plan/", "/api/plans/");
+  const shortPdf = await page.request.get(`${base}/pdf`);
+  const fullPdf = await page.request.get(`${base}/pdf?full=1`);
+  expect(shortPdf.headers()["content-disposition"]).toContain("short-plan");
+  expect(fullPdf.headers()["content-disposition"]).toContain("full-plan");
+  expect((await fullPdf.body()).length).toBeGreaterThan((await shortPdf.body()).length * 1.5);
   expect((await request.get(planUrl)).status()).toBe(404); // another browser can't see it
 
   // Share menu: PDF, fridge checklist, print, email
   const share = page.getByTestId("share-menu");
   await share.locator("summary").click();
-  await expect(share.getByRole("link", { name: "Download PDF" })).toHaveAttribute("href", /\/pdf$/);
+  await expect(share.getByRole("link", { name: "Download PDF (short plan)" })).toHaveAttribute("href", /\/pdf$/);
+  await expect(share.getByRole("link", { name: "Download the full plan" })).toHaveAttribute("href", /\/pdf\?full=1$/);
   await expect(share.getByRole("link", { name: "Fridge checklist" })).toHaveAttribute("href", /\/checklist$/);
   await expect(share.getByRole("button", { name: "Print" })).toBeVisible();
   // One slim save bar instead of the big email box; it says where the plan is saved.

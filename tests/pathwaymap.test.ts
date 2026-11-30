@@ -44,9 +44,10 @@ describe("no Amazon links in anything that leaves the site", () => {
   it("PDFs, the fridge checklist and every email, for every persona, with an affiliate tag set", async () => {
     for (const p of PERSONAS) {
       const { document: doc } = await buildPlan(p.a); // helpers/build uses TEST_CONSTANTS: amazonTag "test-20"
-      const plan = await renderPlanPdf(doc);
+      const plan = await renderPlanPdf(doc); // the short plan (the default)
+      const full = await renderPlanPdf(doc, { full: true }); // "Download the full plan"
       const fridge = await renderFridgeChecklist(doc);
-      for (const [name, pdf] of [["plan PDF", plan], ["fridge checklist", fridge]] as const) {
+      for (const [name, pdf] of [["short plan PDF", plan], ["full plan PDF", full], ["fridge checklist", fridge]] as const) {
         expect((await pageTexts(pdf)).join(" "), `${p.name}: ${name} text`).not.toMatch(AMAZON);
         expect(Buffer.from(pdf).toString("latin1"), `${p.name}: ${name} bytes (links, metadata)`).not.toMatch(AMAZON);
       }

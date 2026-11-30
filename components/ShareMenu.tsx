@@ -35,7 +35,8 @@ export function ShareMenu({ planId, email = true, extra }: { planId: string; ema
       </summary>
       <div role="group" aria-label="Share, download or print" className="absolute left-0 top-full mt-1 z-40 w-72 card p-1 shadow-lg">
         {email && <a href="#email" className={item} onClick={() => ref.current && (ref.current.open = false)}>Save my plan</a>}
-        <a href={`/api/plans/${planId}/pdf`} className={item}>Download PDF</a>
+        <a href={`/api/plans/${planId}/pdf`} className={item}>Download PDF (short plan)</a>
+        <a href={`/api/plans/${planId}/pdf?full=1`} className={item}>Download the full plan</a>
         <a href={`/api/plans/${planId}/checklist`} className={item}>Fridge checklist</a>
         <button type="button" className={item} onClick={() => window.print()}>Print</button>
         {extra}

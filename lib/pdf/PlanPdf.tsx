@@ -8,6 +8,8 @@ import { CHAPTER_ICON, ICON_PATHS, SECTION_ICON, type IconName } from "@/lib/ico
 import { groupIntoChapters } from "@/lib/plan/chapters";
 import { firstScreen, howToText, REASSURANCE } from "@/lib/plan/nextSteps";
 import { STAGE } from "@/lib/plan/priority";
+import { alsoInFullPlan, FULL_PLAN_LINE, GO_FURTHER_LINE, shortBlocks, shortPlan, type ShortPlan, type StageKey } from "@/lib/plan/short";
+import { usdRange } from "@/lib/plan/format";
 
 /**
  * Server-side PDF of the same PlanDocument structure. Uses built-in Helvetica (no font fetch).
@@ -32,12 +34,12 @@ const s = StyleSheet.create({
   h1: { fontSize: 24, fontFamily: "Helvetica-Bold", marginTop: 8, marginBottom: 4, lineHeight: 1.2 },
   sub: { fontSize: 11, color: muted, marginTop: 2, marginBottom: 4 },
   disclaimer: { fontSize: 9.5, color: muted, borderWidth: 1, borderColor: line, padding: 8, marginBottom: 10 },
-  reassure: { fontSize: 14, fontFamily: "Helvetica-Bold", marginTop: 18, marginBottom: 4, lineHeight: 1.35 },
-  start: { fontSize: 16, fontFamily: "Helvetica-Bold", marginTop: 12, marginBottom: 2 },
+  reassure: { fontSize: 14, fontFamily: "Helvetica-Bold", marginTop: 12, marginBottom: 2, lineHeight: 1.3 },
+  start: { fontSize: 16, fontFamily: "Helvetica-Bold", marginTop: 8, marginBottom: 2 },
   startNote: { fontSize: 11, color: muted, marginBottom: 6 },
-  card: { borderWidth: 1, borderColor: line, borderRadius: 6, padding: 10, marginVertical: 5 },
+  card: { borderWidth: 1, borderColor: line, borderRadius: 6, paddingVertical: 7, paddingHorizontal: 10, marginVertical: 3 },
   cardTitle: { fontSize: 12.5, fontFamily: "Helvetica-Bold", lineHeight: 1.35 },
-  how: { fontSize: 10.5, marginTop: 3 },
+  how: { fontSize: 10.5, marginTop: 2, lineHeight: 1.4 },
   howLabel: { fontFamily: "Helvetica-Bold", color: muted, fontSize: 8.5, letterSpacing: 0.4, marginTop: 5 },
   week: { fontSize: 14, fontFamily: "Helvetica-Bold", marginTop: 16, marginBottom: 4 },
   chapter: { flexDirection: "row", alignItems: "center", marginTop: 26, marginBottom: 2, paddingTop: 10, borderTopWidth: 2, borderTopColor: brand },
@@ -77,6 +79,23 @@ function SourceLine({ label, url, style }: { label: string; url: string; style?:
       {parts.map((p, i) => (
         <Text key={i} style={s.link}>{p}</Text>
       ))}
+    </View>
+  );
+}
+
+/**
+ * A source on the first page: the source's name as the link text, and the address in small type underneath, wrapping.
+ * (A long address no longer runs to several lines of body-size text, so all of "Start with these 3" fits on page 1.)
+ */
+function LinkLabel({ label, url, style }: { label: string; url: string; style?: { marginTop?: number } }) {
+  return (
+    <View style={style} wrap={false}>
+      <Text style={s.link}>{pdfSafe(label)}</Text>
+      <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+        {urlParts(url).map((p, i) => (
+          <Text key={i} style={{ fontSize: 7.5, color: muted, lineHeight: 1.25 }}>{p}</Text>
+        ))}
+      </View>
     </View>
   );
 }
@@ -231,11 +250,11 @@ function PdfIcon({ name, size = 14 }: { name: IconName; size?: number }) {
 
 
 /** Page 1: the web's first screen on paper. The reassurance, the first 3 with their how-to, then the rest of This week. */
-function FirstPage({ fs }: { fs: ReturnType<typeof firstScreen> }) {
+function FirstPage({ fs, short = false }: { fs: ReturnType<typeof firstScreen>; short?: boolean }) {
   // The web's own rules: the same steps, heading and note as the first screen (code review).
   const first = fs.items;
   if (!first.length) return null;
-  const rest = fs.week.filter((it) => !first.includes(it));
+  const rest = short ? [] : fs.week.filter((it) => !first.includes(it));
   return (
     <View>
       <Text style={s.reassure}>{REASSURANCE}</Text>
@@ -253,7 +272,7 @@ function FirstPage({ fs }: { fs: ReturnType<typeof firstScreen> }) {
             <Text style={s.howLabel}>HOW TO DO IT</Text>
             {howToText(it) ? <Text style={s.how}>{pdfSafe(howToText(it)!)}</Text> : null}
             {it.why ? <Text style={[s.how, { color: muted }]}>{pdfSafe(it.why)}</Text> : null}
-            {it.link ? <SourceLine label={it.link.label} url={it.link.url} style={{ marginTop: 3 }} /> : null}
+            {it.link ? <LinkLabel label={it.link.label} url={it.link.url} style={{ marginTop: 3 }} /> : null}
           </View>
           ) : null}
         </View>
@@ -379,6 +398,135 @@ function TipsPdf({ b }: { b: Extract<Block, { type: "tips" }> }) {
   );
 }
 
-export async function renderPlanPdf(doc: PlanDocument, opts: { diyTips?: boolean } = {}): Promise<Buffer> {
-  return addPageNumbers(await renderToBuffer(<PlanPdf doc={doc} diyTips={!!opts.diyTips} />));
+/** The fill-in lines on the contacts page (the same ones as the fridge sheet). */
+const CONTACT_LINES = ["Out-of-area contact", "Meeting place near home", "Meeting place outside the neighborhood", "Doctor / pharmacy", "Utility outage line"];
+
+/**
+ * The short plan, printed by default (PR 7): the first 3, key amounts, contacts, staying home, leaving home, safety and the
+ * shopping list for the default stages. No product links of any kind; the complete plan is online.
+ */
+export function ShortPlanPdf({ doc, sp, planUrl, diyTips = false }: { doc: PlanDocument; sp: ShortPlan; planUrl?: string; diyTips?: boolean }) {
+  const stage = sp.stages[0];
+  const others = sp.stages.slice(1);
+  const gear = (stage?.gear ?? []).filter((g) => !g.later);
+  const later = (stage?.gear ?? []).filter((g) => g.later).length;
+  const pets = doc.sections.some((x) => x.id === "pets");
+  const chapter = (title: string, icon: IconName, secs: PlanDocument["sections"], breakBefore = false) =>
+    secs.length ? (
+      <View break={breakBefore}>
+        <View style={s.chapter} minPresenceAhead={80}>
+          <PdfIcon name={icon} size={20} />
+          <Text style={s.chapterText}>{title}</Text>
+        </View>
+        {secs.map((sec) => {
+          const seen = new Set<string>();
+          const blocks = shortBlocks(sec.blocks, diyTips);
+          const labels = kindLabelsAt(blocks);
+          return (
+            <View key={sec.id}>
+              <View style={s.h2} minPresenceAhead={60}>
+                {SECTION_ICON[sec.id] ? <PdfIcon name={SECTION_ICON[sec.id]} /> : null}
+                <Text style={s.h2Text}>{pdfSafe(sec.title)}</Text>
+              </View>
+              <Text style={s.summary}>{pdfSafe(sec.summary)}</Text>
+              {blocks.map((b, i) => (
+                <View key={i}>
+                  {labels[i] ? <Text style={s.kind}>{KIND_LABEL[labels[i]].toUpperCase()}</Text> : null}
+                  {b.type === "tips" ? diyTips && <TipsPdf b={b} /> : <BlockView b={b} seen={seen} sectionId={sec.id} gear={{ number: "", ids: new Set() }} />}
+                </View>
+              ))}
+            </View>
+          );
+        })}
+      </View>
+    ) : null;
+  return (
+    <Document title={`${doc.title} (short plan)`} author={BRAND.name} subject="Emergency preparedness plan, short version">
+      <Page size="LETTER" style={s.page} wrap>
+        <Text style={s.brand}>{BRAND.name}</Text>
+        <Text style={s.h1}>{pdfSafe(doc.title)}</Text>
+        <Text style={s.sub}>{pdfSafe(sp.subtitle)} · Generated {doc.generatedAt.slice(0, 10)}</Text>
+        <Text style={{ fontSize: 9.5, color: muted }}>General guidance, not professional advice. {pdfSafe(FULL_PLAN_LINE)}{planUrl ? ":" : "."}</Text>
+        {planUrl ? <SourceLine label="Full plan" url={planUrl} style={{ marginTop: 2 }} /> : null}
+        <FirstPage fs={sp.first} short />
+
+        {sp.stats.length > 0 ? (
+          <View>
+            <View style={s.chapter} minPresenceAhead={80}>
+              <PdfIcon name="checklist" size={20} />
+              <Text style={s.chapterText}>Key amounts</Text>
+            </View>
+            <Table columns={["What", "Amount", "How we got it"]} rows={sp.stats.map((x) => [x.label, x.value, x.math])} widths={[3, 2, 5]} />
+          </View>
+        ) : null}
+
+        <View wrap={false}>
+          <View style={s.chapter}>
+            <PdfIcon name="comms" size={20} />
+            <Text style={s.chapterText}>Contacts</Text>
+          </View>
+          {[...CONTACT_LINES.slice(0, 4), ...(pets ? ["Vet"] : []), CONTACT_LINES[4]].map((l) => (
+            <View key={l}>
+              <Text style={{ fontSize: 10.5, color: muted, marginTop: 8 }}>{l}</Text>
+              <View style={{ borderBottomWidth: 1, borderBottomColor: ink, height: 18 }} />
+            </View>
+          ))}
+        </View>
+
+        {chapter("Staying home", "heat", sp.staying, true)}
+        {chapter("Leaving home", "evacuation", sp.leaving)}
+
+        {sp.safety.length > 0 ? (
+          <View>
+            <View style={s.chapter} minPresenceAhead={80}>
+              <PdfIcon name="security" size={20} />
+              <Text style={s.chapterText}>Safety</Text>
+            </View>
+            {sp.safety.map((b, i) => (
+              <BlockView key={i} b={b} seen={new Set()} sectionId="safety" gear={{ number: "", ids: new Set() }} />
+            ))}
+          </View>
+        ) : null}
+
+        {stage ? (
+          <View>
+            <View style={s.chapter} minPresenceAhead={80}>
+              <PdfIcon name="gear" size={20} />
+              <Text style={s.chapterText}>Shopping list: {stage.label}</Text>
+            </View>
+            <Text style={s.p}>
+              {gear.length} items to buy, about {usdRange(stage.totalLow, stage.totalHigh)}. Prices are estimates. Each stage includes the one before it.
+            </Text>
+            <Table columns={["Item", "Buy", "Est. cost"]} rows={gear.map((g) => [g.name, String(g.qty), usdRange(g.low, g.high)])} widths={[6, 1, 2]} />
+            {later > 0 ? <Text style={s.p}>{later} more {later === 1 ? "item is" : "items are"} set aside for later (in the full plan).</Text> : null}
+            {others.map((o) => (
+              <Text key={o.key} style={s.p}>
+                {o.label}: {o.gear.filter((g) => !g.later).length} items, about {usdRange(o.totalLow, o.totalHigh)}.
+              </Text>
+            ))}
+          </View>
+        ) : null}
+
+        {sp.goFurther ? <Text style={s.p}>{GO_FURTHER_LINE}</Text> : null}
+        {sp.omittedTitles.length ? <Text style={s.p}>{pdfSafe(alsoInFullPlan(sp.omittedTitles))}</Text> : null}
+        <Text style={[s.h2Text, { marginTop: 24, marginLeft: 0 }]}>Sources &amp; disclaimers</Text>
+        <Text style={s.disclaimer}>{pdfSafe(doc.disclaimer)}</Text>
+        {doc.sources.map((src) => (
+          <Text key={src.url} style={[s.p, { fontSize: 9.5 }]}>
+            {pdfSafe(src.name)} — {src.url}
+          </Text>
+        ))}
+        <Text style={s.footer} fixed>{BRAND.name} · Short plan · General guidance, not professional advice</Text>
+      </Page>
+    </Document>
+  );
+}
+
+/**
+ * The PDF. By default the short plan (about 12 pages or fewer, even for the largest household); `full` is the complete plan
+ * ("Download the full plan"). `stage` is the household's current shopping-list choice; `planUrl` is where the full plan is.
+ */
+export async function renderPlanPdf(doc: PlanDocument, opts: { diyTips?: boolean; full?: boolean; stage?: StageKey; planUrl?: string } = {}): Promise<Buffer> {
+  const el = opts.full ? <PlanPdf doc={doc} diyTips={!!opts.diyTips} /> : <ShortPlanPdf doc={doc} sp={shortPlan(doc, opts.stage)} planUrl={opts.planUrl} diyTips={!!opts.diyTips} />;
+  return addPageNumbers(await renderToBuffer(el));
 }

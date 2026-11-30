@@ -1,7 +1,8 @@
 import { HOWTO } from "@/lib/zip/resources";
-import type { Block, PlanDocument } from "@/lib/plan/document";
+import type { Block, PlanDocument, Section } from "@/lib/plan/document";
 import { BRAND } from "@/lib/brand";
-import { groupIntoChapters } from "@/lib/plan/chapters";
+import { alsoInFullPlan, FULL_PLAN_LINE, GO_FURTHER_LINE, shortBlocks, shortPlan, type ShortPlan, type StageKey } from "@/lib/plan/short";
+import { usdRange } from "@/lib/plan/format";
 import { firstScreen, howToText, REASSURANCE } from "@/lib/plan/nextSteps";
 
 /**
@@ -146,49 +147,84 @@ ${items
 </td></tr></table>`;
 }
 
-export function renderPlanEmail(doc: PlanDocument, meta: EmailMeta & { planUrl: string; pdfAttached: boolean; planId?: string; diyTips?: boolean }): { subject: string; html: string; text: string } {
-  // The web's chapter order (Do now, Supplies, Power & heat, People & plans); sections keep their numbers.
-  const ordered = groupIntoChapters(doc.sections);
-  const fs = firstScreen(doc);
-  const toc = ordered.map((ch) => `${esc(ch.title)}: ${ch.items.map((s) => `${s.number}. ${esc(s.title)}`).join(", ")}`).join("<br>");
-  const sections = ordered
-    .map(
-      (ch) =>
-        `<h2 class="br" style="margin:30px 0 0;font-size:20px;color:${C.brand}">${esc(ch.title)}</h2>` +
-        ch.items
+/** The email's key-amount rows and the stage shopping list: plain text, no product links (the plan page has the Buy options). */
+const amountsHtml = (sp: ShortPlan) =>
+  sp.stats.length
+    ? `<h2 class="br" style="margin:28px 0 4px;font-size:20px;color:${C.brand}">Key amounts</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0">${sp.stats
+        .map((x) => `<tr>${td(x.label)}<td class="c"><strong>${esc(x.value)}</strong></td>${td(x.math)}</tr>`)
+        .join("")}</table>`
+    : "";
+const shoppingHtml = (sp: ShortPlan, compact = false) => {
+  const cur = sp.stages[0];
+  if (!cur) return "";
+  const gear = cur.gear.filter((g) => !g.later);
+  return `<h2 class="br" style="margin:28px 0 4px;font-size:20px;color:${C.brand}">Shopping list: ${esc(cur.label)}</h2>
+<p style="margin:4px 0 6px">${gear.length} items to buy, about ${esc(usdRange(cur.totalLow, cur.totalHigh))}. Prices are estimates. Each stage includes the one before it.</p>
+${compact ? `<p style="margin:4px 0">The item-by-item list is in your plan online.</p>` : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0">${gear.map((g) => `<tr>${td(g.name)}${td(String(g.qty))}${td(usdRange(g.low, g.high))}</tr>`).join("")}</table>`}${sp.stages
+    .slice(1)
+    .map((o) => `<p style="margin:4px 0">${muted(`${esc(o.label)}: ${o.gear.filter((g) => !g.later).length} items, about ${esc(usdRange(o.totalLow, o.totalHigh))}.`, 14)}</p>`)
+    .join("")}`;
+};
+
+/**
+ * The plan email (PR 7): the short plan. First 3, key amounts, staying home, leaving home, safety and the shopping list for
+ * the default stages; the complete plan is online. No product links, so none can be an Amazon link. Under 80 KB, even for
+ * the largest household (tests/email.test.ts), well under Gmail's ~102 KB clip.
+ */
+/** The plan email's hard size limit (bytes of HTML). Gmail clips at about 102 KB; the plan email stays well under, even for the largest household. */
+export const EMAIL_HARD_LIMIT = 80_000;
+
+export function renderPlanEmail(doc: PlanDocument, meta: EmailMeta & { planUrl: string; pdfAttached: boolean; planId?: string; diyTips?: boolean; stage?: StageKey }, compact = false): { subject: string; html: string; text: string } {
+  const out = renderShortEmail(doc, meta, compact);
+  // Safety valve: if a plan ever grows past the limit (the HTML or the plain text), send the compact version (fewer steps, no
+  // item-by-item list) rather than a clipped email. Both versions follow the same rules and the same limit.
+  return !compact && (Buffer.byteLength(out.html) > EMAIL_HARD_LIMIT || Buffer.byteLength(out.text) > EMAIL_HARD_LIMIT) ? renderShortEmail(doc, meta, true) : out;
+}
+
+export function renderShortEmail(doc: PlanDocument, meta: EmailMeta & { planUrl: string; pdfAttached: boolean; planId?: string; diyTips?: boolean; stage?: StageKey }, compact: boolean): { subject: string; html: string; text: string } {
+  const sp = shortPlan(doc, meta.stage);
+  const fs = sp.first;
+  const group = (title: string, secs: Section[]) =>
+    secs.length
+      ? `<h2 class="br" style="margin:28px 0 0;font-size:20px;color:${C.brand}">${esc(title)}</h2>` +
+        secs
           .map((s) => {
-            const blocks = s.id === "gear" ? s.blocks.map((b) => (b.type === "table" ? { ...b, columns: ["Item", "Look for", "Price"], rows: b.rows.map((r) => [r[0], r[1], r[3]]) } : b)) : s.blocks;
             const ctx = { appUrl: meta.appUrl, planId: meta.planId, seen: new Set<string>(), diyTips: !!meta.diyTips };
-            return `<h3 style="margin:22px 0 4px;font-size:17px;border-top:1px solid ${C.line};padding-top:14px">${s.number}. ${esc(s.title)}</h3><p class="tn" style="margin:4px 0 8px;background:${C.tint};padding:10px 12px">${esc(s.summary)}</p>${blocks.map((b) => block(b, ctx)).join("")}`;
+            return `<h3 style="margin:22px 0 4px;font-size:17px;border-top:1px solid ${C.line};padding-top:14px">${esc(s.title)}</h3><p class="tn" style="margin:4px 0 8px;background:${C.tint};padding:10px 12px">${esc(s.summary)}</p>${shortBlocks(s.blocks, !!meta.diyTips, compact ? 3 : undefined).map((b) => block(b, ctx)).join("")}`;
           })
-          .join(""),
-    )
-    .join("");
-  const body = `<h1 style="margin:0 0 4px;font-size:24px;line-height:1.25">${esc(doc.title)}</h1><p style="margin:0">${muted(esc(doc.subtitle), 15)}</p>
+          .join("")
+      : "";
+  const safety = sp.safety.length ? `<h2 class="br" style="margin:28px 0 0;font-size:20px;color:${C.brand}">Safety</h2>${sp.safety.map((b) => block(b)).join("")}` : "";
+  const body = `<h1 style="margin:0 0 4px;font-size:24px;line-height:1.25">${esc(doc.title)}</h1><p style="margin:0">${muted(esc(sp.subtitle), 15)}</p>
 ${firstSteps(fs)}
 ${button(meta.planUrl, "Open your plan")}
-<p style="margin:0 0 8px">${muted(`${meta.pdfAttached ? "Attached: your full plan as a PDF, plus a two-sided checklist for the fridge. " : ""}General guidance, not professional advice. Full disclaimer at the end.`, 13)}</p>
-<p style="margin:12px 0 0;font-size:13px">${muted(`<strong>In this plan</strong><br>${toc}`, 13)}</p>
-${sections}
-<h2 style="margin:28px 0 4px;font-size:17px">Sources &amp; disclaimers</h2><p style="margin:4px 0 8px">${muted(esc(doc.disclaimer), 13)}</p>${doc.affiliateDisclosure ? `<p style="margin:8px 0">${muted(`<strong>Affiliate disclosure:</strong> ${esc(doc.affiliateDisclosure)}`, 13)}</p>` : ""}<ul style="margin:4px 0;padding-left:20px;font-size:14px">${doc.sources.map((s) => `<li>${link(s.url, s.name)}</li>`).join("")}</ul>`;
+<p style="margin:0 0 8px">${muted(`${meta.pdfAttached ? "Attached: your short plan as a PDF, plus a two-sided checklist for the fridge. " : ""}${esc(FULL_PLAN_LINE)}. General guidance, not professional advice.`, 13)}</p>
+${amountsHtml(sp)}
+${group("Staying home", sp.staying)}
+${group("Leaving home", sp.leaving)}
+${safety}
+${shoppingHtml(sp, compact)}
+<p style="margin:20px 0 4px">${esc(FULL_PLAN_LINE)}: ${link(meta.planUrl, "open your plan")}.${sp.omittedTitles.length ? ` ${esc(alsoInFullPlan(sp.omittedTitles))}` : ""}${sp.goFurther ? ` ${esc(GO_FURTHER_LINE)}` : ""}</p>
+<h2 style="margin:28px 0 4px;font-size:17px">Sources &amp; disclaimers</h2><p style="margin:4px 0 8px">${muted(esc(doc.disclaimer), 13)}</p><ul style="margin:4px 0;padding-left:20px;font-size:14px">${doc.sources.map((s) => `<li>${link(s.url, s.name)}</li>`).join("")}</ul>`;
   return {
-    subject: planSubject(doc),
-    html: shell(doc.title, body, { ...meta, preheader: fs.items.length ? `${REASSURANCE} ${fs.title}.` : doc.subtitle }),
-    text: planToText(doc, meta, fs),
+    subject: planSubject(doc, sp.subtitle),
+    html: shell(doc.title, body, { ...meta, preheader: fs.items.length ? `${REASSURANCE} ${fs.title}.` : sp.subtitle }),
+    text: planToText(doc, { ...meta, diyTips: meta.diyTips }, fs, compact),
   };
 }
 
 /** e.g. "Your 90-day emergency plan for Long Island is ready" */
-export function planSubject(doc: PlanDocument): string {
-  const [, region, scenario] = doc.subtitle.split(" · ");
+export function planSubject(doc: PlanDocument, subtitle: string = doc.subtitle): string {
+  const [, region, scenario] = subtitle.split(" · ");
   const adj: Record<string, string> = { "72 hours": "72-hour", "2 weeks": "2-week", "30 days": "30-day", "90 days": "90-day" };
   return region && scenario ? `Your ${adj[scenario] ?? scenario} emergency plan for ${region} is ready` : `Your ${BRAND.name} emergency plan`;
 }
 
-/** The plain-text version matches the HTML: the reassurance and the first 3 steps first, then the chapters in web order. */
-export function planToText(doc: PlanDocument, meta: EmailMeta & { planUrl: string; planId?: string }, fs: First = firstScreen(doc)): string {
+/** The plain-text version matches the HTML: the reassurance and the first 3 steps first, then the short plan. */
+export function planToText(doc: PlanDocument, meta: EmailMeta & { planUrl: string; planId?: string; stage?: StageKey; diyTips?: boolean }, fs: First = firstScreen(doc), compact = false): string {
+  const sp = shortPlan(doc, meta.stage);
   const first = fs.items;
-  const lines = [doc.title, doc.subtitle, ""];
+  const lines = [doc.title, sp.subtitle, ""];
   if (first.length) {
     lines.push(REASSURANCE, "", fs.title.toUpperCase());
     if (fs.note) lines.push(fs.note);
@@ -200,25 +236,31 @@ export function planToText(doc: PlanDocument, meta: EmailMeta & { planUrl: strin
     }
     lines.push("");
   }
-  lines.push(`Open your plan: ${meta.planUrl}`, "", doc.disclaimer, "");
-  for (const ch of groupIntoChapters(doc.sections)) {
-    lines.push(`== ${ch.title.toUpperCase()} ==`, "");
-    for (const s of ch.items) {
-      lines.push(`${s.number}. ${s.title.toUpperCase()}`, s.summary, "");
-      for (const b of s.blocks) {
-        if (b.type === "paragraph" || b.type === "subheading") lines.push(b.text);
-        if (b.type === "bullets") lines.push(...b.items.map((i) => `- ${i}`));
-        if (b.type === "checklist") lines.push(...b.items.map((i) => `[ ] ${i.text}${i.link ? ` (${i.link.label}: ${i.link.url})` : ""}`));
-        if (b.type === "table") lines.push(...(b.caption ? [b.caption] : []), b.columns.join(" | "), ...b.rows.map((r) => r.join(" | ")));
+  lines.push(`Open your plan: ${meta.planUrl}`, `${FULL_PLAN_LINE}.${sp.omittedTitles.length ? ` ${alsoInFullPlan(sp.omittedTitles)}` : ""}${sp.goFurther ? ` ${GO_FURTHER_LINE}` : ""}`, "", doc.disclaimer, "");
+  if (sp.stats.length) lines.push("== KEY AMOUNTS ==", ...sp.stats.map((x) => `${x.label}: ${x.value} (${x.math})`), "");
+  const secs = (title: string, list: Section[]) => {
+    if (!list.length) return;
+    lines.push(`== ${title.toUpperCase()} ==`, "");
+    for (const s of list) {
+      lines.push(s.title.toUpperCase(), s.summary, "");
+      for (const b of shortBlocks(s.blocks, !!meta.diyTips, compact ? 3 : undefined)) {
+        if (b.type === "paragraph") lines.push(b.text);
+        if (b.type === "tips") lines.push("NO TIME TO BUY? USE WHAT YOU HAVE", ...b.tips.map((t) => `${t.situation} ${t.steps.join(" ")} (${t.source.label}: ${t.source.url})`), ...(b.dontDo.length ? [`Don't do this: ${b.dontDo.join(" ")}`] : []));
+        if (b.type === "checklist") lines.push(...b.items.map((i) => `[ ] ${i.text}`));
         if (b.type === "ifthen") lines.push(...b.rows.map((r) => `IF ${r.if} -> ${r.then}`));
-        // No "!!": a safety callout is labelled SAFETY, others NOTE (docs/DESIGN.md C2).
-        if (b.type === "callout") lines.push(`${b.tone === "danger" ? "SAFETY" : "NOTE"}: ${b.title}: ${b.text}`);
-        if (b.type === "help") lines.push(...(b.note ? [b.note] : []), ...b.links.map((l) => `${l.label}: ${l.url}`));
-        if (b.type === "levelchoice") lines.push(b.caption, ...b.levels.map((l) => `${l.selected ? "[x]" : "[ ]"} ${l.name}: ${l.price}`));
-        if (b.type === "products") lines.push(...(b.caption ? [b.caption] : []), ...b.items.map((i) => `- ${i.name} ${i.qty} (${i.price}): ${i.spec}${i.buyable && i.emailSafe ? ` — buy: ${meta.appUrl}${goPath(i.itemId, meta.planId, "email")}` : ""}`));
       }
       lines.push("");
     }
+  };
+  secs("Staying home", sp.staying);
+  secs("Leaving home", sp.leaving);
+  if (sp.safety.length) lines.push("== SAFETY ==", ...sp.safety.map((b) => `SAFETY: ${b.title}: ${b.text}`), "");
+  const cur = sp.stages[0];
+  if (cur) {
+    const gear = cur.gear.filter((g) => !g.later);
+    lines.push(`== SHOPPING LIST: ${cur.label.toUpperCase()} ==`, `${gear.length} items to buy, about ${usdRange(cur.totalLow, cur.totalHigh)}.`, ...(compact ? ["The item-by-item list is in your plan online."] : gear.map((g) => `- ${g.name}${g.qty > 1 ? ` x ${g.qty}` : ""} (${usdRange(g.low, g.high)})`)));
+    for (const o of sp.stages.slice(1)) lines.push(`${o.label}: ${o.gear.filter((g) => !g.later).length} items, about ${usdRange(o.totalLow, o.totalHigh)}.`);
+    lines.push("");
   }
   lines.push("Sources:", ...doc.sources.map((s) => `- ${s.name}: ${s.url}`), "", meta.mailingAddress, `Unsubscribe: ${meta.unsubscribeUrl}`);
   return lines.join("\n");

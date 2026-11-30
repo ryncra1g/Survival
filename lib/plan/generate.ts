@@ -6,6 +6,7 @@ import type { RuleConstants } from "@/lib/rules/constants";
 import { lintDocument } from "@/lib/safety/linter";
 import { writeSummaries } from "@/lib/llm/writer";
 import { assembleDocument, buildDraft, gearLines, planTotals } from "./build";
+import { LEAVING_HOME, shortBlocks, STAYING_HOME } from "./short";
 import type { PlanDocument } from "./document";
 import type { OnStage } from "./stages";
 import { lookupZip } from "@/lib/zip/profile";
@@ -59,7 +60,20 @@ export async function generatePlan(
       const cp = days === answers.scenarioDays ? computed : computePlan({ ...answers, scenarioDays: days as Answers["scenarioDays"] }, constants, catalog, opts.now);
       if (key === "d3") kit = cp.space;
       const gear = gearLines(cp);
-      return { key, label, days, gear, ...planTotals(cp) };
+      // A stage that is not the plan's own horizon gets its own header, key amounts and short sections, built by the rules for
+      // that many days (template wording), so what the short plan, the fridge sheet and the email print matches the list they print.
+      let print: NonNullable<NonNullable<typeof document.overview>["stages"]>[number]["print"];
+      if (key !== "far" && days !== answers.scenarioDays) {
+        const d2 = buildDraft(cp, constants);
+        const doc2 = assembleDocument(cp, d2, Object.fromEntries(d2.sections.map((x) => [x.id, x.summaryTemplate])), "template");
+        if (lintDocument(doc2).length) throw new Error(`Safety lint failed on the ${label} stage`);
+        print = {
+          subtitle: doc2.subtitle,
+          stats: doc2.overview!.stats,
+          sections: [...STAYING_HOME, ...LEAVING_HOME].flatMap((id) => doc2.sections.filter((x) => x.id === id)).map((x) => ({ ...x, blocks: shortBlocks(x.blocks, true) })),
+        };
+      }
+      return { key, label, days, gear, ...planTotals(cp), ...(print ? { print } : {}) };
     });
     document.overview.space = { fullCuFt: computed.space.totalCuFt, kitCuFt: kit.totalCuFt, containers: computed.space.containers, containerGal: computed.space.containerGal, buckets: computed.space.buckets, kitContainers: computed.space.containerGal ? Math.ceil(kit.waterGal / computed.space.containerGal) : 0, kitBuckets: kit.buckets };
   }

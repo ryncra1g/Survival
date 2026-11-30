@@ -407,3 +407,7 @@ lib/rules/constants.ts:150:  /** Rough USD costs for consumables (used only for 
 lib/rules/constants.ts:224:  evacuation: z.object({ assumedMpg: z.number().positive(), fuelReserveFactor: num, evRangeBufferPct: num }),
 lib/rules/engine.ts:426:  const oneWay = round(d / c.evacuation.assumedMpg, 1);
 ````
+
+## PR 7: short plan, fridge sheet and email (docs/review/design-4)
+
+Images of the sample household: `short-plan-page1.png`, `short-plan-page2.png`, `short-plan-last-page.png` (the short PDF, 11 pages), `fridge-front.png` and `fridge-back.png` (still two pages; the front now shows the current shopping list and "the full plan is online"), and `plan-email-375-light.png` / `plan-email-375-dark.png` (the short email, about 30 KB). Regenerate with `npx tsx scripts/review-print.ts <dir>`; page counts and email sizes with `npx tsx scripts/print-sizes.ts`. design-3 shows the design before PR 7.
