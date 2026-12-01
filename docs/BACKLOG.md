@@ -544,7 +544,7 @@ owner:
   intro ("You only need to change what you already have…") was added for now.
 
 ### Cookies blocked (found in the phone test, 2026-11-29)
-- **CK-1** (P2, Suggested): if the session cookie isn't stored (cookies blocked, or a browser that drops it), "Build my plan" ends on
+- **CK-1** (P2, **Built** in branch claude/ck1-cookie-check, PR pending): the questionnaire page shows "Your browser is blocking cookies, so we can't save your plan here. Allow cookies for this site, or enter your email to keep it." with the sign-in email box when no session cookie came back (e2e/cookies.spec.ts). Original note:  if the session cookie isn't stored (cookies blocked, or a browser that drops it), "Build my plan" ends on
   "We can't find that page". Suggested: before building, check that the cookie was kept (set it on the start call and read it back) and,
   if not, show a clear "Your browser is blocking cookies" message with what to change, instead of a dead end. Not built yet. The Secure
   flag no longer depends on NODE_ENV (it follows APP_URL), which fixes the http-address case but not a browser that blocks cookies.
