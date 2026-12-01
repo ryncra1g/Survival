@@ -33,11 +33,16 @@ export interface CatalogDb {
   reviewed_at: string;
 }
 
-/** The stage tag rides in `tags` ("stage:w2", "stage:far"; none = the 3-day list), so the catalog table needs no new column. */
-const STAGE_TAG = /^stage:(w2|far)$/;
-const stageOf = (tags: string[] | null): "d3" | "w2" | "far" => {
+/** The stage tag rides in `tags` ("stage:d3", "stage:w2", "stage:far"), so the catalog table needs no new column. A row with none keeps no stage. */
+const STAGE_TAG = /^stage:(d3|w2|far)$/;
+const stageOf = (tags: string[] | null): "d3" | "w2" | "far" | undefined => {
   const m = (tags ?? []).map((t) => STAGE_TAG.exec(t)).find(Boolean);
-  return m ? (m[1] as "w2" | "far") : "d3";
+  return m ? (m[1] as "d3" | "w2" | "far") : undefined; // no tag: itemStage() uses the seed's stage for that id, else 2 weeks
+};
+
+const stageField = (tags: string[] | null) => {
+  const stage = stageOf(tags);
+  return stage ? { stage } : {};
 };
 
 export const catOut = (r: CatalogDb): CatalogItem => ({
@@ -53,7 +58,7 @@ export const catOut = (r: CatalogDb): CatalogItem => ({
   priority: r.priority,
   qty: /^\d+$/.test(r.qty) ? Number(r.qty) : r.qty,
   tags: (r.tags ?? []).filter((t) => !STAGE_TAG.test(t)),
-  stage: stageOf(r.tags),
+  ...stageField(r.tags),
   essential: r.essential,
   ...(r.item_group ? { group: r.item_group } : {}),
   ...(r.level ? { level: r.level } : {}),
@@ -78,7 +83,7 @@ export const catIn = (i: CatalogItem): CatalogDb => ({
   phase: i.phase,
   priority: i.priority,
   qty: String(i.qty),
-  tags: [...i.tags.filter((t) => !STAGE_TAG.test(t)), ...(i.stage && i.stage !== "d3" ? [`stage:${i.stage}`] : [])],
+  tags: [...i.tags.filter((t) => !STAGE_TAG.test(t)), ...(i.stage ? [`stage:${i.stage}`] : [])],
   essential: i.essential,
   item_group: i.group ?? null,
   level: i.level ?? null,

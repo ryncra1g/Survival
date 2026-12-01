@@ -100,6 +100,8 @@ export const BlockSchema = z.discriminatedUnion("type", [
         /** À la carte: the slot this item fills and every level's price (the chosen one is selected). */
         group: z.string().optional(),
         levels: z.array(LevelOptionSchema).optional(),
+        /** One line when the level the person chose is on a longer list ("The standby generator is on your Go further list."). */
+        slotNote: z.string().optional(),
         /** False for Amazon links (not allowed in email/PDF); emails link back to the plan page instead. */
         emailSafe: z.boolean().default(false),
         later: z.boolean(),

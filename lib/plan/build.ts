@@ -7,7 +7,7 @@ import { STAGE, WEEK_MAX } from "./priority";
 import { labelKinds } from "./kinds";
 import { maintenanceItems } from "./maintenance";
 import { dontDoFor, tipsFor, type TipArea } from "@/lib/tips/library";
-import { containerFullLb, mixLabel, type ComputedPlan, type GearPick } from "@/lib/rules/engine";
+import { containerFullLb, mixLabel, slotNote, type ComputedPlan, type GearPick } from "@/lib/rules/engine";
 import type { RuleConstants } from "@/lib/rules/constants";
 import { atLeast } from "@/lib/zip/profile";
 import { addHelp } from "./help";
@@ -320,6 +320,8 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
     if (!slot || slot.options.length < 2) return undefined;
     return slot.options.map((o) => ({ level: o.level, name: o.name, price: usdRange(o.low, o.high), selected: o.itemId === slot.chosen, low: o.low, high: o.high, ...(o.heavyLb ? { heavyLb: o.heavyLb } : {}) }));
   };
+  // A level the person chose that is on a longer list: the slot says so (never a silent swap).
+  const unavailableByGroup = new Map(cp.budget.slots.flatMap((x) => (x.unavailable ? [[x.group, x.unavailable] as const] : [])));
   const productsBlock = (picks: GearPick[], later: (p: GearPick) => boolean, caption?: string, compact?: boolean): Block => ({
     type: "products",
     caption,
@@ -336,6 +338,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       emailSafe: emailSafeBuyUrl(p.item, c.affiliate.amazonTag),
       group: p.item.group,
       levels: levelsFor(p.item.group),
+      ...(unavailableByGroup.get(p.item.group ?? "") ? { slotNote: slotNote(unavailableByGroup.get(p.item.group ?? "")!) } : {}),
       later: later(p),
     })),
   });

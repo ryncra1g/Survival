@@ -110,6 +110,7 @@ function BlockView({ b, planId, buyHref, sectionId, onChoose, ctx }: { b: Block;
                   </BuyIfNeeded>
                 )}
                 {/* Its own full-width row under the item (not the text column beside Buy), so option names don't wrap on phones. */}
+                {!b.compact && i.slotNote && <p className="basis-full text-sm text-muted" data-testid="slot-note">{i.slotNote}</p>}
                 {!b.compact && i.levels && i.group && (
                   <div className="basis-full min-w-0">
                     <CompareOptions planId={planId} group={i.group} levels={i.levels} back={sectionId} budget={ctx.budget} models={i.models} onChoose={onChoose} />

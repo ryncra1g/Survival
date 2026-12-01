@@ -51,7 +51,9 @@ export const CATALOG_TAGS = [
 export const STAGES = ["d3", "w2", "far"] as const;
 export type StageTag = (typeof STAGES)[number];
 const STAGE_RANK: Record<StageTag, number> = { d3: 0, w2: 1, far: 2 };
-export const stageRank = (s: StageTag | undefined) => STAGE_RANK[s ?? "d3"];
+/** (Rank a stage you got from itemStage in lib/catalog/stage.ts: a missing stage is never the 3-day list.) */
+export const stageRank = (s: StageTag) => STAGE_RANK[s];
+export const STAGE_LIST_NAME: Record<StageTag, string> = { d3: "3 days", w2: "2 weeks", far: "Go further" };
 /** The list a plan of this many days is: 3 days, 2 weeks (14), or Go further (more). */
 export const horizonStage = (days: number): StageTag => (days <= 3 ? "d3" : days <= 14 ? "w2" : "far");
 
@@ -72,8 +74,8 @@ export const CatalogItemSchema = z.object({
   qty: z.union([z.number().int().positive(), z.string()]),
   tags: z.array(z.string()),
   essential: z.boolean().default(false),
-  /** First list the item appears in (see STAGES). Default: the 3-day list. */
-  stage: z.enum(STAGES).default("d3"),
+  /** First list the item appears in (see STAGES). Missing (an old row, a new item): the seed's stage for that id, else 2 weeks. */
+  stage: z.enum(STAGES).optional(),
   /** Items sharing a group are alternatives (a "slot"): the engine picks one level; people can switch à la carte. */
   group: z.string().optional(),
   /** Level within a group: essential (cheapest that does the job), standard, premium. */

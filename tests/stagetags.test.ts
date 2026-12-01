@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { PlanView } from "@/components/PlanView";
 import type { Answers } from "@/lib/answers/schema";
 import { SEED_CATALOG } from "@/lib/catalog/seed";
 import { catIn, catOut } from "@/lib/catalog/db";
-import { horizonStage, STAGES, stageRank } from "@/lib/catalog/types";
+import { horizonStage, STAGES, stageRank, type CatalogItem } from "@/lib/catalog/types";
+import { itemStage } from "@/lib/catalog/stage";
+import { generatePlan } from "@/lib/plan/generate";
+import { DEFAULT_CONSTANTS } from "@/lib/rules/constants";
+import { TEST_NOW } from "./helpers/build";
 import { documentStrings } from "@/lib/safety/linter";
 import { PERSONAS } from "./fixtures/personas";
 import { SOLO, LARGEST } from "./fixtures/largest";
@@ -39,7 +46,7 @@ describe("catalog stage tags", () => {
   it("the stage tag is stored in the item's tags (no database column) and comes back unchanged", () => {
     for (const i of SEED_CATALOG) {
       const row = catIn(i);
-      expect(row.tags.filter((t) => t.startsWith("stage:")), i.id).toEqual(i.stage === "d3" ? [] : [`stage:${i.stage}`]);
+      expect(row.tags.filter((t) => t.startsWith("stage:")), i.id).toEqual([`stage:${i.stage}`]);
       expect(catOut(row), i.id).toStrictEqual(i);
       expect(catOut(row).tags.some((t) => t.startsWith("stage:")), i.id).toBe(false);
     }
@@ -57,7 +64,7 @@ describe("the lists", () => {
         const owns = a.backupPower === "portable_generator";
         for (const it of await listFor(a, days)) {
           const accessory = owns && it.tags.includes("has_generator");
-          if (!accessory) expect(stageRank(it.stage), `${name} ${days} days: ${it.id} (${it.stage})`).toBeLessThanOrEqual(stageRank(horizonStage(days)));
+          if (!accessory) expect(stageRank(itemStage(it)), `${name} ${days} days: ${it.id} (${itemStage(it)})`).toBeLessThanOrEqual(stageRank(horizonStage(days)));
         }
       }
     }
@@ -150,4 +157,58 @@ describe("safety text travels with its item", () => {
     const t = await text({ ...SAMPLE_HOUSEHOLD, budget: "under_500" } as Answers, 3);
     expect(t).toContain("Window protection (plywood or film)");
   });
+});
+
+describe("a catalog with no stage tags (production not re-seeded yet)", () => {
+  const bare: CatalogItem[] = SEED_CATALOG.map(({ stage: _stage, ...rest }) => rest as CatalogItem);
+  const plan = (a: Answers, days: number, catalog: CatalogItem[]) => generatePlan({ ...a, scenarioDays: days }, { ...DEFAULT_CONSTANTS, affiliate: { amazonTag: "test-20" } }, catalog, { useLlm: false, now: TEST_NOW });
+  const ids = async (a: Answers, days: number, catalog: CatalogItem[]) => (await plan(a, days, catalog)).computed.budget.picks.map((p) => p.item.id).sort();
+
+  it("uses the seed's stage for each item id, not the 3-day list", async () => {
+    for (const i of bare) expect(i.stage, i.id).toBeUndefined();
+    for (const i of SEED_CATALOG) expect(itemStage({ id: i.id }), i.id).toBe(i.stage);
+    for (const [name, a] of households.slice(0, 6)) for (const days of HORIZONS) expect(await ids(a, days, bare), `${name} ${days} days`).toEqual(await ids(a, days, SEED_CATALOG));
+  }, 300_000);
+
+  it("an item the seed does not know defaults to 2 weeks, never 3 days", async () => {
+    const extra: CatalogItem = { ...SEED_CATALOG.find((i) => i.id === "first-aid")!, id: "zz-new-item", name: "Added in the admin", qty: 1, tags: [], group: undefined, level: undefined, excludes: undefined, stage: undefined };
+    expect(itemStage(extra)).toBe("w2");
+    const cat = [...bare, extra];
+    expect(await ids(SAMPLE_HOUSEHOLD, 3, cat)).not.toContain("zz-new-item");
+    expect(await ids(SAMPLE_HOUSEHOLD, 14, cat)).toContain("zz-new-item");
+    // a row read from the database with no stage tag keeps no stage
+    const row = catIn({ ...extra, stage: "w2" });
+    expect(catOut({ ...row, tags: row.tags.filter((t) => !t.startsWith("stage:")) }).stage).toBeUndefined();
+  });
+});
+
+describe("a gear choice that is on a longer list", () => {
+  const prem = { ...SAMPLE_HOUSEHOLD, backupPower: "none", gearChoices: { generator: "premium" } } as Answers;
+  const note = "The whole-home standby generator is on your Go further list.";
+  const notes = async (a: Answers, days: number) => {
+    const { document, computed } = await buildPlan({ ...a, scenarioDays: days });
+    const found = document.sections.flatMap((s) => s.blocks.flatMap((b) => (b.type === "products" ? b.items.flatMap((i) => (i.slotNote ? [i.slotNote] : [])) : [])));
+    return { found, slot: computed.budget.slots.find((x) => x.group === "generator"), picks: computed.budget.picks.map((p) => p.item.id) };
+  };
+
+  it("falls back to the next level down and says so on the slot, never silently", async () => {
+    const r = await notes(prem, 14);
+    expect(r.picks).not.toContain("generator-standby");
+    expect(r.slot?.chosen).toBe("generator-dual"); // the next level down
+    expect(r.slot?.unavailable?.itemId).toBe("generator-standby");
+    expect(r.found).toEqual([note]);
+  });
+
+  it("no note when the choice is on the list, or when nothing was chosen", async () => {
+    expect((await notes(prem, 90)).found).toEqual([]);
+    expect((await notes(prem, 90)).picks).toContain("generator-standby");
+    expect((await notes({ ...prem, gearChoices: {} } as Answers, 14)).found).toEqual([]);
+  });
+
+  it("the note is on the plan page's slot (rendered)", async () => {
+    const { document } = await buildPlan({ ...prem, scenarioDays: 14 });
+    const html = renderToStaticMarkup(createElement(PlanView, { doc: document, planId: "x" }));
+    expect(html).toContain('data-testid="slot-note"');
+    expect(html.replace(/&#x27;/g, "'")).toContain(note);
+  }, 120_000);
 });

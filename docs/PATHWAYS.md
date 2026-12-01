@@ -203,3 +203,5 @@ Each catalog item has a stage tag, the first list it appears in (`stage` in `lib
 - **Go further:** standby generator, large power stations, solar panel, satellite messenger, water filters (they need the longer plan already), canvas tent, cabin.
 - A generator the household owns: its accessories and all of its safety text stay on every list. A recommended generator is not recommended in the 3-day plan (no generator buying advice, fuel math or inlet advice; the back-feed and connection safety rules stay).
 - Stage tags are product decisions, not safety claims (docs/BUILD_LOG.md).
+- A catalog row with no stage tag (production not re-seeded yet) uses the seed's stage for that item id; an item the seed does not know defaults to 2 weeks, never 3 days (`itemStage`, `lib/catalog/stage.ts`). Re-run `npm run seed` to write the tags.
+- A gear choice whose level is on a longer list than the one being built (a standby generator on a 2-week plan) falls back to the next level down, and the slot says so in one line: "The whole-home standby generator is on your Go further list." Never a silent swap.

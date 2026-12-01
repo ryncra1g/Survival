@@ -1,5 +1,6 @@
 import { hasHouseholdFilter, hasPersonalFilter, isDrive, isShortOnSpace, spendingOf, usesRawLand, type Answers, type DriveDestination } from "@/lib/answers/schema";
-import { horizonStage, stageRank, type CatalogItem } from "@/lib/catalog/types";
+import { itemStage } from "@/lib/catalog/stage";
+import { horizonStage, STAGE_LIST_NAME, stageRank, type CatalogItem, type StageTag } from "@/lib/catalog/types";
 import { atLeast, lookupZip, type ZipProfile } from "@/lib/zip/profile";
 import { DEFAULT_BUCKET_LBS, type RuleConstants } from "./constants";
 
@@ -560,6 +561,13 @@ export interface SlotOption {
   /** Owner decision: full weight (lb) when this option is heavy for a household with mobility needs. */
   heavyLb?: number;
 }
+/** "The whole-home standby generator is on your Go further list." (name without its parenthesis, first letter lower-cased unless an acronym) */
+export const slotNote = (u: { name: string; stage: StageTag }) => {
+  const short = u.name.replace(/\s*\(.*\)\s*$/, "");
+  const lower = /^[A-Z][a-z]/.test(short) ? short[0].toLowerCase() + short.slice(1) : short;
+  return `The ${lower} is on your ${STAGE_LIST_NAME[u.stage]} list.`;
+};
+
 /** One à la carte gear slot: the level chosen (by budget default or by the person) and every level's price. */
 export interface Slot {
   group: string;
@@ -567,6 +575,8 @@ export interface Slot {
   chosenLevel: SlotLevel | "mix" | null;
   byChoice: boolean;
   options: SlotOption[];
+  /** The level the person chose is on a longer list than this one: it is not swapped silently, the plan says so (a one-line note on the slot). */
+  unavailable?: { level: string; itemId: string; name: string; stage: StageTag };
 }
 export interface BudgetResult {
   totalMid: number;
@@ -674,11 +684,14 @@ export function computeBudget(
   const ownedItems = catalog.filter((it) => it.active && ownedIds.has(it.id) && tagsMatch(it, tags));
   const ownedGroups = new Set(ownedItems.flatMap((it) => (it.group ? [it.group] : [])));
   for (const it of ownedItems) for (const ex of it.excludes ?? []) excluded.add(ex);
+  // A level the person chose that belongs to a longer list than this one: noted on its slot, never swapped silently.
+  const horizonRank = stageRank(horizonStage(a.scenarioDays));
+  const stagedOut = catalog.filter((it) => it.active && it.group && it.group !== "food" && choices[it.group] === it.level && tagsMatch(it, tags) && !ownedIds.has(it.id) && !ownedGroups.has(it.group) && !excluded.has(it.id) && stageRank(itemStage(it)) > horizonRank);
   const candidates = catalog.filter((it) => {
     if (!it.active || !tagsMatch(it, tags)) return false;
     // Not before its stage (3 days, 2 weeks, Go further). Accessories for a generator the household already owns (fuel cans, cord,
     // inlet) are needed from day 1, so they are on every list.
-    const stage = it.tags.includes("has_generator") && tags.has("owns_generator") ? "d3" : it.stage;
+    const stage = it.tags.includes("has_generator") && tags.has("owns_generator") ? "d3" : itemStage(it);
     if (stageRank(stage) > stageRank(horizonStage(a.scenarioDays))) return false;
     if (ownedIds.has(it.id) || (it.group && ownedGroups.has(it.group))) return false;
     if (isStale(it, now, c)) {
@@ -785,6 +798,10 @@ export function computeBudget(
         chosen: fit?.item.id ?? null,
         chosenLevel: (fit?.item.level as SlotLevel) ?? null,
         byChoice: !!chosenByPerson,
+        ...(() => {
+          const out = chosenByPerson ? undefined : stagedOut.find((it) => it.group === group);
+          return out ? { unavailable: { level: String(out.level), itemId: out.id, name: out.name, stage: itemStage(out) } } : {};
+        })(),
         options: [...viable]
           .sort((x, y) => LEVEL_RANK[x.item.level ?? "standard"] - LEVEL_RANK[y.item.level ?? "standard"])
           .map((o) => {
@@ -927,7 +944,7 @@ export function computePlan(a: Answers, c: RuleConstants, catalog: CatalogItem[]
   const power0 = computePower(a, c, profile, { furnaceNeedsPower });
   // A generator is a 2-week item (its stage tag): the 3-day list does not recommend one, so it has no generator text, fuel or inlet
   // advice either (text travels with its item). A generator the household owns keeps all of its safety text in every stage.
-  const generatorStage = catalog.filter((i) => i.active && i.group === "generator").sort((x, y) => stageRank(x.stage) - stageRank(y.stage))[0]?.stage;
+  const generatorStage = catalog.filter((i) => i.active && i.group === "generator").map((i) => itemStage(i)).sort((x, y) => stageRank(x) - stageRank(y))[0];
   const power: PowerResult = power0.generatorStatus === "recommended" && stageRank(generatorStage) > stageRank(horizonStage(a.scenarioDays)) ? { ...power0, generatorStatus: "not_recommended", generatorLater: true } : power0;
   const heat = heatStrategy(a, profile, power, furnaceNeedsPower);
   const tags = computeTags(a, profile, power, h, furnaceNeedsPower);
