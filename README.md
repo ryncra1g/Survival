@@ -106,6 +106,7 @@ Copy `.env.example` to `.env.local`.
 | `ANTHROPIC_MODEL` | optional | Defaults to `claude-opus-5-5` |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | prod | Bot protection on the email form |
 | `ADMIN_EMAILS` | prod | Comma-separated emails allowed into `/admin` |
+| `OWNER_ALERT_EMAIL` | optional | Unhandled server errors in production are emailed here (route, time, error; no personal data; rate-limited per server instance). Needs `RESEND_API_KEY`. Missing = off |
 | `CRON_SECRET` | prod | Vercel Cron sends `Authorization: Bearer $CRON_SECRET` |
 
 ---
