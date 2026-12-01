@@ -223,6 +223,8 @@ async function walk(browser: Awaited<ReturnType<typeof chromium.launch>>, person
     await page.screenshot({ path: `${OUT}/personas/${persona.id}-plan-top.png` });
     const collapsedWords = (await mainText(page)).split(/\s+/).filter(Boolean).length;
     // Open every section so the saved text is the whole plan, as someone reading it all would see it.
+    // (The plan's five sections are tabs: show them all, as the printed plan does, so the saved text is the whole plan.)
+    await page.evaluate(() => document.querySelectorAll("[data-panel]").forEach((p) => ((p as HTMLElement).hidden = false)));
     await page.evaluate(() => document.querySelectorAll("main details").forEach((d) => ((d as HTMLDetailsElement).open = true)));
     const text = await mainText(page);
     fs.writeFileSync(`${OUT}/personas/${persona.id}-plan.txt`, text);
