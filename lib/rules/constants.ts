@@ -8,6 +8,9 @@ import { z } from "zod";
  * then validated with `RuleConstantsSchema`. No redeploy needed.
  */
 /** Default lb per food-grade 5-gallon bucket for the dry staples (estimates; docs/FACTCHECK.md FD-2-*). */
+/** The Go further list: every plan has it (3 days, 2 weeks, Go further). An older saved answer of 30 days keeps 30. */
+export const GO_FURTHER_DAYS = 90;
+
 export const DEFAULT_BUCKET_LBS: Record<string, number> = { rice: 33, beans: 30, oats: 20, pasta: 20, milk_powder: 25 };
 
 export const DEFAULT_CONSTANTS = {

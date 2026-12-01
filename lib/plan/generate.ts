@@ -2,7 +2,7 @@ import type Anthropic from "@anthropic-ai/sdk";
 import { AnswersSchema, type Answers } from "@/lib/answers/schema";
 import type { CatalogItem } from "@/lib/catalog/types";
 import { computePlan, type ComputedPlan } from "@/lib/rules/engine";
-import type { RuleConstants } from "@/lib/rules/constants";
+import { GO_FURTHER_DAYS, type RuleConstants } from "@/lib/rules/constants";
 import { lintDocument } from "@/lib/safety/linter";
 import { writeSummaries } from "@/lib/llm/writer";
 import { assembleDocument, buildDraft, gearLines, planTotals } from "./build";
@@ -53,8 +53,21 @@ export async function generatePlan(
   // Stages: the whole shopping list for 3 days and for 2 weeks (each from the same rules, with that many days), and for
   // the optional Go further horizon when the plan has one. Each stage includes everything in the one before it.
   if (document.overview) {
-    const horizons: [string, string, number][] = [["d3", "3 days", 3], ["w2", "2 weeks", 14], ...(answers.scenarioDays > 14 ? ([["far", `${answers.scenarioDays} days`, answers.scenarioDays]] as [string, string, number][]) : [])];
+    // Every plan has all three lists. Go further is 90 days, unless an older saved answer says 30 (kept).
+    const farDays = answers.scenarioDays > 14 ? answers.scenarioDays : GO_FURTHER_DAYS;
+    const horizons: [string, string, number][] = [["d3", "3 days", 3], ["w2", "2 weeks", 14], ["far", `${farDays} days`, farDays]];
     let kit = computed.space;
+    // Go further stores only the sections that differ from the plan's own (docForStage fills the rest from the plan). Trimming more
+    // would show the plan's amounts under a Go further heading (tests/stageview.test.ts catches that). Compared template to
+    // template, so a reworded summary doesn't count as a difference.
+    let baseSections: Map<string, string> | undefined;
+    const sameAsPlan = (s: { id: string }) => {
+      if (!baseSections) {
+        const d0 = buildDraft(computed, constants);
+        baseSections = new Map(assembleDocument(computed, d0, Object.fromEntries(d0.sections.map((x) => [x.id, x.summaryTemplate])), "template").sections.map((x) => [x.id, JSON.stringify(x)]));
+      }
+      return baseSections.get(s.id) === JSON.stringify(s);
+    };
     document.overview.stages = horizons.map(([key, label, days]) => {
       const cp = days === answers.scenarioDays ? computed : computePlan({ ...answers, scenarioDays: days as Answers["scenarioDays"] }, constants, catalog, opts.now);
       if (key === "d3") kit = cp.space;
@@ -62,14 +75,15 @@ export async function generatePlan(
       // A stage that is not the plan's own horizon gets its own header, key amounts and short sections, built by the rules for
       // that many days (template wording), so what the short plan, the fridge sheet and the email print matches the list they print.
       let print: NonNullable<NonNullable<typeof document.overview>["stages"]>[number]["print"];
-      if (key !== "far" && days !== answers.scenarioDays) {
+      // (Only the plan's own horizon has no `print`: defaultStage in lib/plan/short.ts relies on it.)
+      if (days !== answers.scenarioDays) {
         const d2 = buildDraft(cp, constants);
         const doc2 = assembleDocument(cp, d2, Object.fromEntries(d2.sections.map((x) => [x.id, x.summaryTemplate])), "template");
         if (lintDocument(doc2).length) throw new Error(`Safety lint failed on the ${label} stage`);
         print = {
           subtitle: doc2.subtitle,
           stats: doc2.overview!.stats,
-          sections: doc2.sections,
+          sections: key === "far" ? doc2.sections.filter((s) => !sameAsPlan(s)) : doc2.sections,
         };
       }
       return { key, label, days, gear, ...planTotals(cp), ...(print ? { print } : {}) };

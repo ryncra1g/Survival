@@ -230,7 +230,7 @@ describe("POST /api/plans/[id]/recompute", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ spending: "premium", scenarioDays: 14, horizonMoved: true }); // the one-time note
     expect((await doc()).overview!.budget!.label).toBe("Premium");
-    expect((await doc()).overview!.stages!.map((x) => x.key)).toEqual(["d3", "w2"]);
+    expect((await doc()).overview!.stages!.map((x) => x.key)).toEqual(["d3", "w2", "far"]);
     rev++;
     res = await post(planId, { rev, ownedItems: [], scenarioDays: 90 });
     expect(await res.json()).toMatchObject({ spending: "premium", scenarioDays: 90, horizonMoved: true }); // stays set; the household dismisses the note
