@@ -12,7 +12,7 @@ export default function Terms() {
     <div className="mx-auto max-w-2xl px-4 py-10 space-y-4 leading-relaxed">
       <h1 className="text-2xl font-bold">Terms of use</h1>
       <p className="text-sm text-muted">Version {TERMS_VERSION}</p>
-      <p>{BRAND.name} is provided by {owner}. By using it, and by ticking the box before your plan is built, you agree to these terms. We keep a record of the version you agreed to and when.</p>
+      <p>{BRAND.name} is provided by {owner}. By using it, and by checking the box before your plan is built, you agree to these terms. We keep a record of the version you agreed to and when.</p>
       <h2 className="text-lg font-semibold">General guidance only</h2>
       <p>{BRAND.name} gives general emergency-preparedness information. It is not professional, medical, legal, electrical or safety-engineering advice, and it doesn&apos;t replace instructions from emergency officials, your doctor, pharmacist, vet, utility or a licensed electrician. Quantities are planning estimates. Always follow product manuals and local codes, and never run fuel-burning equipment indoors.</p>
       <h2 className="text-lg font-semibold">No warranty; limit of liability</h2>

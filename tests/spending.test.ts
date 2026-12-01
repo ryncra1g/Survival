@@ -63,8 +63,8 @@ describe("stages: 3 days, 2 weeks, Go further", () => {
     for (const a of households) {
       const r = await buildPlan({ ...a, scenarioDays: 14 });
       const st = r.document.overview!.stages!;
-      expect(st.map((s) => s.key)).toEqual(["d3", "w2"]);
-      expect(st.map((s) => s.days)).toEqual([3, 14]);
+      expect(st.map((s) => s.key)).toEqual(["d3", "w2", "far"]);
+      expect(st.map((s) => s.days)).toEqual([3, 14, 90]);
       const [d3, w2] = st;
       expect(w2.gear.map((g) => `${g.itemId}×${g.qty}`)).toEqual(r.document.overview!.gear.map((g) => `${g.itemId}×${g.qty}`));
       expect(w2.totalLow).toBeGreaterThanOrEqual(d3.totalLow);

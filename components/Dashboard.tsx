@@ -367,7 +367,7 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
             <Chevron />
           </summary>
           <div className="px-4 pb-4">
-            <p className="text-sm text-muted">Tick what you already have. It comes off your total and its Buy buttons disappear.</p>
+            <p className="text-sm text-muted">Check off what you already have. It comes off your total and its Buy buttons disappear.</p>
             {lv.enabled && !editable && horizon && <p className="mt-1 text-sm text-muted" data-testid="view-only">This is the {stage?.label} list. To mark what you have, switch to the {horizon.label} list.</p>}
             {/* Item 3: beside the Buy buttons. */}
             {left.some((g) => buyHref[g.itemId]) && <BuyNote affiliate={affiliate} className="mt-2" />}

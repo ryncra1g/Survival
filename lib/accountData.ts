@@ -28,6 +28,7 @@ export const owned = (inv: Inventory | null | undefined, itemId: string) => {
 /** The "I have this" ticks from before inventory existed (got-<itemId>) become "have", once. */
 export function seedInventory(inv: Inventory | null | undefined, checks: Record<string, boolean> | undefined): Inventory {
   const out: Inventory = { ...(inv ?? {}) };
+  delete (out as Record<string, unknown>)["_comms"]; // the communications entries share the sealed column; they are not inventory items
   for (const [k, v] of Object.entries(checks ?? {})) {
     const id = k.startsWith("got-") ? k.slice(4) : null;
     if (v && id && /^[a-z0-9-]{1,40}$/.test(id) && !out[id]) out[id] = { status: "have" };

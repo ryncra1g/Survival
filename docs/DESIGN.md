@@ -52,7 +52,7 @@ behind than when they arrived, it fails, however correct it is.
 | E5 | Reading level at or below grade 8; no sentence over 25 words in screen copy. | `/ux-pass` copy script |
 | E6 | Tap targets at least 44×44px. | `/ux-pass` metrics, e2e |
 | E7 | The main action is reachable by thumb (in the lower part of the first screen, or sticky). | `/ux-pass` metrics `firstPrimaryInView` |
-| E8 | Empty, loading and error states are designed: a sentence that says what's going on and a way forward. | `/ux-pass` |
+| E8 | Empty and error states are designed: a sentence that says what's going on and a way forward. Waiting on real work (building a plan, making a PDF) shows the one waiting mark (the house-and-check logo mark drawing itself, `components/WaitMark.tsx`): no words, no percentage, one `role="status"` line for screen readers ("Building your plan"); shown only if the wait lasts about 400 ms and kept up at least 800 ms; a still mark under reduced motion; works in light and dark. | `/ux-pass`, `tests/design.test.ts`, `e2e/wait.spec.ts` |
 
 ## Voice
 

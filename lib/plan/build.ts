@@ -525,7 +525,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   // After the filler check: this step has its own id, and must not change which counter-numbered steps exist.
   if (gearPhaseItems(cp, 2).length) d60.push(phaseStep(2, "Buy your Phase 2 (power & comfort) gear", "d60-phase2"));
 
-  d90.push(gearPhaseItems(cp, 3).length ? phaseStep(3, "Buy your Phase 3 upgrades") : "Review your shopping list and tick what you already have, so it stops suggesting it.");
+  d90.push(gearPhaseItems(cp, 3).length ? phaseStep(3, "Buy your Phase 3 upgrades") : "Review your shopping list and check off what you already have, so it stops suggesting it.");
   // Gear set aside for later (above the chosen spending level, or waiting on another item).
   if (cp.budget.deferred.length)
     d90.push({
@@ -978,6 +978,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       columns: ["Approach", "Share", "Calories", "Est. cost"],
       rows: mixRows,
     },
+    { type: "paragraph", text: "If supplies run low and activity is reduced, healthy adults can eat about half their usual amount for a while. Don't ration for children or pregnant women." },
   ];
   const foodOnHand = Math.min(a.haveAmounts?.food ?? 0, a.scenarioDays);
   if (foodOnHand > 0)
@@ -1133,6 +1134,15 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   });
 
   // 11. Comms, cash, documents -----------------------------------------------------------
+  // Communications plan rows: [the row, the ids of its fill-in fields or null].
+  const commsRows: { row: string[]; fill: string[] | null }[] = [
+    { row: ["Out-of-area contact", "Name / phone: ____________"], fill: ["contact-name", "contact-phone"] },
+    ...(cp.household.people === 1 ? [{ row: ["Who checks on me", "Neighbor or friend, name / phone: ____________"], fill: ["buddy-name", "buddy-phone"] }] : []),
+    { row: ["Meeting place near home", "____________"], fill: ["meet-near"] },
+    { row: ["Meeting place outside neighborhood", "____________"], fill: ["meet-far"] },
+    ...(cp.evacuation ? [{ row: ["Fallback location", `${fbLabel(a, cp.evacuation.locationType)} (~${n(cp.evacuation.distanceMiles)} mi): address on paper in each go-bag`], fill: null }] : []),
+    ...(h.children ? [{ row: ["School/daycare pickup", "Who picks up, and the school's emergency plan"], fill: ["school"] }] : []),
+  ];
   S.push({
     id: "comms",
     title: "Communications, cash & documents",
@@ -1145,19 +1155,15 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
         type: "table",
         caption: "Communications plan (fill in)",
         columns: ["Item", "Plan"],
-        rows: [
-          ["Out-of-area contact", "Name / phone: ____________"],
-          ...(cp.household.people === 1 ? [["Who checks on me", "Neighbor or friend, name / phone: ____________"]] : []),
-          ["Meeting place near home", "____________"],
-          ["Meeting place outside neighborhood", "____________"],
-          ...(cp.evacuation ? [["Fallback location", `${fbLabel(a, cp.evacuation.locationType)} (~${n(cp.evacuation.distanceMiles)} mi): address on paper in each go-bag`]] : []),
-          ...(h.children ? [["School/daycare pickup", "Who picks up, and the school's emergency plan"]] : []),
-        ],
+        rows: commsRows.map((r) => r.row),
+        // Each blank is a text field on the dashboard (lib/plan/comms.ts); the other rows are text.
+        fill: commsRows.map((r) => r.fill),
       },
       {
         type: "bullets",
         items: [
           "Text, don't call — texts get through congested networks.",
+          "Phones and GPS may not work. Keep a paper map of your area in your go-bag.",
           "NOAA weather radio for alerts when cell and internet are down.",
           "FRS/GMRS radios to reach your household and neighbors within a few miles (GMRS needs an FCC license, no exam).",
           `Cash: ${usdExact(cp.cash.total)} (${usdExact(cp.cash.perAdult)} per adult) in small bills; card readers fail in outages.`,

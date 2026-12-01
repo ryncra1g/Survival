@@ -148,6 +148,43 @@ describe("DESIGN.md C6: no motion under reduced motion", () => {
   });
 });
 
+/** E8: waiting on real work shows the one waiting mark: no words, one status line, timing, still under reduced motion. */
+describe("DESIGN.md E8: the waiting mark", () => {
+  const css = readFileSync("app/globals.css", "utf8");
+  it("is the logo mark: no words on screen, one status line for screen readers", async () => {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { createElement } = await import("react");
+    const { BuildProgress } = await import("@/components/BuildProgress");
+    const html = renderToStaticMarkup(createElement(BuildProgress, {}));
+    expect(html.match(/role="status"/g)?.length).toBe(1);
+    expect(html).toContain("Building your plan");
+    expect(html).toMatch(/<span class="sr-only">Building your plan<\/span>/);
+    expect(html.replace(/<span class="sr-only">[^<]*<\/span>/g, "").replace(/<[^>]+>/g, "").trim()).toBe(""); // nothing else readable
+    expect(html).toContain('aria-hidden="true"');
+    for (const part of ["wm-roof", "wm-walls", "wm-check"]) expect(html).toContain(part);
+  });
+  it("shows only after about 400 ms and stays at least 800 ms", async () => {
+    const { WAIT_SHOW_AFTER_MS, WAIT_MIN_VISIBLE_MS } = await import("@/components/WaitMark");
+    expect(WAIT_SHOW_AFTER_MS).toBe(400);
+    expect(WAIT_MIN_VISIBLE_MS).toBe(800);
+  });
+  it("uses the brand tokens (light and dark) and is the finished mark at rest, so reduced motion shows a still mark", () => {
+    const mark = readFileSync("components/WaitMark.tsx", "utf8");
+    expect(mark).not.toMatch(/#[0-9a-fA-F]{3,6}\b/); // colors come from tokens only
+    expect(mark).toContain("var(--brand)");
+    expect(css).toMatch(/\.wait-mark \.wm-roof, \.wait-mark \.wm-walls, \.wait-mark \.wm-check \{ stroke-dasharray: 1; stroke-dashoffset: 0; \}/);
+    expect(css).toMatch(/prefers-reduced-motion:\s*reduce[\s\S]*animation-duration:\s*0s/);
+  });
+  it("the plan build, the rebuild and the PDF downloads all use it; the old stage lines and spinner are gone", () => {
+    expect(readFileSync("components/Questionnaire.tsx", "utf8")).toMatch(/useDelayedBusy\(generating\)[\s\S]*<BuildProgress/);
+    expect(readFileSync("components/Questionnaire.tsx", "utf8")).not.toContain("Updating your plan…");
+    const share = readFileSync("components/ShareMenu.tsx", "utf8");
+    expect(share).toMatch(/useDelayedBusy\(making\)/);
+    expect(share).toContain("<WaitMark");
+    expect(readFileSync("components/BuildProgress.tsx", "utf8")).not.toMatch(/BUILD_STAGES|Reading your area/);
+  });
+});
+
 /** T4 + T5: wherever a Buy link is rendered, the same component renders the note (prices are estimates, commissions). */
 describe("DESIGN.md T4 / T5: Buy links come with the note", () => {
   it.each(SOURCES.filter((f) => /rel="sponsored/.test(readFileSync(f, "utf8"))).map((f) => [f]))("%s", (f) => {

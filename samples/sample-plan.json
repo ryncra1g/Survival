@@ -2001,6 +2001,11 @@
           "kind": "know"
         },
         {
+          "type": "paragraph",
+          "text": "If supplies run low and activity is reduced, healthy adults can eat about half their usual amount for a while. Don't ration for children or pregnant women.",
+          "kind": "know"
+        },
+        {
           "type": "table",
           "caption": "Bulk staples (532,000 kcal)",
           "columns": [
@@ -2572,12 +2577,29 @@
               "Who picks up, and the school's emergency plan"
             ]
           ],
+          "fill": [
+            [
+              "contact-name",
+              "contact-phone"
+            ],
+            [
+              "meet-near"
+            ],
+            [
+              "meet-far"
+            ],
+            null,
+            [
+              "school"
+            ]
+          ],
           "kind": "know"
         },
         {
           "type": "bullets",
           "items": [
             "Text, don't call — texts get through congested networks.",
+            "Phones and GPS may not work. Keep a paper map of your area in your go-bag.",
             "NOAA weather radio for alerts when cell and internet are down.",
             "FRS/GMRS radios to reach your household and neighbors within a few miles (GMRS needs an FCC license, no exam).",
             "Cash: $1,200 ($600 per adult) in small bills; card readers fail in outages.",
@@ -7343,6 +7365,11 @@
                   "kind": "know"
                 },
                 {
+                  "type": "paragraph",
+                  "text": "If supplies run low and activity is reduced, healthy adults can eat about half their usual amount for a while. Don't ration for children or pregnant women.",
+                  "kind": "know"
+                },
+                {
                   "type": "table",
                   "caption": "If you switch to bulk staples: the full list for 21,000 kcal (for reference)",
                   "columns": [
@@ -7901,12 +7928,29 @@
                       "Who picks up, and the school's emergency plan"
                     ]
                   ],
+                  "fill": [
+                    [
+                      "contact-name",
+                      "contact-phone"
+                    ],
+                    [
+                      "meet-near"
+                    ],
+                    [
+                      "meet-far"
+                    ],
+                    null,
+                    [
+                      "school"
+                    ]
+                  ],
                   "kind": "know"
                 },
                 {
                   "type": "bullets",
                   "items": [
                     "Text, don't call — texts get through congested networks.",
+                    "Phones and GPS may not work. Keep a paper map of your area in your go-bag.",
                     "NOAA weather radio for alerts when cell and internet are down.",
                     "FRS/GMRS radios to reach your household and neighbors within a few miles (GMRS needs an FCC license, no exam).",
                     "Cash: $200 ($100 per adult) in small bills; card readers fail in outages.",
@@ -11889,6 +11933,11 @@
                   "kind": "know"
                 },
                 {
+                  "type": "paragraph",
+                  "text": "If supplies run low and activity is reduced, healthy adults can eat about half their usual amount for a while. Don't ration for children or pregnant women.",
+                  "kind": "know"
+                },
+                {
                   "type": "table",
                   "caption": "If you switch to bulk staples: the full list for 98,000 kcal (for reference)",
                   "columns": [
@@ -12451,12 +12500,29 @@
                       "Who picks up, and the school's emergency plan"
                     ]
                   ],
+                  "fill": [
+                    [
+                      "contact-name",
+                      "contact-phone"
+                    ],
+                    [
+                      "meet-near"
+                    ],
+                    [
+                      "meet-far"
+                    ],
+                    null,
+                    [
+                      "school"
+                    ]
+                  ],
                   "kind": "know"
                 },
                 {
                   "type": "bullets",
                   "items": [
                     "Text, don't call — texts get through congested networks.",
+                    "Phones and GPS may not work. Keep a paper map of your area in your go-bag.",
                     "NOAA weather radio for alerts when cell and internet are down.",
                     "FRS/GMRS radios to reach your household and neighbors within a few miles (GMRS needs an FCC license, no exam).",
                     "Cash: $500 ($250 per adult) in small bills; card readers fail in outages.",

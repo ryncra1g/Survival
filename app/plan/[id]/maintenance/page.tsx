@@ -21,7 +21,7 @@ export default async function Maintenance({ params }: { params: Promise<{ id: st
     <div className="mx-auto max-w-xl px-4 py-8">
       <p className="no-print text-sm"><Link href={`/plan/${plan.id}#maintenance`} className="underline">Back to your plan</Link></p>
       <h1 className="mt-2 text-2xl font-bold">Maintenance list</h1>
-      <p className="text-muted">Keep your supplies ready. Tick each one as you do it.</p>
+      <p className="text-muted">Keep your supplies ready. Check off each one as you do it.</p>
       <table className="mt-4 w-full text-left" data-testid="maintenance-list">
         <thead><tr className="border-b border-line"><th className="py-2 pr-3">When</th><th className="py-2">Task</th><th className="py-2 pl-3">Done</th></tr></thead>
         <tbody>

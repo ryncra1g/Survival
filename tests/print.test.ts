@@ -81,7 +81,7 @@ describe("the short plan PDF", () => {
     expect(w2).toMatch(/3 days\s*:\s*\d+ items, gear\s*\$/);
     // the choice is saved with the plan's ticks
     expect(stageChoice({ "stage-d3": true }, doc.overview)).toBe("d3");
-    expect(stageChoice({ "stage-far": true }, doc.overview)).toBe("w2"); // no Go further list in a 2-week plan
+    expect(stageChoice({ "stage-far": true }, doc.overview)).toBe("far"); // every plan has the Go further list
     // a plan that goes further defaults to its Go further list, like the dashboard
     const far = (await buildPlan(LARGEST)).document;
     // the short PDF covers at most 2 weeks, even with Go further saved or chosen, and says where the rest is; the full PDF is the complete plan
@@ -90,7 +90,8 @@ describe("the short plan PDF", () => {
       expect(t).toContain("Shopping list: 2 weeks");
       expect(t).toContain("Your Go further items are in the full plan.");
     }
-    expect(await text(await renderPlanPdf(doc))).not.toContain("Go further items");
+    // every plan has Go further now, so the 2-week short plan points to it too
+    expect(await text(await renderPlanPdf(doc))).toContain("Your Go further items are in the full plan.");
     expect(stageChoice({}, far.overview)).toBe("far"); // the dashboard's default
     expect(stageChoice({ "stage-far": true }, far.overview)).toBe("far");
     expect(stageChoice({}, doc.overview)).toBe("w2");

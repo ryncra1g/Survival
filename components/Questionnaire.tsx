@@ -11,7 +11,8 @@ import { atLeast, lookupZip, type Level, type ZipProfile } from "@/lib/zip/profi
 import { withoutConsentTicks, checkConsent, healthConsentMessage, needsHealthConsent, TERMS_REQUIRED_MSG } from "@/lib/legal";
 import { BRAND } from "@/lib/brand";
 import { BuildProgress } from "./BuildProgress";
-import { BUILD_STAGES, parseStreamLines, type BuildStage, type OnStage } from "@/lib/plan/stages";
+import { useDelayedBusy } from "./WaitMark";
+import { BUILD_STAGES, parseStreamLines, type OnStage } from "@/lib/plan/stages";
 
 type Draft = Answers & { _step?: number; _screen?: string; _terms?: boolean; _health?: boolean };
 
@@ -568,7 +569,8 @@ export function Questionnaire({ id, initial, onGenerate }: { id: string; initial
     el?.focus({ preventScroll: true });
   }, [consentErr]);
   const [generating, setGenerating] = useState(false);
-  const [stagesDone, setStagesDone] = useState<BuildStage[]>([]);
+  // The waiting mark shows only if the wait lasts about 400 ms, and stays at least 800 ms (components/WaitMark.tsx).
+  const showWait = useDelayedBusy(generating);
   const heading = useRef<HTMLHeadingElement>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingSave = useRef<(() => void) | null>(null);
@@ -645,10 +647,9 @@ export function Questionnaire({ id, initial, onGenerate }: { id: string; initial
     const consentError = checkConsent(parsed.data, consent);
     if (consentError) return setConsentErr(missingConsent() ?? { field: "termsConsent", msg: consentError });
     if (saveTimer.current) clearTimeout(saveTimer.current);
-    // A rebuild from "Change an answer" keeps the inline spinner; only the first build shows the stages card (D11).
+    if (generating) return;
     setGenerating(true);
-    setStagesDone([]);
-    const onStage: OnStage = (st) => setStagesDone((d) => (d.includes(st) ? d : [...d, st]));
+    const onStage: OnStage = () => {}; // (the server still reports its real stages; the screen shows the mark, not words)
     try {
       if (onGenerate) {
         await onGenerate(parsed.data, onStage);
@@ -688,15 +689,8 @@ export function Questionnaire({ id, initial, onGenerate }: { id: string; initial
     await build();
   }
 
-  if (generating && !editOne) return <BuildProgress done={stagesDone} />;
-  if (generating) {
-    return (
-      <div className="mx-auto max-w-md px-4 py-16 text-center" role="status" aria-live="polite">
-        <div className="mx-auto size-10 rounded-full border-4 border-line border-t-accent animate-spin motion-reduce:animate-none" aria-hidden />
-        <p className="mt-4 font-semibold">Updating your plan…</p>
-      </div>
-    );
-  }
+  // The same mark for a first build and for a rebuild from "Change an answer".
+  if (generating && showWait) return <BuildProgress label={editOne ? "Updating your plan" : "Building your plan"} />;
 
   const pct = Math.round(((cur + 1) / visible.length) * 100);
   return (

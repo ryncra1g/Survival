@@ -48,7 +48,8 @@ const styles = (f: number) =>
     amountValue: { fontSize: 22 * f, fontFamily: "Helvetica-Bold", lineHeight: 1.15 },
     amountLabel: { fontSize: 11 * f, color: muted },
     contactLabel: { fontSize: 11 * f, color: muted, marginTop: 5 * f },
-    blank: { borderBottomWidth: 1.2, borderBottomColor: ink, height: 22 * f },
+    blank: { borderBottomWidth: 1.2, borderBottomColor: ink, height: 22 * f, justifyContent: "flex-end" },
+    typed: { fontSize: 12 * f, color: ink, paddingBottom: 2 * f },
     trigger: { marginVertical: 3.5 * f },
     co: { marginTop: 12 * f, padding: 9, borderWidth: 2.5, borderColor: ink, fontSize: 11.5 * f, lineHeight: 1.35 },
     bold: { fontFamily: "Helvetica-Bold" },
@@ -71,8 +72,15 @@ export function fridgeContent(doc: PlanDocument, level: Level = FRIDGE_LEVELS[0]
   return { first, heading: fs.title, amounts, day0, ifThen, contacts, subtitle: sp.subtitle };
 }
 
-export function FridgeChecklist({ doc, level = FRIDGE_LEVELS[0], stage, planUrl }: { doc: PlanDocument; level?: Level; stage?: StageKey; planUrl?: string }) {
+/** The contact lines the household has filled in on the dashboard (the fridge sheet is a download, never an email attachment). */
+const TYPED_LINES: Record<string, string[]> = {
+  "Out-of-area contact": ["contact-name", "contact-phone"],
+  "Meeting place near home": ["meet-near"],
+  "Meeting place outside the neighborhood": ["meet-far"],
+};
+export function FridgeChecklist({ doc, level = FRIDGE_LEVELS[0], stage, planUrl, comms }: { doc: PlanDocument; level?: Level; stage?: StageKey; planUrl?: string; comms?: Record<string, string> }) {
   const s = styles(level.f);
+  const typed = (label: string) => (TYPED_LINES[label] ?? []).map((id) => comms?.[id]).filter(Boolean).join(", ");
   const { first, heading, amounts, day0, ifThen, contacts, subtitle } = fridgeContent(doc, level, stage);
   // The shopping list's current stage and where the rest is. No product links of any kind on this sheet.
   const sp = shortPlan(doc, stage);
@@ -119,7 +127,7 @@ export function FridgeChecklist({ doc, level = FRIDGE_LEVELS[0], stage, planUrl 
         {contacts.map((l) => (
           <View key={l} wrap={false}>
             <Text style={s.contactLabel}>{l}</Text>
-            <View style={s.blank} />
+            <View style={s.blank}>{typed(l) ? <Text style={s.typed}>{pdfSafe(typed(l))}</Text> : null}</View>
           </View>
         ))}
       </Page>
@@ -164,10 +172,10 @@ export function FridgeChecklist({ doc, level = FRIDGE_LEVELS[0], stage, planUrl 
 }
 
 /** Exactly two pages: the largest type that fits (see the file header). */
-export async function renderFridgeChecklist(doc: PlanDocument, opts: { stage?: StageKey; planUrl?: string } = {}): Promise<Buffer> {
+export async function renderFridgeChecklist(doc: PlanDocument, opts: { stage?: StageKey; planUrl?: string; comms?: Record<string, string> } = {}): Promise<Buffer> {
   let out: Buffer = Buffer.alloc(0);
   for (const level of FRIDGE_LEVELS) {
-    out = await renderToBuffer(<FridgeChecklist doc={doc} level={level} stage={opts.stage} planUrl={opts.planUrl} />);
+    out = await renderToBuffer(<FridgeChecklist doc={doc} level={level} stage={opts.stage} planUrl={opts.planUrl} comms={opts.comms} />);
     if ((await PDFDocument.load(out)).getPageCount() <= 2) return out;
   }
   return out;

@@ -25,9 +25,9 @@ export function needsHealthConsent(a: HealthAnswers): boolean {
   return !!a.hasPrescriptions || !!a.elderlyOrMobility || (Array.isArray(a.poweredDevices) && a.poweredDevices.length > 0);
 }
 
-export const TERMS_REQUIRED_MSG = "Please tick the box to agree to the Terms of Use before we build your plan.";
+export const TERMS_REQUIRED_MSG = "Please check the box to agree to the Terms of Use before we build your plan.";
 export const HEALTH_REQUIRED_MSG =
-  "Please tick the box to let us use your medical and mobility answers to build your plan (or change those answers to No).";
+  "Please check the box to let us use your medical and mobility answers to build your plan (or change those answers to No).";
 
 /** Returns an error message, or null when the consent is complete for these answers. */
 /** "Please tick…" message naming the answers that need health consent (and where to change them). */
@@ -38,7 +38,7 @@ export function healthConsentMessage(a: HealthAnswers): string {
     a.elderlyOrMobility && "limited mobility (on the Household screen)",
   ].filter(Boolean) as string[];
   const list = why.length > 1 ? `${why.slice(0, -1).join(", ")} and ${why[why.length - 1]}` : why[0] ?? "health";
-  return `Please tick the box so we can use your answers about ${list} to build your plan (or change ${why.length > 1 ? "those answers" : "that answer"} to No).`;
+  return `Please check the box so we can use your answers about ${list} to build your plan (or change ${why.length > 1 ? "those answers" : "that answer"} to No).`;
 }
 
 export function checkConsent(a: HealthAnswers, c: ConsentInput | null | undefined): string | null {
