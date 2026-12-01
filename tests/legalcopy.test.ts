@@ -31,6 +31,12 @@ describe("Terms and Privacy match the app", () => {
     expect(privacy).toContain("never sent to an AI model");
     expect(privacy).toContain("it receives a short description of your home and area, never your email, ZIP code or health answers");
   });
+  it("Privacy: says what the communications plan stores, and that a map link sends the address to Google Maps", () => {
+    expect(privacy).toContain("What you type into the communications plan on your plan");
+    expect(privacy).toContain("encrypted with your plan, and deleted with the plan after 30 days if you don't confirm an email, or when you delete your account");
+    expect(privacy).toContain("never put in an email, sent to an AI model or used for marketing");
+    expect(privacy).toContain("If you tap a map link, the address you typed is sent to Google Maps.");
+  });
   it("Privacy: the new sections and the owner's template note are there", () => {
     for (const h of ["Cookies and storage on your device", "Who helps us run this", "How long we keep it", "Addresses"]) expect(privacy, h).toContain(h);
     for (const w of ["Supabase", "Resend", "Anthropic", "Cloudflare Turnstile"]) expect(privacy, w).toContain(w);
