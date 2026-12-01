@@ -88,7 +88,7 @@ async function main() {
       await p.request.put(`${BASE_OFF}/api/questionnaire/${q}`, { headers: { origin: BASE_OFF }, data: { answers: { ...ALL_SCREENS_HOUSEHOLD, _step: n } } });
       await p.goto("about:blank");
     };
-    const names = ["location", "household", "toddlers", "pets", "medical", "home", "heat", "power", "storage", "evacuation", "budget"];
+    const names = ["location", "household", "toddlers", "pets", "medical", "home", "heat", "power", "evacuation", "skills"];
     const targets: Target[] = [
       ...["/", "/start", "/help", "/about", "/sources", "/terms", "/privacy", "/sample"].map((u) => ({ name: u === "/" ? "front" : u.slice(1), url: `${BASE_OFF}${u}` })),
       ...names.map((n, i) => ({ name: `q-${String(i + 1).padStart(2, "0")}-${n}`, url: `${BASE_OFF}/q/${q}`, before: step(i) })),

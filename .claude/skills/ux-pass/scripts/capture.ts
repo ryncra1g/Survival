@@ -13,15 +13,21 @@ type Shot = { name: string; server: "off" | "on"; signedIn?: boolean; expect?: R
 const go = async ({ page, base }: Ctx, path: string) => void (await page.goto(`${base}${path}`));
 const openMenu = async (page: Page, testId: string) => page.getByTestId(testId).locator("summary").first().click();
 const plan = (c: Ctx, hash = "") => go(c, `/plan/${c.planId}${hash}`);
+/** The plan's five sections are tabs: open one by its address (#supplies), then bring it to the top of the screen. */
+const chapter = async (c: Ctx, id: string) => {
+  await plan(c, id === "do-now" ? "" : `#${id}`);
+  await c.page.waitForTimeout(500);
+  await scrollTo(c.page, `#ch-${id}`);
+};
 const scrollTo = async (page: Page, sel: string) => {
   await page.locator(sel).first().scrollIntoViewIfNeeded();
   await page.evaluate((s) => document.querySelector(s)?.scrollIntoView({ block: "start" }), sel);
 };
 
-const Q = ["location", "household", "toddlers", "pets", "medical", "home", "heat", "power", "storage", "evacuation", "budget"];
+const Q = ["location", "household", "toddlers", "pets", "medical", "home", "heat", "power", "evacuation", "skills"];
 const Q_TITLE: Record<string, RegExp> = {
   location: /Where is home/, household: /Who lives with you/, toddlers: /little ones/, pets: /pets/i, medical: /Medical needs/,
-  home: /about your home/, heat: /Heat, cooking/, power: /Power and vehicles/, storage: /^Storage/, evacuation: /If you have to leave/, budget: /Budget and skills/,
+  home: /about your home/, heat: /Heat, cooking/, power: /Power and vehicles/, evacuation: /If you have to leave/, skills: /^Skills/,
 };
 
 export const SHOTS: Shot[] = [
@@ -93,10 +99,11 @@ export const SHOTS: Shot[] = [
       await c.page.getByTestId("more-this-stage").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 120));
     },
   },
-  { name: "plan-ch-do-now", server: "off", run: async (c) => { await plan(c); await scrollTo(c.page, "#ch-do-now"); } },
-  { name: "plan-ch-supplies", server: "off", run: async (c) => { await plan(c); await scrollTo(c.page, "#ch-supplies"); } },
-  { name: "plan-ch-power-heat", server: "off", run: async (c) => { await plan(c); await scrollTo(c.page, "#ch-power-heat"); } },
-  { name: "plan-ch-people-plans", server: "off", run: async (c) => { await plan(c); await scrollTo(c.page, "#ch-people-plans"); } },
+  { name: "plan-ch-do-now", server: "off", run: async (c) => { await chapter(c, "do-now"); } },
+  { name: "plan-ch-supplies", server: "off", run: async (c) => { await chapter(c, "supplies"); } },
+  { name: "plan-ch-power-heat", server: "off", run: async (c) => { await chapter(c, "power-heat"); } },
+  { name: "plan-ch-people-plans", server: "off", run: async (c) => { await chapter(c, "people-plans"); } },
+  { name: "plan-ch-leaving", server: "off", run: async (c) => { await chapter(c, "leaving"); } },
   { name: "plan-card-water-open", server: "off", run: async (c) => { await plan(c, "#water"); await scrollTo(c.page, "details#water"); } },
   { name: "plan-card-evacuation-open", server: "off", run: async (c) => { await plan(c, "#evacuation"); await scrollTo(c.page, "details#evacuation"); } },
   {
