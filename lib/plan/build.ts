@@ -978,6 +978,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       columns: ["Approach", "Share", "Calories", "Est. cost"],
       rows: mixRows,
     },
+    { type: "paragraph", text: "If supplies run low and activity is reduced, healthy adults can eat about half their usual amount for a while. Don't ration for children or pregnant women." },
   ];
   const foodOnHand = Math.min(a.haveAmounts?.food ?? 0, a.scenarioDays);
   if (foodOnHand > 0)
