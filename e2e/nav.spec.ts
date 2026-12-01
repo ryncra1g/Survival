@@ -152,6 +152,8 @@ test.describe("phone, 375px: bottom tab bar", () => {
       } else expect(f.y - p.y, `${t.label}: the filter is at the top of the section`).toBeLessThan(120);
       await expect(filter.getByRole("group", { name: "Stage" }).getByRole("button")).not.toHaveCount(0);
     }
+    // GRID-01: the one plain line about the grid sits with the stage filter
+    await expect(page.locator("#ch-supplies").getByTestId("stage-filter")).toContainText("This plan assumes no grid power for the length you choose.");
     // choosing a stage in one section is the choice in every section
     await page.getByRole("tab", { name: "Supplies" }).click();
     await page.locator("#ch-supplies").getByTestId("stage-filter").getByRole("button", { name: "3 days" }).click();

@@ -4,6 +4,7 @@ import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared
 import { useChecks } from "./ChecksContext";
 import { useLive, type LiveState } from "./useLiveOwned";
 import { usdRange } from "@/lib/plan/format";
+import { GRID_LINE } from "@/lib/plan/grid";
 import type { Overview } from "@/lib/plan/document";
 
 /**
@@ -42,7 +43,7 @@ export function StageFilter({ overview, planId, live }: { overview?: Overview; p
           </button>
         ))}
       </div>
-      <p className="mt-1 text-sm text-muted">Each stage includes the one before it.{stage ? ` The ${stage.label} list: ${stage.gear.filter((g) => !g.later).length} items, about ${usdRange(stage.totalLow, stage.totalHigh)}.` : ""}</p>
+      <p className="mt-1 text-sm text-muted">{GRID_LINE} Each stage includes the one before it.{stage ? ` The ${stage.label} list: ${stage.gear.filter((g) => !g.later).length} items, about ${usdRange(stage.totalLow, stage.totalHigh)}.` : ""}</p>
     </div>
   );
 }
