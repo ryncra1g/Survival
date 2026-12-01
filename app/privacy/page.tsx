@@ -13,7 +13,7 @@ export default function Privacy() {
         <li>Your email address, if you choose to give it, and when you consented and confirmed it.</li>
         <li>Clicks on Buy links: which item, and your account if you are signed in, so we know which recommendations help.</li>
         <li>Your questionnaire answers: ZIP code, household size and ages, pets, home features, heat and water, vehicles and bike, how you would leave (by car or not, a ride or transit, how far, and the kind of place), and yes/no answers about prescriptions, powered medical devices and limited mobility. We never ask for diagnoses, ID numbers, or a street address to build your plan.</li>
-        <li>What you do on your plan: the land add-on and your confirmation, what you already own and how much, your spending level, the water filter and space settings, which list you view (3 days, 2 weeks or Go further), and your checklist ticks.</li>
+        <li>What you do on your plan: the land add-on and your confirmation, what you already own and how much, your spending level, the water filter and space settings, which list you view (3 days, 2 weeks or Go further), and your checklist check-offs.</li>
         <li>If you answer yes to the prescription, powered medical device or mobility questions, we ask for your consent first. Those answers are used only to build your plan. They are encrypted, never sold, never shared for advertising, never used to choose marketing emails and never sent to an AI model.</li>
         <li>Email delivery events (delivered, opened, bounced, marked as spam) so we can measure whether plans arrive.</li>
         <li>Your IP address, used briefly to limit abuse. We don&apos;t keep it with your plan.</li>
@@ -23,9 +23,9 @@ export default function Privacy() {
       <h2 className="text-lg font-semibold">Addresses</h2>
       <p>We never ask for a street address to build your plan. The optional printable page for places you could go lets you type an address to print. It stays in your browser and is not sent to us.</p>
       <h2 className="text-lg font-semibold">Cookies and storage on your device</h2>
-      <p>We use one cookie to keep your plan open in this browser. It lasts 30 days and holds a random id, signed by us. We don&apos;t use advertising or analytics cookies. Your unfinished answers and checklist ticks are also kept in this browser&apos;s storage; clearing site data removes them.</p>
+      <p>We use one cookie to keep your plan open in this browser. It lasts 30 days and holds a random id, signed by us. We don&apos;t use advertising or analytics cookies. Your unfinished answers and checklist check-offs are also kept in this browser&apos;s storage; clearing site data removes them.</p>
       <h2 className="text-lg font-semibold">How we use it</h2>
-      <p>Email is optional. If you give it, we use it to send your plan. If you tick the reminders box and confirm your email, we send a few follow-ups in your first month and seasonal checks for your area. If you give your email but don&apos;t confirm it, we send one reminder. We don&apos;t sell your data. When an AI model helps word your plan, it receives a short description of your home and area, never your email, ZIP code or health answers, and it is never allowed to set quantities.</p>
+      <p>Email is optional. If you give it, we use it to send your plan. If you check the reminders box and confirm your email, we send a few follow-ups in your first month and seasonal checks for your area. If you give your email but don&apos;t confirm it, we send one reminder. We don&apos;t sell your data. When an AI model helps word your plan, it receives a short description of your home and area, never your email, ZIP code or health answers, and it is never allowed to set quantities.</p>
       <h2 className="text-lg font-semibold">Who helps us run this</h2>
       <ul className="list-disc pl-5 space-y-1">
         <li>Our hosting and database provider (Supabase).</li>

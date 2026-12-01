@@ -127,7 +127,7 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   expect(buildBtn.y + buildBtn.height).toBeLessThanOrEqual(page.viewportSize()!.height);
   // Clickwrap: the plan isn't built until the Terms box is ticked
   await next(page);
-  await expect(page.getByText("Please tick the box to agree to the Terms of Use")).toBeVisible();
+  await expect(page.getByText("Please check the box to agree to the Terms of Use")).toBeVisible();
   await expect(page).toHaveURL(/\/q\//);
   // UX-4: the unticked box is scrolled into view above the sticky bar, focused, with its message beside it
   await expect(page.locator("#termsConsent")).toBeFocused();

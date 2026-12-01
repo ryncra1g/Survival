@@ -525,7 +525,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   // After the filler check: this step has its own id, and must not change which counter-numbered steps exist.
   if (gearPhaseItems(cp, 2).length) d60.push(phaseStep(2, "Buy your Phase 2 (power & comfort) gear", "d60-phase2"));
 
-  d90.push(gearPhaseItems(cp, 3).length ? phaseStep(3, "Buy your Phase 3 upgrades") : "Review your shopping list and tick what you already have, so it stops suggesting it.");
+  d90.push(gearPhaseItems(cp, 3).length ? phaseStep(3, "Buy your Phase 3 upgrades") : "Review your shopping list and check off what you already have, so it stops suggesting it.");
   // Gear set aside for later (above the chosen spending level, or waiting on another item).
   if (cp.budget.deferred.length)
     d90.push({
