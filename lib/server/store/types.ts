@@ -131,6 +131,8 @@ export interface Store {
 
   addEmailEvent(e: Omit<EmailEventRow, "id">): Promise<void>;
   hasEmailEvent(userId: string, type: string): Promise<boolean>;
+  /** Email delivery records (and click records) older than this many days are deleted (12 months, run by the daily cron). Returns how many. */
+  deleteEmailEventsOlderThan(days: number): Promise<number>;
   listEmailEvents(userId: string): Promise<EmailEventRow[]>;
 
   /** Fixed-window rate limit. Returns true if the hit is allowed. */

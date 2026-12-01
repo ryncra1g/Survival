@@ -222,8 +222,10 @@ The LLM system prompt (`lib/llm/writer.ts`) repeats these rules. Code does the e
 
 ## Privacy and compliance
 
-- **Data minimization.** ZIP code only (no street address), no diagnoses (just yes/no for prescriptions and device types), no ID numbers. The answer schema has **no free-text fields**, and unknown keys are stripped.
+- **Data minimization.** ZIP code only (no street address), no diagnoses (just yes/no for prescriptions, device types and limited mobility), no ID numbers. Health answers never go to the AI model (`tests/aiinput.test.ts`). The answer schema has **no free-text fields**, and unknown keys are stripped.
 - **Encryption.** Answers and plans are AES-256-GCM encrypted at the application level, on top of Supabase's encryption at rest. PDFs live in a private bucket. Magic-link tokens are stored only as hashes.
+- **Retention.** The daily cron deletes plans and questionnaires with no confirmed email 30 days after last use, and email delivery and click records after 12 months. A confirmed account keeps its plan until the person deletes it.
+- **Cookie and browser storage.** One HttpOnly session cookie (30 days). The browser also keeps the unfinished questionnaire and the checklist ticks.
 - **No answers in URLs.** Plans are addressed by random UUIDs, and the e2e test asserts this.
 - **CAN-SPAM.** Every email has the physical address and an unsubscribe link. One-click unsubscribe is supported (RFC 8058 `List-Unsubscribe-Post`) and is HMAC-signed. Follow-ups go only to confirmed, opted-in, subscribed users.
 - **GDPR/CCPA.** Export (JSON of everything, decrypted) and delete-my-data (cascading delete, including stored PDFs) on `/account`.

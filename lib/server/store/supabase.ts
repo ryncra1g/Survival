@@ -178,6 +178,12 @@ export const supabaseStore: Store = {
   async addEmailEvent(e) {
     must(await db().from("email_events").insert(e));
   },
+  async deleteEmailEventsOlderThan(days) {
+    const cutoff = new Date(Date.now() - days * 86_400_000).toISOString();
+    const r = await db().from("email_events").delete({ count: "exact" }).lt("sent_at", cutoff);
+    if (r.error) throw new Error(r.error.message);
+    return r.count ?? 0;
+  },
   async hasEmailEvent(userId, type) {
     return (await count("email_events", (q) => q.eq("user_id", userId).eq("type", type))) > 0;
   },

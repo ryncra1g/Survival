@@ -73,6 +73,14 @@ describe("the cron route (reminder emails and the 30-day purge)", () => {
     ids.anonOld = (await mkPlan(null, 40, 40)).q.id;
     ids.anonNew = (await mkPlan(null, 3, 3)).q.id;
     ids.accountOld = (await mkPlan(ids.optedOut, 45, 45)).q.id;
+    // an email that was never confirmed: kept 30 days after last use like a plan with no email, then deleted with the person's record
+    ids.unconfOld = (await mkUser("neverconfirmed@example.com", { createdDaysAgo: 40 })).id;
+    ids.unconfOldQ = (await mkPlan(ids.unconfOld, 40, 40)).q.id;
+    ids.unconfOldPlan = (await store.listPlans(ids.unconfOld))[0].id;
+    ids.unconfNew = (await mkUser("stillwaiting@example.com", { createdDaysAgo: 10 })).id;
+    await mkPlan(ids.unconfNew, 10, 10);
+    // email delivery records: one older than 12 months (kept by nobody), one recent
+    await store.addEmailEvent({ user_id: ids.followup, type: "sent:ancient", provider_id: null, sent_at: ago(400) });
   });
   afterAll(() => vi.useRealTimers());
 
@@ -94,7 +102,7 @@ describe("the cron route (reminder emails and the 30-day purge)", () => {
   it("with the secret it sends the reminder emails, only to the people who should get them, and purges stale anonymous plans", async () => {
     const r = await run("Bearer cron-secret-value");
     expect(r.status).toBe(200);
-    const body = (await r.json()) as { ok: boolean; sent: Record<string, number>; purgedAnonymous: number };
+    const body = (await r.json()) as { ok: boolean; sent: Record<string, number>; purgedAnonymous: number; purgedUnconfirmed: number; purgedEmailEvents: number };
     expect(body.ok).toBe(true);
     // reminder emails
     expect(body.sent.confirm_reminder, "confirm reminder").toBe(1);
@@ -110,6 +118,17 @@ describe("the cron route (reminder emails and the 30-day purge)", () => {
     expect(await store.getQuestionnaire(ids.anonOld)).toBeNull();
     expect(await store.getQuestionnaire(ids.anonNew)).not.toBeNull();
     expect(await store.getQuestionnaire(ids.accountOld)).not.toBeNull(); // an account's plans are never purged
+    // an unconfirmed email: deleted 30 days after last use (the person's record, questionnaire and plan), kept before that
+    expect(body.purgedUnconfirmed).toBe(1);
+    expect(await store.getUser(ids.unconfOld)).toBeNull();
+    expect(await store.getQuestionnaire(ids.unconfOldQ)).toBeNull();
+    expect(await store.getPlan(ids.unconfOldPlan)).toBeNull();
+    expect(await store.getUser(ids.unconfNew)).not.toBeNull();
+    expect((await store.listPlans(ids.unconfNew)).length).toBe(1);
+    // email delivery records older than 12 months are deleted
+    expect(body.purgedEmailEvents).toBe(1);
+    expect(await store.hasEmailEvent(ids.followup, "sent:ancient")).toBe(false);
+    expect(await store.hasEmailEvent(ids.followup, "sent:followup_day1")).toBe(true);
   });
 
   it("is safe to run again the same day: no second email to anyone", async () => {

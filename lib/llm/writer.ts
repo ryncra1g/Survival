@@ -69,6 +69,23 @@ export function allowedTokensFor(template: string, all: Record<string, string>):
   return new Set([...tokensIn(template), ...base].filter((t) => t in all));
 }
 
+/**
+ * Health answers never go to the AI model (owner decision, 2026-11-30): prescriptions, powered medical devices, limited mobility and
+ * anything else about someone's health. The facts the builder attaches to a section are filtered here as well, as a second guard.
+ */
+export const HEALTH_FACT = /prescription|medicat|medical|device|cpap|bipap|oxygen|nebuliz|mobility|elderly|older adult|disabilit|diagnos|health|wheelchair|walker/i;
+export const safeFacts = (facts: string[]) => facts.filter((f) => !HEALTH_FACT.test(f));
+
+/** Exactly what is sent to the model for the sections still pending. */
+export function writerPayload(cp: ComputedPlan, draft: PlanDraft, pending: string[], allowed: Record<string, Set<string>>) {
+  return {
+    household: householdContext(cp),
+    sections: draft.sections
+      .filter((s) => pending.includes(s.id))
+      .map((s) => ({ id: s.id, title: s.title, template: s.summaryTemplate, tokens: [...allowed[s.id]], facts: safeFacts(s.facts) })),
+  };
+}
+
 function householdContext(cp: ComputedPlan): string[] {
   const a = cp.answers;
   const out = [
@@ -98,12 +115,7 @@ export async function writeSummaries(cp: ComputedPlan, draft: PlanDraft, opts: {
 
   while (pending.length && attempts < MAX_ATTEMPTS) {
     attempts++;
-    const payload = {
-      household: householdContext(cp),
-      sections: draft.sections
-        .filter((s) => pending.includes(s.id))
-        .map((s) => ({ id: s.id, title: s.title, template: s.summaryTemplate, tokens: [...allowed[s.id]], facts: s.facts })),
-    };
+    const payload = writerPayload(cp, draft, pending, allowed);
     try {
       const msg = await client.beta.messages.parse({
         model: LLM_MODEL,

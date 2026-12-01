@@ -19,8 +19,10 @@ export default function Terms() {
       <p>{BRAND.name} is provided &quot;as is&quot; without warranties of any kind. To the fullest extent the law allows, {owner} isn&apos;t liable for any loss, injury or damage arising from use of the plan, the products it mentions, or reliance on its content. You&apos;re responsible for how you use the information.</p>
       <h2 className="text-lg font-semibold">Products and affiliate links</h2>
       <p>Product examples and price ranges are general estimates and change often. Some Buy links are affiliate links: we may earn a commission at no extra cost to you. We don&apos;t sell products ourselves; purchases are between you and the store, under the store&apos;s terms.</p>
+      <h2 className="text-lg font-semibold">Land you add to your plan</h2>
+      <p>When you add land to your plan, you confirm it is yours or its owner has said you may use it. We don&apos;t check this, and the plan never suggests public land.</p>
       <h2 className="text-lg font-semibold">Your data</h2>
-      <p>See the <Link href="/privacy" className="underline">privacy policy</Link>. You can export or delete your data any time from <Link href="/account" className="underline">My plan</Link>.</p>
+      <p>See the <Link href="/privacy" className="underline">privacy policy</Link>. If you give your email and confirm it, you can export or delete your data any time from <Link href="/account" className="underline">My plan</Link>. If you don&apos;t, your plan is deleted automatically 30 days after you last used it.</p>
       <h2 className="text-lg font-semibold">Changes</h2>
       <p>We may update these terms; the current version is always on this page.</p>
     </div>
