@@ -141,7 +141,7 @@ describe("pairwise: what people have (or don't) steers products, skills and cons
       const drive = isDrive(a.evacuation.destination) && !!a.evacuation.distanceMiles;
       // D4: every plan has "When you must leave", with the override line and the backup-destination step
       expect(section(r, "evacuation"), why).toBe(true);
-      expect(t, why).toContain("Official evacuation orders override this plan.");
+      expect(t, why).toContain("Official evacuation orders override this plan");
       expect(t, why).toContain("Add your backup destination");
       if (!a.pets.length) expect(offered(r, "pet-kit"), why).toBe(false);
       if (!a.childrenAges.length) expect(offered(r, "morale-kit"), why).toBe(false);

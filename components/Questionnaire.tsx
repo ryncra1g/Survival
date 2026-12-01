@@ -262,7 +262,7 @@ const SCREENS: Screen[] = [
             </div>
           )}
         </Group>
-        <Group label="Is anyone elderly or has limited mobility?">
+        <Group label="Does anyone in your household have trouble getting around?">
           <YesNo value={a.elderlyOrMobility} onChange={(elderlyOrMobility) => set({ elderlyOrMobility })} />
         </Group>
       </>

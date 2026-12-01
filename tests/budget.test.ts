@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { SEED_CATALOG } from "@/lib/catalog/seed";
 import { computePlan } from "@/lib/rules/engine";
 import { DEFAULT_CONSTANTS } from "@/lib/rules/constants";
-import { compareOptions, GEAR_TOTAL_LABEL, gearTotal } from "@/lib/plan/compare";
+import { compareOptions, gearTotal } from "@/lib/plan/compare";
+import { listTotals, usd } from "@/lib/plan/format";
 import type { LevelOption } from "@/lib/plan/document";
 import { PERSONAS } from "./fixtures/personas";
 import { at, SAMPLE_HOUSEHOLD } from "./fixtures/households";
@@ -57,9 +58,9 @@ describe("D3: Compare options", () => {
     const c = compareOptions(levels, budget);
     expect(c.current?.level).toBe("standard");
     // UX-11: the new total is the whole gear list as a range, like the budget section: $1,200–$1,600 with this slot's
-    // $100–140 swapped for $40–60 → $1,140–$1,520; for $300–400 → $1,400–$1,860 (middle $1,630, $130 over $1,500).
-    expect(c.lower).toEqual([{ level: "essential", name: "Jugs", price: "$40–60", diff: "−$70", newTotal: "$1,140–$1,520" }]);
-    expect(c.upgrade).toEqual([{ level: "premium", name: "Bricks", price: "$300–400", diff: "+$230", newTotal: "$1,400–$1,860" }]);
+    // $100–140 swapped for $40–60 → $1,140–$1,520; for $300–400 → $1,400–$1,860. Shown rounded (nearest $100, nearest $10 under $100).
+    expect(c.lower).toEqual([{ level: "essential", name: "Jugs", price: "$40–60", diff: "−$70", newTotal: "$1,100–$1,500" }]);
+    expect(c.upgrade).toEqual([{ level: "premium", name: "Bricks", price: "$300–400", diff: "+$200", newTotal: "$1,400–$1,900" }]);
   });
   it("never mentions a budget to go over: no 'over your budget' anywhere in the plan, at any spending level", async () => {
     for (const spending of ["essential", "standard", "premium"] as const)
@@ -83,7 +84,9 @@ describe("one plan total (UX-11)", () => {
       const r = await buildPlan(h.a);
       const budget = r.document.overview!.budget!;
       const key = r.document.sections.find((s) => s.id === "budget")!.key!;
-      expect(key).toEqual({ value: gearTotal(budget), label: GEAR_TOTAL_LABEL });
+      // UX-31: the card shows the gear range, with the food and supplies lines named beside it (one total everywhere).
+      const t = listTotals(budget);
+      expect(key).toEqual({ value: gearTotal(budget), label: t.supplies > 0 ? `gear, plus food and supplies about ${usd(t.supplies)}` : "gear" });
       // Swapping a slot for an option at the same prices must give back exactly that total.
       const slot = r.document.sections.flatMap((s) => s.blocks).flatMap((b) => (b.type === "products" ? b.items : [])).find((i) => i.levels?.some((l) => l.selected && l.low !== undefined));
       if (!slot?.levels) return;

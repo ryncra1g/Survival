@@ -29,7 +29,7 @@ export function FollowupToggle({ initial }: { initial: boolean }) {
         setOn(v);
         await post("/api/account/prefs", { followups: v });
       }} />
-      <span>Send me occasional reminders (day 3, day 30, and seasonal checks for my area).</span>
+      <span>Send me a few follow-ups in my first month and seasonal checks for my area.</span>
     </label>
   );
 }

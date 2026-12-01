@@ -301,7 +301,7 @@
                 "Reliance Aqua-Tainer 7 gal",
                 "Scepter 7 gal water container"
               ],
-              "price": "Typical $20–$35 each",
+              "price": "Typical $20–$40 each",
               "qty": "× 8",
               "buyable": true,
               "emailSafe": false,
@@ -310,7 +310,7 @@
                 {
                   "level": "essential",
                   "name": "Gallon water jugs or refilled bottles (low-cost)",
-                  "price": "$54–$81",
+                  "price": "$50–$80",
                   "selected": false,
                   "low": 54,
                   "high": 81
@@ -318,7 +318,7 @@
                 {
                   "level": "standard",
                   "name": "7-gallon water container",
-                  "price": "$160–$280",
+                  "price": "$200–$300",
                   "selected": true,
                   "low": 160,
                   "high": 280
@@ -326,7 +326,7 @@
                 {
                   "level": "premium",
                   "name": "Stackable water bricks",
-                  "price": "$400–$560",
+                  "price": "$400–$600",
                   "selected": false,
                   "low": 400,
                   "high": 560
@@ -357,7 +357,7 @@
               "models": [
                 "WaterBOB 100 gal"
               ],
-              "price": "Typical $25–$40 each",
+              "price": "Typical $30–$40 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -372,7 +372,7 @@
                 "Platypus GravityWorks 4L",
                 "Sawyer Gravity system"
               ],
-              "price": "Typical $90–$140 each",
+              "price": "Typical $90–$100 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -381,7 +381,7 @@
                 {
                   "level": "essential",
                   "name": "Hollow-fiber water filter",
-                  "price": "$35–$90",
+                  "price": "$40–$90",
                   "selected": false,
                   "low": 35,
                   "high": 90
@@ -389,7 +389,7 @@
                 {
                   "level": "standard",
                   "name": "Gravity bag filter",
-                  "price": "$90–$140",
+                  "price": "$90–$100",
                   "selected": true,
                   "low": 90,
                   "high": 140
@@ -397,7 +397,7 @@
                 {
                   "level": "premium",
                   "name": "Countertop gravity filter",
-                  "price": "$250–$450",
+                  "price": "$300–$500",
                   "selected": false,
                   "low": 250,
                   "high": 450
@@ -413,7 +413,7 @@
               "models": [
                 "Any store brand"
               ],
-              "price": "Typical $4–$8 each",
+              "price": "Typical under $10 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -428,7 +428,7 @@
                 "Black Diamond Astro",
                 "Energizer Vision headlamp"
               ],
-              "price": "Typical $15–$30 each",
+              "price": "Typical $20–$30 each",
               "qty": "× 4",
               "buyable": true,
               "emailSafe": false,
@@ -473,7 +473,7 @@
                 "Anker PowerCore 20K",
                 "INIU 20000 mAh"
               ],
-              "price": "Typical $25–$45 each",
+              "price": "Typical $30–$50 each",
               "qty": "× 2",
               "buyable": true,
               "emailSafe": false,
@@ -502,7 +502,7 @@
               "models": [
                 "Rubbermaid appliance thermometer"
               ],
-              "price": "Typical $8–$15 each",
+              "price": "Typical $10–$20 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -517,7 +517,7 @@
                 "Any sturdy lidded storage tote",
                 "A rolling tote if you will need to move it"
               ],
-              "price": "Typical $15–$40 each",
+              "price": "Typical $20–$40 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -613,7 +613,7 @@
             },
             {
               "id": "month-10",
-              "text": "Buy the rest of your Phase 1 (life safety) gear: 17 items, about $992–$1,933.",
+              "text": "Buy the rest of your Phase 1 (life safety) gear: 17 items, about $1,000–$1,900.",
               "buy": [
                 "co-alarm",
                 "water-jug",
@@ -795,7 +795,7 @@
             },
             {
               "id": "d60-phase2",
-              "text": "Buy your Phase 2 (power & comfort) gear: 12 items, about $2,595–$5,300.",
+              "text": "Buy your Phase 2 (power & comfort) gear: 12 items, about $2,600–$5,300.",
               "buy": [
                 "generator-dual",
                 "gen-cord",
@@ -817,7 +817,7 @@
             },
             {
               "id": "d90-22",
-              "text": "Buy your Phase 3 upgrades: 10 items, about $900–$2,220.",
+              "text": "Buy your Phase 3 upgrades: 10 items, about $900–$2,200.",
               "buy": [
                 "power-station-house",
                 "gmrs",
@@ -1989,13 +1989,13 @@
               "Ready-to-eat: canned meals, soups, pouches",
               "16%",
               "about 98,000 kcal (check the labels)",
-              "$294"
+              "$300"
             ],
             [
               "Bulk staples you store yourself",
               "84%",
               "532,000 kcal: 551 lb (table below)",
-              "$1,081"
+              "$1,100"
             ]
           ],
           "kind": "know"
@@ -2026,49 +2026,49 @@
               "Rolled oats",
               "32",
               "13 × 42-oz canister",
-              "$65"
+              "$70"
             ],
             [
               "Pasta",
               "32",
               "32 × 1-lb box",
-              "$48"
+              "$50"
             ],
             [
               "Peanut butter",
               "17",
               "7 × 40-oz jar",
-              "$49"
+              "$50"
             ],
             [
               "Cooking oil",
               "11",
               "2 × 1-gal jug",
-              "$28"
+              "$30"
             ],
             [
               "Canned protein (chicken, tuna, beans)",
               "71",
               "92 × 12.5-oz can",
-              "$276"
+              "$300"
             ],
             [
               "Canned fruit & vegetables",
               "242",
               "258 × 15-oz can",
-              "$335"
+              "$300"
             ],
             [
               "Powdered milk",
               "17",
               "5 × 4-lb bag",
-              "$110"
+              "$100"
             ],
             [
               "Total",
               "551",
               "",
-              "$1,081"
+              "$1,100"
             ]
           ],
           "kind": "know"
@@ -2113,8 +2113,8 @@
           "rows": [
             [
               "Cost for your whole supply",
-              "$1,234",
-              "$1,890",
+              "$1,200",
+              "$1,900",
               "$7,700–$12,100"
             ],
             [
@@ -2162,7 +2162,7 @@
             {
               "level": "mix",
               "name": "Recommended mix: 84% bulk staples, 16% ready-to-eat",
-              "price": "$1,375",
+              "price": "$1,400",
               "selected": true,
               "low": 1375,
               "high": 1375
@@ -2170,7 +2170,7 @@
             {
               "level": "essential",
               "name": "Bulk staples you store yourself",
-              "price": "$1,234",
+              "price": "$1,200",
               "selected": false,
               "low": 1234,
               "high": 1234
@@ -2178,7 +2178,7 @@
             {
               "level": "standard",
               "name": "Ready-to-eat: canned meals and pouches",
-              "price": "$1,890",
+              "price": "$1,900",
               "selected": false,
               "low": 1890,
               "high": 1890
@@ -2953,7 +2953,7 @@
           "type": "callout",
           "tone": "danger",
           "title": "Official evacuation orders override this plan",
-          "text": "Official evacuation orders override this plan. If officials tell you to leave, go, using the routes they give.",
+          "text": "If officials tell you to leave, go, using the routes they give.",
           "kind": "know"
         },
         {
@@ -3089,7 +3089,7 @@
                 "Midland GXT1000VP4",
                 "Motorola Talkabout T470"
               ],
-              "price": "Typical $60–$150 each",
+              "price": "Typical $60–$200 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -3098,7 +3098,7 @@
                 {
                   "level": "essential",
                   "name": "FRS walkie-talkies",
-                  "price": "$25–$45",
+                  "price": "$30–$50",
                   "selected": false,
                   "low": 25,
                   "high": 45
@@ -3106,7 +3106,7 @@
                 {
                   "level": "standard",
                   "name": "GMRS/FRS handheld radios",
-                  "price": "$60–$150",
+                  "price": "$60–$200",
                   "selected": true,
                   "low": 60,
                   "high": 150
@@ -3131,7 +3131,7 @@
                 "Osprey Daylite",
                 "REI Ruckpack 40"
               ],
-              "price": "Typical $40–$120 each",
+              "price": "Typical $40–$100 each",
               "qty": "× 2",
               "buyable": true,
               "emailSafe": false,
@@ -3148,7 +3148,7 @@
                 {
                   "level": "standard",
                   "name": "Go-bag backpack",
-                  "price": "$80–$240",
+                  "price": "$80–$200",
                   "selected": true,
                   "low": 80,
                   "high": 240
@@ -3182,7 +3182,7 @@
                 {
                   "level": "essential",
                   "name": "Basic vehicle kit",
-                  "price": "$35–$70",
+                  "price": "$40–$70",
                   "selected": false,
                   "low": 35,
                   "high": 70
@@ -3215,7 +3215,7 @@
                 "Coleman Skydome 6",
                 "REI Base Camp 6"
               ],
-              "price": "Typical $150–$450 each",
+              "price": "Typical $200–$500 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -3232,7 +3232,7 @@
                 {
                   "level": "standard",
                   "name": "Tent + tarps",
-                  "price": "$150–$450",
+                  "price": "$200–$500",
                   "selected": true,
                   "low": 150,
                   "high": 450
@@ -3531,10 +3531,10 @@
       "id": "budget",
       "number": 18,
       "title": "Cost by phase",
-      "summary": "At the Standard spending level, the whole list comes to about $7,735. Phase 1 buys life safety first.",
+      "summary": "At the Standard spending level, the whole list is gear $4,500–$9,500 + food and supplies about $1,700. Phase 1 buys life safety first.",
       "key": {
-        "value": "$6,167–$11,133",
-        "label": "whole gear list"
+        "value": "$4,500–$9,500",
+        "label": "gear, plus food and supplies about $1,700"
       },
       "blocks": [
         {
@@ -3555,25 +3555,25 @@
             [
               "  Toilet paper (52 rolls) + waste bags (56)",
               "",
-              "$53",
+              "$50",
               ""
             ],
             [
               "  Diapers (540) + wipes (9 packs)",
               "",
-              "$171",
+              "$200",
               ""
             ],
             [
               "  Carbon monoxide alarm",
               "× 4",
-              "$80–$160",
+              "$80–$200",
               "Essential"
             ],
             [
               "  7-gallon water container",
               "× 8",
-              "$160–$280",
+              "$200–$300",
               ""
             ],
             [
@@ -3585,25 +3585,25 @@
             [
               "  Bathtub water bladder",
               "",
-              "$25–$40",
+              "$30–$40",
               ""
             ],
             [
               "  Gravity bag filter",
               "",
-              "$90–$140",
+              "$90–$100",
               ""
             ],
             [
               "  Unscented household bleach",
               "",
-              "$4–$8",
+              "under $10",
               "Essential"
             ],
             [
               "  Headlamps + LED lanterns",
               "× 4",
-              "$60–$120",
+              "$60–$100",
               "Essential"
             ],
             [
@@ -3627,19 +3627,19 @@
             [
               "  Fire extinguisher",
               "× 3",
-              "$90–$180",
+              "$90–$200",
               ""
             ],
             [
               "  Fridge/freezer thermometers",
               "",
-              "$8–$15",
+              "$10–$20",
               ""
             ],
             [
               "  Home kit tote (3-day kit)",
               "",
-              "$15–$40",
+              "$20–$40",
               ""
             ],
             [
@@ -3657,7 +3657,7 @@
             [
               "  Cold-rated sleeping bags",
               "× 4",
-              "$160–$360",
+              "$200–$400",
               ""
             ],
             [
@@ -3669,7 +3669,7 @@
             [
               "  Phase 1 subtotal",
               "",
-              "~$1,688",
+              "~$1,700",
               ""
             ],
             [
@@ -3681,13 +3681,13 @@
             [
               "  Food, first 30 days",
               "",
-              "$458",
+              "$500",
               ""
             ],
             [
               "  Pet food (54 lb)",
               "",
-              "$81",
+              "$80",
               ""
             ],
             [
@@ -3699,13 +3699,13 @@
             [
               "  Generator cord + outdoor extension cords",
               "",
-              "$60–$120",
+              "$60–$100",
               ""
             ],
             [
               "  5-gallon gas cans + stabilizer",
               "× 6",
-              "$180–$270",
+              "$200–$300",
               ""
             ],
             [
@@ -3717,13 +3717,13 @@
             [
               "  Flood kit",
               "",
-              "$50–$150",
+              "$50–$200",
               ""
             ],
             [
               "  20-lb propane cylinders",
               "× 2",
-              "$100–$140",
+              "$100",
               ""
             ],
             [
@@ -3735,13 +3735,13 @@
             [
               "  Food storage buckets",
               "× 8",
-              "$160–$280",
+              "$200–$300",
               ""
             ],
             [
               "  Emergency toilet kit",
               "",
-              "$25–$50",
+              "$30–$50",
               ""
             ],
             [
@@ -3753,7 +3753,7 @@
             [
               "  Battery backup sump pump",
               "",
-              "$250–$500",
+              "$300–$500",
               ""
             ],
             [
@@ -3765,7 +3765,7 @@
             [
               "  Phase 2 subtotal",
               "",
-              "~$4,487",
+              "~$4,500",
               ""
             ],
             [
@@ -3777,7 +3777,7 @@
             [
               "  Food, days 31–90 (build up with each grocery trip)",
               "",
-              "$917",
+              "$900",
               "Ongoing, from grocery budget"
             ],
             [
@@ -3789,7 +3789,7 @@
             [
               "  GMRS/FRS handheld radios",
               "",
-              "$60–$150",
+              "$60–$200",
               ""
             ],
             [
@@ -3819,7 +3819,7 @@
             [
               "  Go-bag backpack",
               "× 2",
-              "$80–$240",
+              "$80–$200",
               ""
             ],
             [
@@ -3831,7 +3831,7 @@
             [
               "  Tent + tarps",
               "",
-              "$150–$450",
+              "$200–$500",
               ""
             ],
             [
@@ -3843,19 +3843,19 @@
             [
               "  Phase 3 subtotal",
               "",
-              "~$1,560",
+              "~$1,600",
               ""
             ],
             [
-              "Total (midpoint estimate)",
+              "Total",
               "",
-              "~$7,735",
+              "gear $4,500–$9,500 + food and supplies about $1,700",
               ""
             ],
             [
               "Plus ongoing food build-up",
               "",
-              "~$917",
+              "~$900",
               "Spread over grocery trips"
             ]
           ],
@@ -3925,7 +3925,7 @@
                 "Reliance Aqua-Tainer 7 gal",
                 "Scepter 7 gal water container"
               ],
-              "price": "Typical $20–$35 each",
+              "price": "Typical $20–$40 each",
               "qty": "× 8",
               "buyable": true,
               "emailSafe": false,
@@ -3934,7 +3934,7 @@
                 {
                   "level": "essential",
                   "name": "Gallon water jugs or refilled bottles (low-cost)",
-                  "price": "$54–$81",
+                  "price": "$50–$80",
                   "selected": false,
                   "low": 54,
                   "high": 81
@@ -3942,7 +3942,7 @@
                 {
                   "level": "standard",
                   "name": "7-gallon water container",
-                  "price": "$160–$280",
+                  "price": "$200–$300",
                   "selected": true,
                   "low": 160,
                   "high": 280
@@ -3950,7 +3950,7 @@
                 {
                   "level": "premium",
                   "name": "Stackable water bricks",
-                  "price": "$400–$560",
+                  "price": "$400–$600",
                   "selected": false,
                   "low": 400,
                   "high": 560
@@ -3981,7 +3981,7 @@
               "models": [
                 "WaterBOB 100 gal"
               ],
-              "price": "Typical $25–$40 each",
+              "price": "Typical $30–$40 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -3996,7 +3996,7 @@
                 "Platypus GravityWorks 4L",
                 "Sawyer Gravity system"
               ],
-              "price": "Typical $90–$140 each",
+              "price": "Typical $90–$100 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4005,7 +4005,7 @@
                 {
                   "level": "essential",
                   "name": "Hollow-fiber water filter",
-                  "price": "$35–$90",
+                  "price": "$40–$90",
                   "selected": false,
                   "low": 35,
                   "high": 90
@@ -4013,7 +4013,7 @@
                 {
                   "level": "standard",
                   "name": "Gravity bag filter",
-                  "price": "$90–$140",
+                  "price": "$90–$100",
                   "selected": true,
                   "low": 90,
                   "high": 140
@@ -4021,7 +4021,7 @@
                 {
                   "level": "premium",
                   "name": "Countertop gravity filter",
-                  "price": "$250–$450",
+                  "price": "$300–$500",
                   "selected": false,
                   "low": 250,
                   "high": 450
@@ -4037,7 +4037,7 @@
               "models": [
                 "Any store brand"
               ],
-              "price": "Typical $4–$8 each",
+              "price": "Typical under $10 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4052,7 +4052,7 @@
                 "Black Diamond Astro",
                 "Energizer Vision headlamp"
               ],
-              "price": "Typical $15–$30 each",
+              "price": "Typical $20–$30 each",
               "qty": "× 4",
               "buyable": true,
               "emailSafe": false,
@@ -4097,7 +4097,7 @@
                 "Anker PowerCore 20K",
                 "INIU 20000 mAh"
               ],
-              "price": "Typical $25–$45 each",
+              "price": "Typical $30–$50 each",
               "qty": "× 2",
               "buyable": true,
               "emailSafe": false,
@@ -4126,7 +4126,7 @@
               "models": [
                 "Rubbermaid appliance thermometer"
               ],
-              "price": "Typical $8–$15 each",
+              "price": "Typical $10–$20 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4141,7 +4141,7 @@
                 "Any sturdy lidded storage tote",
                 "A rolling tote if you will need to move it"
               ],
-              "price": "Typical $15–$40 each",
+              "price": "Typical $20–$40 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4223,7 +4223,7 @@
                 {
                   "level": "essential",
                   "name": "Small inverter generator",
-                  "price": "$790–$1,590",
+                  "price": "$800–$1,600",
                   "selected": false,
                   "low": 790,
                   "high": 1590
@@ -4231,7 +4231,7 @@
                 {
                   "level": "standard",
                   "name": "Dual-fuel inverter generator",
-                  "price": "$1,140–$1,890",
+                  "price": "$1,100–$1,900",
                   "selected": true,
                   "low": 1140,
                   "high": 1890
@@ -4256,7 +4256,7 @@
                 "Conntek L14-30 25 ft",
                 "Southwire 12/3 outdoor cord"
               ],
-              "price": "Typical $60–$120 each",
+              "price": "Typical $60–$100 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4271,7 +4271,7 @@
                 "Scepter SmartControl 5 gal",
                 "STA-BIL Storage"
               ],
-              "price": "Typical $30–$45 each",
+              "price": "Typical $30–$50 each",
               "qty": "× 6",
               "buyable": true,
               "emailSafe": false,
@@ -4301,7 +4301,7 @@
                 "Quick Dam water-activated bags",
                 "Sterilite latching totes"
               ],
-              "price": "Typical $50–$150 each",
+              "price": "Typical $50–$200 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4346,7 +4346,7 @@
                 "Gamma Seal lid kit",
                 "ShieldPro mylar kit"
               ],
-              "price": "Typical $20–$35 each",
+              "price": "Typical $20–$40 each",
               "qty": "× 8",
               "buyable": true,
               "emailSafe": false,
@@ -4361,7 +4361,7 @@
                 "Reliance Luggable Loo",
                 "Camco bucket toilet seat"
               ],
-              "price": "Typical $25–$50 each",
+              "price": "Typical $30–$50 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4385,7 +4385,7 @@
                 {
                   "level": "essential",
                   "name": "Window protection (plywood or film)",
-                  "price": "$150–$300",
+                  "price": "$200–$300",
                   "selected": false,
                   "low": 150,
                   "high": 300
@@ -4410,7 +4410,7 @@
                 "Basement Watchdog Big Dog",
                 "Wayne ESP25"
               ],
-              "price": "Typical $250–$500 each",
+              "price": "Typical $300–$500 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4474,7 +4474,7 @@
                 "Midland GXT1000VP4",
                 "Motorola Talkabout T470"
               ],
-              "price": "Typical $60–$150 each",
+              "price": "Typical $60–$200 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4483,7 +4483,7 @@
                 {
                   "level": "essential",
                   "name": "FRS walkie-talkies",
-                  "price": "$25–$45",
+                  "price": "$30–$50",
                   "selected": false,
                   "low": 25,
                   "high": 45
@@ -4491,7 +4491,7 @@
                 {
                   "level": "standard",
                   "name": "GMRS/FRS handheld radios",
-                  "price": "$60–$150",
+                  "price": "$60–$200",
                   "selected": true,
                   "low": 60,
                   "high": 150
@@ -4574,7 +4574,7 @@
                 "Osprey Daylite",
                 "REI Ruckpack 40"
               ],
-              "price": "Typical $40–$120 each",
+              "price": "Typical $40–$100 each",
               "qty": "× 2",
               "buyable": true,
               "emailSafe": false,
@@ -4591,7 +4591,7 @@
                 {
                   "level": "standard",
                   "name": "Go-bag backpack",
-                  "price": "$80–$240",
+                  "price": "$80–$200",
                   "selected": true,
                   "low": 80,
                   "high": 240
@@ -4625,7 +4625,7 @@
                 {
                   "level": "essential",
                   "name": "Basic vehicle kit",
-                  "price": "$35–$70",
+                  "price": "$40–$70",
                   "selected": false,
                   "low": 35,
                   "high": 70
@@ -4658,7 +4658,7 @@
                 "Coleman Skydome 6",
                 "REI Base Camp 6"
               ],
-              "price": "Typical $150–$450 each",
+              "price": "Typical $200–$500 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4675,7 +4675,7 @@
                 {
                   "level": "standard",
                   "name": "Tent + tarps",
-                  "price": "$150–$450",
+                  "price": "$200–$500",
                   "selected": true,
                   "low": 150,
                   "high": 450
@@ -4786,7 +4786,8 @@
     "budget": {
       "label": "Standard",
       "totalLow": 6167,
-      "totalHigh": 11133
+      "totalHigh": 11133,
+      "suppliesCost": 1680
     },
     "stats": [
       {
@@ -5545,6 +5546,7 @@
         ],
         "totalLow": 1373,
         "totalHigh": 2879,
+        "suppliesCost": 81,
         "print": {
           "subtitle": "4 people · Long Island · 3 days · Standard spending",
           "stats": [
@@ -5866,7 +5868,7 @@
                         "Reliance Aqua-Tainer 7 gal",
                         "Scepter 7 gal water container"
                       ],
-                      "price": "Typical $20–$35 each",
+                      "price": "Typical $20–$40 each",
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
@@ -5875,7 +5877,7 @@
                         {
                           "level": "essential",
                           "name": "Gallon water jugs or refilled bottles (low-cost)",
-                          "price": "$12–$18",
+                          "price": "$10–$20",
                           "selected": false,
                           "low": 12,
                           "high": 18
@@ -5891,7 +5893,7 @@
                         {
                           "level": "premium",
                           "name": "Stackable water bricks",
-                          "price": "$100–$140",
+                          "price": "$100",
                           "selected": false,
                           "low": 100,
                           "high": 140
@@ -5922,7 +5924,7 @@
                       "models": [
                         "WaterBOB 100 gal"
                       ],
-                      "price": "Typical $25–$40 each",
+                      "price": "Typical $30–$40 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -5936,7 +5938,7 @@
                       "models": [
                         "Any store brand"
                       ],
-                      "price": "Typical $4–$8 each",
+                      "price": "Typical under $10 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -5951,7 +5953,7 @@
                         "Black Diamond Astro",
                         "Energizer Vision headlamp"
                       ],
-                      "price": "Typical $15–$30 each",
+                      "price": "Typical $20–$30 each",
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
@@ -5996,7 +5998,7 @@
                         "Anker PowerCore 20K",
                         "INIU 20000 mAh"
                       ],
-                      "price": "Typical $25–$45 each",
+                      "price": "Typical $30–$50 each",
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
@@ -6025,7 +6027,7 @@
                       "models": [
                         "Rubbermaid appliance thermometer"
                       ],
-                      "price": "Typical $8–$15 each",
+                      "price": "Typical $10–$20 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -6040,7 +6042,7 @@
                         "Any sturdy lidded storage tote",
                         "A rolling tote if you will need to move it"
                       ],
-                      "price": "Typical $15–$40 each",
+                      "price": "Typical $20–$40 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -6136,7 +6138,7 @@
                     },
                     {
                       "id": "month-10",
-                      "text": "Buy the rest of your Phase 1 (life safety) gear: 16 items, about $782–$1,583.",
+                      "text": "Buy the rest of your Phase 1 (life safety) gear: 16 items, about $800–$1,600.",
                       "buy": [
                         "co-alarm",
                         "water-jug",
@@ -6275,7 +6277,7 @@
                     },
                     {
                       "id": "d60-phase2",
-                      "text": "Buy your Phase 2 (power & comfort) gear: 4 items, about $255–$600.",
+                      "text": "Buy your Phase 2 (power & comfort) gear: 4 items, about $300–$600.",
                       "buy": [
                         "flood-kit",
                         "toilet-kit",
@@ -6289,7 +6291,7 @@
                     },
                     {
                       "id": "d90-19",
-                      "text": "Buy your Phase 3 upgrades: 6 items, about $255–$615.",
+                      "text": "Buy your Phase 3 upgrades: 6 items, about $300–$600.",
                       "buy": [
                         "frs-radios",
                         "docs-pouch",
@@ -7335,7 +7337,7 @@
                       "Ready-to-eat: canned meals, soups, pouches",
                       "100%",
                       "about 21,000 kcal (check the labels)",
-                      "$63"
+                      "$60"
                     ]
                   ],
                   "kind": "know"
@@ -7354,61 +7356,61 @@
                       "White rice",
                       "4",
                       "1 × 20-lb bag",
-                      "$18"
+                      "$20"
                     ],
                     [
                       "Dry beans/lentils",
                       "2",
                       "1 × 10-lb bag",
-                      "$16"
+                      "$20"
                     ],
                     [
                       "Rolled oats",
                       "2",
                       "1 × 42-oz canister",
-                      "$5"
+                      "$10"
                     ],
                     [
                       "Pasta",
                       "2",
                       "2 × 1-lb box",
-                      "$3"
+                      "$10"
                     ],
                     [
                       "Peanut butter",
                       "1",
                       "1 × 40-oz jar",
-                      "$7"
+                      "$10"
                     ],
                     [
                       "Cooking oil",
                       "1",
                       "1 × 1-gal jug",
-                      "$14"
+                      "$10"
                     ],
                     [
                       "Canned protein (chicken, tuna, beans)",
                       "3",
                       "4 × 12.5-oz can",
-                      "$12"
+                      "$10"
                     ],
                     [
                       "Canned fruit & vegetables",
                       "10",
                       "11 × 15-oz can",
-                      "$14"
+                      "$10"
                     ],
                     [
                       "Powdered milk",
                       "1",
                       "1 × 4-lb bag",
-                      "$22"
+                      "$20"
                     ],
                     [
                       "Total",
                       "26",
                       "",
-                      "$111"
+                      "$100"
                     ]
                   ],
                   "detail": true,
@@ -7454,8 +7456,8 @@
                   "rows": [
                     [
                       "Cost for your whole supply",
-                      "$111",
-                      "$63",
+                      "$100",
+                      "$60",
                       "$700–$1,100"
                     ],
                     [
@@ -7502,7 +7504,7 @@
                     {
                       "level": "mix",
                       "name": "Recommended mix: all ready-to-eat",
-                      "price": "$63",
+                      "price": "$60",
                       "selected": true,
                       "low": 63,
                       "high": 63
@@ -7510,7 +7512,7 @@
                     {
                       "level": "essential",
                       "name": "Bulk staples you store yourself",
-                      "price": "$111",
+                      "price": "$100",
                       "selected": false,
                       "low": 111,
                       "high": 111
@@ -7518,7 +7520,7 @@
                     {
                       "level": "standard",
                       "name": "Ready-to-eat: canned meals and pouches",
-                      "price": "$63",
+                      "price": "$60",
                       "selected": false,
                       "low": 63,
                       "high": 63
@@ -8279,7 +8281,7 @@
                   "type": "callout",
                   "tone": "danger",
                   "title": "Official evacuation orders override this plan",
-                  "text": "Official evacuation orders override this plan. If officials tell you to leave, go, using the routes they give.",
+                  "text": "If officials tell you to leave, go, using the routes they give.",
                   "kind": "know"
                 },
                 {
@@ -8415,7 +8417,7 @@
                         "Motorola Talkabout T110",
                         "Cobra RX100"
                       ],
-                      "price": "Typical $25–$45 each",
+                      "price": "Typical $30–$50 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -8431,7 +8433,7 @@
                         "Osprey Daylite",
                         "REI Ruckpack 40"
                       ],
-                      "price": "Typical $40–$120 each",
+                      "price": "Typical $40–$100 each",
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
@@ -8448,7 +8450,7 @@
                         {
                           "level": "standard",
                           "name": "Go-bag backpack",
-                          "price": "$80–$240",
+                          "price": "$80–$200",
                           "selected": true,
                           "low": 80,
                           "high": 240
@@ -8474,7 +8476,7 @@
                         {
                           "level": "essential",
                           "name": "Basic vehicle kit",
-                          "price": "$35–$70",
+                          "price": "$40–$70",
                           "selected": false,
                           "low": 35,
                           "high": 70
@@ -8758,10 +8760,10 @@
               "id": "budget",
               "number": 18,
               "title": "Cost by phase",
-              "summary": "At the Standard spending level, the whole list comes to about $2,128. Phase 1 buys life safety first.",
+              "summary": "At the Standard spending level, the whole list is gear $1,300–$2,800 + food and supplies about $80. Phase 1 buys life safety first.",
               "key": {
-                "value": "$1,373–$2,879",
-                "label": "whole gear list"
+                "value": "$1,300–$2,800",
+                "label": "gear, plus food and supplies about $80"
               },
               "blocks": [
                 {
@@ -8782,19 +8784,19 @@
                     [
                       "  Toilet paper (4 rolls) + waste bags (12)",
                       "",
-                      "$6",
+                      "$10",
                       ""
                     ],
                     [
                       "  Diapers (18) + wipes (1 packs)",
                       "",
-                      "$9",
+                      "$10",
                       ""
                     ],
                     [
                       "  Carbon monoxide alarm",
                       "× 4",
-                      "$80–$160",
+                      "$80–$200",
                       "Essential"
                     ],
                     [
@@ -8812,19 +8814,19 @@
                     [
                       "  Bathtub water bladder",
                       "",
-                      "$25–$40",
+                      "$30–$40",
                       ""
                     ],
                     [
                       "  Unscented household bleach",
                       "",
-                      "$4–$8",
+                      "under $10",
                       "Essential"
                     ],
                     [
                       "  Headlamps + LED lanterns",
                       "× 4",
-                      "$60–$120",
+                      "$60–$100",
                       "Essential"
                     ],
                     [
@@ -8848,19 +8850,19 @@
                     [
                       "  Fire extinguisher",
                       "× 3",
-                      "$90–$180",
+                      "$90–$200",
                       ""
                     ],
                     [
                       "  Fridge/freezer thermometers",
                       "",
-                      "$8–$15",
+                      "$10–$20",
                       ""
                     ],
                     [
                       "  Home kit tote (3-day kit)",
                       "",
-                      "$15–$40",
+                      "$20–$40",
                       ""
                     ],
                     [
@@ -8878,7 +8880,7 @@
                     [
                       "  Cold-rated sleeping bags",
                       "× 4",
-                      "$160–$360",
+                      "$200–$400",
                       ""
                     ],
                     [
@@ -8890,7 +8892,7 @@
                     [
                       "  Phase 1 subtotal",
                       "",
-                      "~$1,199",
+                      "~$1,200",
                       ""
                     ],
                     [
@@ -8902,31 +8904,31 @@
                     [
                       "  Food, first 3 days",
                       "",
-                      "$63",
+                      "$60",
                       ""
                     ],
                     [
                       "  Pet food (2 lb)",
                       "",
-                      "$3",
+                      "$10",
                       ""
                     ],
                     [
                       "  Flood kit",
                       "",
-                      "$50–$150",
+                      "$50–$200",
                       ""
                     ],
                     [
                       "  Emergency toilet kit",
                       "",
-                      "$25–$50",
+                      "$30–$50",
                       ""
                     ],
                     [
                       "  Window protection (plywood or film)",
                       "",
-                      "$150–$300",
+                      "$200–$300",
                       ""
                     ],
                     [
@@ -8938,7 +8940,7 @@
                     [
                       "  Phase 2 subtotal",
                       "",
-                      "~$494",
+                      "~$500",
                       ""
                     ],
                     [
@@ -8950,7 +8952,7 @@
                     [
                       "  FRS walkie-talkies",
                       "",
-                      "$25–$45",
+                      "$30–$50",
                       ""
                     ],
                     [
@@ -8974,7 +8976,7 @@
                     [
                       "  Go-bag backpack",
                       "× 2",
-                      "$80–$240",
+                      "$80–$200",
                       ""
                     ],
                     [
@@ -8986,13 +8988,13 @@
                     [
                       "  Phase 3 subtotal",
                       "",
-                      "~$435",
+                      "~$400",
                       ""
                     ],
                     [
-                      "Total (midpoint estimate)",
+                      "Total",
                       "",
-                      "~$2,128",
+                      "gear $1,300–$2,800 + food and supplies about $80",
                       ""
                     ]
                   ],
@@ -9062,7 +9064,7 @@
                         "Reliance Aqua-Tainer 7 gal",
                         "Scepter 7 gal water container"
                       ],
-                      "price": "Typical $20–$35 each",
+                      "price": "Typical $20–$40 each",
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
@@ -9071,7 +9073,7 @@
                         {
                           "level": "essential",
                           "name": "Gallon water jugs or refilled bottles (low-cost)",
-                          "price": "$12–$18",
+                          "price": "$10–$20",
                           "selected": false,
                           "low": 12,
                           "high": 18
@@ -9087,7 +9089,7 @@
                         {
                           "level": "premium",
                           "name": "Stackable water bricks",
-                          "price": "$100–$140",
+                          "price": "$100",
                           "selected": false,
                           "low": 100,
                           "high": 140
@@ -9118,7 +9120,7 @@
                       "models": [
                         "WaterBOB 100 gal"
                       ],
-                      "price": "Typical $25–$40 each",
+                      "price": "Typical $30–$40 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -9132,7 +9134,7 @@
                       "models": [
                         "Any store brand"
                       ],
-                      "price": "Typical $4–$8 each",
+                      "price": "Typical under $10 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -9147,7 +9149,7 @@
                         "Black Diamond Astro",
                         "Energizer Vision headlamp"
                       ],
-                      "price": "Typical $15–$30 each",
+                      "price": "Typical $20–$30 each",
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
@@ -9192,7 +9194,7 @@
                         "Anker PowerCore 20K",
                         "INIU 20000 mAh"
                       ],
-                      "price": "Typical $25–$45 each",
+                      "price": "Typical $30–$50 each",
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
@@ -9221,7 +9223,7 @@
                       "models": [
                         "Rubbermaid appliance thermometer"
                       ],
-                      "price": "Typical $8–$15 each",
+                      "price": "Typical $10–$20 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -9236,7 +9238,7 @@
                         "Any sturdy lidded storage tote",
                         "A rolling tote if you will need to move it"
                       ],
-                      "price": "Typical $15–$40 each",
+                      "price": "Typical $20–$40 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -9309,7 +9311,7 @@
                         "Quick Dam water-activated bags",
                         "Sterilite latching totes"
                       ],
-                      "price": "Typical $50–$150 each",
+                      "price": "Typical $50–$200 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -9324,7 +9326,7 @@
                         "Reliance Luggable Loo",
                         "Camco bucket toilet seat"
                       ],
-                      "price": "Typical $25–$50 each",
+                      "price": "Typical $30–$50 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -9339,7 +9341,7 @@
                         "PlyLox window clips",
                         "Security window film"
                       ],
-                      "price": "Typical $150–$300 each",
+                      "price": "Typical $200–$300 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -9370,7 +9372,7 @@
                         "Motorola Talkabout T110",
                         "Cobra RX100"
                       ],
-                      "price": "Typical $25–$45 each",
+                      "price": "Typical $30–$50 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -9430,7 +9432,7 @@
                         "Osprey Daylite",
                         "REI Ruckpack 40"
                       ],
-                      "price": "Typical $40–$120 each",
+                      "price": "Typical $40–$100 each",
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
@@ -9447,7 +9449,7 @@
                         {
                           "level": "standard",
                           "name": "Go-bag backpack",
-                          "price": "$80–$240",
+                          "price": "$80–$200",
                           "selected": true,
                           "low": 80,
                           "high": 240
@@ -9473,7 +9475,7 @@
                         {
                           "level": "essential",
                           "name": "Basic vehicle kit",
-                          "price": "$35–$70",
+                          "price": "$40–$70",
                           "selected": false,
                           "low": 35,
                           "high": 70
@@ -9965,6 +9967,7 @@
         ],
         "totalLow": 4516,
         "totalHigh": 9242,
+        "suppliesCost": 359,
         "print": {
           "subtitle": "4 people · Long Island · 2 weeks · Standard spending",
           "stats": [
@@ -10294,7 +10297,7 @@
                         "Reliance Aqua-Tainer 7 gal",
                         "Scepter 7 gal water container"
                       ],
-                      "price": "Typical $20–$35 each",
+                      "price": "Typical $20–$40 each",
                       "qty": "× 8",
                       "buyable": true,
                       "emailSafe": false,
@@ -10303,7 +10306,7 @@
                         {
                           "level": "essential",
                           "name": "Gallon water jugs or refilled bottles (low-cost)",
-                          "price": "$54–$81",
+                          "price": "$50–$80",
                           "selected": false,
                           "low": 54,
                           "high": 81
@@ -10311,7 +10314,7 @@
                         {
                           "level": "standard",
                           "name": "7-gallon water container",
-                          "price": "$160–$280",
+                          "price": "$200–$300",
                           "selected": true,
                           "low": 160,
                           "high": 280
@@ -10319,7 +10322,7 @@
                         {
                           "level": "premium",
                           "name": "Stackable water bricks",
-                          "price": "$400–$560",
+                          "price": "$400–$600",
                           "selected": false,
                           "low": 400,
                           "high": 560
@@ -10350,7 +10353,7 @@
                       "models": [
                         "WaterBOB 100 gal"
                       ],
-                      "price": "Typical $25–$40 each",
+                      "price": "Typical $30–$40 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -10364,7 +10367,7 @@
                       "models": [
                         "Any store brand"
                       ],
-                      "price": "Typical $4–$8 each",
+                      "price": "Typical under $10 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -10379,7 +10382,7 @@
                         "Black Diamond Astro",
                         "Energizer Vision headlamp"
                       ],
-                      "price": "Typical $15–$30 each",
+                      "price": "Typical $20–$30 each",
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
@@ -10424,7 +10427,7 @@
                         "Anker PowerCore 20K",
                         "INIU 20000 mAh"
                       ],
-                      "price": "Typical $25–$45 each",
+                      "price": "Typical $30–$50 each",
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
@@ -10453,7 +10456,7 @@
                       "models": [
                         "Rubbermaid appliance thermometer"
                       ],
-                      "price": "Typical $8–$15 each",
+                      "price": "Typical $10–$20 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -10468,7 +10471,7 @@
                         "Any sturdy lidded storage tote",
                         "A rolling tote if you will need to move it"
                       ],
-                      "price": "Typical $15–$40 each",
+                      "price": "Typical $20–$40 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -10564,7 +10567,7 @@
                     },
                     {
                       "id": "month-10",
-                      "text": "Buy the rest of your Phase 1 (life safety) gear: 16 items, about $902–$1,793.",
+                      "text": "Buy the rest of your Phase 1 (life safety) gear: 16 items, about $900–$1,800.",
                       "buy": [
                         "co-alarm",
                         "water-jug",
@@ -10714,7 +10717,7 @@
                     },
                     {
                       "id": "d60-phase2",
-                      "text": "Buy your Phase 2 (power & comfort) gear: 11 items, about $2,375–$4,930.",
+                      "text": "Buy your Phase 2 (power & comfort) gear: 11 items, about $2,400–$4,900.",
                       "buy": [
                         "generator-dual",
                         "gen-cord",
@@ -10735,7 +10738,7 @@
                     },
                     {
                       "id": "d90-20",
-                      "text": "Buy your Phase 3 upgrades: 9 items, about $880–$2,160.",
+                      "text": "Buy your Phase 3 upgrades: 9 items, about $900–$2,200.",
                       "buy": [
                         "power-station-house",
                         "gmrs",
@@ -11880,7 +11883,7 @@
                       "Ready-to-eat: canned meals, soups, pouches",
                       "100%",
                       "about 98,000 kcal (check the labels)",
-                      "$294"
+                      "$300"
                     ]
                   ],
                   "kind": "know"
@@ -11899,61 +11902,61 @@
                       "White rice",
                       "16",
                       "1 × 20-lb bag",
-                      "$18"
+                      "$20"
                     ],
                     [
                       "Dry beans/lentils",
                       "9",
                       "1 × 10-lb bag",
-                      "$16"
+                      "$20"
                     ],
                     [
                       "Rolled oats",
                       "6",
                       "3 × 42-oz canister",
-                      "$15"
+                      "$20"
                     ],
                     [
                       "Pasta",
                       "6",
                       "6 × 1-lb box",
-                      "$9"
+                      "$10"
                     ],
                     [
                       "Peanut butter",
                       "3",
                       "2 × 40-oz jar",
-                      "$14"
+                      "$10"
                     ],
                     [
                       "Cooking oil",
                       "2",
                       "1 × 1-gal jug",
-                      "$14"
+                      "$10"
                     ],
                     [
                       "Canned protein (chicken, tuna, beans)",
                       "14",
                       "18 × 12.5-oz can",
-                      "$54"
+                      "$50"
                     ],
                     [
                       "Canned fruit & vegetables",
                       "45",
                       "48 × 15-oz can",
-                      "$62"
+                      "$60"
                     ],
                     [
                       "Powdered milk",
                       "3",
                       "1 × 4-lb bag",
-                      "$22"
+                      "$20"
                     ],
                     [
                       "Total",
                       "104",
                       "",
-                      "$224"
+                      "$200"
                     ]
                   ],
                   "detail": true,
@@ -11999,8 +12002,8 @@
                   "rows": [
                     [
                       "Cost for your whole supply",
-                      "$224",
-                      "$294",
+                      "$200",
+                      "$300",
                       "$1,400–$2,200"
                     ],
                     [
@@ -12047,7 +12050,7 @@
                     {
                       "level": "mix",
                       "name": "Recommended mix: all ready-to-eat",
-                      "price": "$294",
+                      "price": "$300",
                       "selected": true,
                       "low": 294,
                       "high": 294
@@ -12055,7 +12058,7 @@
                     {
                       "level": "essential",
                       "name": "Bulk staples you store yourself",
-                      "price": "$224",
+                      "price": "$200",
                       "selected": false,
                       "low": 224,
                       "high": 224
@@ -12063,7 +12066,7 @@
                     {
                       "level": "standard",
                       "name": "Ready-to-eat: canned meals and pouches",
-                      "price": "$294",
+                      "price": "$300",
                       "selected": false,
                       "low": 294,
                       "high": 294
@@ -12829,7 +12832,7 @@
                   "type": "callout",
                   "tone": "danger",
                   "title": "Official evacuation orders override this plan",
-                  "text": "Official evacuation orders override this plan. If officials tell you to leave, go, using the routes they give.",
+                  "text": "If officials tell you to leave, go, using the routes they give.",
                   "kind": "know"
                 },
                 {
@@ -12965,7 +12968,7 @@
                         "Midland GXT1000VP4",
                         "Motorola Talkabout T470"
                       ],
-                      "price": "Typical $60–$150 each",
+                      "price": "Typical $60–$200 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -12974,7 +12977,7 @@
                         {
                           "level": "essential",
                           "name": "FRS walkie-talkies",
-                          "price": "$25–$45",
+                          "price": "$30–$50",
                           "selected": false,
                           "low": 25,
                           "high": 45
@@ -12982,7 +12985,7 @@
                         {
                           "level": "standard",
                           "name": "GMRS/FRS handheld radios",
-                          "price": "$60–$150",
+                          "price": "$60–$200",
                           "selected": true,
                           "low": 60,
                           "high": 150
@@ -12999,7 +13002,7 @@
                         "Osprey Daylite",
                         "REI Ruckpack 40"
                       ],
-                      "price": "Typical $40–$120 each",
+                      "price": "Typical $40–$100 each",
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
@@ -13016,7 +13019,7 @@
                         {
                           "level": "standard",
                           "name": "Go-bag backpack",
-                          "price": "$80–$240",
+                          "price": "$80–$200",
                           "selected": true,
                           "low": 80,
                           "high": 240
@@ -13050,7 +13053,7 @@
                         {
                           "level": "essential",
                           "name": "Basic vehicle kit",
-                          "price": "$35–$70",
+                          "price": "$40–$70",
                           "selected": false,
                           "low": 35,
                           "high": 70
@@ -13083,7 +13086,7 @@
                         "Coleman Skydome 6",
                         "REI Base Camp 6"
                       ],
-                      "price": "Typical $150–$450 each",
+                      "price": "Typical $200–$500 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -13100,7 +13103,7 @@
                         {
                           "level": "standard",
                           "name": "Tent + tarps",
-                          "price": "$150–$450",
+                          "price": "$200–$500",
                           "selected": true,
                           "low": 150,
                           "high": 450
@@ -13391,10 +13394,10 @@
               "id": "budget",
               "number": 18,
               "title": "Cost by phase",
-              "summary": "At the Standard spending level, the whole list comes to about $6,881. Phase 1 buys life safety first.",
+              "summary": "At the Standard spending level, the whole list is gear $4,200–$8,900 + food and supplies about $400. Phase 1 buys life safety first.",
               "key": {
-                "value": "$4,516–$9,242",
-                "label": "whole gear list"
+                "value": "$4,200–$8,900",
+                "label": "gear, plus food and supplies about $400"
               },
               "blocks": [
                 {
@@ -13415,25 +13418,25 @@
                     [
                       "  Toilet paper (8 rolls) + waste bags (56)",
                       "",
-                      "$22",
+                      "$20",
                       ""
                     ],
                     [
                       "  Diapers (84) + wipes (2 packs)",
                       "",
-                      "$29",
+                      "$30",
                       ""
                     ],
                     [
                       "  Carbon monoxide alarm",
                       "× 4",
-                      "$80–$160",
+                      "$80–$200",
                       "Essential"
                     ],
                     [
                       "  7-gallon water container",
                       "× 8",
-                      "$160–$280",
+                      "$200–$300",
                       ""
                     ],
                     [
@@ -13445,19 +13448,19 @@
                     [
                       "  Bathtub water bladder",
                       "",
-                      "$25–$40",
+                      "$30–$40",
                       ""
                     ],
                     [
                       "  Unscented household bleach",
                       "",
-                      "$4–$8",
+                      "under $10",
                       "Essential"
                     ],
                     [
                       "  Headlamps + LED lanterns",
                       "× 4",
-                      "$60–$120",
+                      "$60–$100",
                       "Essential"
                     ],
                     [
@@ -13481,19 +13484,19 @@
                     [
                       "  Fire extinguisher",
                       "× 3",
-                      "$90–$180",
+                      "$90–$200",
                       ""
                     ],
                     [
                       "  Fridge/freezer thermometers",
                       "",
-                      "$8–$15",
+                      "$10–$20",
                       ""
                     ],
                     [
                       "  Home kit tote (3-day kit)",
                       "",
-                      "$15–$40",
+                      "$20–$40",
                       ""
                     ],
                     [
@@ -13511,7 +13514,7 @@
                     [
                       "  Cold-rated sleeping bags",
                       "× 4",
-                      "$160–$360",
+                      "$200–$400",
                       ""
                     ],
                     [
@@ -13535,13 +13538,13 @@
                     [
                       "  Food, first 14 days",
                       "",
-                      "$294",
+                      "$300",
                       ""
                     ],
                     [
                       "  Pet food (9 lb)",
                       "",
-                      "$14",
+                      "$10",
                       ""
                     ],
                     [
@@ -13553,13 +13556,13 @@
                     [
                       "  Generator cord + outdoor extension cords",
                       "",
-                      "$60–$120",
+                      "$60–$100",
                       ""
                     ],
                     [
                       "  5-gallon gas cans + stabilizer",
                       "× 4",
-                      "$120–$180",
+                      "$100–$200",
                       ""
                     ],
                     [
@@ -13571,13 +13574,13 @@
                     [
                       "  Flood kit",
                       "",
-                      "$50–$150",
+                      "$50–$200",
                       ""
                     ],
                     [
                       "  20-lb propane cylinders",
                       "× 2",
-                      "$100–$140",
+                      "$100",
                       ""
                     ],
                     [
@@ -13589,7 +13592,7 @@
                     [
                       "  Emergency toilet kit",
                       "",
-                      "$25–$50",
+                      "$30–$50",
                       ""
                     ],
                     [
@@ -13601,7 +13604,7 @@
                     [
                       "  Battery backup sump pump",
                       "",
-                      "$250–$500",
+                      "$300–$500",
                       ""
                     ],
                     [
@@ -13613,7 +13616,7 @@
                     [
                       "  Phase 2 subtotal",
                       "",
-                      "~$3,961",
+                      "~$4,000",
                       ""
                     ],
                     [
@@ -13631,7 +13634,7 @@
                     [
                       "  GMRS/FRS handheld radios",
                       "",
-                      "$60–$150",
+                      "$60–$200",
                       ""
                     ],
                     [
@@ -13655,7 +13658,7 @@
                     [
                       "  Go-bag backpack",
                       "× 2",
-                      "$80–$240",
+                      "$80–$200",
                       ""
                     ],
                     [
@@ -13667,7 +13670,7 @@
                     [
                       "  Tent + tarps",
                       "",
-                      "$150–$450",
+                      "$200–$500",
                       ""
                     ],
                     [
@@ -13679,13 +13682,13 @@
                     [
                       "  Phase 3 subtotal",
                       "",
-                      "~$1,520",
+                      "~$1,500",
                       ""
                     ],
                     [
-                      "Total (midpoint estimate)",
+                      "Total",
                       "",
-                      "~$6,881",
+                      "gear $4,200–$8,900 + food and supplies about $400",
                       ""
                     ]
                   ],
@@ -13755,7 +13758,7 @@
                         "Reliance Aqua-Tainer 7 gal",
                         "Scepter 7 gal water container"
                       ],
-                      "price": "Typical $20–$35 each",
+                      "price": "Typical $20–$40 each",
                       "qty": "× 8",
                       "buyable": true,
                       "emailSafe": false,
@@ -13764,7 +13767,7 @@
                         {
                           "level": "essential",
                           "name": "Gallon water jugs or refilled bottles (low-cost)",
-                          "price": "$54–$81",
+                          "price": "$50–$80",
                           "selected": false,
                           "low": 54,
                           "high": 81
@@ -13772,7 +13775,7 @@
                         {
                           "level": "standard",
                           "name": "7-gallon water container",
-                          "price": "$160–$280",
+                          "price": "$200–$300",
                           "selected": true,
                           "low": 160,
                           "high": 280
@@ -13780,7 +13783,7 @@
                         {
                           "level": "premium",
                           "name": "Stackable water bricks",
-                          "price": "$400–$560",
+                          "price": "$400–$600",
                           "selected": false,
                           "low": 400,
                           "high": 560
@@ -13811,7 +13814,7 @@
                       "models": [
                         "WaterBOB 100 gal"
                       ],
-                      "price": "Typical $25–$40 each",
+                      "price": "Typical $30–$40 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -13825,7 +13828,7 @@
                       "models": [
                         "Any store brand"
                       ],
-                      "price": "Typical $4–$8 each",
+                      "price": "Typical under $10 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -13840,7 +13843,7 @@
                         "Black Diamond Astro",
                         "Energizer Vision headlamp"
                       ],
-                      "price": "Typical $15–$30 each",
+                      "price": "Typical $20–$30 each",
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
@@ -13885,7 +13888,7 @@
                         "Anker PowerCore 20K",
                         "INIU 20000 mAh"
                       ],
-                      "price": "Typical $25–$45 each",
+                      "price": "Typical $30–$50 each",
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
@@ -13914,7 +13917,7 @@
                       "models": [
                         "Rubbermaid appliance thermometer"
                       ],
-                      "price": "Typical $8–$15 each",
+                      "price": "Typical $10–$20 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -13929,7 +13932,7 @@
                         "Any sturdy lidded storage tote",
                         "A rolling tote if you will need to move it"
                       ],
-                      "price": "Typical $15–$40 each",
+                      "price": "Typical $20–$40 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -14011,7 +14014,7 @@
                         {
                           "level": "essential",
                           "name": "Small inverter generator",
-                          "price": "$730–$1,500",
+                          "price": "$700–$1,500",
                           "selected": false,
                           "low": 730,
                           "high": 1500
@@ -14019,7 +14022,7 @@
                         {
                           "level": "standard",
                           "name": "Dual-fuel inverter generator",
-                          "price": "$1,080–$1,800",
+                          "price": "$1,100–$1,800",
                           "selected": true,
                           "low": 1080,
                           "high": 1800
@@ -14036,7 +14039,7 @@
                         "Conntek L14-30 25 ft",
                         "Southwire 12/3 outdoor cord"
                       ],
-                      "price": "Typical $60–$120 each",
+                      "price": "Typical $60–$100 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -14051,7 +14054,7 @@
                         "Scepter SmartControl 5 gal",
                         "STA-BIL Storage"
                       ],
-                      "price": "Typical $30–$45 each",
+                      "price": "Typical $30–$50 each",
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
@@ -14081,7 +14084,7 @@
                         "Quick Dam water-activated bags",
                         "Sterilite latching totes"
                       ],
-                      "price": "Typical $50–$150 each",
+                      "price": "Typical $50–$200 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -14126,7 +14129,7 @@
                         "Reliance Luggable Loo",
                         "Camco bucket toilet seat"
                       ],
-                      "price": "Typical $25–$50 each",
+                      "price": "Typical $30–$50 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -14150,7 +14153,7 @@
                         {
                           "level": "essential",
                           "name": "Window protection (plywood or film)",
-                          "price": "$150–$300",
+                          "price": "$200–$300",
                           "selected": false,
                           "low": 150,
                           "high": 300
@@ -14175,7 +14178,7 @@
                         "Basement Watchdog Big Dog",
                         "Wayne ESP25"
                       ],
-                      "price": "Typical $250–$500 each",
+                      "price": "Typical $300–$500 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -14221,7 +14224,7 @@
                         "Midland GXT1000VP4",
                         "Motorola Talkabout T470"
                       ],
-                      "price": "Typical $60–$150 each",
+                      "price": "Typical $60–$200 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -14230,7 +14233,7 @@
                         {
                           "level": "essential",
                           "name": "FRS walkie-talkies",
-                          "price": "$25–$45",
+                          "price": "$30–$50",
                           "selected": false,
                           "low": 25,
                           "high": 45
@@ -14238,7 +14241,7 @@
                         {
                           "level": "standard",
                           "name": "GMRS/FRS handheld radios",
-                          "price": "$60–$150",
+                          "price": "$60–$200",
                           "selected": true,
                           "low": 60,
                           "high": 150
@@ -14299,7 +14302,7 @@
                         "Osprey Daylite",
                         "REI Ruckpack 40"
                       ],
-                      "price": "Typical $40–$120 each",
+                      "price": "Typical $40–$100 each",
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
@@ -14316,7 +14319,7 @@
                         {
                           "level": "standard",
                           "name": "Go-bag backpack",
-                          "price": "$80–$240",
+                          "price": "$80–$200",
                           "selected": true,
                           "low": 80,
                           "high": 240
@@ -14350,7 +14353,7 @@
                         {
                           "level": "essential",
                           "name": "Basic vehicle kit",
-                          "price": "$35–$70",
+                          "price": "$40–$70",
                           "selected": false,
                           "low": 35,
                           "high": 70
@@ -14383,7 +14386,7 @@
                         "Coleman Skydome 6",
                         "REI Base Camp 6"
                       ],
-                      "price": "Typical $150–$450 each",
+                      "price": "Typical $200–$500 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -14400,7 +14403,7 @@
                         {
                           "level": "standard",
                           "name": "Tent + tarps",
-                          "price": "$150–$450",
+                          "price": "$200–$500",
                           "selected": true,
                           "low": 150,
                           "high": 450
@@ -14935,7 +14938,8 @@
           }
         ],
         "totalLow": 6167,
-        "totalHigh": 11133
+        "totalHigh": 11133,
+        "suppliesCost": 1680
       }
     ],
     "space": {

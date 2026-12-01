@@ -85,7 +85,7 @@ export function EmailMyPlan({ planId, siteKey = "", onSubmit, idPrefix = "emp" }
       </div>
       <label className="flex min-h-[44px] gap-3 items-start py-2 cursor-pointer text-sm">
         <input id={`${idPrefix}-updates`} type="checkbox" className="mt-0.5 size-5 shrink-0 accent-[var(--brand)]" checked={updates} onChange={(e) => setUpdates(e.target.checked)} />
-        <span>Also send me seasonal reminders (winter, hurricane season) and occasional preparedness updates. <span className="text-muted">Unsubscribe any time.</span></span>
+        <span>Also send me a few follow-ups in my first month and seasonal checks for my area. <span className="text-muted">Unsubscribe any time.</span></span>
       </label>
       <Turnstile siteKey={siteKey} onToken={onToken} />
       {error && <Notice tone="error">{error}</Notice>}

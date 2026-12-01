@@ -1,5 +1,6 @@
 import type { LevelOption, Overview } from "@/lib/plan/document";
-import { compareOptions, differenceLine, LEVEL_LABEL as LABEL, type CompareRow, gearTotal, heavyWarning } from "@/lib/plan/compare";
+import { compareOptions, differenceLine, LEVEL_LABEL as LABEL, type CompareRow, heavyWarning } from "@/lib/plan/compare";
+import { listTotals, totalsLine } from "@/lib/plan/format";
 
 /**
  * D3 / GEAR-01: one main pick per slot, plus "Compare options": Costs less, Costs more and Other choices (DA-5: plain
@@ -67,7 +68,7 @@ export function CompareOptions({
         <div className="mt-1 rounded-lg border border-line p-3">
           {/* Item 4: the whole-list total once, at the top; prices are estimates (item 3). */}
           <p className="mb-2 text-sm text-muted tabular" data-testid="compare-current-total">
-            {budget ? <>Your gear list now: <span className="text-ink font-medium">{gearTotal(budget)}</span>. </> : null}Prices are estimates.
+            {budget ? <>Your list now: <span className="text-ink font-medium">{totalsLine(listTotals({ totalLow: budget.totalLow, totalHigh: budget.totalHigh, suppliesCost: budget.suppliesCost }))}</span>. </> : null}Prices are estimates.
           </p>
           {lower.length > 0 && (
             <>

@@ -17,19 +17,19 @@ Entry types: **Owner request** (Ryan asked for it), **Assistant recommendation**
 | ID | Item | Priority | Status |
 | --- | --- | --- | --- |
 | **DB-03** | **Dashboard with tabs, account / settings menu and an inventory page to come back to** | **High** | **Open (new)**; **Decided (D2, D9, D10 (tabs Overview / Inventory / Report in Batch D))** **Built behind ACCOUNTS_ENABLED (Batch D): tabs, account menu, inventory, places, reminders.** |
-| UX-31 | Three different totals for the same shopping list | P1 | **Suggested** (UX pass 2026-11-30) |
-| UX-32 | Start page says answers are saved only in this browser | P2 | **Suggested** (UX pass 2026-11-30) |
-| UX-33 | Front page lists a budget question that no longer exists | P2 | **Suggested** (UX pass 2026-11-30) |
+| UX-31 | Three different totals for the same shopping list | P1 | **Fixed** (branch `claude/launch-fixes`, 2026-11-30) |
+| UX-32 | Start page says answers are saved only in this browser | P2 | **Fixed** (branch `claude/launch-fixes`, 2026-11-30) |
+| UX-33 | Front page lists a budget question that no longer exists | P2 | **Fixed** (branch `claude/launch-fixes`, 2026-11-30) |
 | UX-34 | Privacy and Terms show template placeholders | P2 | **Suggested** (UX pass 2026-11-30) |
-| UX-35 | With accounts on, the plan has two tab bars | P2 | **Suggested** (UX pass 2026-11-30) |
-| UX-36 | Reminders tick leaves out the day-1 email | P2 | **Suggested** (UX pass 2026-11-30) |
-| UX-37 | Lighthouse performance under 95 on the landing page | P2 | **Suggested** (UX pass 2026-11-30) |
-| UX-38 | Disclaimer appears three times on a plan screen | P3 | **Suggested** (UX pass 2026-11-30) |
-| UX-39 | Expand all / Collapse all above the reassurance on Do now | P3 | **Suggested** (UX pass 2026-11-30) |
-| UX-40 | Evacuation callout repeats its first sentence | P3 | **Suggested** (UX pass 2026-11-30) |
-| UX-41 | Some answers and consent boxes sit below the first screenful | P3 | **Suggested** (UX pass 2026-11-30) |
-| UX-42 | Share menu overlaps the bottom bar; Menu repeats its actions | P3 | **Suggested** (UX pass 2026-11-30) |
-| UX-43 | Toddler household gets no child item in Start with these 3 | P3 | **Suggested** (UX pass 2026-11-30) |
+| UX-35 | With accounts on, the plan has two tab bars | P2 | **Deferred** (owner, 2026-11-30) |
+| UX-36 | Reminders tick leaves out the day-1 email | P2 | **Fixed** (branch `claude/launch-fixes`, 2026-11-30) |
+| UX-37 | Lighthouse performance under 95 on the landing page | P2 | **Fixed** (branch `claude/launch-fixes`, 2026-11-30) |
+| UX-38 | Disclaimer appears three times on a plan screen | P3 | **Fixed** (branch `claude/launch-fixes`, 2026-11-30) |
+| UX-39 | Expand all / Collapse all above the reassurance on Do now | P3 | **Fixed** (branch `claude/launch-fixes`, 2026-11-30) |
+| UX-40 | Evacuation callout repeats its first sentence | P3 | **Fixed** (branch `claude/launch-fixes`, 2026-11-30) |
+| UX-41 | Some answers and consent boxes sit below the first screenful | P3 | **Deferred** (owner, 2026-11-30) |
+| UX-42 | Share menu overlaps the bottom bar; Menu repeats its actions | P3 | **Fixed** (branch `claude/launch-fixes`, 2026-11-30) |
+| UX-43 | Toddler household gets no child item in Start with these 3 | P3 | **Deferred** (owner, 2026-11-30) |
 | LP-01 | Top-right profile / product menu | High | Open (folded into DB-03); **Decided (D9)** **Built (Batch A, claude/launch-a-shell).** |
 | LP-02 | Remove the eyebrow line above the headline | Medium | **Done** (branch `claude/headline-copy`) |
 | LP-03 | New headline: "Get what you need. Know what to do." | High | **Done as working copy** (branch `claude/headline-copy`) |
@@ -88,7 +88,7 @@ Entry types: **Owner request** (Ryan asked for it), **Assistant recommendation**
 | UX-26 | "Later" names both a shopping phase and a Priority-list stage | P3 | **Suggested** (UX pass 2026-11-24-2) · **Fixed per UX pass 2026-11-25** (PR #16, not merged) |
 | UX-27 | Taller sticky bar (with the "Almost done" line) starts with the Terms box under it at 375×812 | P3 | **Suggested** (UX pass 2026-11-25) |
 | UX-28 | Opt-in 55-gallon drum choice in Compare for households with mobility needs (non-default, with the heavy warning) | P3 | **Suggested** (owner: later, Nov 25 2026) |
-| UX-29 | Q2 wording: "Is anyone elderly or has limited mobility?" isn't grammatical (design audit DA-14) | P3 | **Suggested** (design audit 2026-11-25) |
+| UX-29 | Q2 wording: "Is anyone elderly or has limited mobility?" isn't grammatical (design audit DA-14) | P3 | **Fixed** (branch `claude/launch-fixes`, 2026-11-30) |
 | UX-30 | Inventory page: 31 rows of status, quantity and date at once; show only what you mark (design audit DA-17) | P3 | **Suggested** (design audit 2026-11-25) |
 
 ### PR merge queue (each needs the owner's OK)
@@ -557,7 +557,7 @@ owner:
   intro ("You only need to change what you already have…") was added for now.
 
 ### Cookies blocked (found in the phone test, 2026-11-29)
-- **CK-1** (P2, **Built** in branch claude/ck1-cookie-check, PR pending): the questionnaire page shows "Your browser is blocking cookies, so we can't save your plan here. Allow cookies for this site, or enter your email to keep it." with the sign-in email box when no session cookie came back (e2e/cookies.spec.ts). Original note:  if the session cookie isn't stored (cookies blocked, or a browser that drops it), "Build my plan" ends on
+- **CK-1** (P2, **Built** and merged (#34)): the questionnaire page shows "Your browser is blocking cookies, so we can't save your plan here. Allow cookies for this site, or enter your email to keep it." with the sign-in email box when no session cookie came back (e2e/cookies.spec.ts). Original note:  if the session cookie isn't stored (cookies blocked, or a browser that drops it), "Build my plan" ends on
   "We can't find that page". Suggested: before building, check that the cookie was kept (set it on the start call and read it back) and,
   if not, show a clear "Your browser is blocking cookies" message with what to change, instead of a dead end. Not built yet. The Secure
   flag no longer depends on NODE_ENV (it follows APP_URL), which fixes the http-address case but not a browser that blocks cookies.
@@ -577,3 +577,8 @@ On the default branch at 97fa54b, with the fixed ux-pass scripts (PR #38). P1 1 
 - **UX-41** (P3): the vehicle counters, the "how would you get there" question and the health consent box need a scroll.
 - **UX-42** (P3): the Share menu overlaps the bottom bar, and the Menu's "This plan" group repeats it.
 - **UX-43** (P3): a household with a toddler gets no child item in "Start with these 3" (a question for real users).
+
+### Launch fixes (owner, 2026-11-30; branch `claude/launch-fixes`)
+- **Fixed:** UX-29 (Q2 now "Does anyone in your household have trouble getting around?", same answer), UX-31 (one total for a list: "gear $X–$Y + food and supplies about $Z", tested for every persona and stage), UX-32, UX-33, UX-36, UX-37 (front page and About score 98 to 99 on Lighthouse mobile when run alone; the 92 and 93 came from a run under load), UX-38, UX-39, UX-40, UX-42. All prices and totals now show rounded (nearest $100, nearest $10 under $100, "under $10" for tiny prices); the engine's values stay exact, and cash on hand stays exact because it is advice, not a price.
+- **Deferred (owner):** UX-35 (two tab bars with accounts on), UX-41 (answers below the first screenful), UX-43 (no child item in the first 3 for a toddler household).
+- **CK-1b (Deferred, owner):** an email-first start, so a brand-new person with cookies blocked can keep a new plan by email. The CK-1 message and sign-in box are built; this is the missing second half.

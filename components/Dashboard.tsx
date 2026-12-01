@@ -12,8 +12,7 @@ import { ReadyMark } from "./Illustration";
 import { BuyNote, StepExtras, type StepView } from "./StepExtras";
 import { howToText, nextSteps, REASSURANCE, startHeading } from "@/lib/plan/nextSteps";
 
-const usd = (v: number) => "$" + Math.round(v).toLocaleString("en-US");
-const usdRange = (lo: number, hi: number) => (Math.round(lo) === Math.round(hi) ? usd(lo) : `${usd(lo)}–${usd(hi)}`);
+import { listTotals, totalsLine, usdRange } from "@/lib/plan/format";
 const PHASE = { 1: "Buy now (life safety)", 2: "Next (power & comfort)", 3: "Upgrades" } as const;
 
 /** A priority step and the stage it belongs to ("This week", "This month"…), in plan order. */
@@ -334,7 +333,7 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
               </div>
             )}
           </div>
-          {overview.budget && <p className="mt-2 tabular text-sm" data-testid="running-total">Whole list at this level: about {usdRange(overview.budget.totalLow, overview.budget.totalHigh)}</p>}
+          {overview.budget && <p className="mt-2 tabular text-sm" data-testid="running-total">Whole list at this level: {totalsLine(listTotals(stage ?? { ...overview.budget, gear: overview.gear }))}</p>}
           {stages.length > 0 && (
             <>
               <p className="mt-4 text-sm text-muted">Choose which list to show (3 days, 2 weeks or Go further) at the top of each section below.</p>
@@ -362,7 +361,7 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
           <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
             <span>
               <span className="font-bold">Shopping list</span>
-              <span className="block text-sm text-muted tabular">{left.length ? `${left.length} items to buy now or next · about ${usdRange(leftLow, leftHigh)}` : "You have everything planned for now"}</span>
+              <span className="block text-sm text-muted tabular">{left.length ? `${left.length} items to buy now or next · ${totalsLine({ gearLow: leftLow, gearHigh: leftHigh, supplies: listTotals({ ...(overview?.budget ?? { totalLow: 0, totalHigh: 0 }), gear: overview?.gear }).supplies })}` : "You have everything planned for now"}</span>
               {got.length + ownedHave.length > 0 && <span className="block text-sm text-muted tabular" data-testid="overall-progress">You have {got.length + ownedHave.length} of {gear.length + ownedRows.length} gear items</span>}
             </span>
             <Chevron />

@@ -140,7 +140,7 @@ export const GearLineSchema = z.object({
 /** Dashboard data: headline numbers with their math, and the gear list with costs. Every number comes from the rules engine. */
 export const OverviewSchema = z.object({
   /** The Spending level's label and this plan's gear total. There is no budget to exceed. */
-  budget: z.object({ label: z.string(), totalLow: z.number(), totalHigh: z.number() }).optional(),
+  budget: z.object({ label: z.string(), totalLow: z.number(), totalHigh: z.number(), suppliesCost: z.number().optional() }).optional(),
   stats: z.array(z.object({ key: z.string(), value: z.string(), label: z.string(), math: z.string(), anchor: z.string() })),
   gear: z.array(GearLineSchema),
   /** Space the stored water and food buckets take: the whole plan, and the 3-day kit (cubic feet). */
@@ -166,6 +166,8 @@ export const OverviewSchema = z.object({
         gear: z.array(GearLineSchema),
         totalLow: z.number(),
         totalHigh: z.number(),
+        /** The food and supplies lines inside the totals (gear = total - this). */
+        suppliesCost: z.number().optional(),
         /**
          * What the short plan, the fridge sheet and the email print for this stage when it is not the plan's own horizon: the
          * header, the key amounts and every section, all built by the rules for this stage's days. The dashboard shows the

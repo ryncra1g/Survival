@@ -136,10 +136,12 @@ export function PlanTabs({ chapters, panels, header }: { chapters: NavChapter[];
       </nav>
       {header && <div className="mt-4">{header}</div>}
       <div ref={top} className="scroll-mt-4 md:scroll-mt-16" />
+      {active !== chapters[0]?.id && (
       <div className="no-print mt-2 flex justify-end gap-4 text-sm">
         <button type="button" className="underline min-h-[44px] px-1" onClick={() => setAll(true)}>Expand all</button>
         <button type="button" className="underline min-h-[44px] px-1" onClick={() => setAll(false)}>Collapse all</button>
       </div>
+      )}
       {chapters.map((c) => (
         <section key={c.id} id={`ch-${c.id}`} role="tabpanel" aria-labelledby={`tab-${c.id}`} data-panel data-chapter={c.id} hidden={c.id !== active} className="scroll-mt-16 pt-4" tabIndex={-1}>
           {panels[c.id]}

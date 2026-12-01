@@ -204,6 +204,24 @@ test.describe("phone, 375px: bottom tab bar", () => {
     await expect(page.getByTestId("menu-plan-actions")).toHaveCount(0);
   });
 
+  test("Do now has no Expand all and carries the disclaimer card; the Share menu opens upward, clear of the bottom bar", async () => {
+    await page.setViewportSize(SIZE);
+    await page.goto(`/plan/${planId}`);
+    await expect(page.getByRole("button", { name: "Expand all" })).toHaveCount(0); // UX-39
+    await expect(page.locator("#ch-do-now #about")).toHaveCount(1); // UX-38: the disclaimer card is on Do now only
+    for (const id of ["supplies", "power-heat", "leaving", "people-plans"]) await expect(page.locator(`#ch-${id} #about`)).toHaveCount(0);
+    await page.getByRole("tab", { name: "Supplies" }).click();
+    await expect(page.getByRole("button", { name: "Expand all" })).toBeVisible();
+    // UX-42: the Share menu opens upward, never over the bottom bar
+    await page.getByRole("tab", { name: "Do now" }).click();
+    await page.getByTestId("share-menu").scrollIntoViewIfNeeded();
+    await page.getByTestId("share-menu").locator("summary").first().click();
+    const menu = (await page.getByTestId("share-menu").locator("[role=group]").boundingBox())!;
+    const bar = (await page.getByTestId("plan-nav").boundingBox())!;
+    expect(menu.y + menu.height).toBeLessThanOrEqual(bar.y + 1);
+    await page.keyboard.press("Escape");
+  });
+
   test("keyboard and screen readers: tab roles, labels and arrow keys", async () => {
     await page.setViewportSize(SIZE);
     await page.goto(`/plan/${planId}`);

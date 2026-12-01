@@ -205,3 +205,8 @@ Each catalog item has a stage tag, the first list it appears in (`stage` in `lib
 - Stage tags are product decisions, not safety claims (docs/BUILD_LOG.md).
 - A catalog row with no stage tag (production not re-seeded yet) uses the seed's stage for that item id; an item the seed does not know defaults to 2 weeks, never 3 days (`itemStage`, `lib/catalog/stage.ts`). Re-run `npm run seed` to write the tags.
 - A gear choice whose level is on a longer list than the one being built (a standby generator on a 2-week plan) falls back to the next level down, and the slot says so in one line: "The whole-home standby generator is on your Go further list." Never a silent swap.
+
+## Prices and totals (owner decisions, 2026-11-30)
+
+- Every price and total is shown rounded: the nearest $100, or the nearest $10 under $100 ("under $10" for tiny prices). Display only (`roundPrice`, `usd`, `usdRange` in `lib/plan/format.ts`); the engine's values stay exact. Cash on hand is advice, not a price, so it stays exact (`usdExact`).
+- One total for a list, everywhere (web, PDFs, fridge sheet, emails): "gear $3,900–$8,200 + food and supplies about $400" (`totalsLine`). `tests/prices.test.ts` checks it for every persona and stage.

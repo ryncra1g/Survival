@@ -344,7 +344,7 @@ const seed: Seed[] = [
   },
   {
     id: "sat-messenger", stage: "far", category: "Communications", name: "Satellite messenger",
-    spec: "Two-way satellite texting and SOS with no cell service; needs a monthly plan (about $15–65/mo)",
+    spec: "Two-way satellite texting and SOS with no cell service; needs a monthly plan (about $20–$70/mo)",
     models: ["Garmin inReach Mini 2", "ZOLEO"], priceLow: 200, priceHigh: 400, tier: 3, phase: 3, priority: 3,
     qty: 1, tags: [], group: "two-way", level: "premium",
   },

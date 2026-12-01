@@ -329,15 +329,18 @@ export function PlanView({
               </details>
             ))}
             </div>
+            {/* UX-38: the disclaimer card is part of Do now only (the header line and the footer carry it on every tab). */}
+            {ch.id === "do-now" && (
+              <section id="about" className="card p-4 my-4 scroll-mt-24 text-sm text-muted">
+                        <p>{doc.disclaimer}</p>
+                        {doc.affiliateDisclosure && <p className="mt-2"><strong>Affiliate disclosure:</strong> {doc.affiliateDisclosure}</p>}
+                        <p className="mt-2"><a href="/sources" className="tap underline">Sources &amp; safety</a>: where this guidance comes from.</p>
+                      </section>
+            )}
           </>,
             ]),
           )}
         />
-        <section id="about" className="card p-4 my-4 scroll-mt-24 text-sm text-muted">
-          <p>{doc.disclaimer}</p>
-          {doc.affiliateDisclosure && <p className="mt-2"><strong>Affiliate disclosure:</strong> {doc.affiliateDisclosure}</p>}
-          <p className="mt-2"><a href="/sources" className="tap underline">Sources &amp; safety</a>: where this guidance comes from.</p>
-        </section>
       </article>
     </LiveProvider>
     </ChecksProvider>
