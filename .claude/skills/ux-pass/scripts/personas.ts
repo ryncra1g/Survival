@@ -78,7 +78,6 @@ async function answerScreen(d: Driver, id: string, a: Answers) {
       await d.tap(p.locator("#zip"));
       await p.locator("#zip").pressSequentially(a.zip);
       d.keys += a.zip.length;
-      await d.pick(d.group("Plan for"), LABELS.scenarioDays[a.scenarioDays]);
       break;
     }
     case "household": {
@@ -132,45 +131,31 @@ async function answerScreen(d: Driver, id: string, a: Answers) {
       for (const h of ["natural_gas", "oil", "propane", "electric", "wood"] as const) await d.pick(g, LABELS.heat[h], a.heatSources.includes(h));
       await d.pick(d.group("stove"), LABELS.cooking[a.cooking]);
       await d.pick(d.group("water come from"), a.waterSource === "well" ? "Private well" : "Public water");
-      await d.pick(d.group("water filter"), LABELS.waterFilter[a.waterFilter]);
       break;
     }
     case "power": {
       await d.pick(d.group("Backup power"), LABELS.backupPower[a.backupPower]);
       const g = d.group("Vehicles");
-      // Fewest taps: keep a default vehicle the household has, remove the rest, add what's missing.
-      const add = [...a.vehicleFuels];
-      for (const f of D.vehicleFuels) {
-        const i = add.indexOf(f);
-        if (i >= 0) add.splice(i, 1);
-        else await d.tap(g.getByRole("button", { name: `Remove ${LABELS.fuel[f]} vehicle` }).first());
-      }
-      for (const f of add) await d.tap(d.choice(g, `+ ${LABELS.fuel[f]}`));
-      break;
-    }
-    case "storage": {
-      const g = d.group("Which spaces");
-      const single = a.storage.find((s) => s === "limited" || s === "none");
-      if (single) await d.pick(g, LABELS.storage[single]);
-      else for (const s of ["garage", "basement", "shed", "closets", "other_indoor"] as const) if (await d.choice(g, LABELS.storage[s]).count()) await d.pick(g, LABELS.storage[s], a.storage.includes(s));
+      // Vehicle counters (nothing preselected): + once per vehicle of each kind, or No vehicle.
+      if (!a.vehicleFuels.length) await d.tap(d.choice(g, "No vehicle"));
+      for (const f of a.vehicleFuels) await d.tap(g.getByRole("button", { name: `More ${LABELS.fuel[f]} vehicles` }));
+      if (a.bike) await d.pick(d.group("Bike"), "I have a bike");
       break;
     }
     case "evacuation": {
-      // UX-5 screen: a place approach pre-fills the destination ("Which one?" only when there are two kinds).
-      const APPROACH_UI = { stay_home: "Stay home when it's safe", family_friends: "Go to family or friends", another_property: "Go to another place I own", hotel_shelter: "Go to a hotel or shelter", not_sure: "Not sure yet" } as const;
-      const DEST_UI = { friends_family: "A friend's or relative's home", second_property: "A second home or cabin", raw_land: "Land with no buildings", hotel: "A hotel or motel", public_shelter: "A public shelter", not_sure: "I don't know yet" } as const;
-      const approachGroup = (await d.group("what would you rather do").count()) ? d.group("what would you rather do") : d.group("preferred approach");
-      await d.pick(approachGroup, APPROACH_UI[a.approach] ?? LABELS.approach[a.approach]);
-      const full = d.group("where could you go");
-      const which = d.group("Which one");
-      if (await full.count()) await d.pick(full, DEST_UI[a.evacuation.destination] ?? LABELS.fallback[a.evacuation.destination]);
-      else if (await which.count()) await d.pick(which, DEST_UI[a.evacuation.destination]);
+      // Places you could go (select all); a public shelter is always the backup, so it is never a choice here.
+      const PLACE_UI: Record<string, string> = { friends_family: "A friend's or relative's home", second_property: "Another home I own", hotel: "A hotel or motel" };
+      const dest = PLACE_UI[a.evacuation.destination];
+      await d.pick(d.group("where could you go"), dest ?? "Not sure yet");
       const mi = a.evacuation.distanceMiles;
-      if (mi) await d.pick(d.group("how far"), mi === 1000 ? "500+ mi" : `~${mi} mi`);
+      if (dest && mi) {
+        const nearest = [10, 25, 50, 120, 250].reduce((best, x) => (Math.abs(x - mi) < Math.abs(best - mi) ? x : best));
+        await d.pick(d.group("how far"), nearest === 250 ? "250+ mi" : `~${nearest} mi`);
+      }
+      if (!a.vehicleFuels.length) await d.pick(d.group("How would you get there"), "A ride from family or friends");
       break;
     }
-    case "budget": {
-      await d.pick(d.group("spend on preparedness"), LABELS.budget[a.budget]);
+    case "skills": {
       const g = d.group("Skills");
       for (const s of a.skills) await d.pick(g, { first_aid: "First aid", camping: "Camping", tools: "Tools / DIY" }[s]);
       await d.tap(p.locator("#termsConsent"));
@@ -183,7 +168,7 @@ async function answerScreen(d: Driver, id: string, a: Answers) {
 
 const SCREEN_OF: [RegExp, string][] = [
   [/Where is home/, "location"], [/Who lives with you/, "household"], [/little ones/, "toddlers"], [/Any pets/, "pets"], [/Medical needs/, "medical"],
-  [/about your home/, "home"], [/Heat, cooking/, "heat"], [/Power and vehicles/, "power"], [/^Storage/, "storage"], [/If you have to leave/, "evacuation"], [/Budget and skills/, "budget"],
+  [/about your home/, "home"], [/Heat, cooking/, "heat"], [/Power and vehicles/, "power"], [/If you have to leave/, "evacuation"], [/^Skills/, "skills"],
 ];
 
 async function walk(browser: Awaited<ReturnType<typeof chromium.launch>>, persona: P) {
@@ -220,7 +205,7 @@ async function walk(browser: Awaited<ReturnType<typeof chromium.launch>>, person
     if (msg) errors.push(msg);
     screens.push({ screen: id, taps: d.taps - startTaps, keys: d.keys - startKeys, scrolledToAnswer: d.lowest > vh, lowestTapY: Math.round(d.lowest), mainButtonVisibleWithoutScroll: !!mainBox && mainBox.y + mainBox.height <= vh, docHeight: facts.docHeight, questions: facts.questions, helperText: facts.helperText, errors });
     if (errors.length) break;
-    if (id === "budget") break;
+    if (id === "skills") break;
     await page.waitForTimeout(150);
   }
   let plan: Record<string, unknown> = { reached: false };
@@ -229,6 +214,12 @@ async function walk(browser: Awaited<ReturnType<typeof chromium.launch>>, person
     const planId = page.url().split("/plan/")[1].split(/[?#]/)[0];
     await page.getByTestId("dashboard").waitFor();
     ensureDir(`${OUT}/personas`);
+    // The old budget question is the dashboard's Spending level now (new plans start at Essential): one tap for the bigger budgets.
+    const level = { under_500: null, "500_1500": null, "1500_5000": "Standard", "5000_plus": "Premium" }[persona.answers.budget] ?? null;
+    if (level) {
+      await d.tap(page.getByTestId("spending").getByRole("button", { name: level, exact: true }));
+      await page.waitForTimeout(2500);
+    }
     await page.screenshot({ path: `${OUT}/personas/${persona.id}-plan-top.png` });
     const collapsedWords = (await mainText(page)).split(/\s+/).filter(Boolean).length;
     // Open every section so the saved text is the whole plan, as someone reading it all would see it.
