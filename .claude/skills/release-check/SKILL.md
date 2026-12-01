@@ -17,6 +17,7 @@ Run these in order from the repo root. Stop at the first failure, show its outpu
 
 1. `npm run lint` — type-check must be clean.
 2. `npm test` — all unit, safety (incl. 300-household fuzz), persona and affiliate tests.
+2b. **Production readiness:** `npx vitest run tests/readiness.test.ts`. The daily cron route must send the reminder emails and run the 30-day purge when it has `CRON_SECRET` (and 401 without it), and `npm run seed` must write the gear stage tags. (Also part of `npm test`; run it on its own so a failure is clearly named.)
 3. `npx next build` — production build.
 4. `npm run test:e2e` — browser tests on an iPhone viewport.
 5. Smoke loop:
