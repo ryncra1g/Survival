@@ -14,3 +14,5 @@ https://claude.ai/artifact/2PhkwQEyQ45Wa3TNAKGS7k
 6. Smoke test on a phone: build a plan, email it, open it in Gmail and iOS Mail, check both PDFs, unsubscribe, delete data.
 7. In `/admin`: mark catalog items reviewed; after Amazon Associates approval, paste the tag.
 8. Have a lawyer review `/terms` and `/privacy` (templates).
+
+- **Error alerts (optional):** set `OWNER_ALERT_EMAIL` in the hosting environment to get an email for every unhandled server error in production (route, time and error, no personal data, at most 6 an hour per server and the same error once per 30 minutes). Missing = off. Verified end to end with a throwing route (the alert email is a file in `.data/outbox` in demo mode).

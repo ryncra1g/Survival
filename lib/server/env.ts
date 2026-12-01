@@ -18,6 +18,8 @@ export const env = {
   adminEmails: (process.env.ADMIN_EMAILS || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean),
   cronSecret: process.env.CRON_SECRET || "",
   anthropicKey: process.env.ANTHROPIC_API_KEY || "",
+  /** Where unhandled server errors are emailed (production only). Missing = alerts off. */
+  ownerAlertEmail: (process.env.OWNER_ALERT_EMAIL || "").trim(),
 };
 
 export const isDemo = !env.supabaseUrl || !env.supabaseServiceKey;
