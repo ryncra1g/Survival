@@ -506,7 +506,7 @@ test("à la carte: switch a gear item's level from the plan", async ({ page }) =
   await expect(water.getByText("Costs more", { exact: true })).toBeVisible();
   // Item 4: one line of difference per choice; the whole-list total once, at the top.
   await expect(water.getByTestId("compare-diff").first()).toHaveText(/^\$[\d,]+ (more|less)/);
-  await expect(water.getByTestId("compare-current-total")).toHaveText(/^Your gear list now: \$[\d,]+–\$[\d,]+\. Prices are estimates\.$/);
+  await expect(water.getByTestId("compare-current-total")).toHaveText(/^Your list now: gear (\$[\d,]+–\$[\d,]+|\$[\d,]+|under \$10)( \+ food and supplies about \$[\d,]+)?\. Prices are estimates\.$/);
   const premiumWater = water.getByRole("button", { name: /Switch to Premium: Stackable water bricks/ });
   await premiumWater.click();
   await expect(page).toHaveURL(new RegExp(`/plan/(?!${planId})[0-9a-f-]{36}#gear`)); // the rebuilt plan is a new plan (waits for the redirect)
@@ -531,7 +531,7 @@ test("site menu (D9): visitor items on a phone, and every page it links to exist
 test("D4 places page: the typed address is printed but never sent anywhere", async ({ page }) => {
   const planId = await quickPlan(page);
   await page.goto(`/plan/${planId}#evacuation`);
-  await expect(page.locator("details#evacuation")).toContainText("Official evacuation orders override this plan.");
+  await expect(page.locator("details#evacuation")).toContainText("Official evacuation orders override this plan");
   await page.locator("details#evacuation").getByRole("link", { name: /Add your backup destination/ }).click();
   await expect(page).toHaveURL(new RegExp(`/plan/${planId}/places$`));
   const SENTINEL = "742 Evergreen Terrace Testville";
@@ -587,7 +587,7 @@ test("UX-9: every control on the plan page is at least 44px tall (or has a 44px 
   const planId = await quickPlan(page);
   await page.goto(`/plan/${planId}`);
   // Open everything a person can open, so hidden controls are measured too.
-  await page.getByRole("button", { name: "Expand all" }).click();
+  await page.evaluate(() => document.querySelectorAll("main details[data-section]").forEach((d) => ((d as HTMLDetailsElement).open = true))); // (what Expand all opens; it is not on Do now)
   await page.locator("details[data-stage]").evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));
   await page.locator("[data-testid=dashboard] details, [data-testid=plan-overview] details").evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));
   await page.getByTestId("compare-options").locator("details").evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));

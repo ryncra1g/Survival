@@ -78,7 +78,7 @@ describe("the short plan PDF", () => {
     expect(w2).toContain("Shopping list: 2 weeks");
     // the other stage is one line, not a second table
     expect(d3).not.toMatch(/2 weeks\s*:\s*\d+ items/); // nothing printed shows a longer horizon than the printed stage
-    expect(w2).toMatch(/3 days\s*:\s*\d+ items, about\s*\$/);
+    expect(w2).toMatch(/3 days\s*:\s*\d+ items, gear\s*\$/);
     // the choice is saved with the plan's ticks
     expect(stageChoice({ "stage-d3": true }, doc.overview)).toBe("d3");
     expect(stageChoice({ "stage-far": true }, doc.overview)).toBe("w2"); // no Go further list in a 2-week plan

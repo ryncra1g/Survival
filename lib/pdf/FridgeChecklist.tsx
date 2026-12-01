@@ -7,7 +7,7 @@ import { pdfSafe } from "./PlanPdf";
 import { BRAND } from "@/lib/brand";
 import { firstScreen } from "@/lib/plan/nextSteps";
 import { GO_FURTHER_LINE, shortPlan, type StageKey } from "@/lib/plan/short";
-import { usdRange } from "@/lib/plan/format";
+import { listTotals, totalsLine, usdRange } from "@/lib/plan/format";
 
 /**
  * "Put it on the fridge" sheet (off-site design pass): two sides, readable from arm's length, black-and-white safe.
@@ -77,7 +77,7 @@ export function FridgeChecklist({ doc, level = FRIDGE_LEVELS[0], stage, planUrl 
   // The shopping list's current stage and where the rest is. No product links of any kind on this sheet.
   const sp = shortPlan(doc, stage);
   const cur = sp.stages[0];
-  const listLine = cur ? `Your shopping list (${cur.label}): ${cur.gear.filter((g) => !g.later).length} items, about ${usdRange(cur.totalLow, cur.totalHigh)}.${sp.goFurther ? ` ${GO_FURTHER_LINE}` : ""} The full plan is online${planUrl ? `: ${planUrl}` : "."}` : "";
+  const listLine = cur ? `Your shopping list (${cur.label}): ${cur.gear.filter((g) => !g.later).length} items, ${totalsLine(listTotals(cur))}.${sp.goFurther ? ` ${GO_FURTHER_LINE}` : ""} The full plan is online${planUrl ? `: ${planUrl}` : "."}` : "";
   const Top = ({ back }: { back?: boolean }) => (
     <View style={s.top}>
       <Text style={s.title}>Emergency checklist</Text>

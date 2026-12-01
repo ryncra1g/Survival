@@ -2,7 +2,7 @@ import { HOWTO } from "@/lib/zip/resources";
 import type { Block, PlanDocument, Section } from "@/lib/plan/document";
 import { BRAND } from "@/lib/brand";
 import { alsoInFullPlan, FULL_PLAN_LINE, GO_FURTHER_LINE, shortBlocks, shortPlan, type ShortPlan, type StageKey } from "@/lib/plan/short";
-import { usdRange } from "@/lib/plan/format";
+import { listTotals, totalsLine, usdRange } from "@/lib/plan/format";
 import { firstScreen, howToText, REASSURANCE } from "@/lib/plan/nextSteps";
 
 /**
@@ -159,10 +159,10 @@ const shoppingHtml = (sp: ShortPlan, compact = false) => {
   if (!cur) return "";
   const gear = cur.gear.filter((g) => !g.later);
   return `<h2 class="br" style="margin:28px 0 4px;font-size:20px;color:${C.brand}">Shopping list: ${esc(cur.label)}</h2>
-<p style="margin:4px 0 6px">${gear.length} items to buy, about ${esc(usdRange(cur.totalLow, cur.totalHigh))}. Prices are estimates. Each stage includes the one before it.</p>
+<p style="margin:4px 0 6px">${gear.length} items to buy, ${esc(totalsLine(listTotals(cur)))}. Prices are estimates. Each stage includes the one before it.</p>
 ${compact ? `<p style="margin:4px 0">The item-by-item list is in your plan online.</p>` : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0">${gear.map((g) => `<tr>${td(g.name)}${td(String(g.qty))}${td(usdRange(g.low, g.high))}</tr>`).join("")}</table>`}${sp.stages
     .slice(1)
-    .map((o) => `<p style="margin:4px 0">${muted(`${esc(o.label)}: ${o.gear.filter((g) => !g.later).length} items, about ${esc(usdRange(o.totalLow, o.totalHigh))}.`, 14)}</p>`)
+    .map((o) => `<p style="margin:4px 0">${muted(`${esc(o.label)}: ${o.gear.filter((g) => !g.later).length} items, ${esc(totalsLine(listTotals(o)))}.`, 14)}</p>`)
     .join("")}`;
 };
 
@@ -258,8 +258,8 @@ export function planToText(doc: PlanDocument, meta: EmailMeta & { planUrl: strin
   const cur = sp.stages[0];
   if (cur) {
     const gear = cur.gear.filter((g) => !g.later);
-    lines.push(`== SHOPPING LIST: ${cur.label.toUpperCase()} ==`, `${gear.length} items to buy, about ${usdRange(cur.totalLow, cur.totalHigh)}.`, ...(compact ? ["The item-by-item list is in your plan online."] : gear.map((g) => `- ${g.name}${g.qty > 1 ? ` x ${g.qty}` : ""} (${usdRange(g.low, g.high)})`)));
-    for (const o of sp.stages.slice(1)) lines.push(`${o.label}: ${o.gear.filter((g) => !g.later).length} items, about ${usdRange(o.totalLow, o.totalHigh)}.`);
+    lines.push(`== SHOPPING LIST: ${cur.label.toUpperCase()} ==`, `${gear.length} items to buy, ${totalsLine(listTotals(cur))}.`, ...(compact ? ["The item-by-item list is in your plan online."] : gear.map((g) => `- ${g.name}${g.qty > 1 ? ` x ${g.qty}` : ""} (${usdRange(g.low, g.high)})`)));
+    for (const o of sp.stages.slice(1)) lines.push(`${o.label}: ${o.gear.filter((g) => !g.later).length} items, ${totalsLine(listTotals(o))}.`);
     lines.push("");
   }
   lines.push("Sources:", ...doc.sources.map((s) => `- ${s.name}: ${s.url}`), "", meta.mailingAddress, `Unsubscribe: ${meta.unsubscribeUrl}`);

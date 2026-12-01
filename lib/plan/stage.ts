@@ -18,5 +18,8 @@ export function docForStage(doc: PlanDocument, stage: StageKey): PlanDocument {
     return mine ?? s;
   });
   for (const s of p.sections) if (!used.has(s.id)) sections.push(s);
-  return { ...doc, subtitle: p.subtitle, sections, overview: { ...doc.overview, stats: p.stats } };
+  // The stage's own list totals too, so every total on screen (Compare, the overview, the card) is the selected list's.
+  const st = doc.overview.stages!.find((s) => s.key === stage)!;
+  const budget = doc.overview.budget ? { ...doc.overview.budget, totalLow: st.totalLow, totalHigh: st.totalHigh, suppliesCost: st.suppliesCost } : undefined;
+  return { ...doc, subtitle: p.subtitle, sections, overview: { ...doc.overview, stats: p.stats, ...(budget ? { budget } : {}) } };
 }

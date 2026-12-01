@@ -8,6 +8,7 @@ import { labelKinds } from "./kinds";
 import { maintenanceItems } from "./maintenance";
 import { dontDoFor, tipsFor, type TipArea } from "@/lib/tips/library";
 import { GRID_LINE } from "./grid";
+import { listTotals, totalsLine } from "./format";
 import { containerFullLb, mixLabel, slotNote, type ComputedPlan, type GearPick } from "@/lib/rules/engine";
 import type { RuleConstants } from "@/lib/rules/constants";
 import { atLeast } from "@/lib/zip/profile";
@@ -22,7 +23,7 @@ import {
   TRANSFER_RULE,
 } from "@/lib/safety/required";
 import { DISCLAIMER, SOURCES, type Block, type Overview, type PlanDocument, type Section } from "./document";
-import { fillTokens, lowerFirst, n, plural, range, usd, usdRange } from "./format";
+import { fillTokens, lowerFirst, n, plural, range, usd, usdExact, usdRange } from "./format";
 import { GEAR_TOTAL_LABEL, gearTotal } from "./compare";
 import { AFFILIATE_DISCLOSURE, buyUrl, earnsCommission, emailSafeBuyUrl } from "@/lib/affiliate";
 
@@ -77,6 +78,7 @@ export const planTotals = (cp: { budget: { picks: { low: number; high: number }[
   return {
     totalLow: cp.budget.picks.reduce((t, p) => t + p.low, 0) + fixed,
     totalHigh: cp.budget.picks.reduce((t, p) => t + p.high, 0) + fixed,
+    suppliesCost: fixed,
   };
 };
 
@@ -160,7 +162,10 @@ function sectionKeys(cp: ComputedPlan, S: SectionDraft[]) {
     pets: cp.pets ? { value: `${n(cp.pets.foodLbs)} lb`, label: "pet food" } : null,
     kids: cp.household.children ? { value: n(cp.household.children), label: cp.household.children === 1 ? "child" : "children" } : null,
     evacuation: cp.evacuation ? { value: `${n(cp.evacuation.reserveGalPerVehicle, 1)} gal`, label: "fuel for the trip" } : null,
-    budget: { value: gearTotal(planTotals(cp)), label: GEAR_TOTAL_LABEL },
+    budget: (() => {
+      const t = listTotals({ ...planTotals(cp) });
+      return { value: usdRange(t.gearLow, t.gearHigh), label: t.supplies > 0 ? `gear, plus food and supplies about ${usd(t.supplies)}` : "gear" };
+    })(),
     gear: { value: n(gear.length), label: "items" },
     maintenance: { value: n(S.find((s) => s.id === "maintenance")?.blocks.reduce((t, b) => t + (b.type === "table" ? b.rows.length : 0), 0) ?? 0), label: "maintenance tasks" },
   };
@@ -259,8 +264,8 @@ export function buildTokens(cp: ComputedPlan): Record<string, string> {
   t["power.storedGas"] = n(p.storedGasolineGal);
   t["power.storedGasDays"] = range(p.storedGasolineDays[0], p.storedGasolineDays[1]);
   t["sanitation.tp"] = n(cp.sanitation.toiletPaperRolls);
-  t["cash.total"] = usd(cp.cash.total);
-  t["budget.total"] = usd(cp.budget.totalMid);
+  t["cash.total"] = usdExact(cp.cash.total);
+  t["budget.total"] = totalsLine(listTotals(planTotals(cp)));
   t["budget.label"] = LABELS.spending[spendingOf(cp.answers)];
   if (cp.diapers) {
     t["diapers.total"] = n(cp.diapers.total);
@@ -478,7 +483,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   } else {
     week.push({ title: "Write your communications plan", text: "Write your household communications plan (see Communications) and pick an out-of-area contact.", buy: ["frs-radios", "gmrs"] });
   }
-  week.push(`Set aside ${usd(cp.cash.total)} in small bills.`);
+  week.push(`Set aside ${usdExact(cp.cash.total)} in small bills.`);
   if (!apt) week.push({ title: "Find your water, gas and power shutoffs", text: "Find and label your main water shutoff, gas shutoff and electrical panel." });
   if (a.hasPrescriptions) week.push({ title: "Ask about extra prescriptions", text: "Ask your pharmacist or doctor how to keep an extra supply of daily prescriptions on hand." });
   // The pantry, diaper and pet-food steps cover 2 weeks, or the whole plan when that is shorter (the 3-day stage): never a longer horizon than the plan.
@@ -1155,7 +1160,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           "Text, don't call — texts get through congested networks.",
           "NOAA weather radio for alerts when cell and internet are down.",
           "FRS/GMRS radios to reach your household and neighbors within a few miles (GMRS needs an FCC license, no exam).",
-          `Cash: ${usd(cp.cash.total)} (${usd(cp.cash.perAdult)} per adult) in small bills; card readers fail in outages.`,
+          `Cash: ${usdExact(cp.cash.total)} (${usdExact(cp.cash.perAdult)} per adult) in small bills; card readers fail in outages.`,
           "Documents: copies of IDs, insurance policies, deeds/leases, medication list, pet records, and photos of your home's contents — in a waterproof pouch, plus an encrypted cloud copy.",
         ],
       },
@@ -1299,7 +1304,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   }
 
   // 15. When you must leave (D4) -----------------------------------------------------
-  const ORDERS_OVERRIDE: Block = { type: "callout", tone: "danger", title: "Official evacuation orders override this plan", text: "Official evacuation orders override this plan. If officials tell you to leave, go, using the routes they give." };
+  const ORDERS_OVERRIDE: Block = { type: "callout", tone: "danger", title: "Official evacuation orders override this plan", text: "If officials tell you to leave, go, using the routes they give." };
   // Gaps G2 and G5 (FACTCHECK GAP-2, GAP-5): leaving without a car, with limited mobility, or from an apartment.
   const leaveSupport: Step[] = [
     ...(a.homeType === "apartment" && (h.elderlyOrMobility || a.poweredDevices.length)
@@ -1428,13 +1433,13 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       budgetRows.push([`  ${p.item.name}`, p.qty > 1 ? `× ${n(p.qty)}` : "", usdRange(p.low, p.high), p.item.essential ? "Essential" : ""]);
     budgetRows.push([`  Phase ${ph.phase} subtotal`, "", `~${usd(ph.includedMid)}`, ""]);
   }
-  budgetRows.push(["Total (midpoint estimate)", "", `~${usd(b.totalMid)}`, ""]);
+  budgetRows.push(["Total", "", totalsLine(listTotals(planTotals(cp))), ""]);
   if (b.ongoingCost) budgetRows.push(["Plus ongoing food build-up", "", `~${usd(b.ongoingCost)}`, "Spread over grocery trips"]);
   const deferredRows = b.deferred.map((d: GearPick) => [d.item.name, d.qty > 1 ? `× ${n(d.qty)}` : "", usdRange(d.low, d.high), `Phase ${d.phase}`]);
   S.push({
     id: "budget",
     title: "Cost by phase",
-    summaryTemplate: "At the {{budget.label}} spending level, the whole list comes to about {{budget.total}}. Phase 1 buys life safety first.",
+    summaryTemplate: "At the {{budget.label}} spending level, the whole list is {{budget.total}}. Phase 1 buys life safety first.",
     facts: b.deferred.length ? ["Some items are set aside for later and listed as next purchases"] : [],
     blocks: [
       { type: "table", columns: ["Item", "Qty", "Est. cost", "Note"], rows: budgetRows },
@@ -1498,7 +1503,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       ...(hasFuel
         ? [{ key: "fuel", value: `${range(pw2.gasolineGalPerDay[0], pw2.gasolineGalPerDay[1])} gal`, label: "gasoline per day", math: `${n(pw2.hoursPerDay)} generator hrs × ${range(c.generator.gasolineGalPerHour[0], c.generator.gasolineGalPerHour[1], 2)} gal/hr`, anchor: "power" }]
         : []),
-      { key: "cash", value: usd(cp.cash.total), label: "cash on hand", math: `${usd(cp.cash.perAdult)} × ${plural(a.adults, "adult")}`, anchor: "comms" },
+      { key: "cash", value: usdExact(cp.cash.total), label: "cash on hand", math: `${usdExact(cp.cash.perAdult)} × ${plural(a.adults, "adult")}`, anchor: "comms" },
     ],
     gear: gearLines(cp),
     owned: cp.budget.owned,

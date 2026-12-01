@@ -9,7 +9,7 @@ import { groupIntoChapters } from "@/lib/plan/chapters";
 import { firstScreen, howToText, REASSURANCE } from "@/lib/plan/nextSteps";
 import { STAGE } from "@/lib/plan/priority";
 import { alsoInFullPlan, FULL_PLAN_LINE, GO_FURTHER_LINE, shortBlocks, shortPlan, type ShortPlan, type StageKey } from "@/lib/plan/short";
-import { usdRange } from "@/lib/plan/format";
+import { listTotals, totalsLine, usdRange } from "@/lib/plan/format";
 
 /**
  * Server-side PDF of the same PlanDocument structure. Uses built-in Helvetica (no font fetch).
@@ -495,13 +495,13 @@ export function ShortPlanPdf({ doc, sp, planUrl, diyTips = false }: { doc: PlanD
               <Text style={s.chapterText}>Shopping list: {stage.label}</Text>
             </View>
             <Text style={s.p}>
-              {gear.length} items to buy, about {usdRange(stage.totalLow, stage.totalHigh)}. Prices are estimates. Each stage includes the one before it.
+              {gear.length} items to buy, {totalsLine(listTotals(stage))}. Prices are estimates. Each stage includes the one before it.
             </Text>
             <Table columns={["Item", "Buy", "Est. cost"]} rows={gear.map((g) => [g.name, String(g.qty), usdRange(g.low, g.high)])} widths={[6, 1, 2]} />
             {later > 0 ? <Text style={s.p}>{later} more {later === 1 ? "item is" : "items are"} set aside for later (in the full plan).</Text> : null}
             {others.map((o) => (
               <Text key={o.key} style={s.p}>
-                {o.label}: {o.gear.filter((g) => !g.later).length} items, about {usdRange(o.totalLow, o.totalHigh)}.
+                {o.label}: {o.gear.filter((g) => !g.later).length} items, {totalsLine(listTotals(o))}.
               </Text>
             ))}
           </View>

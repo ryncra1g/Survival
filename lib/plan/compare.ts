@@ -27,7 +27,8 @@ export const heavyWarning = (lb: number) => `Heavy when full (about ${Math.round
  * gear list (every pick, price × quantity) as a low–high range under this label.
  */
 export const GEAR_TOTAL_LABEL = "whole gear list";
-export const gearTotal = (budget: Pick<NonNullable<Overview["budget"]>, "totalLow" | "totalHigh">) => usdRange(budget.totalLow, budget.totalHigh);
+/** The gear part of the list total (the food and supplies lines are shown beside it, see totalsLine in format.ts). */
+export const gearTotal = (budget: Pick<NonNullable<Overview["budget"]>, "totalLow" | "totalHigh" | "suppliesCost">) => usdRange(budget.totalLow - (budget.suppliesCost ?? 0), budget.totalHigh - (budget.suppliesCost ?? 0));
 
 export const LEVEL_LABEL: Record<LevelOption["level"], string> = { mix: "Recommended mix", essential: "Essential", standard: "Standard", premium: "Premium" };
 const ORDER: Record<LevelOption["level"], number> = { mix: -1, essential: 0, standard: 1, premium: 2 };
@@ -47,7 +48,7 @@ export function compareOptions(
     // The same total as the budget section, with this option's prices swapped in.
     const lo = budget.totalLow - (current.low ?? 0) + (l.low ?? 0);
     const hi = budget.totalHigh - (current.high ?? 0) + (l.high ?? 0);
-    return { level: l.level, name: l.name, price: l.price, diff: `${d >= 0 ? "+" : "−"}${usd(Math.abs(d))}`, newTotal: gearTotal({ totalLow: lo, totalHigh: hi }), ...(l.heavyLb ? { heavyLb: l.heavyLb } : {}) };
+    return { level: l.level, name: l.name, price: l.price, diff: `${d >= 0 ? "+" : "−"}${usd(Math.abs(d))}`, newTotal: gearTotal({ totalLow: lo, totalHigh: hi, suppliesCost: budget.suppliesCost }), ...(l.heavyLb ? { heavyLb: l.heavyLb } : {}) };
   };
   const others = levels.filter((l) => !l.selected && l.low !== undefined);
   if (levels.some((l) => l.level === "mix")) return { ...empty, alternatives: others.map(row) };

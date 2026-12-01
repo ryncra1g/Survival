@@ -24,7 +24,7 @@ export function ChangeAnswer({ planId }: { planId: string }) {
         {LINKS.map(([screen, label]) => (
           <form key={screen} action={`/api/plans/${planId}/edit`} method="post">
             <input type="hidden" name="screen" value={screen} />
-            <button className="rounded-full border border-line bg-surface px-3 py-1.5 text-sm">{label}</button>
+            <button className="min-h-[44px] rounded-full border border-line bg-surface px-3 py-1.5 text-sm">{label}</button>
           </form>
         ))}
       </div>
