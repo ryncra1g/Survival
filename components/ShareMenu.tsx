@@ -32,7 +32,9 @@ export function ShareMenu({ planId, email = true, extra }: { planId: string; ema
   const showMaking = useDelayedBusy(making);
   async function download(e: React.MouseEvent<HTMLAnchorElement>, label: string) {
     const href = e.currentTarget.href;
-    if (making || !window.fetch || !window.URL?.createObjectURL) return;
+    // iPhone and iPad block a download started after an await: there the link is left to open the file itself.
+    const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (ios || making || !window.fetch || !window.URL?.createObjectURL) return;
     e.preventDefault();
     setMaking(true);
     try {

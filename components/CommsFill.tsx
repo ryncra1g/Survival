@@ -35,17 +35,20 @@ export function CommsFill({ b, planId, live, initial, area }: { b: Table; planId
     setStatus("saving");
     try {
       for (let attempt = 0; attempt < 2; attempt++) {
-        const res = await fetch(`/api/plans/${planId}/comms`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ rev: lv.getRev(), fields }) });
+        const res = await fetch(`/api/plans/${planId}/comms`, { method: "PUT", headers: { "Content-Type": "application/json" }, keepalive: true, body: JSON.stringify({ rev: lv.getRev(), fields }) });
         if (res.status === 409) {
           // The plan was rebuilt elsewhere: take its version and try once more with the same words.
           const j = (await res.json().catch(() => ({}))) as { rev?: number };
           if (typeof j.rev === "number") { lv.setRev(j.rev); continue; }
         }
+        if (!res.ok) ids.forEach((id) => dirty.current.add(id)); // not saved: send it again with the next save
         setStatus(res.ok ? "saved" : "error");
         return;
       }
+      ids.forEach((id) => dirty.current.add(id));
       setStatus("error");
     } catch {
+      ids.forEach((id) => dirty.current.add(id));
       setStatus("error");
     } finally {
       inflight.current = false;
@@ -59,9 +62,10 @@ export function CommsFill({ b, planId, live, initial, area }: { b: Table; planId
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   // Leaving the page with something not yet sent: send it now.
   useEffect(() => {
-    const onHide = () => { if (document.visibilityState === "hidden" && dirty.current.size) { if (timer.current) clearTimeout(timer.current); void flush(); } };
+    const onHide = () => { if (dirty.current.size) { if (timer.current) clearTimeout(timer.current); void flush(); } };
     document.addEventListener("visibilitychange", onHide);
-    return () => document.removeEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onHide);
+    return () => { document.removeEventListener("visibilitychange", onHide); window.removeEventListener("pagehide", onHide); };
   }); // eslint-disable-line react-hooks/exhaustive-deps
 
   const change = (id: string, v: string) => {

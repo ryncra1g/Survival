@@ -9,7 +9,7 @@ test("cookies blocked: a clear message with an email option, not a dead end", as
     await context.clearCookies(); // (route.fetch keeps what the server sets in the browser's jar)
     const headers = { ...r.headers() };
     delete headers["set-cookie"];
-    await route.fulfill({ response: r, headers });
+    await route.fulfill({ response: r, headers }).catch(() => {}); // (the page may already be gone when the response is handed back)
   });
   const page = await context.newPage();
   await page.goto("/");
