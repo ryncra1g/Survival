@@ -16,6 +16,11 @@
       },
       "blocks": [
         {
+          "type": "paragraph",
+          "text": "This plan assumes no grid power for the length you choose.",
+          "kind": "know"
+        },
+        {
           "type": "table",
           "columns": [
             "Item",
@@ -5577,6 +5582,11 @@
               },
               "blocks": [
                 {
+                  "type": "paragraph",
+                  "text": "This plan assumes no grid power for the length you choose.",
+                  "kind": "know"
+                },
+                {
                   "type": "table",
                   "columns": [
                     "Item",
@@ -9998,6 +10008,11 @@
                 "label": "2 weeks"
               },
               "blocks": [
+                {
+                  "type": "paragraph",
+                  "text": "This plan assumes no grid power for the length you choose.",
+                  "kind": "know"
+                },
                 {
                   "type": "table",
                   "columns": [

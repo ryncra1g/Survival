@@ -7,6 +7,7 @@ import { STAGE, WEEK_MAX } from "./priority";
 import { labelKinds } from "./kinds";
 import { maintenanceItems } from "./maintenance";
 import { dontDoFor, tipsFor, type TipArea } from "@/lib/tips/library";
+import { GRID_LINE } from "./grid";
 import { containerFullLb, mixLabel, slotNote, type ComputedPlan, type GearPick } from "@/lib/rules/engine";
 import type { RuleConstants } from "@/lib/rules/constants";
 import { atLeast } from "@/lib/zip/profile";
@@ -367,6 +368,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
         : "This plan covers {{household.people}} people in the {{region}} area for a {{scenario.adj}} disruption. Every quantity below comes from the planning assumptions in this section.",
     facts: [`Main local hazards: ${hazards.join(", ") || "none rated moderate or higher"}`, `Home: ${LABELS.home[a.homeType]}`],
     blocks: [
+      { type: "paragraph", text: GRID_LINE },
       {
         type: "table",
         columns: ["Item", "Your answer"],
