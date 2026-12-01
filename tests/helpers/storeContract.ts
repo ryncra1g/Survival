@@ -235,6 +235,16 @@ export function storeContract(name: string, load: () => Promise<Store>) {
       expect(await s.getQuestionnaire(kept.id)).not.toBeNull();
     });
 
+    it("email events older than the cutoff are deleted, newer ones stay", async () => {
+      const u = await user();
+      const iso = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+      await s.addEmailEvent({ user_id: u.id, type: "sent:old_one", provider_id: null, sent_at: iso(400) });
+      await s.addEmailEvent({ user_id: u.id, type: "sent:new_one", provider_id: null, sent_at: iso(10) });
+      expect(await s.deleteEmailEventsOlderThan(365)).toBeGreaterThanOrEqual(1);
+      expect(await s.hasEmailEvent(u.id, "sent:old_one")).toBe(false);
+      expect(await s.hasEmailEvent(u.id, "sent:new_one")).toBe(true);
+    });
+
     it("deleting a user removes their questionnaires, plans, tokens, events, places and prefs", async () => {
       const u = await user();
       const q = await s.createQuestionnaire({ user_id: u.id, session_nonce: `n-${uniq()}`, answers: { zip: "3" }, complete: true, version: 2 });

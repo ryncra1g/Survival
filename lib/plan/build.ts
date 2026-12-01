@@ -1116,7 +1116,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
     id: "firstaid",
     title: "First aid & medications",
     summaryTemplate: "Keep a stocked first aid kit and a written list of everyone's medications and allergies. Talk to your doctor or pharmacist about keeping an extra supply.",
-    facts: [...(a.hasPrescriptions ? ["Someone takes daily prescriptions"] : []), ...(a.skills.includes("first_aid") ? ["Someone has first aid training"] : ["No one has first aid training yet"])],
+    facts: [...(a.skills.includes("first_aid") ? ["Someone has first aid training"] : ["No one has first aid training yet"])],
     blocks: [
       check("fa", [
         "First aid kit (bandages, gauze, tape, elastic wrap, gloves, shears, tweezers, thermometer).",

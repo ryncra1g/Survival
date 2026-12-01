@@ -4,7 +4,7 @@
  */
 
 /** Bump when app/terms/page.tsx changes in substance; it's stored with every plan. */
-export const TERMS_VERSION = "2026-11-18";
+export const TERMS_VERSION = "2026-11-30";
 
 export interface PlanConsent {
   termsVersion: string;

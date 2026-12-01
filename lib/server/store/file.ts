@@ -256,6 +256,14 @@ export const fileStore: Store = {
   async addEmailEvent(e) {
     tx((db) => void db.email_events.push({ ...e, id: newId() }));
   },
+  async deleteEmailEventsOlderThan(days) {
+    return tx((db) => {
+      const cutoff = Date.now() - days * 86_400_000;
+      const before = db.email_events.length;
+      db.email_events = db.email_events.filter((e) => !(Date.parse(e.sent_at) < cutoff));
+      return before - db.email_events.length;
+    });
+  },
   async hasEmailEvent(userId, type) {
     return load().email_events.some((e) => e.user_id === userId && e.type === type);
   },

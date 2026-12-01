@@ -1,5 +1,6 @@
 import { renderConfirmReminder, renderFollowupEmail, renderReminderEmail, type FollowupKind } from "@/lib/email/render";
 import { flags } from "@/lib/flags";
+import { RETENTION } from "@/lib/retention";
 import { maintenanceItems } from "@/lib/plan/maintenance";
 import { dueReminders } from "@/lib/reminders";
 import { issueLink } from "@/lib/server/auth";
@@ -12,6 +13,9 @@ import { atLeast } from "@/lib/zip/profile";
 
 export const maxDuration = 300;
 
+const STALE_DAYS = RETENTION.staleDays;
+const EVENT_DAYS = RETENTION.emailEventDays;
+
 /**
  * Daily follow-ups (Vercel Cron). Opt-in only: confirmed, follow-ups on, not unsubscribed.
  * Day 1, Day 3 and Day 30 after the latest plan; seasonal "winter" in November and "hurricane" in June
@@ -23,7 +27,22 @@ export async function GET(req: Request) {
   const month = now.getUTCMonth() + 1;
   const year = now.getUTCFullYear();
   const sent: Record<string, number> = {};
+  let purgedUnconfirmed = 0;
   for (const user of await store.listUsers()) {
+    // A plan whose email was never confirmed is kept like a plan with no email: deleted 30 days after it was last used.
+    if (!user.double_opt_in_at) {
+      const lastUse = Math.max(
+        Date.parse(user.created_at),
+        ...(await store.listQuestionnaires(user.id)).map((q) => Date.parse(q.updated_at)),
+        ...(await store.listPlans(user.id)).map((p) => Date.parse(p.created_at)),
+      );
+      // (A record with a date that cannot be read is never purged by mistake.)
+      if (Number.isFinite(lastUse) && now.getTime() - lastUse > STALE_DAYS * 86_400_000) {
+        await store.deleteUserCascade(user.id);
+        purgedUnconfirmed++;
+        continue;
+      }
+    }
     // One reminder to confirm, 1–6 days after signup, for people who built a plan but never confirmed.
     if (!user.double_opt_in_at && !user.unsubscribed_at) {
       const age = (now.getTime() - new Date(user.created_at).getTime()) / 86_400_000;
@@ -64,6 +83,8 @@ export async function GET(req: Request) {
       break; // at most one email per user per day
     }
   }
-  const purgedAnonymous = await store.deleteStaleAnonQuestionnaires(30);
-  return Response.json({ ok: true, sent, purgedAnonymous });
+  const purgedAnonymous = await store.deleteStaleAnonQuestionnaires(STALE_DAYS);
+  // Email delivery records (and click records) are kept 12 months.
+  const purgedEmailEvents = await store.deleteEmailEventsOlderThan(EVENT_DAYS);
+  return Response.json({ ok: true, sent, purgedAnonymous, purgedUnconfirmed, purgedEmailEvents });
 }
