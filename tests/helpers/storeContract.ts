@@ -159,7 +159,7 @@ export function storeContract(name: string, load: () => Promise<Store>) {
       const edited: CatalogItem = { ...SEED_CATALOG.find((i) => i.id === "generator-standby")!, name: "Edited standby", priceLow: 4999.5, active: false, notes: "admin edit" };
       const added: CatalogItem = {
         id: "zz-admin-item", category: "Test", name: "Added in the admin", spec: "Every field set", models: ["M1"], priceLow: 1, priceHigh: 2, tier: 4, phase: 3, priority: 99,
-        qty: 3, tags: ["mobility", "!apartment"], essential: true, group: "two-way", level: "premium", excludes: ["frs-radios"], requiresGroup: "generator", bundle: true,
+        qty: 3, tags: ["mobility", "!apartment"], stage: "far", essential: true, group: "two-way", level: "premium", excludes: ["frs-radios"], requiresGroup: "generator", bundle: true,
         affiliateUrl: "https://example.com/item", notes: "", active: true, reviewedAt: "2026-11-25",
       };
       await s.upsertCatalogItem(edited);

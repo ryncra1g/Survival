@@ -16,7 +16,7 @@ describe("gear_catalog mapping (CAT-01)", () => {
   it("an item with every schema field set round-trips, and no schema field is left unmapped", () => {
     const full: CatalogItem = {
       id: "x-full", category: "Test", name: "Every field", spec: "spec", models: ["A", "B"], priceLow: 10.5, priceHigh: 20, tier: 2, phase: 2,
-      priority: 7, qty: "water_jugs", tags: ["mobility", "!apartment"], essential: true, group: "water", level: "premium", excludes: ["gas-cans"],
+      priority: 7, qty: "water_jugs", tags: ["mobility", "!apartment"], stage: "w2", essential: true, group: "water", level: "premium", excludes: ["gas-cans"],
       requiresGroup: "generator", bundle: true, affiliateUrl: "https://example.com/x", notes: "n", active: false, reviewedAt: "2026-11-25",
     };
     expect(Object.keys(full).sort()).toEqual(Object.keys(CatalogItemSchema.shape).sort());

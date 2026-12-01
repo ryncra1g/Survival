@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { CatalogItem } from "@/lib/catalog/types";
 
 const blank = (today: string): CatalogItem => ({
-  id: "", category: "", name: "", spec: "", models: [], priceLow: 0, priceHigh: 0, tier: 1, phase: 1, priority: 50, qty: 1, tags: [], essential: false, affiliateUrl: null, notes: "", active: true, reviewedAt: today,
+  id: "", category: "", name: "", spec: "", models: [], priceLow: 0, priceHigh: 0, tier: 1, phase: 1, priority: 50, qty: 1, tags: [], stage: "w2", essential: false, affiliateUrl: null, notes: "", active: true, reviewedAt: today,
 });
 
 export function CatalogEditor({ initial, staleDays, today }: { initial: CatalogItem[]; staleDays: number; today: string }) {
@@ -81,6 +81,14 @@ function ItemForm({ item, onSave, onCancel, today }: { item: CatalogItem; onSave
       {field("phase", "Phase (1–3)", "number")}
       {field("priority", "Priority within phase (lower first)", "number")}
       <label className="block text-sm"><span className="font-semibold">Tags (comma-separated; ! = must not)</span><input className="input mt-1" value={f.tags.join(", ")} onChange={(e) => setF({ ...f, tags: e.target.value.split(",").map((s) => s.trim()).filter(Boolean) })} /></label>
+      <label className="block text-sm"><span className="font-semibold">First list it appears in</span>
+        <select className="input mt-1" value={f.stage ?? ""} onChange={(e) => setF({ ...f, stage: (e.target.value || undefined) as CatalogItem["stage"] })}>
+          <option value="">Not set (the seed's stage, else 2 weeks)</option>
+          <option value="d3">3 days (needed from day 1)</option>
+          <option value="w2">2 weeks (bigger gear for longer outages)</option>
+          <option value="far">Go further only (30 or 90 days)</option>
+        </select>
+      </label>
       {field("group", "Alternative group (optional)")}
       {field("affiliateUrl", "Affiliate URL (optional; a direct product link beats the tag search. Disclosed automatically; Amazon links are kept out of emails)")}
       {field("reviewedAt", "Last reviewed (YYYY-MM-DD)")}

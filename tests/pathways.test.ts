@@ -118,7 +118,8 @@ describe("pairwise: what people have (or don't) steers products, skills and cons
       if (a.backupPower === "standby_generator") expect(offered(r, "well-switch"), why).toBe(false);
       // but do cover what they lack
       if (a.poweredDevices.length) expect(picked(r, "med-battery"), why).toBe(true);
-      if (a.waterSource === "well" && a.backupPower !== "standby_generator") expect(offered(r, "well-switch"), why).toBe(true);
+      // (the well switch is a 2-week item: a stage tag, so a 3-day plan does not list it)
+      if (a.waterSource === "well" && a.backupPower !== "standby_generator" && a.scenarioDays >= 14) expect(offered(r, "well-switch"), why).toBe(true);
       // a personal (straw or bottle) filter never stands in for the household filter (D6)
       if (!hasHouseholdFilter(a) && a.scenarioDays > 14) expect(r.computed.budget.slots.some((x) => x.group === "filter" && x.chosen), why).toBe(true);
       // essentials: CO alarms and some water container always bought; power bank, radio, first aid always at least offered
