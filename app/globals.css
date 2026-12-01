@@ -121,3 +121,17 @@ table, .tabular { font-variant-numeric: tabular-nums; }
   body { background: #fff; color: #000; }
   .card { border: none; }
 }
+
+/* The waiting mark (components/WaitMark.tsx): the house and check draw themselves, hold, fade, and loop. The resting style is the finished
+   mark, so under reduced motion (animation off, above) it is a still mark. Colors come from the brand tokens, so light and dark both work. */
+.wait-mark .wm-roof, .wait-mark .wm-walls, .wait-mark .wm-check { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.wait-mark .wm-roof { animation: wm-roof 3.2s ease-in-out infinite; }
+.wait-mark .wm-walls { animation: wm-walls 3.2s ease-in-out infinite; }
+.wait-mark .wm-fill { animation: wm-fill 3.2s ease-in-out infinite; }
+.wait-mark .wm-check { animation: wm-check 3.2s ease-in-out infinite; }
+.wait-mark .wm-ring { animation: wm-ring 3.2s ease-in-out infinite; transform-origin: center; }
+@keyframes wm-roof { 0%, 4% { stroke-dashoffset: 1; opacity: 1 } 30%, 88% { stroke-dashoffset: 0; opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 0 } }
+@keyframes wm-walls { 0%, 22% { stroke-dashoffset: 1; opacity: 1 } 52%, 88% { stroke-dashoffset: 0; opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 0 } }
+@keyframes wm-fill { 0%, 40% { opacity: 0 } 55%, 88% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes wm-check { 0%, 50% { stroke-dashoffset: 1; opacity: 1 } 70%, 88% { stroke-dashoffset: 0; opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 0 } }
+@keyframes wm-ring { 0%, 100% { opacity: 0.85 } 50% { opacity: 1 } }
