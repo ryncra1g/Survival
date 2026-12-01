@@ -1,3 +1,4 @@
+import { commsOf, withComms } from "@/lib/plan/comms";
 import type { PlanConsent } from "@/lib/legal";
 import { flags } from "@/lib/flags";
 import type { OnStage } from "@/lib/plan/stages";
@@ -15,8 +16,11 @@ import { store, type PlanRow, type UserRow } from "./store";
 import { BRAND } from "@/lib/brand";
 import { stageChoice } from "@/lib/plan/short";
 
-export async function buildAndSavePlan(userId: string | null, questionnaireId: string, answers: unknown, consent: PlanConsent | null, onStage?: OnStage): Promise<PlanRow> {
+export async function buildAndSavePlan(userId: string | null, questionnaireId: string, answers: unknown, consent: PlanConsent | null, onStage?: OnStage, carryComms?: Record<string, string>): Promise<PlanRow> {
   const [{ constants, version }, catalog] = await Promise.all([loadConstants(), store.listCatalog()]);
+  // A rebuilt plan keeps the household's communications-plan entries: from the plan being replaced when the caller has it, else the
+  // person's latest plan (a changed answer builds a new plan for the same account).
+  const carried = carryComms ?? (userId ? commsOf(((await store.listPlans(userId))[0]?.inventory ?? null) as Record<string, unknown> | null) : {});
   const r = await generatePlan(answers, constants, catalog, { onStage });
   const plan = await store.createPlan({
     questionnaire_id: questionnaireId,
@@ -27,6 +31,7 @@ export async function buildAndSavePlan(userId: string | null, questionnaireId: s
     emailed_at: null,
     writer: r.document.writer,
     consent,
+    ...(Object.keys(carried).length ? { inventory: withComms(null, carried) as never } : {}),
   });
   await store.updateQuestionnaire(questionnaireId, { complete: true });
   await onStage?.("steps");

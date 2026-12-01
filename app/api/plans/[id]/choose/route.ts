@@ -1,3 +1,4 @@
+import { commsOf } from "@/lib/plan/comms";
 import { consentStillValid } from "@/lib/legal";
 import { NextResponse } from "next/server";
 import { AnswersSchema, GEAR_SLOTS, GearLevel, withGearChoice } from "@/lib/answers/schema";
@@ -44,7 +45,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     return NextResponse.redirect(new URL(`/q/${draft.id}`, env.appUrl), 303);
   }
   const q = await store.createQuestionnaire({ user_id: plan.user_id, session_nonce: session.nonce, answers, complete: true, version: 1 });
-  const next = await buildAndSavePlan(plan.user_id, q.id, answers, plan.consent);
+  const next = await buildAndSavePlan(plan.user_id, q.id, answers, plan.consent, undefined, commsOf(plan.inventory as Record<string, unknown> | null));
   if (plan.checks && Object.keys(plan.checks).length) await store.updatePlan(next.id, { checks: plan.checks });
   return NextResponse.redirect(new URL(`/plan/${next.id}#${back}`, env.appUrl), 303);
 }

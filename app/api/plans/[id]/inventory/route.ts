@@ -1,6 +1,7 @@
 import { InventorySchema, seedInventory } from "@/lib/accountData";
 import { flags } from "@/lib/flags";
 import { isId } from "@/lib/ids";
+import { commsOf, withComms } from "@/lib/plan/comms";
 import { loadPlanFor } from "@/lib/server/access";
 import { err, json, readJson, sameOrigin } from "@/lib/server/http";
 import { getSession } from "@/lib/server/session";
@@ -30,6 +31,7 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
   const body = await readJson<{ inventory?: unknown }>(req, 60_000);
   const parsed = InventorySchema.safeParse(body?.inventory);
   if (!parsed.success) return err("Invalid inventory");
-  await store.updatePlan(plan.id, { inventory: parsed.data });
+  // The communications entries share this sealed column; saving the inventory keeps them.
+  await store.updatePlan(plan.id, { inventory: withComms(parsed.data, commsOf(plan.inventory as Record<string, unknown> | null)) as never });
   return json({ ok: true });
 }

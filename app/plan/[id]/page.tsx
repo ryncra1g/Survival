@@ -9,6 +9,9 @@ import { SaveBar } from "@/components/SaveBar";
 import { ShareMenu } from "@/components/ShareMenu";
 import { CompareOptions } from "@/components/CompareOptions";
 import { owned, seedInventory } from "@/lib/accountData";
+import { commsOf } from "@/lib/plan/comms";
+import { lookupZip } from "@/lib/zip/profile";
+import { evacZoneLink } from "@/lib/zip/resources";
 import { CopyForAI } from "@/components/CopyForAI";
 import { aiSummary } from "@/lib/plan/aiSummary";
 import type { ComputedPlan } from "@/lib/rules/engine";
@@ -41,6 +44,14 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
   const confirmed = !!user?.double_opt_in_at;
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
   const aiText = aiSummary(fullDoc, (plan.computed_quantities as ComputedPlan).answers);
+  // The household's communications-plan entries (their own words, saved encrypted with the plan) and the area links under that table:
+  // built from the ZIP they already gave, with no new lookups. Larger map: the region and state we already have, else the state.
+  const commsInit = commsOf(plan.inventory as Record<string, unknown> | null);
+  const zip = (plan.computed_quantities as ComputedPlan).answers.zip;
+  const prof = lookupZip(zip);
+  const state = /^[A-Z]{2}$/.test(prof.state) ? prof.state : "";
+  const region = prof.region && prof.region !== "your area" ? prof.region : "";
+  const area = { zip, larger: region ? (state ? `${region}, ${state}` : region) : state || undefined, evac: evacZoneLink(prof) ?? undefined };
 
   // Email status: none yet → optional capture; given but unconfirmed → resend; confirmed → sent.
   const emailStatus = !user ? (
@@ -88,6 +99,8 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
         doc={doc}
         planId={plan.id}
         checks={checks}
+        comms={commsInit}
+        area={area}
         sync
         diyTips={flags().diyTips}
         inventoryBase={accounts ? `/plan/${plan.id}/inventory` : undefined}

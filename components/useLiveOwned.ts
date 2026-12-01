@@ -162,7 +162,10 @@ export function useLiveOwned(planId: string, live: LiveState | undefined) {
     [live, enqueue],
   );
 
-  return { enabled: !!live, owned, amounts, settings, touched, toggle, setAmount, setSetting, error, busy: pending > 0 };
+  // The plan version this page is at, for other saves that use the same version check (the communications entries).
+  const getRev = () => rev.current;
+  const setRev = (r: number) => { if (r > rev.current) rev.current = r; };
+  return { enabled: !!live, owned, amounts, settings, touched, toggle, setAmount, setSetting, error, busy: pending > 0, getRev, setRev };
 }
 
 type LiveValue = ReturnType<typeof useLiveOwned>;

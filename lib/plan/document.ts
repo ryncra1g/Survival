@@ -60,6 +60,8 @@ export const BlockSchema = z.discriminatedUnion("type", [
     rows: z.array(z.array(z.string())),
     /** Reference detail shown on the web and in the PDF but left out of the email (keeps it under the clipping limit). */
     detail: z.boolean().optional(),
+    /** Fill-in rows: per row, the ids of its text fields (lib/plan/comms.ts), or null. The web shows inputs; the PDF prints what was typed. */
+    fill: z.array(z.array(z.string()).nullable()).optional(),
   }),
   z.object({ kind: Kind.optional(), type: z.literal("ifthen"), rows: z.array(z.object({ if: z.string(), then: z.string() })) }),
   z.object({

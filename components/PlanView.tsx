@@ -10,6 +10,7 @@ import { LiveProvider, type LiveState } from "./useLiveOwned";
 import { WaterFilterControl } from "./WaterFilterControl";
 import { CHAPTER_ICON, Icon, SECTION_ICON } from "./Icon";
 import { Chevron } from "./Chevron";
+import { CommsFill, type CommsArea } from "./CommsFill";
 import { groupIntoChapters } from "@/lib/plan/chapters";
 import { BRAND } from "@/lib/brand";
 import { isId } from "@/lib/ids";
@@ -32,6 +33,8 @@ type ChooseFn = (group: string, level: "mix" | "essential" | "standard" | "premi
 
 /** `affiliate`: some Buy links earn a commission, so the inline disclosure shows. */
 type Ctx = {
+  /** The household's communications-plan entries, with where they are saved (set on a live plan only). */
+  comms?: { planId: string; live: LiveState; initial: Record<string, string>; area?: CommsArea };
   products: ReturnType<typeof productIndex>;
   href: (itemId: string) => string;
   affiliate: boolean;
@@ -134,6 +137,7 @@ function BlockView({ b, planId, buyHref, sectionId, onChoose, ctx }: { b: Block;
     case "checklist":
       return <Checklist items={b.items.map((i) => resolveStep(i, ctx.products, ctx.href))} affiliate={ctx.affiliate} />;
     case "table":
+      if (b.fill && ctx.comms) return <CommsFill b={b} planId={ctx.comms.planId} live={ctx.comms.live} initial={ctx.comms.initial} area={ctx.comms.area} />;
       return (
         <div className="my-4 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
           <table className="w-full text-sm border-collapse">
@@ -221,6 +225,8 @@ export function PlanView({
   inventoryBase,
   ownedNames,
   live,
+  comms,
+  area,
 }: {
   /** Live plan: the plan's version and what the household owns. "I have this" rebuilds the plan on the server. */
   live?: LiveState;
@@ -229,6 +235,9 @@ export function PlanView({
   ownedNames?: string[];
   /** D3b: show "No time to buy? Use what you have" boxes (DIY_TIPS_ENABLED, passed by the server page). */
   diyTips?: boolean;
+  /** The household's communications-plan entries and the area links under that table (a live plan only). */
+  comms?: Record<string, string>;
+  area?: CommsArea;
   /** Shown right under the dashboard (e.g. email, PDF, change an answer), before the plan chapters. */
   afterDashboard?: React.ReactNode;
   /** The plan's title block. With the dashboard it makes up the phone's first screen (visual calm pass, item 1). */
@@ -242,7 +251,7 @@ export function PlanView({
   onChoose?: ChooseFn;
 }) {
   const chapters = groupIntoChapters(doc.sections);
-  const ctx: Ctx = { products: productIndex(doc), href: (id) => (buyHref ? buyHref(id) : `/go/${encodeURIComponent(id)}?p=${planId}&src=web`), affiliate: !!doc.affiliateDisclosure, budget: doc.overview?.budget, diyTips, inventoryHref: inventoryBase ? (id) => `${inventoryBase}#${id}` : undefined, ownedNames };
+  const ctx: Ctx = { ...(live && comms ? { comms: { planId, live, initial: comms, area } } : {}), products: productIndex(doc), href: (id) => (buyHref ? buyHref(id) : `/go/${encodeURIComponent(id)}?p=${planId}&src=web`), affiliate: !!doc.affiliateDisclosure, budget: doc.overview?.budget, diyTips, inventoryHref: inventoryBase ? (id) => `${inventoryBase}#${id}` : undefined, ownedNames };
   return (
     <ChecksProvider planId={planId} initial={checks} sync={sync}>
     <LiveProvider planId={planId} live={live}>
