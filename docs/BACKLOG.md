@@ -17,6 +17,19 @@ Entry types: **Owner request** (Ryan asked for it), **Assistant recommendation**
 | ID | Item | Priority | Status |
 | --- | --- | --- | --- |
 | **DB-03** | **Dashboard with tabs, account / settings menu and an inventory page to come back to** | **High** | **Open (new)**; **Decided (D2, D9, D10 (tabs Overview / Inventory / Report in Batch D))** **Built behind ACCOUNTS_ENABLED (Batch D): tabs, account menu, inventory, places, reminders.** |
+| UX-31 | Three different totals for the same shopping list | P1 | **Suggested** (UX pass 2026-11-30) |
+| UX-32 | Start page says answers are saved only in this browser | P2 | **Suggested** (UX pass 2026-11-30) |
+| UX-33 | Front page lists a budget question that no longer exists | P2 | **Suggested** (UX pass 2026-11-30) |
+| UX-34 | Privacy and Terms show template placeholders | P2 | **Suggested** (UX pass 2026-11-30) |
+| UX-35 | With accounts on, the plan has two tab bars | P2 | **Suggested** (UX pass 2026-11-30) |
+| UX-36 | Reminders tick leaves out the day-1 email | P2 | **Suggested** (UX pass 2026-11-30) |
+| UX-37 | Lighthouse performance under 95 on the landing page | P2 | **Suggested** (UX pass 2026-11-30) |
+| UX-38 | Disclaimer appears three times on a plan screen | P3 | **Suggested** (UX pass 2026-11-30) |
+| UX-39 | Expand all / Collapse all above the reassurance on Do now | P3 | **Suggested** (UX pass 2026-11-30) |
+| UX-40 | Evacuation callout repeats its first sentence | P3 | **Suggested** (UX pass 2026-11-30) |
+| UX-41 | Some answers and consent boxes sit below the first screenful | P3 | **Suggested** (UX pass 2026-11-30) |
+| UX-42 | Share menu overlaps the bottom bar; Menu repeats its actions | P3 | **Suggested** (UX pass 2026-11-30) |
+| UX-43 | Toddler household gets no child item in Start with these 3 | P3 | **Suggested** (UX pass 2026-11-30) |
 | LP-01 | Top-right profile / product menu | High | Open (folded into DB-03); **Decided (D9)** **Built (Batch A, claude/launch-a-shell).** |
 | LP-02 | Remove the eyebrow line above the headline | Medium | **Done** (branch `claude/headline-copy`) |
 | LP-03 | New headline: "Get what you need. Know what to do." | High | **Done as working copy** (branch `claude/headline-copy`) |
@@ -548,3 +561,19 @@ owner:
   "We can't find that page". Suggested: before building, check that the cookie was kept (set it on the start call and read it back) and,
   if not, show a clear "Your browser is blocking cookies" message with what to change, instead of a dead end. Not built yet. The Secure
   flag no longer depends on NODE_ENV (it follows APP_URL), which fixes the http-address case but not a browser that blocks cookies.
+
+### UX pass 2026-11-30 (docs/ux/UX_PASS_2026-11-30.md)
+On the default branch at 97fa54b, with the fixed ux-pass scripts (PR #38). P1 1 · P2 6 · P3 6, all **Suggested**. UX-29 and UX-30 are still open.
+- **UX-31** (P1): the stage caption, "Whole list at this level" and Compare options show $3,926–$8,152; the Shopping list card shows $3,567–$7,793 for the same 2-week list (food and supplies lines are in one and not the other). Suggested: one total, or label the difference.
+- **UX-32** (P2): /start says "Your answers are saved in this browser as you go"; they are also saved to our server.
+- **UX-33** (P2): the front page's "How it works" lists "budget"; there is no budget question now.
+- **UX-34** (P2): Privacy shows "Template — have counsel review before launch."; Terms say "the operator of ReadyReport". Launch blockers.
+- **UX-35** (P2): with the accounts track on, the plan has Overview / Inventory / Report at the top and the five-section bar at the bottom.
+- **UX-36** (P2): the reminders tick lists day 3, day 30 and seasonal; the follow-ups also include day 1.
+- **UX-37** (P2): Lighthouse performance: front 92, about 93 (target 95+); flags-on plan 90 and inventory 85.
+- **UX-38** (P3): the disclaimer shows three times on a plan screen (header, end-of-tab card, footer).
+- **UX-39** (P3): Expand all / Collapse all is the first control on the Do now first screen and does nothing there.
+- **UX-40** (P3): the evacuation callout's title and first sentence are the same.
+- **UX-41** (P3): the vehicle counters, the "how would you get there" question and the health consent box need a scroll.
+- **UX-42** (P3): the Share menu overlaps the bottom bar, and the Menu's "This plan" group repeats it.
+- **UX-43** (P3): a household with a toddler gets no child item in "Start with these 3" (a question for real users).
