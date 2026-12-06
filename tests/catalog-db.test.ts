@@ -17,7 +17,7 @@ describe("gear_catalog mapping (CAT-01)", () => {
     const full: CatalogItem = {
       id: "x-full", category: "Test", name: "Every field", spec: "spec", models: ["A", "B"], priceLow: 10.5, priceHigh: 20, tier: 2, phase: 2,
       priority: 7, qty: "water_jugs", tags: ["mobility", "!apartment"], stage: "w2", essential: true, group: "water", level: "premium", excludes: ["gas-cans"],
-      requiresGroup: "generator", bundle: true, affiliateUrl: "https://example.com/x", notes: "n", active: false, reviewedAt: "2026-11-25",
+      requiresGroup: "generator", bundle: true, affiliateUrl: "https://example.com/x", provider: "Example Store", productId: "B0ABCDEFGH", notes: "n", active: false, reviewedAt: "2026-11-25",
     };
     expect(Object.keys(full).sort()).toEqual(Object.keys(CatalogItemSchema.shape).sort());
     expect(catOut(catIn(full))).toStrictEqual(full);
