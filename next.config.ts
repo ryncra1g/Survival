@@ -7,11 +7,32 @@ if (usingWorkingName && (process.env.VERCEL_ENV === "production" || process.env.
   throw new Error(`NEXT_PUBLIC_BRAND_NAME is unset or still "${WORKING_NAME}" (the working name). Set the final product name before a production deploy.`);
 }
 
+/**
+ * Content-Security-Policy in REPORT-ONLY mode: browsers report what it would block (to /api/csp-report) but block nothing.
+ * Inline scripts and styles are allowed because Next.js adds them; Turnstile (Cloudflare) is the only outside script and frame.
+ * Enforce it later, once the reports are clean. A tighter script policy would need per-request nonces.
+ */
+export const CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://challenges.cloudflare.com",
+  "frame-src https://challenges.cloudflare.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "report-uri /api/csp-report",
+].join("; ");
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "Content-Security-Policy-Report-Only", value: CSP_REPORT_ONLY },
 ];
 
 const nextConfig: NextConfig = {
