@@ -170,13 +170,14 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await expect(overview.getByText("water to store")).toBeVisible();
   await expect(overview.getByText(/gal\/day × \d+ days/)).toBeVisible();
   await expect(dash.getByTestId("step-card")).toHaveCount(3);
-  // No affiliate tag set yet: Buy links still show (plain store search), but no commission disclosure.
+  // No affiliate tag set yet: Buy links still show (plain store search); the disclosure is shown anyway.
   // The Buy box is behind "How to do it", with "Prices are estimates." beside it.
   const coCard = dash.getByTestId("step-card").filter({ hasText: /^Test or install CO alarms/ });
   await coCard.getByText("How to do it").click();
   await expect(dash.getByRole("link", { name: /^Buy carbon monoxide alarm/ })).toBeVisible();
   await expect(coCard.getByTestId("buy-note")).toHaveText(/^Prices are estimates\./);
-  await expect(page.getByTestId("affiliate-disclosure")).toHaveCount(0);
+  // Owner decision (2026-12-06): the Amazon statement is always shown beside Buy links, tag or not.
+  await expect(coCard.getByTestId("buy-note")).toContainText("As an Amazon Associate I earn from qualifying purchases.");
 
   // Ticking a Next-up step shows Undo, counts toward this week, and the next step moves up
   await dash.getByRole("checkbox", { name: /^Done: Test or install CO alarms/ }).check();

@@ -1,3 +1,4 @@
+import { AMAZON_STATEMENT } from "@/lib/affiliate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TERMS_VERSION } from "@/lib/legal";
@@ -18,7 +19,7 @@ export default function Terms() {
       <h2 className="text-lg font-semibold">No warranty; limit of liability</h2>
       <p>{BRAND.name} is provided &quot;as is&quot; without warranties of any kind. To the fullest extent the law allows, {owner} isn&apos;t liable for any loss, injury or damage arising from use of the plan, the products it mentions, or reliance on its content. You&apos;re responsible for how you use the information.</p>
       <h2 className="text-lg font-semibold">Products and affiliate links</h2>
-      <p>Product examples and price ranges are general estimates and change often. Some Buy links are affiliate links: we may earn a commission at no extra cost to you. We don&apos;t sell products ourselves; purchases are between you and the store, under the store&apos;s terms.</p>
+      <p>Product examples and price ranges are general estimates and change often. Some Buy links are affiliate links: we may earn a commission at no extra cost to you. {AMAZON_STATEMENT} We don&apos;t sell products ourselves; purchases are between you and the store, under the store&apos;s terms.</p>
       <h2 className="text-lg font-semibold">Land you add to your plan</h2>
       <p>When you add land to your plan, you confirm it is yours or its owner has said you may use it. We don&apos;t check this, and the plan never suggests public land.</p>
       <h2 className="text-lg font-semibold">Your data</h2>

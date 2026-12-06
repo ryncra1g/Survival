@@ -1,3 +1,4 @@
+import { AMAZON_STATEMENT } from "@/lib/affiliate";
 import { BuyIfNeeded } from "./BuyIfNeeded";
 import type { Block, PlanDocument } from "@/lib/plan/document";
 import { lowerFirst } from "@/lib/plan/format";
@@ -29,11 +30,7 @@ export function BuyNote({ affiliate, className = "" }: { affiliate: boolean; cla
   return (
     <p className={`text-xs text-muted ${className}`} data-testid="buy-note">
       Prices are estimates.
-      {affiliate && (
-        <>
-          {" "}Some Buy links earn {BRAND.name} a commission, at no extra cost to you. <a href="/sources#affiliate" className="tap-inline underline">Details</a>
-        </>
-      )}
+      {" "}Some Buy links earn {BRAND.name} a commission, at no extra cost to you. {AMAZON_STATEMENT} <a href="/sources#affiliate" className="tap-inline underline">Details</a>
     </p>
   );
 }
