@@ -1,3 +1,4 @@
+import { labels } from "@/lib/brandLabels";
 import { Notice } from "@/components/Notice";
 import type { Metadata } from "next";
 import { Subtitle } from "@/components/Subtitle";
@@ -28,7 +29,7 @@ import { loadPlanFor } from "@/lib/server/access";
 import { getSession } from "@/lib/server/session";
 import { store } from "@/lib/server/store";
 
-export const metadata: Metadata = { title: "Your plan", robots: { index: false } };
+export const metadata: Metadata = { title: { absolute: labels.dashboard }, robots: { index: false } };
 
 export default async function PlanPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ emailed?: string }> }) {
   const { id } = await params;
