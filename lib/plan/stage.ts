@@ -7,6 +7,16 @@ import { type StageKey } from "./short";
  * (`overview.stages[].print`, the same data the short PDF, the fridge sheet and the email print). Nothing is reworded here: every
  * amount and day count on screen is the engine's amount for the stage.
  */
+/**
+ * The plan as the web page sends it to the browser. The other stages' printed versions (`overview.stages[].print`: the short PDF,
+ * fridge sheet and email data) are only used on the server, and were about two thirds of what the page sent. Nothing stored or
+ * printed changes: the PDF, sheet and email read the stored plan. Do not call `defaultStage` on this copy (it reads `print`).
+ */
+export function docForWeb(doc: PlanDocument): PlanDocument {
+  if (!doc.overview?.stages) return doc;
+  return { ...doc, overview: { ...doc.overview, stages: doc.overview.stages.map((s) => (s.print ? { ...s, print: undefined } : s)) } };
+}
+
 export function docForStage(doc: PlanDocument, stage: StageKey): PlanDocument {
   const p = doc.overview?.stages?.find((s) => s.key === stage)?.print;
   if (!p || !doc.overview) return doc;

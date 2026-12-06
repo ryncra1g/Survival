@@ -4,6 +4,7 @@ import { StartButton } from "@/components/StartButton";
 import { PlanView } from "@/components/PlanView";
 import { SEED_CATALOG } from "@/lib/catalog/seed";
 import { generatePlan } from "@/lib/plan/generate";
+import { docForWeb } from "@/lib/plan/stage";
 import { SAMPLE_HOUSEHOLD } from "@/lib/plan/sample";
 import { DEFAULT_CONSTANTS } from "@/lib/rules/constants";
 import { BRAND } from "@/lib/brand";
@@ -17,7 +18,7 @@ export default async function Sample() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-6">
       <PlanView
-        doc={doc}
+        doc={docForWeb(doc)}
         planId="sample"
         top={
           <>
