@@ -6,6 +6,8 @@ https://claude.ai/artifact/2PhkwQEyQ45Wa3TNAKGS7k
 
 ## Technical go-live checklist (summary)
 
+**The verified, step-by-step version is [DEPLOY.md](DEPLOY.md); uptime, heartbeat and catalog checks are in [MONITORING.md](MONITORING.md).** The summary below is kept short.
+
 1. Supabase: create the project, run every file in `supabase/migrations` in order (`0001` to `0011`), then `npm run seed` (it also puts the gear stage tags and the plywood/film window item into an existing catalog: re-run it after the stage tags are merged, or every item stays on the 3-day list). **Apply `0011_plan_version.sql`** (a `version` column on plans) before launch: the live plan's "I have this" saves use it so two quick changes, even on two servers, never overwrite each other. The build does not apply it; the CI job `store-postgres` runs it on a local Postgres.
 2. Resend: verify the sending domain (SPF, DKIM, DMARC) and add the webhook (`/api/webhooks/resend`).
 3. Cloudflare Turnstile: create a widget for the domain.
