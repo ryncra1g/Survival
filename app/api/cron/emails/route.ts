@@ -86,5 +86,7 @@ export async function GET(req: Request) {
   const purgedAnonymous = await store.deleteStaleAnonQuestionnaires(STALE_DAYS);
   // Email delivery records (and click records) are kept 12 months.
   const purgedEmailEvents = await store.deleteEmailEventsOlderThan(EVENT_DAYS);
+  // Heartbeat for an external monitor: a bare GET to the address the owner set (no body, no data). A failure never fails the cron.
+  if (env.cronHeartbeatUrl) await fetch(env.cronHeartbeatUrl, { method: "GET", signal: AbortSignal.timeout(10_000) }).catch(() => {});
   return Response.json({ ok: true, sent, purgedAnonymous, purgedUnconfirmed, purgedEmailEvents });
 }

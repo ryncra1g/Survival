@@ -17,6 +17,8 @@ export const env = {
   sessionSecret: process.env.SESSION_SECRET || "",
   adminEmails: (process.env.ADMIN_EMAILS || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean),
   cronSecret: process.env.CRON_SECRET || "",
+  /** Optional: an https address the daily cron pings when it finishes (a free heartbeat monitor). Unset = off. */
+  cronHeartbeatUrl: /^https:\/\//.test(process.env.CRON_HEARTBEAT_URL || "") ? process.env.CRON_HEARTBEAT_URL! : "",
   anthropicKey: process.env.ANTHROPIC_API_KEY || "",
   /** Where unhandled server errors are emailed (production only). Missing = alerts off. */
   ownerAlertEmail: (process.env.OWNER_ALERT_EMAIL || "").trim(),

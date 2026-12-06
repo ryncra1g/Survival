@@ -13,6 +13,7 @@
     "seed": "tsx scripts/seed.ts",
     "demo": "node demo/build.mjs",
     "smoke": "tsx scripts/smoke-loop.ts",
+    "catalog-health": "tsx scripts/catalog-health.ts",
     "pathway-map": "tsx scripts/pathway-map.ts"
   },
   "dependencies": {
