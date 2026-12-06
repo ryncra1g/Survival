@@ -87,6 +87,10 @@ export const CatalogItemSchema = z.object({
   /** With requiresGroup: bought together with the group item (budget-checked as one bundle). */
   bundle: z.boolean().optional(),
   affiliateUrl: z.string().url().nullable().default(null),
+  /** Which store the item's own affiliate link goes to (for example "Walmart"). Shown to the owner only; optional. */
+  provider: z.string().regex(/^[A-Za-z0-9 .&'-]{1,40}$/, "Store name: letters, numbers, spaces and . & ' - only").optional(),
+  /** The store's own product id (an Amazon ASIN such as B0ABCDEFGH). With an ASIN and no affiliate URL, the Buy link is the product page instead of a search. */
+  productId: z.string().regex(/^[A-Za-z0-9-]{4,20}$/, "Product id: letters, numbers and hyphens, 4 to 20 characters").optional(),
   notes: z.string().default(""),
   active: z.boolean().default(true),
   reviewedAt: z.string(), // ISO date
