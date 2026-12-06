@@ -13,7 +13,7 @@ import { loadConstants } from "./config";
 import { env, isDemo } from "./env";
 import { metaFor, sendEmail } from "./mailer";
 import { store, type PlanRow, type UserRow } from "./store";
-import { BRAND } from "@/lib/brand";
+import { labels } from "@/lib/brandLabels";
 import { stageChoice } from "@/lib/plan/short";
 
 export async function buildAndSavePlan(userId: string | null, questionnaireId: string, answers: unknown, consent: PlanConsent | null, onStage?: OnStage, carryComms?: Record<string, string>): Promise<PlanRow> {
@@ -60,8 +60,8 @@ export async function emailPlan(plan: PlanRow, user: UserRow): Promise<boolean> 
   const pdfPath = await storePdf(plan.id, user.id, pdf);
   const m = renderPlanEmail(doc, { ...metaFor(user.id), planUrl, pdfAttached: true, planId: plan.id, diyTips: flags().diyTips, stage });
   const ok = await sendEmail({ to: user.email, userId: user.id, type: "plan", ...m, attachments: [
-      { filename: `${BRAND.file}.pdf`, content: pdf },
-      { filename: `${BRAND.file}-fridge-checklist.pdf`, content: await renderFridgeChecklist(doc, { stage, planUrl }) },
+      { filename: `${labels.files.reportAttachment}.pdf`, content: pdf },
+      { filename: `${labels.files.checklist}.pdf`, content: await renderFridgeChecklist(doc, { stage, planUrl }) },
     ],
   });
   if (ok) await store.updatePlan(plan.id, { emailed_at: new Date().toISOString(), ...(pdfPath ? { pdf_url: pdfPath } : {}) });

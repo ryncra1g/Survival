@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { Overview } from "@/lib/plan/document";
+import { labels } from "@/lib/brandLabels";
 import { gotId } from "./BuyIfNeeded";
 import { useChecks } from "./ChecksContext";
 import { useStageChoice } from "./StageFilter";
@@ -95,7 +96,7 @@ export function Dashboard({ priority, affiliate = false, top }: { priority: Prio
     <div className={shown.length >= 3 ? "max-sm:min-h-[calc(100svh-12rem)]" : ""} data-testid="first-screen">
     {top}
     <section aria-labelledby="dash-h" className="mt-3" data-testid="dashboard">
-      <h2 id="dash-h" className="sr-only">Your plan at a glance</h2>
+      <h2 id="dash-h" className="sr-only">{labels.dashboard}</h2>
 
       {/* DA-1: say "you can do this" before showing any work. */}
       {fresh && (

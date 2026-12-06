@@ -1,5 +1,6 @@
 import type { Answers } from "@/lib/answers/schema";
 import { BRAND } from "@/lib/brand";
+import { labels } from "@/lib/brandLabels";
 import { lookupZip } from "@/lib/zip/profile";
 import type { Block, PlanDocument } from "./document";
 
@@ -53,7 +54,7 @@ export function aiSummary(doc: PlanDocument, a: Answers): string {
     .map((t, i) => `${i + 1}. ${t}`);
 
   const lines = [
-    `My household emergency plan (from ${BRAND.name})`,
+    `My household emergency plan (from my ${labels.report})`,
     "",
     "Household",
     `- ${who}`,

@@ -4,7 +4,7 @@ import { isId } from "@/lib/ids";
 import { commsOf } from "@/lib/plan/comms";
 import { loadPlanFor } from "@/lib/server/access";
 import { getSession } from "@/lib/server/session";
-import { BRAND } from "@/lib/brand";
+import { labels } from "@/lib/brandLabels";
 import { stageChoice } from "@/lib/plan/short";
 import { env } from "@/lib/server/env";
 
@@ -16,6 +16,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const doc = plan.plan as PlanDocument;
   const pdf = await renderFridgeChecklist(doc, { stage: stageChoice(plan.checks, doc.overview), planUrl: `${env.appUrl}/plan/${plan.id}`, comms: commsOf(plan.inventory as Record<string, unknown> | null) });
   return new Response(new Uint8Array(pdf), {
-    headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${BRAND.file}-fridge-checklist.pdf"`, "Cache-Control": "private, no-store" },
+    headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${labels.files.checklist}.pdf"`, "Cache-Control": "private, no-store" },
   });
 }

@@ -3,6 +3,7 @@ import { Document, Font, Page, Path, StyleSheet, Svg, Text, View, renderToBuffer
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import type { Block, PlanDocument } from "@/lib/plan/document";
 import { BRAND } from "@/lib/brand";
+import { labels } from "@/lib/brandLabels";
 import { KIND_LABEL, kindLabelsAt } from "@/lib/plan/kinds";
 import { CHAPTER_ICON, ICON_PATHS, SECTION_ICON, type IconName } from "@/lib/icons";
 import { groupIntoChapters } from "@/lib/plan/chapters";
@@ -314,9 +315,9 @@ export function PlanPdf({ doc, diyTips = false }: { doc: PlanDocument; diyTips?:
   for (const b of gearSection?.blocks ?? []) if (b.type === "products") for (const i of b.items) gear.ids.add(i.itemId);
   const fs = firstScreen(doc);
   return (
-    <Document title={doc.title} author={BRAND.name} subject="Emergency preparedness plan">
+    <Document title={labels.report} author={BRAND.name} subject="Emergency preparedness plan">
       <Page size="LETTER" style={s.page} wrap>
-        <Text style={s.brand}>{BRAND.name}</Text>
+        <Text style={s.brand}>{labels.report}</Text>
         <Text style={s.h1}>{pdfSafe(doc.title)}</Text>
         <Text style={s.sub}>{pdfSafe(doc.subtitle)} · Generated {doc.generatedAt.slice(0, 10)}</Text>
         <Text style={{ fontSize: 9.5, color: muted }}>General guidance, not professional advice. Full disclaimer and sources at the end.</Text>
@@ -441,9 +442,9 @@ export function ShortPlanPdf({ doc, sp, planUrl, diyTips = false }: { doc: PlanD
       </View>
     ) : null;
   return (
-    <Document title={`${doc.title} (short plan)`} author={BRAND.name} subject="Emergency preparedness plan, short version">
+    <Document title={`${labels.report} (short)`} author={BRAND.name} subject="Emergency preparedness plan, short version">
       <Page size="LETTER" style={s.page} wrap>
-        <Text style={s.brand}>{BRAND.name}</Text>
+        <Text style={s.brand}>{labels.report}</Text>
         <Text style={s.h1}>{pdfSafe(doc.title)}</Text>
         <Text style={s.sub}>{pdfSafe(sp.subtitle)} · Generated {doc.generatedAt.slice(0, 10)}</Text>
         <Text style={{ fontSize: 9.5, color: muted }}>General guidance, not professional advice. {pdfSafe(FULL_PLAN_LINE)}{planUrl ? ":" : "."}</Text>

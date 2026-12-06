@@ -1,6 +1,7 @@
 import { HOWTO } from "@/lib/zip/resources";
 import type { Block, PlanDocument, Section } from "@/lib/plan/document";
 import { BRAND } from "@/lib/brand";
+import { labels } from "@/lib/brandLabels";
 import { alsoInFullPlan, FULL_PLAN_LINE, GO_FURTHER_LINE, shortBlocks, shortPlan, type ShortPlan, type StageKey } from "@/lib/plan/short";
 import { listTotals, totalsLine, usdRange } from "@/lib/plan/format";
 import { firstScreen, howToText, REASSURANCE } from "@/lib/plan/nextSteps";
@@ -213,11 +214,11 @@ ${shoppingHtml(sp, compact)}
   };
 }
 
-/** e.g. "Your 90-day emergency plan for Long Island is ready" */
+/** e.g. "Your Beforehand report is ready: 90-day plan for Long Island" */
 export function planSubject(doc: PlanDocument, subtitle: string = doc.subtitle): string {
   const [, region, scenario] = subtitle.split(" · ");
   const adj: Record<string, string> = { "3 days": "3-day", "72 hours": "3-day", /* plans saved before the wording change */ "2 weeks": "2-week", "30 days": "30-day", "90 days": "90-day" };
-  return region && scenario ? `Your ${adj[scenario] ?? scenario} emergency plan for ${region} is ready` : `Your ${BRAND.name} emergency plan`;
+  return region && scenario ? `Your ${labels.report} is ready: ${adj[scenario] ?? scenario} plan for ${region}` : `Your ${labels.report} is ready`;
 }
 
 /** The plain-text version matches the HTML: the reassurance and the first 3 steps first, then the short plan. */

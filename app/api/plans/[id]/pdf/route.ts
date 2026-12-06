@@ -5,7 +5,7 @@ import { isId } from "@/lib/ids";
 import { applyComms, commsOf } from "@/lib/plan/comms";
 import { loadPlanFor } from "@/lib/server/access";
 import { getSession } from "@/lib/server/session";
-import { BRAND } from "@/lib/brand";
+import { labels } from "@/lib/brandLabels";
 import { stageChoice } from "@/lib/plan/short";
 import { env } from "@/lib/server/env";
 
@@ -24,7 +24,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   return new Response(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="${BRAND.file}-${full ? "full-plan" : "short-plan"}-${plan.created_at.slice(0, 10)}.pdf"`,
+      "Content-Disposition": `attachment; filename="${labels.files.report(full)}-${plan.created_at.slice(0, 10)}.pdf"`,
       "Cache-Control": "private, no-store",
     },
   });

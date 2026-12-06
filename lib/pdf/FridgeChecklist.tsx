@@ -5,6 +5,7 @@ import type { Block, PlanDocument } from "@/lib/plan/document";
 import { CO_RULE } from "@/lib/safety/required";
 import { pdfSafe } from "./PlanPdf";
 import { BRAND } from "@/lib/brand";
+import { labels } from "@/lib/brandLabels";
 import { firstScreen } from "@/lib/plan/nextSteps";
 import { GO_FURTHER_LINE, shortPlan, type StageKey } from "@/lib/plan/short";
 import { listTotals, totalsLine, usdRange } from "@/lib/plan/format";
@@ -88,12 +89,12 @@ export function FridgeChecklist({ doc, level = FRIDGE_LEVELS[0], stage, planUrl,
   const listLine = cur ? `Your shopping list (${cur.label}): ${cur.gear.filter((g) => !g.later).length} items, ${totalsLine(listTotals(cur))}.${sp.goFurther ? ` ${GO_FURTHER_LINE}` : ""} The full plan is online${planUrl ? `: ${planUrl}` : "."}` : "";
   const Top = ({ back }: { back?: boolean }) => (
     <View style={s.top}>
-      <Text style={s.title}>Emergency checklist</Text>
+      <Text style={s.title}>{labels.checklist}</Text>
       <Text style={s.sub}>{back ? "Back · " : ""}{pdfSafe(subtitle)}</Text>
     </View>
   );
   return (
-    <Document title={`${BRAND.name} fridge checklist`} author={BRAND.name}>
+    <Document title={labels.checklist} author={BRAND.name}>
       {/* FRONT: the first 3 steps, key amounts, contacts */}
       <Page size="LETTER" style={s.page}>
         <Top />
