@@ -6,8 +6,8 @@ import { at } from "./fixtures/households";
 import { PERSONAS } from "./fixtures/personas";
 import { buildPlan } from "./helpers/build";
 
-/** Owner decisions 2026-12-06: the basics are on the lists, the basic filter is on the 2-week list. Sources in docs/FACTCHECK.md BASIC-1 to BASIC-7. */
-const BASICS = { "can-opener": "d3", "trash-bags": "d3", "hygiene-kit": "d3", "multi-tool": "w2", "duct-tape": "w2", "fire-blanket": "w2" } as const;
+/** Owner decisions 2026-12-06: the basics are on the lists, the basic filter is on the 2-week list. Sources in docs/FACTCHECK.md BASIC-1 to BASIC-5 (and BASIC-6 for the filter). */
+const BASICS = { "can-opener": "d3", "trash-bags": "d3", "hygiene-kit": "d3", "multi-tool": "w2", "duct-tape": "w2" } as const;
 const ids = (doc: Awaited<ReturnType<typeof buildPlan>>["document"], stage: "d3" | "w2" | "far") =>
   new Set(docForStage(doc, stage).sections.flatMap((s) => s.blocks).flatMap((b) => (b.type === "products" ? b.items.map((i) => i.itemId) : [])));
 const A = (o: Parameters<typeof at>[0]) => at(o);
@@ -40,11 +40,5 @@ describe("basics and the 2-week filter", () => {
       const own = (await buildPlan(A({ scenarioDays: 14, waterFilter: wf }))).document;
       expect(ids(own, "w2").has("filter-basic"), wf).toBe(false);
     }
-  });
-  it("the fire blanket never replaces the extinguisher or the safety text", async () => {
-    const { document: doc } = await buildPlan(A({ scenarioDays: 14 }));
-    const w2 = ids(doc, "w2");
-    expect(w2.has("extinguisher")).toBe(true);
-    expect(w2.has("co-alarm")).toBe(true);
   });
 });

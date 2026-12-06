@@ -820,7 +820,7 @@
             },
             {
               "id": "d90-22",
-              "text": "Buy your Phase 3 upgrades: 13 items, about $1,000–$2,400.",
+              "text": "Buy your Phase 3 upgrades: 12 items, about $900–$2,300.",
               "buy": [
                 "power-station-house",
                 "gmrs",
@@ -832,7 +832,6 @@
                 "go-bag",
                 "duct-tape",
                 "vehicle-kit",
-                "fire-blanket",
                 "tent",
                 "raw-land-water"
               ],
@@ -3887,12 +3886,6 @@
               ""
             ],
             [
-              "  Kitchen fire blanket",
-              "",
-              "$20–$40",
-              ""
-            ],
-            [
               "  Tent + tarps",
               "",
               "$200–$500",
@@ -3907,7 +3900,7 @@
             [
               "  Phase 3 subtotal",
               "",
-              "~$1,700",
+              "~$1,600",
               ""
             ],
             [
@@ -3958,7 +3951,7 @@
       "title": "Recommended gear",
       "summary": "Buy to the spec, not the brand. The example models are just a starting point for comparing.",
       "key": {
-        "value": "45",
+        "value": "44",
         "label": "items"
       },
       "blocks": [
@@ -4787,21 +4780,6 @@
               "later": false
             },
             {
-              "itemId": "fire-blanket",
-              "name": "Kitchen fire blanket",
-              "category": "Life safety",
-              "spec": "Fire-retardant blanket in a quick-pull pouch, kept near the kitchen exit; for a small pan fire only. If a fire spreads, get everyone out and call 911",
-              "models": [
-                "Prepared Hero fire blanket",
-                "Any fire blanket marked EN 1869"
-              ],
-              "price": "Typical $20–$40 each",
-              "qty": "",
-              "buyable": true,
-              "emailSafe": false,
-              "later": false
-            },
-            {
               "itemId": "tent",
               "name": "Tent + tarps",
               "category": "Evacuation",
@@ -4937,8 +4915,8 @@
   "overview": {
     "budget": {
       "label": "Standard",
-      "totalLow": 6265,
-      "totalHigh": 11388,
+      "totalLow": 6250,
+      "totalHigh": 11348,
       "suppliesCost": 1680
     },
     "stats": [
@@ -5432,17 +5410,6 @@
         "phase": 3,
         "low": 100,
         "high": 200,
-        "later": false
-      },
-      {
-        "itemId": "fire-blanket",
-        "name": "Kitchen fire blanket",
-        "qty": 1,
-        "need": 1,
-        "have": 0,
-        "phase": 3,
-        "low": 15,
-        "high": 40,
         "later": false
       },
       {
@@ -10347,17 +10314,6 @@
             "later": false
           },
           {
-            "itemId": "fire-blanket",
-            "name": "Kitchen fire blanket",
-            "qty": 1,
-            "need": 1,
-            "have": 0,
-            "phase": 3,
-            "low": 15,
-            "high": 40,
-            "later": false
-          },
-          {
             "itemId": "tent",
             "name": "Tent + tarps",
             "qty": 1,
@@ -10380,8 +10336,8 @@
             "later": false
           }
         ],
-        "totalLow": 4649,
-        "totalHigh": 9587,
+        "totalLow": 4634,
+        "totalHigh": 9547,
         "suppliesCost": 359,
         "print": {
           "subtitle": "4 people · Long Island · 2 weeks · Standard spending",
@@ -11173,7 +11129,7 @@
                     },
                     {
                       "id": "d90-20",
-                      "text": "Buy your Phase 3 upgrades: 12 items, about $900–$2,300.",
+                      "text": "Buy your Phase 3 upgrades: 11 items, about $900–$2,300.",
                       "buy": [
                         "power-station-house",
                         "gmrs",
@@ -11184,7 +11140,6 @@
                         "go-bag",
                         "duct-tape",
                         "vehicle-kit",
-                        "fire-blanket",
                         "tent",
                         "raw-land-water"
                       ],
@@ -14164,12 +14119,6 @@
                       ""
                     ],
                     [
-                      "  Kitchen fire blanket",
-                      "",
-                      "$20–$40",
-                      ""
-                    ],
-                    [
                       "  Tent + tarps",
                       "",
                       "$200–$500",
@@ -14229,7 +14178,7 @@
               "title": "Recommended gear",
               "summary": "Buy to the spec, not the brand. The example models are just a starting point for comparing.",
               "key": {
-                "value": "43",
+                "value": "42",
                 "label": "items"
               },
               "blocks": [
@@ -14969,21 +14918,6 @@
                       "later": false
                     },
                     {
-                      "itemId": "fire-blanket",
-                      "name": "Kitchen fire blanket",
-                      "category": "Life safety",
-                      "spec": "Fire-retardant blanket in a quick-pull pouch, kept near the kitchen exit; for a small pan fire only. If a fire spreads, get everyone out and call 911",
-                      "models": [
-                        "Prepared Hero fire blanket",
-                        "Any fire blanket marked EN 1869"
-                      ],
-                      "price": "Typical $20–$40 each",
-                      "qty": "",
-                      "buyable": true,
-                      "emailSafe": false,
-                      "later": false
-                    },
-                    {
                       "itemId": "tent",
                       "name": "Tent + tarps",
                       "category": "Evacuation",
@@ -15576,17 +15510,6 @@
             "later": false
           },
           {
-            "itemId": "fire-blanket",
-            "name": "Kitchen fire blanket",
-            "qty": 1,
-            "need": 1,
-            "have": 0,
-            "phase": 3,
-            "low": 15,
-            "high": 40,
-            "later": false
-          },
-          {
             "itemId": "tent",
             "name": "Tent + tarps",
             "qty": 1,
@@ -15609,8 +15532,8 @@
             "later": false
           }
         ],
-        "totalLow": 6265,
-        "totalHigh": 11388,
+        "totalLow": 6250,
+        "totalHigh": 11348,
         "suppliesCost": 1680
       }
     ],

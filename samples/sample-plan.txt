@@ -135,7 +135,7 @@ SAFETY: Official evacuation orders override this plan: If officials tell you to 
 SAFETY: Tents and fumes: Never use a heater, stove, grill or generator inside a tent or vehicle. Cook and run generators in the open, away from where people sleep.
 
 == SHOPPING LIST: 2 WEEKS ==
-43 items to buy, gear $4,300–$9,200 + food and supplies about $400.
+42 items to buy, gear $4,300–$9,200 + food and supplies about $400.
 - Carbon monoxide alarm x 4 ($80–$200)
 - 7-gallon water container x 8 ($200–$300)
 - First aid kit ($30–$80)
@@ -176,7 +176,6 @@ SAFETY: Tents and fumes: Never use a heater, stove, grill or generator inside a 
 - Go-bag backpack x 2 ($80–$200)
 - Duct tape and plastic sheeting ($20–$40)
 - Vehicle emergency kit ($100–$200)
-- Kitchen fire blanket ($20–$40)
 - Tent + tarps ($200–$500)
 - Water transport for off-grid site ($40–$90)
 3 days: 29 items, gear $1,300–$2,900 + food and supplies about $80.
