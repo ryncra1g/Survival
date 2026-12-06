@@ -1,3 +1,4 @@
+import { AMAZON_STATEMENT } from "@/lib/affiliate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
@@ -26,7 +27,7 @@ export default function Sources() {
       </section>
       <section id="affiliate" className="space-y-2 scroll-mt-20">
         <h2 className="text-lg font-semibold">How {BRAND.name} is paid</h2>
-        <p>The plan is free. Some Buy links are affiliate links: {BRAND.name} may earn a commission if you buy through them, at no extra cost to you. Commission never changes which items are recommended or their order. Emails and PDFs never contain Amazon links.</p>
+        <p>The plan is free. Some Buy links are affiliate links: {BRAND.name} may earn a commission if you buy through them, at no extra cost to you. Commission never changes which items are recommended or their order. Emails and PDFs never contain Amazon links. {AMAZON_STATEMENT}</p>
       </section>
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">Safety rules every plan follows</h2>

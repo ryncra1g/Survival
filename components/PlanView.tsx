@@ -1,3 +1,4 @@
+import { AFFILIATE_DISCLOSURE, AMAZON_STATEMENT } from "@/lib/affiliate";
 import type { Block, Overview, PlanDocument } from "@/lib/plan/document";
 import { Checklist } from "./Checklist";
 import { ChecksProvider } from "./ChecksContext";
@@ -93,7 +94,7 @@ function BlockView({ b, planId, buyHref, sectionId, onChoose, ctx }: { b: Block;
         <div className="my-4">
           {b.caption && <h4 className="mt-5 mb-2 font-semibold">{b.caption}</h4>}
           {b.compact && <p className="text-sm text-muted -mt-1 mb-2">What to look for is in <a href="#gear" className="tap-inline underline">Recommended gear</a>.</p>}
-          {ctx.affiliate && b.items.some((i) => i.buyable) && <p className="text-sm text-ink mb-2" data-testid="affiliate-disclosure"><strong>Affiliate links:</strong> {BRAND.name} may earn a commission if you buy through these Buy links, at no extra cost to you. <a href="/sources#affiliate" className="tap-inline underline">Details</a></p>}
+          {b.items.some((i) => i.buyable) && <p className="text-sm text-ink mb-2" data-testid="affiliate-disclosure"><strong>Affiliate links:</strong> {BRAND.name} may earn a commission if you buy through these Buy links, at no extra cost to you. {AMAZON_STATEMENT} <a href="/sources#affiliate" className="tap-inline underline">Details</a></p>}
           <ul className="divide-y divide-line border-y border-line">
             {b.items.map((i) => (
               <li key={i.itemId} className={`${b.compact ? "py-2 items-center" : "py-3 items-start"} flex flex-wrap gap-x-3`}>
@@ -251,7 +252,7 @@ export function PlanView({
   onChoose?: ChooseFn;
 }) {
   const chapters = groupIntoChapters(doc.sections);
-  const ctx: Ctx = { ...(live && comms ? { comms: { planId, live, initial: comms, area } } : {}), products: productIndex(doc), href: (id) => (buyHref ? buyHref(id) : `/go/${encodeURIComponent(id)}?p=${planId}&src=web`), affiliate: !!doc.affiliateDisclosure, budget: doc.overview?.budget, diyTips, inventoryHref: inventoryBase ? (id) => `${inventoryBase}#${id}` : undefined, ownedNames };
+  const ctx: Ctx = { ...(live && comms ? { comms: { planId, live, initial: comms, area } } : {}), products: productIndex(doc), href: (id) => (buyHref ? buyHref(id) : `/go/${encodeURIComponent(id)}?p=${planId}&src=web`), affiliate: true, budget: doc.overview?.budget, diyTips, inventoryHref: inventoryBase ? (id) => `${inventoryBase}#${id}` : undefined, ownedNames };
   return (
     <ChecksProvider planId={planId} initial={checks} sync={sync}>
     <LiveProvider planId={planId} live={live}>
@@ -342,7 +343,7 @@ export function PlanView({
             {ch.id === "do-now" && (
               <section id="about" className="card p-4 my-4 scroll-mt-24 text-sm text-muted">
                         <p>{doc.disclaimer}</p>
-                        {doc.affiliateDisclosure && <p className="mt-2"><strong>Affiliate disclosure:</strong> {doc.affiliateDisclosure}</p>}
+                        <p className="mt-2"><strong>Affiliate disclosure:</strong> {doc.affiliateDisclosure ?? AFFILIATE_DISCLOSURE} {AMAZON_STATEMENT}</p>
                         <p className="mt-2"><a href="/sources" className="tap underline">Sources &amp; safety</a>: where this guidance comes from.</p>
                       </section>
             )}

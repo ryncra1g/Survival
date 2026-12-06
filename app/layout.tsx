@@ -1,3 +1,4 @@
+import { AFFILIATE_DISCLOSURE, AMAZON_STATEMENT } from "@/lib/affiliate";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="border-t border-line text-sm text-muted">
           <div className="mx-auto max-w-3xl px-4 py-6 space-y-2">
             <p>General preparedness guidance, not professional advice. Follow official instructions in an emergency. Prices and products change.</p>
+            <p>{AFFILIATE_DISCLOSURE} {AMAZON_STATEMENT}</p>
             <p className="flex flex-wrap gap-x-4 gap-y-1">
               <Link href="/privacy" className="tap -mx-2 px-2 underline">Privacy</Link>
               <Link href="/terms" className="tap -mx-2 px-2 underline">Terms</Link>

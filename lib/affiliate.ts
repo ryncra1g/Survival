@@ -33,6 +33,12 @@ export const AFFILIATE_DISCLOSURE =
   `${BRAND.name} earns a commission when you buy through Buy links, at no extra cost to you. Recommendations come from the specs and your household, not from commissions.`;
 
 /**
+ * The statement the Amazon Associates program asks for, shown on the website wherever Buy links are (never in email or PDFs:
+ * they carry no Amazon links). One place to change it: confirm the exact wording on Amazon's page at sign-up.
+ */
+export const AMAZON_STATEMENT = "As an Amazon Associate I earn from qualifying purchases.";
+
+/**
  * Amazon's Associates agreement doesn't allow its links in email or offline material (PDFs).
  * Only non-Amazon affiliate URLs may appear in emails; Amazon items link back to the plan page instead.
  */
