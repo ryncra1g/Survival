@@ -18,6 +18,9 @@ export const LIMITS = {
   // "Copy for your AI assistant" clicks: generous, they only stop scripted floods.
   aiCopyPerNonceHour: 30,
   aiCopyPerIpHour: 120,
+  // Buy-link clicks counted per address. Over it, the visitor still goes to the store; the click just isn't counted.
+  goClicksPerIpHour: 60,
+  goDuplicateWindowSec: 10,
 };
 
 export async function limit(key: string, max: number, windowSec: number): Promise<boolean> {

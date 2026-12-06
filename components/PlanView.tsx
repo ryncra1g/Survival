@@ -107,7 +107,7 @@ function BlockView({ b, planId, buyHref, sectionId, onChoose, ctx }: { b: Block;
                 </div>
                 {i.buyable && (
                   <BuyIfNeeded itemId={i.itemId}>
-                  <a href={buyHref ? buyHref(i.itemId) : `/go/${encodeURIComponent(i.itemId)}?p=${planId}&src=web`} target="_blank" rel="sponsored nofollow noopener" className="btn-ghost shrink-0 text-brand min-h-[44px]" aria-label={`Buy ${i.name} (opens a store, affiliate link)`}>
+                  <a href={buyHref ? buyHref(i.itemId) : `/go/${encodeURIComponent(i.itemId)}?p=${planId}&src=web`} target="_blank" rel="sponsored nofollow noopener noreferrer" className="btn-ghost shrink-0 text-brand min-h-[44px]" aria-label={`Buy ${i.name} (opens a store, affiliate link)`}>
                     Buy
                   </a>
                   </BuyIfNeeded>

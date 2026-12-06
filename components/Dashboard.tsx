@@ -396,7 +396,7 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
                           </label>
                           {lv.enabled && editable && !have && (g.need ?? g.qty) > 1 && <HaveAmount name={g.name} need={g.need ?? g.qty} value={lv.amounts[g.itemId] ?? g.have ?? 0} onAmount={(n) => (n >= (g.need ?? g.qty) ? setHave(g.itemId, true) : lv.setAmount(g.itemId, n))} />}
                           {!have && buyHref[g.itemId] && (
-                            <a href={buyHref[g.itemId]} target="_blank" rel="sponsored nofollow noopener" className="btn-ghost shrink-0 text-brand min-h-[44px] border border-line" aria-label={`Buy ${g.name} (opens a store)`}>Buy</a>
+                            <a href={buyHref[g.itemId]} target="_blank" rel="sponsored nofollow noopener noreferrer" className="btn-ghost shrink-0 text-brand min-h-[44px] border border-line" aria-label={`Buy ${g.name} (opens a store)`}>Buy</a>
                           )}
                         </li>
                       );

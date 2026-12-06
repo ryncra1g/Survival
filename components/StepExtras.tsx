@@ -55,7 +55,7 @@ export function StepExtras({ step, buyNote }: { step: StepView; buyNote?: { affi
           {step.buy && (
             <BuyIfNeeded itemId={step.buy.itemId}>
               <span className="flex w-full flex-col items-start gap-1">
-                <a href={step.buy.href} target="_blank" rel="sponsored nofollow noopener" className="inline-block min-h-[44px] rounded-lg border border-line bg-surface px-3 py-2.5 text-sm font-semibold text-brand no-underline leading-snug" aria-label={`Buy ${lowerFirst(step.buy.name)}, ${shortPrice(step.buy.price)} (opens a store)`}>
+                <a href={step.buy.href} target="_blank" rel="sponsored nofollow noopener noreferrer" className="inline-block min-h-[44px] rounded-lg border border-line bg-surface px-3 py-2.5 text-sm font-semibold text-brand no-underline leading-snug" aria-label={`Buy ${lowerFirst(step.buy.name)}, ${shortPrice(step.buy.price)} (opens a store)`}>
                   Buy {lowerFirst(step.buy.name)} <span className="font-normal text-muted whitespace-nowrap">· {shortPrice(step.buy.price)}</span>
                 </a>
                 {buyNote && <BuyNote affiliate={buyNote.affiliate} />}
@@ -94,7 +94,7 @@ export function HelpStrip({ b, products, href, affiliate = false }: { b: Extract
                 <span className="font-medium">{i.name}</span> <span className="text-sm text-muted whitespace-nowrap">{i.price}</span>
               </span>
               <BuyIfNeeded itemId={i.itemId}>
-                <a href={href(i.itemId)} target="_blank" rel="sponsored nofollow noopener" className="btn-ghost shrink-0 text-brand min-h-[44px] border border-line bg-surface" aria-label={`Buy ${i.name} (opens a store, affiliate link)`}>
+                <a href={href(i.itemId)} target="_blank" rel="sponsored nofollow noopener noreferrer" className="btn-ghost shrink-0 text-brand min-h-[44px] border border-line bg-surface" aria-label={`Buy ${i.name} (opens a store, affiliate link)`}>
                   Buy
                 </a>
               </BuyIfNeeded>
