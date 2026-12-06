@@ -100,7 +100,7 @@ async function run(i: number): Promise<R> {
     await sleep(250);
     planMail = fs.readdirSync(OUT).find((f) => !before.has(f) && f.endsWith("-plan.html"));
   }
-  if (!planMail) fail("plan email not sent");
+  if (!planMail) fail(`plan email not sent: start the server with READYPLAN_DATA_DIR=${process.env.READYPLAN_DATA_DIR || ".data/loop"} (the folder this script reads), no RESEND_API_KEY, and the same APP_URL as SMOKE_URL, so emails are written to ${OUT}`);
   else {
     const kb = fs.statSync(`${OUT}/${planMail}`).size / 1024;
     res.info.emailKB = Math.round(kb);
