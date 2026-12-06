@@ -339,8 +339,8 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   const base = planUrl.replace("/plan/", "/api/plans/");
   const shortPdf = await page.request.get(`${base}/pdf`);
   const fullPdf = await page.request.get(`${base}/pdf?full=1`);
-  expect(shortPdf.headers()["content-disposition"]).toContain("short-plan");
-  expect(fullPdf.headers()["content-disposition"]).toContain("full-plan");
+  expect(shortPdf.headers()["content-disposition"]).toContain("report-short");
+  expect(fullPdf.headers()["content-disposition"]).toContain("report-full");
   expect((await fullPdf.body()).length).toBeGreaterThan((await shortPdf.body()).length * 1.5);
   expect((await request.get(planUrl)).status()).toBe(404); // another browser can't see it
 
@@ -374,9 +374,9 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await page.goto(link!);
   await expect(page).toHaveURL(/\/plan\/.*emailed=1/);
   await expect(page.getByText(/on their way to family@example.com/)).toBeVisible();
-  await expect.poll(() => fs.readdirSync(".data/e2e/outbox").some((f) => f.endsWith("fridge-checklist.pdf"))).toBe(true);
+  await expect.poll(() => fs.readdirSync(".data/e2e/outbox").some((f) => f.endsWith("-checklist.pdf"))).toBe(true);
   // The plan PDF itself, not just the fridge checklist.
-  expect(fs.readdirSync(".data/e2e/outbox").some((f) => f.endsWith(".pdf") && !f.endsWith("fridge-checklist.pdf"))).toBe(true);
+  expect(fs.readdirSync(".data/e2e/outbox").some((f) => f.endsWith(".pdf") && !f.endsWith("-checklist.pdf"))).toBe(true);
   await page.goto(link!);
   await expect(page).toHaveURL(/link=expired/);
 

@@ -339,12 +339,12 @@ describe("POST /api/plans/[id]/recompute", () => {
     const get = (h: typeof pdfRoute, q = "") => h.GET(new Request(`${ORIGIN}/x${q}`), { params: Promise.resolve({ id: planId }) });
     const words = async (res: Response) => (await pageTexts(new Uint8Array(await res.arrayBuffer()))).join(" ");
     const short = await get(pdfRoute);
-    expect(short.headers.get("content-disposition")).toContain("short-plan");
+    expect(short.headers.get("content-disposition")).toContain("report-short");
     const shortPages = (await pageTexts(new Uint8Array(await short.clone().arrayBuffer()))).length;
     expect(shortPages).toBeLessThanOrEqual(12);
     expect(await words(short)).toContain("Shopping list: 2 weeks"); // the default stage
     const full = await get(pdfRoute, "?full=1");
-    expect(full.headers.get("content-disposition")).toContain("full-plan");
+    expect(full.headers.get("content-disposition")).toContain("report-full");
     expect((await pageTexts(new Uint8Array(await full.arrayBuffer()))).length).toBeGreaterThan(shortPages * 2);
     // the household picks 3 days on the dashboard (saved with the ticks): the PDF and the fridge sheet follow
     await store.updatePlan(planId, { checks: { "stage-d3": true } });
