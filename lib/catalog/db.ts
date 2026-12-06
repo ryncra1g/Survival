@@ -40,6 +40,12 @@ const stageOf = (tags: string[] | null): "d3" | "w2" | "far" | undefined => {
   return m ? (m[1] as "d3" | "w2" | "far") : undefined; // no tag: itemStage() uses the seed's stage for that id, else 2 weeks
 };
 
+/** The store name and product id ride in `tags` too ("provider:Walmart", "pid:B0ABCDEFGH"): no new column, no migration. */
+const PROVIDER_TAG = /^provider:(.+)$/;
+const PID_TAG = /^pid:(.+)$/;
+const RIDES = (t: string) => STAGE_TAG.test(t) || PROVIDER_TAG.test(t) || PID_TAG.test(t);
+const tagValue = (tags: string[] | null, re: RegExp) => (tags ?? []).map((t) => re.exec(t)).find(Boolean)?.[1];
+
 const stageField = (tags: string[] | null) => {
   const stage = stageOf(tags);
   return stage ? { stage } : {};
@@ -57,8 +63,10 @@ export const catOut = (r: CatalogDb): CatalogItem => ({
   phase: r.phase,
   priority: r.priority,
   qty: /^\d+$/.test(r.qty) ? Number(r.qty) : r.qty,
-  tags: (r.tags ?? []).filter((t) => !STAGE_TAG.test(t)),
+  tags: (r.tags ?? []).filter((t) => !RIDES(t)),
   ...stageField(r.tags),
+  ...(tagValue(r.tags, PROVIDER_TAG) ? { provider: tagValue(r.tags, PROVIDER_TAG) } : {}),
+  ...(tagValue(r.tags, PID_TAG) ? { productId: tagValue(r.tags, PID_TAG) } : {}),
   essential: r.essential,
   ...(r.item_group ? { group: r.item_group } : {}),
   ...(r.level ? { level: r.level } : {}),
@@ -83,7 +91,7 @@ export const catIn = (i: CatalogItem): CatalogDb => ({
   phase: i.phase,
   priority: i.priority,
   qty: String(i.qty),
-  tags: [...i.tags.filter((t) => !STAGE_TAG.test(t)), ...(i.stage ? [`stage:${i.stage}`] : [])],
+  tags: [...i.tags.filter((t) => !RIDES(t)), ...(i.stage ? [`stage:${i.stage}`] : []), ...(i.provider ? [`provider:${i.provider}`] : []), ...(i.productId ? [`pid:${i.productId}`] : [])],
   essential: i.essential,
   item_group: i.group ?? null,
   level: i.level ?? null,

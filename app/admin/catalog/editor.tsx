@@ -68,7 +68,7 @@ function ItemForm({ item, onSave, onCancel, today }: { item: CatalogItem; onSave
     </label>
   );
   return (
-    <form className="card p-4 grid sm:grid-cols-2 gap-3" onSubmit={(e) => { e.preventDefault(); onSave({ ...f, qty: /^\d+$/.test(String(f.qty)) ? Number(f.qty) : f.qty, affiliateUrl: f.affiliateUrl || null }); }}>
+    <form className="card p-4 grid sm:grid-cols-2 gap-3" onSubmit={(e) => { e.preventDefault(); onSave({ ...f, qty: /^\d+$/.test(String(f.qty)) ? Number(f.qty) : f.qty, affiliateUrl: f.affiliateUrl || null, provider: f.provider?.trim() || undefined, productId: f.productId?.trim() || undefined }); }}>
       {field("id", "ID (slug)")}
       {field("category", "Category")}
       {field("name", "Name")}
@@ -90,6 +90,8 @@ function ItemForm({ item, onSave, onCancel, today }: { item: CatalogItem; onSave
         </select>
       </label>
       {field("group", "Alternative group (optional)")}
+      {field("provider", "Store name for the affiliate URL (optional, for example Walmart; leave empty for Amazon)")}
+      {field("productId", "Product id (optional; an Amazon ASIN like B0ABCDEFGH gives a product link instead of a search)")}
       {field("affiliateUrl", "Affiliate URL (optional; a direct product link beats the tag search. Disclosed automatically; Amazon links are kept out of emails)")}
       {field("reviewedAt", "Last reviewed (YYYY-MM-DD)")}
       {field("notes", "Notes")}
