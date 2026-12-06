@@ -1,4 +1,5 @@
 "use client";
+import { REVIEW_DUE_DAYS, reviewState } from "@/lib/catalog/health";
 import { useState } from "react";
 import type { CatalogItem } from "@/lib/catalog/types";
 
@@ -10,7 +11,8 @@ export function CatalogEditor({ initial, staleDays, today }: { initial: CatalogI
   const [items, setItems] = useState(initial);
   const [edit, setEdit] = useState<CatalogItem | null>(null);
   const [msg, setMsg] = useState("");
-  const stale = (i: CatalogItem) => (Date.parse(today) - Date.parse(i.reviewedAt)) / 86_400_000 > staleDays;
+  const state = (i: CatalogItem) => reviewState(i, today, staleDays);
+  const dueCount = items.filter((i) => i.active && state(i) === "due").length;
 
   async function save(item: CatalogItem) {
     const r = await fetch("/api/admin/catalog", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(item) });
@@ -29,6 +31,7 @@ export function CatalogEditor({ initial, staleDays, today }: { initial: CatalogI
   return (
     <div className="mt-6 space-y-4">
       {msg && <p role="status" className="card p-2">{msg}</p>}
+      {dueCount > 0 && <p className="card p-2" role="status">{dueCount} active item{dueCount === 1 ? " is" : "s are"} over {REVIEW_DUE_DAYS} days since the last review. Re-check the price and Buy link, then use Mark reviewed.</p>}
       <button className="btn" onClick={() => setEdit(blank(today))}>Add item</button>
       {edit && <ItemForm item={edit} onCancel={() => setEdit(null)} onSave={save} today={today} />}
       <div className="overflow-x-auto">
@@ -44,7 +47,7 @@ export function CatalogEditor({ initial, staleDays, today }: { initial: CatalogI
                 <td className="p-2 border-b border-line">{i.tier}</td>
                 <td className="p-2 border-b border-line">${i.priceLow}–{i.priceHigh}</td>
                 <td className="p-2 border-b border-line">{i.tags.join(", ") || "all"}</td>
-                <td className={`p-2 border-b border-line ${stale(i) ? "text-warn font-semibold" : ""}`}>{i.reviewedAt}{stale(i) ? " (stale — hidden)" : ""}</td>
+                <td className={`p-2 border-b border-line ${state(i) !== "ok" ? "text-warn font-semibold" : ""}`}>{i.reviewedAt}{state(i) === "hidden" ? " (stale — hidden)" : state(i) === "due" ? ` (over ${REVIEW_DUE_DAYS} days: re-check price and link)` : ""}</td>
                 <td className="p-2 border-b border-line whitespace-nowrap">
                   <button className="underline mr-3" onClick={() => setEdit(i)}>Edit</button>
                   <button className="underline mr-3" onClick={() => save({ ...i, reviewedAt: today })}>Mark reviewed</button>
