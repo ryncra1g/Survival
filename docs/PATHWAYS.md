@@ -36,7 +36,8 @@ Answers are version 2 (owner brief D4, D5, D6). Saved version 1 answers are migr
 |---|---|
 | Powered medical device | Battery backup, always bought, even on the smallest budget |
 | Well, no standby generator | Well transfer switch, offered (shown as "plan for it" if above budget) |
-| No filter + scenario over 14 days | Water filter offered |
+| No household filter + scenario of 14 days or more | Basic water filter offered (on the 2-week list and longer; never on the 3-day list) |
+| Anyone | Basics (FACTCHECK BASIC-1 to BASIC-5): manual can opener, heavy-duty trash bags and ties, hygiene and period supplies (3-day list and up); wrench and multi-tool, duct tape and plastic sheeting (2-week list and up). Low-priority (phase 2 or 3), so a tight budget defers them before safety items |
 | Anyone | CO alarms and a water container always; power bank, radio, first aid always at least offered |
 | Tight budget | Low-cost gallon jugs or refilled bottles instead of 7-gal jugs (upgrade later) |
 | Generous budget | Sturdy 7-gal jugs |

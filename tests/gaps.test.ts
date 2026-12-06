@@ -86,7 +86,8 @@ describe("gap fixes (FACTCHECK GAP-1 to GAP-6)", () => {
     for (const step of waterSteps) {
       const offered = (step.buy ?? []).filter((id) => inPlan.has(id));
       expect(offered.length, step.text).toBeGreaterThan(0);
-      for (const id of offered) expect(["water-compact-brick", "water-compact-brick-basic", "water-bricks", "tub-bladder"], `${step.text}: ${id}`).toContain(id);
+      // Only containers are checked: a basic filter is now on the 2-week list too (owner decision 2026-12-06) and is not a container.
+      for (const id of offered.filter((x) => x.startsWith("water-") || x === "tub-bladder")) expect(["water-compact-brick", "water-compact-brick-basic", "water-bricks", "tub-bladder"], `${step.text}: ${id}`).toContain(id);
     }
   });
 

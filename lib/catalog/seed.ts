@@ -61,7 +61,7 @@ const seed: Seed[] = [
     models: ["Your filter maker's replacement elements"], priceLow: 20, priceHigh: 60, tier: 2, phase: 3, priority: 7, qty: 1, tags: ["filter_kit"],
   },
   {
-    id: "filter-basic", stage: "far", category: "Water", name: "Hollow-fiber water filter",
+    id: "filter-basic", stage: "w2", category: "Water", name: "Hollow-fiber water filter",
     spec: "0.1-micron hollow fiber (removes bacteria & protozoa; boil or disinfect for viruses); gravity or squeeze",
     models: ["Sawyer Squeeze", "LifeStraw Family 2.0"], priceLow: 35, priceHigh: 90, tier: 1, phase: 1, priority: 6,
     qty: 1, tags: ["needs_filter"], group: "filter", level: "essential", essential: true,
@@ -425,6 +425,32 @@ const seed: Seed[] = [
     id: "morale-kit", category: "Kids", name: "Kids comfort & activity kit",
     spec: "Cards, coloring, books, small toys, glow sticks; kept in a labeled bin",
     models: ["Any — rotate favorites"], priceLow: 20, priceHigh: 50, tier: 1, phase: 3, priority: 6, qty: 1, tags: ["children"],
+  },
+  // ---------------- Basics (owner decision 2026-12-06; sources and open questions in docs/FACTCHECK.md BASIC-1 to BASIC-5) ----------------
+  {
+    id: "can-opener", stage: "d3", category: "Food", name: "Manual can opener",
+    spec: "Hand-operated (no electricity), with a smooth-cut or side-cut wheel; keep it with your food supply",
+    models: ["OXO Good Grips can opener", "Swing-A-Way portable can opener"], priceLow: 10, priceHigh: 20, tier: 1, phase: 2, priority: 12, qty: 1, tags: [],
+  },
+  {
+    id: "trash-bags", stage: "d3", category: "Sanitation", name: "Heavy-duty trash bags and ties",
+    spec: "Contractor-grade bags (3 mil or thicker) and zip ties; used with the bucket toilet and to keep waste sealed until pickup resumes",
+    models: ["Any contractor bags", "Any heavy-duty trash bags"], priceLow: 8, priceHigh: 20, tier: 1, phase: 2, priority: 12, qty: 1, tags: [],
+  },
+  {
+    id: "hygiene-kit", stage: "d3", category: "Sanitation", name: "Hygiene and period supplies",
+    spec: "Toilet paper, soap, toothbrushes and toothpaste, moist towelettes, and pads, tampons or other period products for anyone who uses them",
+    models: ["Any store brand"], priceLow: 20, priceHigh: 50, tier: 1, phase: 2, priority: 13, qty: 1, tags: [],
+  },
+  {
+    id: "multi-tool", stage: "w2", category: "Comfort", name: "Wrench and multi-tool",
+    spec: "A multi-tool with pliers, plus an adjustable wrench for the utility shutoffs your plan names",
+    models: ["Leatherman Wingman", "Gerber Suspension multi-tool"], priceLow: 30, priceHigh: 90, tier: 1, phase: 3, priority: 7, qty: 1, tags: [],
+  },
+  {
+    id: "duct-tape", stage: "w2", category: "Storm", name: "Duct tape and plastic sheeting",
+    spec: "A roll of duct tape, heavy plastic sheeting and scissors; covers a broken window or a leak, or seals a room if officials tell you to shelter in place",
+    models: ["Gorilla tape + 6-mil plastic sheeting"], priceLow: 15, priceHigh: 35, tier: 1, phase: 3, priority: 8, qty: 1, tags: [],
   },
   {
     id: "pet-kit", category: "Pets", name: "Pet go-kit",

@@ -514,7 +514,8 @@ export function computeTags(a: Answers, profile: ZipProfile, power: PowerResult,
   if (a.cooking !== "gas") t.add("needs_alt_cooking");
   if (a.scenarioDays > 14) t.add("long_scenario");
   // A personal (straw or bottle) filter is for the go-bag; only a household filter covers the household (D6).
-  if (a.scenarioDays > 14 && !hasHouseholdFilter(a)) t.add("needs_filter");
+  // Owner decision (2026-12-06): a basic household filter is on the 2-week list too (it was Go further only).
+  if (a.scenarioDays >= 14 && !hasHouseholdFilter(a)) t.add("needs_filter");
   if (a.storage.some((s) => s === "garage" || s === "basement" || s === "shed")) t.add("large_storage");
   return t;
 }
