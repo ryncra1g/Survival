@@ -23,7 +23,7 @@ import type { PlanDocument } from "@/lib/plan/document";
 import { isId } from "@/lib/ids";
 import { isShortOnSpace, rawLandUnconfirmed, spendingOf, usesRawLand } from "@/lib/answers/schema";
 import { revOf } from "@/lib/plan/rev";
-import { docForStage } from "@/lib/plan/stage";
+import { docForStage, docForWeb } from "@/lib/plan/stage";
 import { stageChoice } from "@/lib/plan/short";
 import { loadPlanFor } from "@/lib/server/access";
 import { getSession } from "@/lib/server/session";
@@ -97,7 +97,7 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
             <p className="mt-1 text-xs text-muted">General guidance, not professional advice. <a href="/sources" className="tap-inline underline">Sources &amp; safety</a></p>
           </>
         }
-        doc={doc}
+        doc={docForWeb(doc)}
         planId={plan.id}
         checks={checks}
         comms={commsInit}
