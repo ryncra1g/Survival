@@ -795,7 +795,7 @@
             },
             {
               "id": "d60-phase2",
-              "text": "Buy your Phase 2 (power & comfort) gear: 12 items, about $2,600–$5,300.",
+              "text": "Buy your Phase 2 (power & comfort) gear: 15 items, about $2,600–$5,400.",
               "buy": [
                 "generator-dual",
                 "gen-cord",
@@ -806,8 +806,11 @@
                 "coolers",
                 "storage-kit",
                 "toilet-kit",
+                "can-opener",
+                "trash-bags",
                 "window-protection",
                 "sump-backup",
+                "hygiene-kit",
                 "pet-kit"
               ],
               "see": {
@@ -817,7 +820,7 @@
             },
             {
               "id": "d90-22",
-              "text": "Buy your Phase 3 upgrades: 10 items, about $900–$2,200.",
+              "text": "Buy your Phase 3 upgrades: 13 items, about $1,000–$2,400.",
               "buy": [
                 "power-station-house",
                 "gmrs",
@@ -825,8 +828,11 @@
                 "water-tablets",
                 "morale-kit",
                 "filter-spare",
+                "multi-tool",
                 "go-bag",
+                "duct-tape",
                 "vehicle-kit",
+                "fire-blanket",
                 "tent",
                 "raw-land-water"
               ],
@@ -3553,9 +3559,9 @@
       "id": "budget",
       "number": 18,
       "title": "Cost by phase",
-      "summary": "At the Standard spending level, the whole list is gear $4,500–$9,500 + food and supplies about $1,700. Phase 1 buys life safety first.",
+      "summary": "At the Standard spending level, the whole list is gear $4,600–$9,700 + food and supplies about $1,700. Phase 1 buys life safety first.",
       "key": {
-        "value": "$4,500–$9,500",
+        "value": "$4,600–$9,700",
         "label": "gear, plus food and supplies about $1,700"
       },
       "blocks": [
@@ -3767,6 +3773,18 @@
               ""
             ],
             [
+              "  Manual can opener",
+              "",
+              "$10–$20",
+              ""
+            ],
+            [
+              "  Heavy-duty trash bags and ties",
+              "",
+              "$10–$20",
+              ""
+            ],
+            [
               "  Window protection (storm panels or shutters)",
               "",
               "$300–$600",
@@ -3779,6 +3797,12 @@
               ""
             ],
             [
+              "  Hygiene and period supplies",
+              "",
+              "$20–$50",
+              ""
+            ],
+            [
               "  Pet go-kit",
               "",
               "$30–$100",
@@ -3787,7 +3811,7 @@
             [
               "  Phase 2 subtotal",
               "",
-              "~$4,500",
+              "~$4,600",
               ""
             ],
             [
@@ -3839,15 +3863,33 @@
               ""
             ],
             [
+              "  Wrench and multi-tool",
+              "",
+              "$30–$90",
+              ""
+            ],
+            [
               "  Go-bag backpack",
               "× 2",
               "$80–$200",
               ""
             ],
             [
+              "  Duct tape and plastic sheeting",
+              "",
+              "$20–$40",
+              ""
+            ],
+            [
               "  Vehicle emergency kit",
               "",
               "$100–$200",
+              ""
+            ],
+            [
+              "  Kitchen fire blanket",
+              "",
+              "$20–$40",
               ""
             ],
             [
@@ -3865,13 +3907,13 @@
             [
               "  Phase 3 subtotal",
               "",
-              "~$1,600",
+              "~$1,700",
               ""
             ],
             [
               "Total",
               "",
-              "gear $4,500–$9,500 + food and supplies about $1,700",
+              "gear $4,600–$9,700 + food and supplies about $1,700",
               ""
             ],
             [
@@ -3894,7 +3936,7 @@
           "type": "callout",
           "tone": "info",
           "title": "What to cut first",
-          "text": "If money is tight, delay water transport for off-grid site, kids comfort & activity kit, fire/water-resistant document pouch. Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.",
+          "text": "If money is tight, delay water transport for off-grid site, duct tape and plastic sheeting, wrench and multi-tool. Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.",
           "kind": "know"
         },
         {
@@ -3916,7 +3958,7 @@
       "title": "Recommended gear",
       "summary": "Buy to the spec, not the brand. The example models are just a starting point for comparing.",
       "key": {
-        "value": "39",
+        "value": "45",
         "label": "items"
       },
       "blocks": [
@@ -4390,6 +4432,36 @@
               "later": false
             },
             {
+              "itemId": "can-opener",
+              "name": "Manual can opener",
+              "category": "Food",
+              "spec": "Hand-operated (no electricity), with a smooth-cut or side-cut wheel; keep it with your food supply",
+              "models": [
+                "OXO Good Grips can opener",
+                "Swing-A-Way portable can opener"
+              ],
+              "price": "Typical $10–$20 each",
+              "qty": "",
+              "buyable": true,
+              "emailSafe": false,
+              "later": false
+            },
+            {
+              "itemId": "trash-bags",
+              "name": "Heavy-duty trash bags and ties",
+              "category": "Sanitation",
+              "spec": "Contractor-grade bags (3 mil or thicker) and zip ties; used with the bucket toilet and to keep waste sealed until pickup resumes",
+              "models": [
+                "Any contractor bags",
+                "Any heavy-duty trash bags"
+              ],
+              "price": "Typical $10–$20 each",
+              "qty": "",
+              "buyable": true,
+              "emailSafe": false,
+              "later": false
+            },
+            {
               "itemId": "window-protection",
               "name": "Window protection (storm panels or shutters)",
               "category": "Storm",
@@ -4433,6 +4505,20 @@
                 "Wayne ESP25"
               ],
               "price": "Typical $300–$500 each",
+              "qty": "",
+              "buyable": true,
+              "emailSafe": false,
+              "later": false
+            },
+            {
+              "itemId": "hygiene-kit",
+              "name": "Hygiene and period supplies",
+              "category": "Sanitation",
+              "spec": "Toilet paper, soap, toothbrushes and toothpaste, moist towelettes, and pads, tampons or other period products for anyone who uses them",
+              "models": [
+                "Any store brand"
+              ],
+              "price": "Typical $20–$50 each",
               "qty": "",
               "buyable": true,
               "emailSafe": false,
@@ -4588,6 +4674,21 @@
               "later": false
             },
             {
+              "itemId": "multi-tool",
+              "name": "Wrench and multi-tool",
+              "category": "Comfort",
+              "spec": "A multi-tool with pliers, plus an adjustable wrench for the utility shutoffs your plan names",
+              "models": [
+                "Leatherman Wingman",
+                "Gerber Suspension multi-tool"
+              ],
+              "price": "Typical $30–$90 each",
+              "qty": "",
+              "buyable": true,
+              "emailSafe": false,
+              "later": false
+            },
+            {
               "itemId": "go-bag",
               "name": "Go-bag backpack",
               "category": "Evacuation",
@@ -4630,6 +4731,20 @@
               "later": false
             },
             {
+              "itemId": "duct-tape",
+              "name": "Duct tape and plastic sheeting",
+              "category": "Storm",
+              "spec": "A roll of duct tape, heavy plastic sheeting and scissors; covers a broken window or a leak, or seals a room if officials tell you to shelter in place",
+              "models": [
+                "Gorilla tape + 6-mil plastic sheeting"
+              ],
+              "price": "Typical $20–$40 each",
+              "qty": "",
+              "buyable": true,
+              "emailSafe": false,
+              "later": false
+            },
+            {
               "itemId": "vehicle-kit",
               "name": "Vehicle emergency kit",
               "category": "Evacuation",
@@ -4669,6 +4784,21 @@
                   "high": 1500
                 }
               ],
+              "later": false
+            },
+            {
+              "itemId": "fire-blanket",
+              "name": "Kitchen fire blanket",
+              "category": "Life safety",
+              "spec": "Fire-retardant blanket in a quick-pull pouch, kept near the kitchen exit; for a small pan fire only. If a fire spreads, get everyone out and call 911",
+              "models": [
+                "Prepared Hero fire blanket",
+                "Any fire blanket marked EN 1869"
+              ],
+              "price": "Typical $20–$40 each",
+              "qty": "",
+              "buyable": true,
+              "emailSafe": false,
               "later": false
             },
             {
@@ -4807,8 +4937,8 @@
   "overview": {
     "budget": {
       "label": "Standard",
-      "totalLow": 6167,
-      "totalHigh": 11133,
+      "totalLow": 6265,
+      "totalHigh": 11388,
       "suppliesCost": 1680
     },
     "stats": [
@@ -5129,6 +5259,28 @@
         "later": false
       },
       {
+        "itemId": "can-opener",
+        "name": "Manual can opener",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 2,
+        "low": 10,
+        "high": 20,
+        "later": false
+      },
+      {
+        "itemId": "trash-bags",
+        "name": "Heavy-duty trash bags and ties",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 2,
+        "low": 8,
+        "high": 20,
+        "later": false
+      },
+      {
         "itemId": "window-protection",
         "name": "Window protection (storm panels or shutters)",
         "qty": 1,
@@ -5148,6 +5300,17 @@
         "phase": 2,
         "low": 250,
         "high": 500,
+        "later": false
+      },
+      {
+        "itemId": "hygiene-kit",
+        "name": "Hygiene and period supplies",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 2,
+        "low": 20,
+        "high": 50,
         "later": false
       },
       {
@@ -5228,6 +5391,17 @@
         "later": false
       },
       {
+        "itemId": "multi-tool",
+        "name": "Wrench and multi-tool",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 3,
+        "low": 30,
+        "high": 90,
+        "later": false
+      },
+      {
         "itemId": "go-bag",
         "name": "Go-bag backpack",
         "qty": 2,
@@ -5239,6 +5413,17 @@
         "later": false
       },
       {
+        "itemId": "duct-tape",
+        "name": "Duct tape and plastic sheeting",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 3,
+        "low": 15,
+        "high": 35,
+        "later": false
+      },
+      {
         "itemId": "vehicle-kit",
         "name": "Vehicle emergency kit",
         "qty": 1,
@@ -5247,6 +5432,17 @@
         "phase": 3,
         "low": 100,
         "high": 200,
+        "later": false
+      },
+      {
+        "itemId": "fire-blanket",
+        "name": "Kitchen fire blanket",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 3,
+        "low": 15,
+        "high": 40,
         "later": false
       },
       {
@@ -5478,6 +5674,28 @@
             "later": false
           },
           {
+            "itemId": "can-opener",
+            "name": "Manual can opener",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 10,
+            "high": 20,
+            "later": false
+          },
+          {
+            "itemId": "trash-bags",
+            "name": "Heavy-duty trash bags and ties",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 8,
+            "high": 20,
+            "later": false
+          },
+          {
             "itemId": "window-plywood",
             "name": "Window protection (plywood or film)",
             "qty": 1,
@@ -5486,6 +5704,17 @@
             "phase": 2,
             "low": 150,
             "high": 300,
+            "later": false
+          },
+          {
+            "itemId": "hygiene-kit",
+            "name": "Hygiene and period supplies",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 20,
+            "high": 50,
             "later": false
           },
           {
@@ -5566,8 +5795,8 @@
             "later": false
           }
         ],
-        "totalLow": 1373,
-        "totalHigh": 2879,
+        "totalLow": 1411,
+        "totalHigh": 2969,
         "suppliesCost": 81,
         "print": {
           "subtitle": "4 people · Long Island · 3 days · Standard spending",
@@ -6299,11 +6528,14 @@
                     },
                     {
                       "id": "d60-phase2",
-                      "text": "Buy your Phase 2 (power & comfort) gear: 4 items, about $300–$600.",
+                      "text": "Buy your Phase 2 (power & comfort) gear: 7 items, about $300–$700.",
                       "buy": [
                         "flood-kit",
                         "toilet-kit",
+                        "can-opener",
+                        "trash-bags",
                         "window-plywood",
+                        "hygiene-kit",
                         "pet-kit"
                       ],
                       "see": {
@@ -8804,9 +9036,9 @@
               "id": "budget",
               "number": 18,
               "title": "Cost by phase",
-              "summary": "At the Standard spending level, the whole list is gear $1,300–$2,800 + food and supplies about $80. Phase 1 buys life safety first.",
+              "summary": "At the Standard spending level, the whole list is gear $1,300–$2,900 + food and supplies about $80. Phase 1 buys life safety first.",
               "key": {
-                "value": "$1,300–$2,800",
+                "value": "$1,300–$2,900",
                 "label": "gear, plus food and supplies about $80"
               },
               "blocks": [
@@ -8970,9 +9202,27 @@
                       ""
                     ],
                     [
+                      "  Manual can opener",
+                      "",
+                      "$10–$20",
+                      ""
+                    ],
+                    [
+                      "  Heavy-duty trash bags and ties",
+                      "",
+                      "$10–$20",
+                      ""
+                    ],
+                    [
                       "  Window protection (plywood or film)",
                       "",
                       "$200–$300",
+                      ""
+                    ],
+                    [
+                      "  Hygiene and period supplies",
+                      "",
+                      "$20–$50",
                       ""
                     ],
                     [
@@ -8984,7 +9234,7 @@
                     [
                       "  Phase 2 subtotal",
                       "",
-                      "~$500",
+                      "~$600",
                       ""
                     ],
                     [
@@ -9038,7 +9288,7 @@
                     [
                       "Total",
                       "",
-                      "gear $1,300–$2,800 + food and supplies about $80",
+                      "gear $1,300–$2,900 + food and supplies about $80",
                       ""
                     ]
                   ],
@@ -9077,7 +9327,7 @@
               "title": "Recommended gear",
               "summary": "Buy to the spec, not the brand. The example models are just a starting point for comparing.",
               "key": {
-                "value": "26",
+                "value": "29",
                 "label": "items"
               },
               "blocks": [
@@ -9377,6 +9627,36 @@
                       "later": false
                     },
                     {
+                      "itemId": "can-opener",
+                      "name": "Manual can opener",
+                      "category": "Food",
+                      "spec": "Hand-operated (no electricity), with a smooth-cut or side-cut wheel; keep it with your food supply",
+                      "models": [
+                        "OXO Good Grips can opener",
+                        "Swing-A-Way portable can opener"
+                      ],
+                      "price": "Typical $10–$20 each",
+                      "qty": "",
+                      "buyable": true,
+                      "emailSafe": false,
+                      "later": false
+                    },
+                    {
+                      "itemId": "trash-bags",
+                      "name": "Heavy-duty trash bags and ties",
+                      "category": "Sanitation",
+                      "spec": "Contractor-grade bags (3 mil or thicker) and zip ties; used with the bucket toilet and to keep waste sealed until pickup resumes",
+                      "models": [
+                        "Any contractor bags",
+                        "Any heavy-duty trash bags"
+                      ],
+                      "price": "Typical $10–$20 each",
+                      "qty": "",
+                      "buyable": true,
+                      "emailSafe": false,
+                      "later": false
+                    },
+                    {
                       "itemId": "window-plywood",
                       "name": "Window protection (plywood or film)",
                       "category": "Storm",
@@ -9390,6 +9670,20 @@
                       "buyable": true,
                       "emailSafe": false,
                       "group": "window",
+                      "later": false
+                    },
+                    {
+                      "itemId": "hygiene-kit",
+                      "name": "Hygiene and period supplies",
+                      "category": "Sanitation",
+                      "spec": "Toilet paper, soap, toothbrushes and toothpaste, moist towelettes, and pads, tampons or other period products for anyone who uses them",
+                      "models": [
+                        "Any store brand"
+                      ],
+                      "price": "Typical $20–$50 each",
+                      "qty": "",
+                      "buyable": true,
+                      "emailSafe": false,
                       "later": false
                     },
                     {
@@ -9668,6 +9962,17 @@
             "later": false
           },
           {
+            "itemId": "filter-basic",
+            "name": "Hollow-fiber water filter",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 35,
+            "high": 90,
+            "later": false
+          },
+          {
             "itemId": "lights",
             "name": "Headlamps + LED lanterns",
             "qty": 4,
@@ -9877,6 +10182,28 @@
             "later": false
           },
           {
+            "itemId": "can-opener",
+            "name": "Manual can opener",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 10,
+            "high": 20,
+            "later": false
+          },
+          {
+            "itemId": "trash-bags",
+            "name": "Heavy-duty trash bags and ties",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 8,
+            "high": 20,
+            "later": false
+          },
+          {
             "itemId": "window-protection",
             "name": "Window protection (storm panels or shutters)",
             "qty": 1,
@@ -9896,6 +10223,17 @@
             "phase": 2,
             "low": 250,
             "high": 500,
+            "later": false
+          },
+          {
+            "itemId": "hygiene-kit",
+            "name": "Hygiene and period supplies",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 20,
+            "high": 50,
             "later": false
           },
           {
@@ -9965,6 +10303,17 @@
             "later": false
           },
           {
+            "itemId": "multi-tool",
+            "name": "Wrench and multi-tool",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 30,
+            "high": 90,
+            "later": false
+          },
+          {
             "itemId": "go-bag",
             "name": "Go-bag backpack",
             "qty": 2,
@@ -9976,6 +10325,17 @@
             "later": false
           },
           {
+            "itemId": "duct-tape",
+            "name": "Duct tape and plastic sheeting",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 15,
+            "high": 35,
+            "later": false
+          },
+          {
             "itemId": "vehicle-kit",
             "name": "Vehicle emergency kit",
             "qty": 1,
@@ -9984,6 +10344,17 @@
             "phase": 3,
             "low": 100,
             "high": 200,
+            "later": false
+          },
+          {
+            "itemId": "fire-blanket",
+            "name": "Kitchen fire blanket",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 15,
+            "high": 40,
             "later": false
           },
           {
@@ -10009,8 +10380,8 @@
             "later": false
           }
         ],
-        "totalLow": 4516,
-        "totalHigh": 9242,
+        "totalLow": 4649,
+        "totalHigh": 9587,
         "suppliesCost": 359,
         "print": {
           "subtitle": "4 people · Long Island · 2 weeks · Standard spending",
@@ -10418,6 +10789,22 @@
                       "later": false
                     },
                     {
+                      "itemId": "filter-basic",
+                      "name": "Hollow-fiber water filter",
+                      "category": "Water",
+                      "spec": "0.1-micron hollow fiber (removes bacteria & protozoa; boil or disinfect for viruses); gravity or squeeze",
+                      "models": [
+                        "Sawyer Squeeze",
+                        "LifeStraw Family 2.0"
+                      ],
+                      "price": "Typical $40–$90 each",
+                      "qty": "",
+                      "buyable": true,
+                      "emailSafe": false,
+                      "group": "filter",
+                      "later": false
+                    },
+                    {
                       "itemId": "lights",
                       "name": "Headlamps + LED lanterns",
                       "category": "Light",
@@ -10611,13 +10998,14 @@
                     },
                     {
                       "id": "month-10",
-                      "text": "Buy the rest of your Phase 1 (life safety) gear: 16 items, about $900–$1,800.",
+                      "text": "Buy the rest of your Phase 1 (life safety) gear: 17 items, about $900–$1,900.",
                       "buy": [
                         "co-alarm",
                         "water-jug",
                         "first-aid",
                         "tub-bladder",
                         "bleach",
+                        "filter-basic",
                         "lights",
                         "batteries",
                         "radio",
@@ -10761,7 +11149,7 @@
                     },
                     {
                       "id": "d60-phase2",
-                      "text": "Buy your Phase 2 (power & comfort) gear: 11 items, about $2,400–$4,900.",
+                      "text": "Buy your Phase 2 (power & comfort) gear: 14 items, about $2,400–$5,000.",
                       "buy": [
                         "generator-dual",
                         "gen-cord",
@@ -10771,8 +11159,11 @@
                         "propane-20",
                         "coolers",
                         "toilet-kit",
+                        "can-opener",
+                        "trash-bags",
                         "window-protection",
                         "sump-backup",
+                        "hygiene-kit",
                         "pet-kit"
                       ],
                       "see": {
@@ -10782,15 +11173,18 @@
                     },
                     {
                       "id": "d90-20",
-                      "text": "Buy your Phase 3 upgrades: 9 items, about $900–$2,200.",
+                      "text": "Buy your Phase 3 upgrades: 12 items, about $900–$2,300.",
                       "buy": [
                         "power-station-house",
                         "gmrs",
                         "docs-pouch",
                         "water-tablets",
                         "morale-kit",
+                        "multi-tool",
                         "go-bag",
+                        "duct-tape",
                         "vehicle-kit",
+                        "fire-blanket",
                         "tent",
                         "raw-land-water"
                       ],
@@ -13460,9 +13854,9 @@
               "id": "budget",
               "number": 18,
               "title": "Cost by phase",
-              "summary": "At the Standard spending level, the whole list is gear $4,200–$8,900 + food and supplies about $400. Phase 1 buys life safety first.",
+              "summary": "At the Standard spending level, the whole list is gear $4,300–$9,200 + food and supplies about $400. Phase 1 buys life safety first.",
               "key": {
-                "value": "$4,200–$8,900",
+                "value": "$4,300–$9,200",
                 "label": "gear, plus food and supplies about $400"
               },
               "blocks": [
@@ -13521,6 +13915,12 @@
                       "  Unscented household bleach",
                       "",
                       "under $10",
+                      "Essential"
+                    ],
+                    [
+                      "  Hollow-fiber water filter",
+                      "",
+                      "$40–$90",
                       "Essential"
                     ],
                     [
@@ -13592,7 +13992,7 @@
                     [
                       "  Phase 1 subtotal",
                       "",
-                      "~$1,400",
+                      "~$1,500",
                       ""
                     ],
                     [
@@ -13662,6 +14062,18 @@
                       ""
                     ],
                     [
+                      "  Manual can opener",
+                      "",
+                      "$10–$20",
+                      ""
+                    ],
+                    [
+                      "  Heavy-duty trash bags and ties",
+                      "",
+                      "$10–$20",
+                      ""
+                    ],
+                    [
                       "  Window protection (storm panels or shutters)",
                       "",
                       "$300–$600",
@@ -13671,6 +14083,12 @@
                       "  Battery backup sump pump",
                       "",
                       "$300–$500",
+                      ""
+                    ],
+                    [
+                      "  Hygiene and period supplies",
+                      "",
+                      "$20–$50",
                       ""
                     ],
                     [
@@ -13722,15 +14140,33 @@
                       ""
                     ],
                     [
+                      "  Wrench and multi-tool",
+                      "",
+                      "$30–$90",
+                      ""
+                    ],
+                    [
                       "  Go-bag backpack",
                       "× 2",
                       "$80–$200",
                       ""
                     ],
                     [
+                      "  Duct tape and plastic sheeting",
+                      "",
+                      "$20–$40",
+                      ""
+                    ],
+                    [
                       "  Vehicle emergency kit",
                       "",
                       "$100–$200",
+                      ""
+                    ],
+                    [
+                      "  Kitchen fire blanket",
+                      "",
+                      "$20–$40",
                       ""
                     ],
                     [
@@ -13748,13 +14184,13 @@
                     [
                       "  Phase 3 subtotal",
                       "",
-                      "~$1,500",
+                      "~$1,600",
                       ""
                     ],
                     [
                       "Total",
                       "",
-                      "gear $4,200–$8,900 + food and supplies about $400",
+                      "gear $4,300–$9,200 + food and supplies about $400",
                       ""
                     ]
                   ],
@@ -13771,7 +14207,7 @@
                   "type": "callout",
                   "tone": "info",
                   "title": "What to cut first",
-                  "text": "If money is tight, delay water transport for off-grid site, kids comfort & activity kit, fire/water-resistant document pouch. Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.",
+                  "text": "If money is tight, delay water transport for off-grid site, duct tape and plastic sheeting, wrench and multi-tool. Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.",
                   "kind": "know"
                 },
                 {
@@ -13793,7 +14229,7 @@
               "title": "Recommended gear",
               "summary": "Buy to the spec, not the brand. The example models are just a starting point for comparing.",
               "key": {
-                "value": "36",
+                "value": "43",
                 "label": "items"
               },
               "blocks": [
@@ -13898,6 +14334,22 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "later": false
+                    },
+                    {
+                      "itemId": "filter-basic",
+                      "name": "Hollow-fiber water filter",
+                      "category": "Water",
+                      "spec": "0.1-micron hollow fiber (removes bacteria & protozoa; boil or disinfect for viruses); gravity or squeeze",
+                      "models": [
+                        "Sawyer Squeeze",
+                        "LifeStraw Family 2.0"
+                      ],
+                      "price": "Typical $40–$90 each",
+                      "qty": "",
+                      "buyable": true,
+                      "emailSafe": false,
+                      "group": "filter",
                       "later": false
                     },
                     {
@@ -14202,6 +14654,36 @@
                       "later": false
                     },
                     {
+                      "itemId": "can-opener",
+                      "name": "Manual can opener",
+                      "category": "Food",
+                      "spec": "Hand-operated (no electricity), with a smooth-cut or side-cut wheel; keep it with your food supply",
+                      "models": [
+                        "OXO Good Grips can opener",
+                        "Swing-A-Way portable can opener"
+                      ],
+                      "price": "Typical $10–$20 each",
+                      "qty": "",
+                      "buyable": true,
+                      "emailSafe": false,
+                      "later": false
+                    },
+                    {
+                      "itemId": "trash-bags",
+                      "name": "Heavy-duty trash bags and ties",
+                      "category": "Sanitation",
+                      "spec": "Contractor-grade bags (3 mil or thicker) and zip ties; used with the bucket toilet and to keep waste sealed until pickup resumes",
+                      "models": [
+                        "Any contractor bags",
+                        "Any heavy-duty trash bags"
+                      ],
+                      "price": "Typical $10–$20 each",
+                      "qty": "",
+                      "buyable": true,
+                      "emailSafe": false,
+                      "later": false
+                    },
+                    {
                       "itemId": "window-protection",
                       "name": "Window protection (storm panels or shutters)",
                       "category": "Storm",
@@ -14245,6 +14727,20 @@
                         "Wayne ESP25"
                       ],
                       "price": "Typical $300–$500 each",
+                      "qty": "",
+                      "buyable": true,
+                      "emailSafe": false,
+                      "later": false
+                    },
+                    {
+                      "itemId": "hygiene-kit",
+                      "name": "Hygiene and period supplies",
+                      "category": "Sanitation",
+                      "spec": "Toilet paper, soap, toothbrushes and toothpaste, moist towelettes, and pads, tampons or other period products for anyone who uses them",
+                      "models": [
+                        "Any store brand"
+                      ],
+                      "price": "Typical $20–$50 each",
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
@@ -14360,6 +14856,21 @@
                       "later": false
                     },
                     {
+                      "itemId": "multi-tool",
+                      "name": "Wrench and multi-tool",
+                      "category": "Comfort",
+                      "spec": "A multi-tool with pliers, plus an adjustable wrench for the utility shutoffs your plan names",
+                      "models": [
+                        "Leatherman Wingman",
+                        "Gerber Suspension multi-tool"
+                      ],
+                      "price": "Typical $30–$90 each",
+                      "qty": "",
+                      "buyable": true,
+                      "emailSafe": false,
+                      "later": false
+                    },
+                    {
                       "itemId": "go-bag",
                       "name": "Go-bag backpack",
                       "category": "Evacuation",
@@ -14402,6 +14913,20 @@
                       "later": false
                     },
                     {
+                      "itemId": "duct-tape",
+                      "name": "Duct tape and plastic sheeting",
+                      "category": "Storm",
+                      "spec": "A roll of duct tape, heavy plastic sheeting and scissors; covers a broken window or a leak, or seals a room if officials tell you to shelter in place",
+                      "models": [
+                        "Gorilla tape + 6-mil plastic sheeting"
+                      ],
+                      "price": "Typical $20–$40 each",
+                      "qty": "",
+                      "buyable": true,
+                      "emailSafe": false,
+                      "later": false
+                    },
+                    {
                       "itemId": "vehicle-kit",
                       "name": "Vehicle emergency kit",
                       "category": "Evacuation",
@@ -14441,6 +14966,21 @@
                           "high": 1500
                         }
                       ],
+                      "later": false
+                    },
+                    {
+                      "itemId": "fire-blanket",
+                      "name": "Kitchen fire blanket",
+                      "category": "Life safety",
+                      "spec": "Fire-retardant blanket in a quick-pull pouch, kept near the kitchen exit; for a small pan fire only. If a fire spreads, get everyone out and call 911",
+                      "models": [
+                        "Prepared Hero fire blanket",
+                        "Any fire blanket marked EN 1869"
+                      ],
+                      "price": "Typical $20–$40 each",
+                      "qty": "",
+                      "buyable": true,
+                      "emailSafe": false,
                       "later": false
                     },
                     {
@@ -14860,6 +15400,28 @@
             "later": false
           },
           {
+            "itemId": "can-opener",
+            "name": "Manual can opener",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 10,
+            "high": 20,
+            "later": false
+          },
+          {
+            "itemId": "trash-bags",
+            "name": "Heavy-duty trash bags and ties",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 8,
+            "high": 20,
+            "later": false
+          },
+          {
             "itemId": "window-protection",
             "name": "Window protection (storm panels or shutters)",
             "qty": 1,
@@ -14879,6 +15441,17 @@
             "phase": 2,
             "low": 250,
             "high": 500,
+            "later": false
+          },
+          {
+            "itemId": "hygiene-kit",
+            "name": "Hygiene and period supplies",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 2,
+            "low": 20,
+            "high": 50,
             "later": false
           },
           {
@@ -14959,6 +15532,17 @@
             "later": false
           },
           {
+            "itemId": "multi-tool",
+            "name": "Wrench and multi-tool",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 30,
+            "high": 90,
+            "later": false
+          },
+          {
             "itemId": "go-bag",
             "name": "Go-bag backpack",
             "qty": 2,
@@ -14970,6 +15554,17 @@
             "later": false
           },
           {
+            "itemId": "duct-tape",
+            "name": "Duct tape and plastic sheeting",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 15,
+            "high": 35,
+            "later": false
+          },
+          {
             "itemId": "vehicle-kit",
             "name": "Vehicle emergency kit",
             "qty": 1,
@@ -14978,6 +15573,17 @@
             "phase": 3,
             "low": 100,
             "high": 200,
+            "later": false
+          },
+          {
+            "itemId": "fire-blanket",
+            "name": "Kitchen fire blanket",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 15,
+            "high": 40,
             "later": false
           },
           {
@@ -15003,8 +15609,8 @@
             "later": false
           }
         ],
-        "totalLow": 6167,
-        "totalHigh": 11133,
+        "totalLow": 6265,
+        "totalHigh": 11388,
         "suppliesCost": 1680
       }
     ],

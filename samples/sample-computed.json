@@ -455,7 +455,7 @@
     "vehicles": 2
   },
   "budget": {
-    "totalMid": 7735,
+    "totalMid": 7912,
     "phases": [
       {
         "phase": 1,
@@ -465,15 +465,15 @@
       },
       {
         "phase": 2,
-        "includedMid": 4487,
-        "includedLow": 3134,
-        "includedHigh": 5839
+        "includedMid": 4551,
+        "includedLow": 3172,
+        "includedHigh": 5929
       },
       {
         "phase": 3,
-        "includedMid": 1560,
-        "includedLow": 900,
-        "includedHigh": 2220
+        "includedMid": 1673,
+        "includedLow": 960,
+        "includedHigh": 2385
       }
     ],
     "consumables": [
@@ -1413,6 +1413,72 @@
       },
       {
         "item": {
+          "stage": "d3",
+          "essential": false,
+          "notes": "",
+          "reviewedAt": "2026-11-01",
+          "id": "can-opener",
+          "category": "Food",
+          "name": "Manual can opener",
+          "spec": "Hand-operated (no electricity), with a smooth-cut or side-cut wheel; keep it with your food supply",
+          "models": [
+            "OXO Good Grips can opener",
+            "Swing-A-Way portable can opener"
+          ],
+          "priceLow": 10,
+          "priceHigh": 20,
+          "tier": 1,
+          "phase": 2,
+          "priority": 12,
+          "qty": 1,
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "low": 10,
+        "high": 20,
+        "mid": 15,
+        "phase": 2,
+        "status": "included"
+      },
+      {
+        "item": {
+          "stage": "d3",
+          "essential": false,
+          "notes": "",
+          "reviewedAt": "2026-11-01",
+          "id": "trash-bags",
+          "category": "Sanitation",
+          "name": "Heavy-duty trash bags and ties",
+          "spec": "Contractor-grade bags (3 mil or thicker) and zip ties; used with the bucket toilet and to keep waste sealed until pickup resumes",
+          "models": [
+            "Any contractor bags",
+            "Any heavy-duty trash bags"
+          ],
+          "priceLow": 8,
+          "priceHigh": 20,
+          "tier": 1,
+          "phase": 2,
+          "priority": 12,
+          "qty": 1,
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "low": 8,
+        "high": 20,
+        "mid": 14,
+        "phase": 2,
+        "status": "included"
+      },
+      {
+        "item": {
           "stage": "w2",
           "essential": false,
           "notes": "",
@@ -1481,6 +1547,38 @@
         "low": 250,
         "high": 500,
         "mid": 375,
+        "phase": 2,
+        "status": "included"
+      },
+      {
+        "item": {
+          "stage": "d3",
+          "essential": false,
+          "notes": "",
+          "reviewedAt": "2026-11-01",
+          "id": "hygiene-kit",
+          "category": "Sanitation",
+          "name": "Hygiene and period supplies",
+          "spec": "Toilet paper, soap, toothbrushes and toothpaste, moist towelettes, and pads, tampons or other period products for anyone who uses them",
+          "models": [
+            "Any store brand"
+          ],
+          "priceLow": 20,
+          "priceHigh": 50,
+          "tier": 1,
+          "phase": 2,
+          "priority": 13,
+          "qty": 1,
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "low": 20,
+        "high": 50,
+        "mid": 35,
         "phase": 2,
         "status": "included"
       },
@@ -1728,6 +1826,39 @@
       },
       {
         "item": {
+          "stage": "w2",
+          "essential": false,
+          "notes": "",
+          "reviewedAt": "2026-11-01",
+          "id": "multi-tool",
+          "category": "Comfort",
+          "name": "Wrench and multi-tool",
+          "spec": "A multi-tool with pliers, plus an adjustable wrench for the utility shutoffs your plan names",
+          "models": [
+            "Leatherman Wingman",
+            "Gerber Suspension multi-tool"
+          ],
+          "priceLow": 30,
+          "priceHigh": 90,
+          "tier": 1,
+          "phase": 3,
+          "priority": 7,
+          "qty": 1,
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "low": 30,
+        "high": 90,
+        "mid": 60,
+        "phase": 3,
+        "status": "included"
+      },
+      {
+        "item": {
           "stage": "d3",
           "essential": false,
           "notes": "",
@@ -1760,6 +1891,38 @@
         "low": 80,
         "high": 240,
         "mid": 160,
+        "phase": 3,
+        "status": "included"
+      },
+      {
+        "item": {
+          "stage": "w2",
+          "essential": false,
+          "notes": "",
+          "reviewedAt": "2026-11-01",
+          "id": "duct-tape",
+          "category": "Storm",
+          "name": "Duct tape and plastic sheeting",
+          "spec": "A roll of duct tape, heavy plastic sheeting and scissors; covers a broken window or a leak, or seals a room if officials tell you to shelter in place",
+          "models": [
+            "Gorilla tape + 6-mil plastic sheeting"
+          ],
+          "priceLow": 15,
+          "priceHigh": 35,
+          "tier": 1,
+          "phase": 3,
+          "priority": 8,
+          "qty": 1,
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "low": 15,
+        "high": 35,
+        "mid": 25,
         "phase": 3,
         "status": "included"
       },
@@ -1798,6 +1961,39 @@
         "low": 100,
         "high": 200,
         "mid": 150,
+        "phase": 3,
+        "status": "included"
+      },
+      {
+        "item": {
+          "stage": "w2",
+          "essential": false,
+          "notes": "",
+          "reviewedAt": "2026-11-01",
+          "id": "fire-blanket",
+          "category": "Life safety",
+          "name": "Kitchen fire blanket",
+          "spec": "Fire-retardant blanket in a quick-pull pouch, kept near the kitchen exit; for a small pan fire only. If a fire spreads, get everyone out and call 911",
+          "models": [
+            "Prepared Hero fire blanket",
+            "Any fire blanket marked EN 1869"
+          ],
+          "priceLow": 15,
+          "priceHigh": 40,
+          "tier": 1,
+          "phase": 3,
+          "priority": 9,
+          "qty": 1,
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "low": 15,
+        "high": 40,
+        "mid": 28,
         "phase": 3,
         "status": "included"
       },
@@ -1878,8 +2074,8 @@
     "staleHidden": [],
     "cutFirst": [
       "Water transport for off-grid site",
-      "Kids comfort & activity kit",
-      "Fire/water-resistant document pouch"
+      "Duct tape and plastic sheeting",
+      "Wrench and multi-tool"
     ],
     "slots": [
       {

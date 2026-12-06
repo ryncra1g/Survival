@@ -135,12 +135,13 @@ SAFETY: Official evacuation orders override this plan: If officials tell you to 
 SAFETY: Tents and fumes: Never use a heater, stove, grill or generator inside a tent or vehicle. Cook and run generators in the open, away from where people sleep.
 
 == SHOPPING LIST: 2 WEEKS ==
-36 items to buy, gear $4,200–$8,900 + food and supplies about $400.
+43 items to buy, gear $4,300–$9,200 + food and supplies about $400.
 - Carbon monoxide alarm x 4 ($80–$200)
 - 7-gallon water container x 8 ($200–$300)
 - First aid kit ($30–$80)
 - Bathtub water bladder ($30–$40)
 - Unscented household bleach (under $10)
+- Hollow-fiber water filter ($40–$90)
 - Headlamps + LED lanterns x 4 ($60–$100)
 - AA/AAA battery stock ($20–$40)
 - NOAA weather radio ($50–$80)
@@ -160,19 +161,25 @@ SAFETY: Tents and fumes: Never use a heater, stove, grill or generator inside a 
 - 20-lb propane cylinders x 2 ($100)
 - Multi-day cooler ($40–$90)
 - Emergency toilet kit ($30–$50)
+- Manual can opener ($10–$20)
+- Heavy-duty trash bags and ties ($10–$20)
 - Window protection (storm panels or shutters) ($300–$600)
 - Battery backup sump pump ($300–$500)
+- Hygiene and period supplies ($20–$50)
 - Pet go-kit ($30–$100)
 - Portable power station (quiet hours) ($400–$900)
 - GMRS/FRS handheld radios ($60–$200)
 - Fire/water-resistant document pouch ($20–$60)
 - Water treatment tablets (chlorine dioxide) ($10–$20)
 - Kids comfort & activity kit ($20–$50)
+- Wrench and multi-tool ($30–$90)
 - Go-bag backpack x 2 ($80–$200)
+- Duct tape and plastic sheeting ($20–$40)
 - Vehicle emergency kit ($100–$200)
+- Kitchen fire blanket ($20–$40)
 - Tent + tarps ($200–$500)
 - Water transport for off-grid site ($40–$90)
-3 days: 26 items, gear $1,300–$2,800 + food and supplies about $80.
+3 days: 29 items, gear $1,300–$2,900 + food and supplies about $80.
 
 Sources:
 - Ready.gov — Build a Kit & Make a Plan: https://www.ready.gov/kit
