@@ -136,3 +136,20 @@ test("Compare options uses the full width of its card at 375px, so option names 
   for (const n of lines) expect(n).toBeLessThanOrEqual(2);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
+
+test("UX-47: the sample plan keeps one Build button in thumb reach above the section bar, on every tab", async ({ page }) => {
+  await page.goto("/sample");
+  await page.locator("main h1").first().waitFor();
+  for (const tab of ["do-now", "supplies", "power-heat", "leaving", "people-plans"]) {
+    await page.goto(`/sample#${tab}`);
+    const cta = page.getByTestId("sample-cta").getByRole("button", { name: "Build my free plan" });
+    await expect(cta).toBeVisible();
+    const b = (await cta.boundingBox())!;
+    const nav = (await page.getByTestId("plan-nav").boundingBox())!;
+    const vh = page.viewportSize()!.height;
+    expect(b.y + b.height, `${tab}: above the section bar`).toBeLessThanOrEqual(nav.y);
+    expect(vh - (b.y + b.height), `${tab}: within thumb reach of the bottom`).toBeLessThan(140);
+    expect(b.height).toBeGreaterThanOrEqual(44);
+    expect((await amberButtons(page)).length, `${tab}: one amber button`).toBe(1);
+  }
+});

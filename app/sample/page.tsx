@@ -16,7 +16,7 @@ export const revalidate = 86400;
 export default async function Sample() {
   const { document: doc } = await generatePlan(SAMPLE_HOUSEHOLD, DEFAULT_CONSTANTS, SEED_CATALOG, { useLlm: false });
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6">
+    <div className="mx-auto max-w-3xl px-4 py-6 pb-32 md:pb-6">
       <PlanView
         doc={docForWeb(doc)}
         planId="sample"
@@ -34,7 +34,11 @@ export default async function Sample() {
       />
       <div className="card p-5 my-6 text-center">
         <p className="text-lg font-semibold">Want one for your household?</p>
-        <div className="mt-3 flex justify-center"><StartButton /></div>
+        <div className="mt-3 hidden justify-center md:flex"><StartButton /></div>
+      </div>
+      {/* UX-47: on phones the one amber button stays in thumb reach, just above the section bar (56 px). On wider screens the end card carries it. */}
+      <div data-testid="sample-cta" className="no-print fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-10 border-t border-line bg-bg px-4 py-2 md:hidden">
+        <div className="mx-auto max-w-3xl"><StartButton /></div>
       </div>
     </div>
   );
