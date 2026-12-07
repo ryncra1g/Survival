@@ -382,14 +382,14 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
                     {rows.map((g) => {
                       const have = isHave(g.itemId);
                       return (
-                        <li key={g.itemId} className="flex items-center gap-3 py-2">
-                          <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
+                        <li key={g.itemId} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2" data-testid="gear-row">
+                          <label className="flex min-w-0 flex-1 basis-[13rem] cursor-pointer items-start gap-3">
                             <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[var(--brand)]" checked={have} disabled={lv.enabled && !editable} onChange={() => setHave(g.itemId, !have)} aria-label={`I have: ${g.name}`} />
                             <span className={`min-w-0 ${have ? "text-muted line-through" : ""}`}>
-                              <span className="block">{g.name}</span>
+                              <span className="line-clamp-2" data-testid="gear-name" title={g.name}>{g.name}</span>
                               <span className="block text-sm text-muted tabular">
                                 {(g.have ?? 0) > 0 && <span data-testid="have-note">You have {g.have} of {g.need}. Buy {g.qty}: </span>}
-                                {g.qty > 1 ? `${g.qty} × ${usdRange(g.low / g.qty, g.high / g.qty)} = ` : ""}{usdRange(g.low, g.high)}
+                                <span className="whitespace-nowrap" data-testid="gear-price">{g.qty > 1 ? `${g.qty} × ${usdRange(g.low / g.qty, g.high / g.qty)} = ` : ""}{usdRange(g.low, g.high)}</span>
                                 {g.later && <span className="ml-2 text-xs rounded px-1.5 py-0.5 bg-bg border border-line">set aside for later</span>}
                               </span>
                             </span>
