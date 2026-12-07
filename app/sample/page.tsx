@@ -32,13 +32,10 @@ export default async function Sample() {
           </>
         }
       />
-      <div className="card p-5 my-6 text-center">
-        <p className="text-lg font-semibold">Want one for your household?</p>
-        <div className="mt-3 hidden justify-center md:flex"><StartButton /></div>
-      </div>
-      {/* UX-47: on phones the one amber button stays in thumb reach, just above the section bar (56 px). On wider screens the end card carries it. */}
-      <div data-testid="sample-cta" className="no-print fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-10 border-t border-line bg-bg px-4 py-2 md:hidden">
-        <div className="mx-auto max-w-3xl"><StartButton /></div>
+      {/* UX-47: one Build button (one amber button per page, DESIGN C5). On phones it is a bar in thumb reach, just above the section bar (57 px); on wider screens it is the end card. */}
+      <div data-testid="sample-cta" className="no-print fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-10 border-t border-line bg-bg px-4 py-2 md:static md:z-auto md:my-6 md:rounded-xl md:border md:border-line md:bg-surface md:p-5 md:text-center">
+        <p className="hidden text-lg font-semibold md:block">Want one for your household?</p>
+        <div className="mx-auto flex max-w-3xl justify-center md:mt-3"><StartButton /></div>
       </div>
     </div>
   );
