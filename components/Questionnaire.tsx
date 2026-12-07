@@ -23,7 +23,7 @@ function Choice({ selected, onClick, children, sub }: { selected: boolean; onCli
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`w-full min-h-[52px] text-left px-4 py-3 rounded-xl border-2 transition-colors ${selected ? "border-brand bg-brand-soft" : "border-line bg-surface"}`}
+      className={`w-full min-w-0 min-h-[52px] text-left px-4 py-3 rounded-xl break-words border-2 transition-colors ${selected ? "border-brand bg-brand-soft" : "border-line bg-surface"}`}
     >
       <span className="font-semibold">{children}</span>
       {sub && <span className="block text-sm text-muted">{sub}</span>}
@@ -46,9 +46,9 @@ function VehicleCounters({ a, set }: { a: Draft; set: (p: Partial<Draft>) => voi
   return (
     <div className="space-y-2" data-testid="vehicle-counters">
       {VEHICLE_ORDER.map((f) => (
-        <div key={f} role="group" aria-label={LABELS.fuel[f]} className="flex items-center justify-between gap-2 rounded-xl border-2 border-line bg-surface px-3 py-1">
-          <span className="font-semibold">{LABELS.fuel[f]}</span>
-          <span className="flex items-center gap-1">
+        <div key={f} role="group" aria-label={LABELS.fuel[f]} className="flex flex-wrap items-center justify-between gap-x-2 rounded-xl border-2 border-line bg-surface px-3 py-1">
+          <span className="font-semibold min-w-0 break-words">{LABELS.fuel[f]}</span>
+          <span className="flex items-center gap-1 ml-auto">
             <button type="button" className={btn} disabled={counts[f] === 0} aria-label={`Fewer ${LABELS.fuel[f]} vehicles`} onClick={() => change(f, -1)}>−</button>
             <output className="w-8 text-center text-lg tabular-nums" aria-label={`${counts[f]} ${LABELS.fuel[f]} vehicles`}>{counts[f]}</output>
             <button type="button" className={btn} disabled={total >= 6} aria-label={`More ${LABELS.fuel[f]} vehicles`} onClick={() => change(f, 1)}>+</button>
@@ -298,14 +298,14 @@ const SCREENS: Screen[] = [
                 <button type="button" className="text-sm underline text-brand min-h-[44px] px-2" onClick={() => set({ pets: a.pets.filter((_, j) => j !== i) })}>Remove</button>
               </div>
               <Group label="Type">
-                <div className="grid grid-cols-3 gap-2">
+                <div className="tiles">
                   {(["dog", "cat", "other"] as const).map((t) => (
                     <Choice key={t} selected={p.type === t} onClick={() => update(i, { type: t })}>{t[0].toUpperCase() + t.slice(1)}</Choice>
                   ))}
                 </div>
               </Group>
               <Group label="Size">
-                <div className="grid grid-cols-3 gap-2">
+                <div className="tiles">
                   {(["small", "medium", "large"] as const).map((s) => (
                     <Choice key={s} selected={p.size === s} onClick={() => update(i, { size: s })} sub={{ small: "< 20 lb", medium: "20–50 lb", large: "50+ lb" }[s]}>{s[0].toUpperCase() + s.slice(1)}</Choice>
                   ))}
@@ -356,7 +356,7 @@ const SCREENS: Screen[] = [
     render: ({ a, set }) => (
       <>
         <Group label="Home type">
-          <div className="grid grid-cols-3 gap-2">
+          <div className="tiles">
             {(["house", "townhouse", "apartment"] as const).map((h) => (
               <Choice key={h} selected={a.homeType === h} onClick={() => set({ homeType: h })}>{LABELS.home[h]}</Choice>
             ))}
@@ -390,7 +390,7 @@ const SCREENS: Screen[] = [
           </Grid>
         </Group>
         <Group label="What's your stove?">
-          <div className="grid grid-cols-3 gap-2">
+          <div className="tiles">
             {(["gas", "electric", "induction"] as const).map((c) => (
               <Choice key={c} selected={a.cooking === c} onClick={() => set({ cooking: c })}>{LABELS.cooking[c]}</Choice>
             ))}
@@ -470,7 +470,7 @@ const SCREENS: Screen[] = [
           )}
           {first && isDrive(first) && (
             <Group label="About how far away is it?" hint="Most people go tens of miles, not hundreds. Pick the closest.">
-              <div className="grid grid-cols-3 gap-2">
+              <div className="tiles">
                 {[10, 25, 50, 120, 250, ...(a.evacuation.distanceMiles && ![10, 25, 50, 120, 250].includes(a.evacuation.distanceMiles) ? [a.evacuation.distanceMiles] : [])].map((d) => (
                   <Choice key={d} selected={a.evacuation.distanceMiles === d} onClick={() => update({ evacuation: { ...a.evacuation, distanceMiles: d } })}>{d === 250 ? "250+ mi" : `~${d} mi`}</Choice>
                 ))}
@@ -496,7 +496,7 @@ const SCREENS: Screen[] = [
     render: ({ a, set }) => (
       <>
         <Group label="Skills in your household (optional)">
-          <div className="grid grid-cols-3 gap-2">
+          <div className="tiles">
             {(["first_aid", "camping", "tools"] as const).map((s) => (
               <Choice key={s} selected={a.skills.includes(s)} onClick={() => set({ skills: toggle(a.skills, s) })}>{{ first_aid: "First aid", camping: "Camping", tools: "Tools / DIY" }[s]}</Choice>
             ))}
