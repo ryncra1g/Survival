@@ -30,6 +30,16 @@ Entry types: **Owner request** (Ryan asked for it), **Assistant recommendation**
 | UX-41 | Some answers and consent boxes sit below the first screenful | P3 | **Deferred** (owner, 2026-11-30) |
 | UX-42 | Share menu overlaps the bottom bar; Menu repeats its actions | P3 | **Fixed** (branch `claude/launch-fixes`, 2026-11-30) |
 | UX-43 | Toddler household gets no child item in Start with these 3 | P3 | **Deferred** (owner, 2026-11-30) |
+| UX-44 | Home-type screen scrolls sideways at 125%+ text size (28 of 80 focus-group participants) | P1 | **Suggested** (UX pass 2026-12-06) |
+| UX-45 | Shopping-list rows squeeze the item name and split price ranges across lines | P2 | **Suggested** (UX pass 2026-12-06) |
+| UX-46 | A household that wants a small start sees only the 2-week total | P2 | **Suggested** (UX pass 2026-12-06) |
+| UX-47 | The sample plan has no thumb-reachable "Build my own" | P2 | **Suggested** (UX pass 2026-12-06) |
+| UX-48 | 12 "Details" buttons are 36 px wide | P2 | **Suggested** (UX pass 2026-12-06) |
+| UX-49 | Compare options is 16.7 phone screens long | P2 | **Suggested** (UX pass 2026-12-06) |
+| UX-50 | The waiting screen has no heading (axe page-has-heading-one) | P3 | **Suggested** (UX pass 2026-12-06) |
+| UX-51 | At 768 px the plan is a stretched phone layout (lines about 105 characters) | P3 | **Suggested** (UX pass 2026-12-06) |
+| UX-52 | Choice cards align their text differently (Power and vehicles) | P3 | **Suggested** (UX pass 2026-12-06) |
+| UX-53 | A multi-hazard first step is titled "your area's biggest risks" without naming the hazard | P3 | **Suggested** (UX pass 2026-12-06) |
 | LP-01 | Top-right profile / product menu | High | Open (folded into DB-03); **Decided (D9)** **Built (Batch A, claude/launch-a-shell).** |
 | LP-02 | Remove the eyebrow line above the headline | Medium | **Done** (branch `claude/headline-copy`) |
 | LP-03 | New headline: "Get what you need. Know what to do." | High | **Done as working copy** (branch `claude/headline-copy`) |
@@ -582,3 +592,17 @@ On the default branch at 97fa54b, with the fixed ux-pass scripts (PR #38). P1 1 
 - **Fixed:** UX-29 (Q2 now "Does anyone in your household have trouble getting around?", same answer), UX-31 (one total for a list: "gear $X–$Y + food and supplies about $Z", tested for every persona and stage), UX-32, UX-33, UX-36, UX-37 (front page and About score 98 to 99 on Lighthouse mobile when run alone; the 92 and 93 came from a run under load), UX-38, UX-39, UX-40, UX-42. All prices and totals now show rounded (nearest $100, nearest $10 under $100, "under $10" for tiny prices); the engine's values stay exact, and cash on hand stays exact because it is advice, not a price.
 - **Deferred (owner):** UX-35 (two tab bars with accounts on), UX-41 (answers below the first screenful), UX-43 (no child item in the first 3 for a toddler household).
 - **CK-1b (Deferred, owner):** an email-first start, so a brand-new person with cookies blocked can keep a new plan by email. The CK-1 message and sign-in box are built; this is the missing second half.
+
+### UX pass 2026-12-06 (docs/ux/UX_PASS_2026-12-06.md)
+On the default branch at c0a2290 (includes #46 and #50), all 8 households plus an 80-participant scripted focus group (10 variants of width, text size, scheme and reading speed per household). P1 1 · P2 5 · P3 4, all **Suggested**. UX-30, UX-34, UX-35, UX-41 and UX-43 are still open; UX-29, UX-31 to UX-33, UX-36 to UX-40 and UX-42 are confirmed fixed.
+- **UX-44** (P1): on "Tell us about your home", the three-column Home type grid overflows when text is 125% or more on a 320 to 360 px phone (150% on 414 px). "Apartment" doesn't fit; the page scrolls sideways (28 of 80 participants; 0 of 32 at normal text).
+- **UX-45** (P2): shopping-list rows give the name about 140 px, so names take three lines and prices split ("$60–" / "$100").
+- **UX-46** (P2): the tight-budget household sees "gear $800–$1,700 + about $200" for 2 weeks; the 3-day total shows only after switching the stage.
+- **UX-47** (P2): the sample page's only start button is a ghost button at the top; the amber one is below the fold.
+- **UX-48** (P2): 12 "Details" buttons in cards, Compare, the Shopping list and the tips tab are 36 × 44.
+- **UX-49** (P2): Compare options is 16.7 phone screens and 2,213 words.
+- **UX-50** (P3): the loading screen has no `<h1>`.
+- **UX-51** (P3): at 768 px lines run about 105 characters (V7 says about 65).
+- **UX-52** (P3): choice cards in Power and vehicles align text unevenly.
+- **UX-53** (P3): the Gulf household's first step is "Get ready for your area's biggest risks"; the sample says "hurricanes and flooding".
+- **Script drift (not a UX finding):** `.claude/skills/ux-pass/scripts/personas.ts` looks for a question group "elderly"; the question is now "trouble getting around". Fix on its own branch.
