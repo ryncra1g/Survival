@@ -40,6 +40,9 @@ test("a long wait shows the mark after about 400 ms: no words, one status line, 
   expect(appeared).toBeLessThan(1500);
   await expect(mark.getByText("Building your plan")).toBeAttached();
   await expect(page.getByRole("status")).toHaveCount(1);
+  // UX-50: the waiting page has one h1 (axe page-has-heading-one), read by screen readers and not shown
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Building your plan");
   const box = page.getByTestId("build-progress");
   // nothing readable on screen: the one line is for screen readers
   const visibleWords = await box.evaluate((el) => {
