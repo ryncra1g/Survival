@@ -16,7 +16,7 @@ export const revalidate = 86400;
 export default async function Sample() {
   const { document: doc } = await generatePlan(SAMPLE_HOUSEHOLD, DEFAULT_CONSTANTS, SEED_CATALOG, { useLlm: false });
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6">
+    <div className="mx-auto max-w-3xl px-4 py-6 pb-32 md:pb-6">
       <PlanView
         doc={docForWeb(doc)}
         planId="sample"
@@ -32,9 +32,10 @@ export default async function Sample() {
           </>
         }
       />
-      <div className="card p-5 my-6 text-center">
-        <p className="text-lg font-semibold">Want one for your household?</p>
-        <div className="mt-3 flex justify-center"><StartButton /></div>
+      {/* UX-47: one Build button (one amber button per page, DESIGN C5). On phones it is a bar in thumb reach, just above the section bar (57 px); on wider screens it is the end card. */}
+      <div data-testid="sample-cta" className="no-print fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-10 border-t border-line bg-bg px-4 py-2 md:static md:z-auto md:my-6 md:rounded-xl md:border md:border-line md:bg-surface md:p-5 md:text-center">
+        <p className="hidden text-lg font-semibold md:block">Want one for your household?</p>
+        <div className="mx-auto flex max-w-3xl justify-center md:mt-3"><StartButton /></div>
       </div>
     </div>
   );
