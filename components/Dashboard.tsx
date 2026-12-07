@@ -13,7 +13,7 @@ import { ReadyMark } from "./Illustration";
 import { BuyNote, StepExtras, type StepView } from "./StepExtras";
 import { howToText, nextSteps, REASSURANCE, startHeading } from "@/lib/plan/nextSteps";
 
-import { listTotals, totalsLine, usdRange } from "@/lib/plan/format";
+import { listTotals, totalsLine, usd, usdRange } from "@/lib/plan/format";
 const PHASE = { 1: "Buy now (life safety)", 2: "Next (power & comfort)", 3: "Upgrades" } as const;
 
 /** A priority step and the stage it belongs to ("This week", "This month"…), in plan order. */
@@ -334,7 +334,7 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
               </div>
             )}
           </div>
-          {overview.budget && <p className="mt-2 tabular text-sm" data-testid="running-total">Whole list at this level: {totalsLine(listTotals(stage ?? { ...overview.budget, gear: overview.gear }))}</p>}
+          {overview.budget && <p className="mt-2 tabular text-sm" data-testid="running-total">Whole list at this level: {totalsLine(listTotals(stage ?? { ...overview.budget, gear: overview.gear }))}{kitStage && stage?.key !== "d3" && <> <span className="text-muted">·</span> <span data-testid="three-day-total">3-day kit: {usdRange(listTotals(kitStage).gearLow, listTotals(kitStage).gearHigh)} of gear{listTotals(kitStage).supplies > 0 ? ` and about ${usd(listTotals(kitStage).supplies)} of food and supplies` : ""}</span></>}</p>}
           {stages.length > 0 && (
             <>
               <p className="mt-4 text-sm text-muted">Choose which list to show (3 days, 2 weeks or Go further) at the top of each section below.</p>
