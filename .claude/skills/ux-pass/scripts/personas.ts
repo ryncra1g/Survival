@@ -87,7 +87,7 @@ async function answerScreen(d: Driver, id: string, a: Answers) {
         await p.locator("#childAge").selectOption(String(age));
         d.taps++;
       }
-      if (a.elderlyOrMobility) await d.pick(d.group("elderly"), "Yes");
+      if (a.elderlyOrMobility) await d.pick(d.group(/trouble getting around/), "Yes");
       break;
     }
     case "toddlers": {
