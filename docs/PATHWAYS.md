@@ -52,6 +52,17 @@ Answers are version 2 (owner brief D4, D5, D6). Saved version 1 answers are migr
 | Camping (raw land or 30+ days) | Check the gear you own against the list | One practice night "camping" at home |
 | Generator, wood stove, well, medical device, filter, pets, kids | A matching practice item (start/refuel safely, ash disposal, switch the pump, time the battery, filter a gallon, carrier drill, meeting-place walk) | — |
 
+**Universal sections: "Your neighbors" and "Skills worth learning"** (every plan; no questions of their own, no products, no quantities; sources in FACTCHECK rows NB-1 to NB-6 and SK-1 to SK-6)
+
+| Answer already given | Changes |
+|---|---|
+| Apartment | Neighbors "on your floor or near your door"; "ask your building manager where the water shutoff for your home is" |
+| Older adult or mobility need, or a powered device | Neighbors: "Ask a neighbor you trust to check on you during an outage" (a gentler check-in line) |
+| First aid skill | "Refresh your first aid and CPR training" instead of "Take a first aid and CPR class" |
+| A fire extinguisher owned or on the plan's list | The "how to use a fire extinguisher" step (PASS); otherwise it is left out |
+
+The neighbor contacts box is blank and written by hand: the app stores nothing from it. The gas text only says to leave, call from outside and not restore gas yourself; it gives no shutoff steps. "Security" is now "Home security" (its neighbor line moved to "Your neighbors").
+
 **Considerations by equipment and space**
 
 | Answer | Consideration |

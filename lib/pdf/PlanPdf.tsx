@@ -104,7 +104,7 @@ function LinkLabel({ label, url, style }: { label: string; url: string; style?: 
 /** Helvetica only covers WinAnsi; map the few symbols we use that it lacks. */
 export const pdfSafe = (t: string) => t.replace(/≤/g, "<=").replace(/≥/g, ">=").replace(/→/g, "->").replace(/☐/g, "[ ]").replace(/[  ]/g, " ");
 
-function Table({ columns, rows, widths }: { columns: string[]; rows: string[][]; widths?: number[] }) {
+function Table({ columns, rows, widths, blank }: { columns: string[]; rows: string[][]; widths?: number[]; blank?: boolean }) {
   const w = (i: number) => (widths ? { flexGrow: widths[i] } : {});
   return (
     <View style={s.table}>
@@ -114,7 +114,7 @@ function Table({ columns, rows, widths }: { columns: string[]; rows: string[][];
         ))}
       </View>
       {rows.map((r, ri) => (
-        <View key={ri} style={s.tr} wrap={false}>
+        <View key={ri} style={blank ? [s.tr, { minHeight: 28 }] : s.tr} wrap={false}>
           {r.map((cell, ci) => (
             <Text key={ci} style={[s.td, w(ci)]}>{pdfSafe(cell)}</Text>
           ))}
@@ -162,7 +162,7 @@ function BlockView({ b, seen, sectionId, gear }: { b: Block; seen: Set<string>; 
       return (
         <View>
           {b.caption ? <Text style={s.caption} minPresenceAhead={60}>{pdfSafe(b.caption)}</Text> : null}
-          <Table columns={b.columns} rows={b.rows} widths={widths} />
+          <Table columns={b.columns} rows={b.rows} widths={widths} blank={b.blank} />
         </View>
       );
     }
@@ -400,7 +400,7 @@ function TipsPdf({ b }: { b: Extract<Block, { type: "tips" }> }) {
 }
 
 /** The fill-in lines on the contacts page (the same ones as the fridge sheet). */
-const CONTACT_LINES = ["Out-of-area contact", "Meeting place near home", "Meeting place outside the neighborhood", "Doctor / pharmacy", "Utility outage line"];
+const CONTACT_LINES = ["Out-of-area contact", "Neighbor (name and phone)", "Meeting place near home", "Meeting place outside the neighborhood", "Doctor / pharmacy", "Utility outage line"];
 
 /**
  * The short plan, printed by default (PR 7): the first 3, key amounts, contacts, staying home, leaving home, safety and the

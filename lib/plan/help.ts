@@ -120,6 +120,8 @@ export function sectionHelp(id: string, p: ZipProfile): { buy: string[]; links: 
     case "heat": return { buy: ["buddy-heater", "propane-1lb", "sleep-system", "pipe-insulation", "firewood", "fans-cooling"], links: [...hazardLinks, HOWTO.co] };
     case "power": return { buy: [...GENS, "generator-standby", "gen-cord", "gas-cans", "propane-20", "inlet-interlock", "solar-panel", "well-switch", "med-battery"], links: [HOWTO.powerOutages, HOWTO.co] };
     case "comms": return { buy: ["radio", "frs-radios", "gmrs", "sat-messenger", "power-bank", "docs-pouch"], links: [alertLink(p), HOWTO.plan] };
+    case "neighbors": return { buy: [], links: [HOWTO.olderAdults, HOWTO.plan] };
+    case "skills": return { buy: [], links: [HOWTO.firstAidClass, HOWTO.safetySkills, HOWTO.extinguisher, HOWTO.gasLeak] };
     case "security": return { buy: ["lights", "frs-radios"], links: [HOWTO.plan] };
     case "kids": return { buy: ["morale-kit"], links: [HOWTO.kids] };
     case "pets": return { buy: ["pet-kit"], links: [HOWTO.pets] };

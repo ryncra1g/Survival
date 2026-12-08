@@ -11,6 +11,9 @@ import { z } from "zod";
 /** The Go further list: every plan has it (3 days, 2 weeks, Go further). An older saved answer of 30 days keeps 30. */
 export const GO_FURTHER_DAYS = 90;
 
+/** Blank lines in the hand-written "Neighbor contacts" box (plan, PDF, email): space to write, not a plan quantity. */
+export const NEIGHBOR_CONTACT_ROWS = 4;
+
 export const DEFAULT_BUCKET_LBS: Record<string, number> = { rice: 33, beans: 30, oats: 20, pasta: 20, milk_powder: 25 };
 
 export const DEFAULT_CONSTANTS = {

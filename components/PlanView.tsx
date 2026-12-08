@@ -149,7 +149,7 @@ function BlockView({ b, planId, buyHref, sectionId, onChoose, ctx }: { b: Block;
             <tbody>
               {b.rows.map((r, ri) => (
                 <tr key={ri} className="align-top">
-                  {r.map((cell, ci) => <td key={ci} className={`p-2 border-b border-line ${cell.startsWith("  ") ? "pl-5" : ""} ${r.slice(1).every((x) => !x) ? "font-semibold" : ""}`}>{cell.trim()}</td>)}
+                  {r.map((cell, ci) => <td key={ci} className={`p-2 border-b border-line ${b.blank ? "h-11 border border-line" : ""} ${cell.startsWith("  ") ? "pl-5" : ""} ${!b.blank && r.slice(1).every((x) => !x) ? "font-semibold" : ""}`}>{cell.trim()}</td>)}
                 </tr>
               ))}
             </tbody>
@@ -204,6 +204,8 @@ const SHORT: Record<string, string> = {
   firstaid: "First aid",
   comms: "Comms & cash",
   security: "Security",
+  neighbors: "Neighbors",
+  skills: "Skills",
   kids: "Kids",
   "leaving-home": "Leaving home",
   "getting-around": "Getting around",

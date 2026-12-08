@@ -43,6 +43,8 @@ export const SECTION_ICON: Record<string, IconName> = {
   power: "power",
   comms: "comms",
   security: "security",
+  neighbors: "comms",
+  skills: "firstaid",
   kids: "kids",
   pets: "pets",
   "getting-around": "bike",

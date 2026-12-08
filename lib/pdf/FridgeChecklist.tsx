@@ -69,7 +69,7 @@ export function fridgeContent(doc: PlanDocument, level: Level = FRIDGE_LEVELS[0]
   const day0 = (day0Section?.blocks.find((b): b is Extract<Block, { type: "checklist" }> => b.type === "checklist")?.items ?? []).slice(0, level.storm).map((i) => i.text);
   const ifThen = (day0Section?.blocks.find((x): x is Extract<Block, { type: "ifthen" }> => x.type === "ifthen")?.rows ?? []).slice(0, level.rules);
   const pets = doc.sections.some((x) => x.id === "pets");
-  const contacts = ["Out-of-area contact", "Meeting place near home", "Meeting place outside the neighborhood", "Doctor / pharmacy", ...(pets ? ["Vet"] : []), "Utility outage line"];
+  const contacts = ["Out-of-area contact", "Neighbor (name and phone)", "Meeting place near home", "Meeting place outside the neighborhood", "Doctor / pharmacy", ...(pets ? ["Vet"] : []), "Utility outage line"];
   return { first, heading: fs.title, amounts, day0, ifThen, contacts, subtitle: sp.subtitle };
 }
 

@@ -2639,8 +2639,8 @@
     {
       "id": "security",
       "number": 13,
-      "title": "Security & neighbors",
-      "summary": "Keep a low profile and build a small neighbor pod. Neighbors who look out for each other are the best security in a long outage.",
+      "title": "Home security",
+      "summary": "Keep a low profile and keep your home secure. Your neighbors section covers who to check in with.",
       "blocks": [
         {
           "type": "bullets",
@@ -2648,7 +2648,6 @@
             "Low profile: don't post about your supplies; keep stored items out of sight; use curtains at night if you have lights when others don't.",
             "Chain and lock the generator outdoors, in its safe spot 20+ ft from the house; it's loud and noticeable.",
             "Lock doors and windows; keep exterior lights on a battery or solar motion light.",
-            "Neighbor pod: swap numbers with 3–5 nearby households, share skills (medical, tools, childcare), and check on older neighbors.",
             "If you feel unsafe, leave and call 911. Supplies can be replaced; people can't."
           ],
           "kind": "know"
@@ -2670,8 +2669,196 @@
       ]
     },
     {
-      "id": "kids",
+      "id": "neighbors",
       "number": 14,
+      "title": "Your neighbors",
+      "summary": "Neighbors are often the closest help, and you may be theirs. A phone number, a simple check-in and a place to meet are enough to start.",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            {
+              "id": "nb-numbers",
+              "title": "Swap phone numbers with a neighbor",
+              "text": "Swap phone numbers with one or two nearby households. Save them in your phone and write them down on paper.",
+              "why": "Neighbors are often the closest help, and you may be theirs.",
+              "link": {
+                "label": "Older adults and people with disabilities (Ready.gov)",
+                "url": "https://www.ready.gov/older-adults"
+              }
+            },
+            {
+              "id": "nb-notice",
+              "title": "Think about who might want a check-in",
+              "text": "Think about which nearby households have no car, live alone, or might welcome a knock on the door during an outage. Go by what you already know as a neighbor. You don't need to ask about, or write down, anyone's health.",
+              "link": {
+                "label": "Older adults and people with disabilities (Ready.gov)",
+                "url": "https://www.ready.gov/older-adults"
+              }
+            },
+            {
+              "id": "nb-checkin",
+              "title": "Agree on a simple check-in",
+              "text": "Agree on a simple check-in with them: a text first, then a knock if there's no reply. Decide who checks on whom if the power is out.",
+              "see": {
+                "label": "Communications plan",
+                "anchor": "comms"
+              }
+            },
+            {
+              "id": "nb-meet",
+              "title": "Pick a place to meet",
+              "text": "Pick a place to meet near home, such as the front step, the driveway or the lobby, and a second place in case the first isn't usable.",
+              "link": {
+                "label": "Make a plan (Ready.gov)",
+                "url": "https://www.ready.gov/plan"
+              }
+            },
+            {
+              "id": "nb-supplies",
+              "title": "Tell one trusted neighbor where your supplies are",
+              "text": "If you're comfortable, tell one trusted neighbor where you keep your emergency supplies, so they can help if you can't get to them.",
+              "link": {
+                "label": "Older adults and people with disabilities (Ready.gov)",
+                "url": "https://www.ready.gov/older-adults"
+              }
+            }
+          ],
+          "kind": "do"
+        },
+        {
+          "type": "table",
+          "caption": "Neighbor contacts (write these in by hand; nothing here is saved)",
+          "columns": [
+            "Neighbor (name or door)",
+            "Phone",
+            "Check-in (text, knock or both)"
+          ],
+          "rows": [
+            [
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              ""
+            ]
+          ],
+          "blank": true,
+          "kind": "know"
+        },
+        {
+          "type": "help",
+          "buy": [],
+          "links": [
+            {
+              "label": "Older adults and people with disabilities (Ready.gov)",
+              "url": "https://www.ready.gov/older-adults"
+            },
+            {
+              "label": "Make a plan (Ready.gov)",
+              "url": "https://www.ready.gov/plan"
+            }
+          ],
+          "kind": "have"
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "number": 15,
+      "title": "Skills worth learning",
+      "summary": "A few skills make any emergency easier to handle: first aid and CPR, where your shutoffs are, and what to do about gas or a small fire.",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            {
+              "id": "sk-firstaid",
+              "title": "Take a first aid and CPR class",
+              "text": "Take a first aid and CPR class. Look for one offered by the Red Cross, your local fire department or your local hospital.",
+              "link": {
+                "label": "Find a First Aid/CPR class (American Red Cross)",
+                "url": "https://www.redcross.org/take-a-class"
+              }
+            },
+            {
+              "id": "sk-water",
+              "title": "Find and tag your main water shutoff",
+              "text": "Find the main water shutoff valve where the line enters your home, tag it, and make sure everyone in your household can close it all the way.",
+              "link": {
+                "label": "Safety skills: water, gas and electricity (Ready.gov)",
+                "url": "https://www.ready.gov/safety-skills"
+              }
+            },
+            {
+              "id": "sk-panel",
+              "title": "Find and label your electrical panel",
+              "text": "Find your electrical panel and label what each breaker controls, so anyone responsible in your household can find it quickly.",
+              "link": {
+                "label": "Safety skills: water, gas and electricity (Ready.gov)",
+                "url": "https://www.ready.gov/safety-skills"
+              }
+            },
+            {
+              "id": "sk-extinguisher",
+              "title": "Know how to use a fire extinguisher",
+              "text": "If you have a fire extinguisher, or once yours arrives, use it only on a small fire, with a clear way out behind you. If you're not sure it's safe, leave and call 911. To use it, remember PASS: Pull the pin, Aim low at the base of the fire, Squeeze the lever slowly and evenly, Sweep the nozzle from side to side. Your fire department can often show you in person.",
+              "link": {
+                "label": "Fire extinguishers (U.S. Fire Administration)",
+                "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/"
+              }
+            }
+          ],
+          "kind": "do"
+        },
+        {
+          "type": "callout",
+          "tone": "danger",
+          "title": "If you smell gas",
+          "text": "If you smell gas or hear a hissing sound, leave right away and take everyone with you. Call your gas utility or 911 from outside, well away from the building. Don't try to restore gas yourself; only a qualified professional should turn it back on.",
+          "kind": "know"
+        },
+        {
+          "type": "help",
+          "buy": [],
+          "links": [
+            {
+              "label": "Find a First Aid/CPR class (American Red Cross)",
+              "url": "https://www.redcross.org/take-a-class"
+            },
+            {
+              "label": "Safety skills: water, gas and electricity (Ready.gov)",
+              "url": "https://www.ready.gov/safety-skills"
+            },
+            {
+              "label": "Fire extinguishers (U.S. Fire Administration)",
+              "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/"
+            },
+            {
+              "label": "What to do about a gas leak (PHMSA)",
+              "url": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do"
+            }
+          ],
+          "kind": "have"
+        }
+      ]
+    },
+    {
+      "id": "kids",
+      "number": 16,
       "title": "Kids & morale",
       "summary": "Kids cope better when they have a routine and a job. Keep things predictable and give them a role in the plan.",
       "key": {
@@ -2782,7 +2969,7 @@
     },
     {
       "id": "pets",
-      "number": 15,
+      "number": 17,
       "title": "Pets",
       "summary": "Store 54 pounds of pet food and add 0.35 gallons of water a day for your pets. Keep records and a carrier ready.",
       "key": {
@@ -2869,7 +3056,7 @@
     },
     {
       "id": "leaving-home",
-      "number": 16,
+      "number": 18,
       "title": "Leaving home",
       "summary": "Know where you'd go, how you'd get there and what to take. A public shelter is always your backup.",
       "blocks": [
@@ -2968,7 +3155,7 @@
     },
     {
       "id": "evacuation",
-      "number": 17,
+      "number": 19,
       "title": "When you must leave",
       "summary": "Your fallback is your land, about 120 miles away. Leave early on clear triggers and keep go-bags ready. Your trip needs about 7.2 gallons: fill up completely as soon as a storm or evacuation warning is issued.",
       "key": {
@@ -3556,7 +3743,7 @@
     },
     {
       "id": "budget",
-      "number": 18,
+      "number": 20,
       "title": "Cost by phase",
       "summary": "At the Standard spending level, the whole list is gear $4,600–$9,700 + food and supplies about $1,700. Phase 1 buys life safety first.",
       "key": {
@@ -3947,7 +4134,7 @@
     },
     {
       "id": "gear",
-      "number": 19,
+      "number": 21,
       "title": "Recommended gear",
       "summary": "Buy to the spec, not the brand. The example models are just a starting point for comparing.",
       "key": {
@@ -4848,7 +5035,7 @@
     },
     {
       "id": "maintenance",
-      "number": 20,
+      "number": 22,
       "title": "Maintenance calendar",
       "summary": "Preparedness only works if it's maintained. Put these on your calendar now.",
       "key": {
@@ -8184,15 +8371,14 @@
             {
               "id": "security",
               "number": 13,
-              "title": "Security & neighbors",
-              "summary": "Keep a low profile and build a small neighbor pod. Neighbors who look out for each other are the best security in a long outage.",
+              "title": "Home security",
+              "summary": "Keep a low profile and keep your home secure. Your neighbors section covers who to check in with.",
               "blocks": [
                 {
                   "type": "bullets",
                   "items": [
                     "Low profile: don't post about your supplies; keep stored items out of sight; use curtains at night if you have lights when others don't.",
                     "Lock doors and windows; keep exterior lights on a battery or solar motion light.",
-                    "Neighbor pod: swap numbers with 3–5 nearby households, share skills (medical, tools, childcare), and check on older neighbors.",
                     "If you feel unsafe, leave and call 911. Supplies can be replaced; people can't."
                   ],
                   "kind": "know"
@@ -8214,8 +8400,196 @@
               ]
             },
             {
-              "id": "kids",
+              "id": "neighbors",
               "number": 14,
+              "title": "Your neighbors",
+              "summary": "Neighbors are often the closest help, and you may be theirs. A phone number, a simple check-in and a place to meet are enough to start.",
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "nb-numbers",
+                      "title": "Swap phone numbers with a neighbor",
+                      "text": "Swap phone numbers with one or two nearby households. Save them in your phone and write them down on paper.",
+                      "why": "Neighbors are often the closest help, and you may be theirs.",
+                      "link": {
+                        "label": "Older adults and people with disabilities (Ready.gov)",
+                        "url": "https://www.ready.gov/older-adults"
+                      }
+                    },
+                    {
+                      "id": "nb-notice",
+                      "title": "Think about who might want a check-in",
+                      "text": "Think about which nearby households have no car, live alone, or might welcome a knock on the door during an outage. Go by what you already know as a neighbor. You don't need to ask about, or write down, anyone's health.",
+                      "link": {
+                        "label": "Older adults and people with disabilities (Ready.gov)",
+                        "url": "https://www.ready.gov/older-adults"
+                      }
+                    },
+                    {
+                      "id": "nb-checkin",
+                      "title": "Agree on a simple check-in",
+                      "text": "Agree on a simple check-in with them: a text first, then a knock if there's no reply. Decide who checks on whom if the power is out.",
+                      "see": {
+                        "label": "Communications plan",
+                        "anchor": "comms"
+                      }
+                    },
+                    {
+                      "id": "nb-meet",
+                      "title": "Pick a place to meet",
+                      "text": "Pick a place to meet near home, such as the front step, the driveway or the lobby, and a second place in case the first isn't usable.",
+                      "link": {
+                        "label": "Make a plan (Ready.gov)",
+                        "url": "https://www.ready.gov/plan"
+                      }
+                    },
+                    {
+                      "id": "nb-supplies",
+                      "title": "Tell one trusted neighbor where your supplies are",
+                      "text": "If you're comfortable, tell one trusted neighbor where you keep your emergency supplies, so they can help if you can't get to them.",
+                      "link": {
+                        "label": "Older adults and people with disabilities (Ready.gov)",
+                        "url": "https://www.ready.gov/older-adults"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                },
+                {
+                  "type": "table",
+                  "caption": "Neighbor contacts (write these in by hand; nothing here is saved)",
+                  "columns": [
+                    "Neighbor (name or door)",
+                    "Phone",
+                    "Check-in (text, knock or both)"
+                  ],
+                  "rows": [
+                    [
+                      "",
+                      "",
+                      ""
+                    ],
+                    [
+                      "",
+                      "",
+                      ""
+                    ],
+                    [
+                      "",
+                      "",
+                      ""
+                    ],
+                    [
+                      "",
+                      "",
+                      ""
+                    ]
+                  ],
+                  "blank": true,
+                  "kind": "know"
+                },
+                {
+                  "type": "help",
+                  "buy": [],
+                  "links": [
+                    {
+                      "label": "Older adults and people with disabilities (Ready.gov)",
+                      "url": "https://www.ready.gov/older-adults"
+                    },
+                    {
+                      "label": "Make a plan (Ready.gov)",
+                      "url": "https://www.ready.gov/plan"
+                    }
+                  ],
+                  "kind": "have"
+                }
+              ]
+            },
+            {
+              "id": "skills",
+              "number": 15,
+              "title": "Skills worth learning",
+              "summary": "A few skills make any emergency easier to handle: first aid and CPR, where your shutoffs are, and what to do about gas or a small fire.",
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "sk-firstaid",
+                      "title": "Take a first aid and CPR class",
+                      "text": "Take a first aid and CPR class. Look for one offered by the Red Cross, your local fire department or your local hospital.",
+                      "link": {
+                        "label": "Find a First Aid/CPR class (American Red Cross)",
+                        "url": "https://www.redcross.org/take-a-class"
+                      }
+                    },
+                    {
+                      "id": "sk-water",
+                      "title": "Find and tag your main water shutoff",
+                      "text": "Find the main water shutoff valve where the line enters your home, tag it, and make sure everyone in your household can close it all the way.",
+                      "link": {
+                        "label": "Safety skills: water, gas and electricity (Ready.gov)",
+                        "url": "https://www.ready.gov/safety-skills"
+                      }
+                    },
+                    {
+                      "id": "sk-panel",
+                      "title": "Find and label your electrical panel",
+                      "text": "Find your electrical panel and label what each breaker controls, so anyone responsible in your household can find it quickly.",
+                      "link": {
+                        "label": "Safety skills: water, gas and electricity (Ready.gov)",
+                        "url": "https://www.ready.gov/safety-skills"
+                      }
+                    },
+                    {
+                      "id": "sk-extinguisher",
+                      "title": "Know how to use a fire extinguisher",
+                      "text": "If you have a fire extinguisher, or once yours arrives, use it only on a small fire, with a clear way out behind you. If you're not sure it's safe, leave and call 911. To use it, remember PASS: Pull the pin, Aim low at the base of the fire, Squeeze the lever slowly and evenly, Sweep the nozzle from side to side. Your fire department can often show you in person.",
+                      "link": {
+                        "label": "Fire extinguishers (U.S. Fire Administration)",
+                        "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                },
+                {
+                  "type": "callout",
+                  "tone": "danger",
+                  "title": "If you smell gas",
+                  "text": "If you smell gas or hear a hissing sound, leave right away and take everyone with you. Call your gas utility or 911 from outside, well away from the building. Don't try to restore gas yourself; only a qualified professional should turn it back on.",
+                  "kind": "know"
+                },
+                {
+                  "type": "help",
+                  "buy": [],
+                  "links": [
+                    {
+                      "label": "Find a First Aid/CPR class (American Red Cross)",
+                      "url": "https://www.redcross.org/take-a-class"
+                    },
+                    {
+                      "label": "Safety skills: water, gas and electricity (Ready.gov)",
+                      "url": "https://www.ready.gov/safety-skills"
+                    },
+                    {
+                      "label": "Fire extinguishers (U.S. Fire Administration)",
+                      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/"
+                    },
+                    {
+                      "label": "What to do about a gas leak (PHMSA)",
+                      "url": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do"
+                    }
+                  ],
+                  "kind": "have"
+                }
+              ]
+            },
+            {
+              "id": "kids",
+              "number": 16,
               "title": "Kids & morale",
               "summary": "Kids cope better when they have a routine and a job. Keep things predictable and give them a role in the plan.",
               "key": {
@@ -8326,7 +8700,7 @@
             },
             {
               "id": "pets",
-              "number": 15,
+              "number": 17,
               "title": "Pets",
               "summary": "Store 2 pounds of pet food and add 0.35 gallons of water a day for your pets. Keep records and a carrier ready.",
               "key": {
@@ -8413,7 +8787,7 @@
             },
             {
               "id": "leaving-home",
-              "number": 16,
+              "number": 18,
               "title": "Leaving home",
               "summary": "Know where you'd go, how you'd get there and what to take. A public shelter is always your backup.",
               "blocks": [
@@ -8512,7 +8886,7 @@
             },
             {
               "id": "evacuation",
-              "number": 17,
+              "number": 19,
               "title": "When you must leave",
               "summary": "Your fallback is your land, about 120 miles away. Leave early on clear triggers and keep go-bags ready. Your trip needs about 7.2 gallons: fill up completely as soon as a storm or evacuation warning is issued.",
               "key": {
@@ -9001,7 +9375,7 @@
             },
             {
               "id": "budget",
-              "number": 18,
+              "number": 20,
               "title": "Cost by phase",
               "summary": "At the Standard spending level, the whole list is gear $1,300–$2,900 + food and supplies about $80. Phase 1 buys life safety first.",
               "key": {
@@ -9290,7 +9664,7 @@
             },
             {
               "id": "gear",
-              "number": 19,
+              "number": 21,
               "title": "Recommended gear",
               "summary": "Buy to the spec, not the brand. The example models are just a starting point for comparing.",
               "key": {
@@ -9808,7 +10182,7 @@
             },
             {
               "id": "maintenance",
-              "number": 20,
+              "number": 22,
               "title": "Maintenance calendar",
               "summary": "Preparedness only works if it's maintained. Put these on your calendar now.",
               "key": {
@@ -12906,8 +13280,8 @@
             {
               "id": "security",
               "number": 13,
-              "title": "Security & neighbors",
-              "summary": "Keep a low profile and build a small neighbor pod. Neighbors who look out for each other are the best security in a long outage.",
+              "title": "Home security",
+              "summary": "Keep a low profile and keep your home secure. Your neighbors section covers who to check in with.",
               "blocks": [
                 {
                   "type": "bullets",
@@ -12915,7 +13289,6 @@
                     "Low profile: don't post about your supplies; keep stored items out of sight; use curtains at night if you have lights when others don't.",
                     "Chain and lock the generator outdoors, in its safe spot 20+ ft from the house; it's loud and noticeable.",
                     "Lock doors and windows; keep exterior lights on a battery or solar motion light.",
-                    "Neighbor pod: swap numbers with 3–5 nearby households, share skills (medical, tools, childcare), and check on older neighbors.",
                     "If you feel unsafe, leave and call 911. Supplies can be replaced; people can't."
                   ],
                   "kind": "know"
@@ -12937,8 +13310,196 @@
               ]
             },
             {
-              "id": "kids",
+              "id": "neighbors",
               "number": 14,
+              "title": "Your neighbors",
+              "summary": "Neighbors are often the closest help, and you may be theirs. A phone number, a simple check-in and a place to meet are enough to start.",
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "nb-numbers",
+                      "title": "Swap phone numbers with a neighbor",
+                      "text": "Swap phone numbers with one or two nearby households. Save them in your phone and write them down on paper.",
+                      "why": "Neighbors are often the closest help, and you may be theirs.",
+                      "link": {
+                        "label": "Older adults and people with disabilities (Ready.gov)",
+                        "url": "https://www.ready.gov/older-adults"
+                      }
+                    },
+                    {
+                      "id": "nb-notice",
+                      "title": "Think about who might want a check-in",
+                      "text": "Think about which nearby households have no car, live alone, or might welcome a knock on the door during an outage. Go by what you already know as a neighbor. You don't need to ask about, or write down, anyone's health.",
+                      "link": {
+                        "label": "Older adults and people with disabilities (Ready.gov)",
+                        "url": "https://www.ready.gov/older-adults"
+                      }
+                    },
+                    {
+                      "id": "nb-checkin",
+                      "title": "Agree on a simple check-in",
+                      "text": "Agree on a simple check-in with them: a text first, then a knock if there's no reply. Decide who checks on whom if the power is out.",
+                      "see": {
+                        "label": "Communications plan",
+                        "anchor": "comms"
+                      }
+                    },
+                    {
+                      "id": "nb-meet",
+                      "title": "Pick a place to meet",
+                      "text": "Pick a place to meet near home, such as the front step, the driveway or the lobby, and a second place in case the first isn't usable.",
+                      "link": {
+                        "label": "Make a plan (Ready.gov)",
+                        "url": "https://www.ready.gov/plan"
+                      }
+                    },
+                    {
+                      "id": "nb-supplies",
+                      "title": "Tell one trusted neighbor where your supplies are",
+                      "text": "If you're comfortable, tell one trusted neighbor where you keep your emergency supplies, so they can help if you can't get to them.",
+                      "link": {
+                        "label": "Older adults and people with disabilities (Ready.gov)",
+                        "url": "https://www.ready.gov/older-adults"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                },
+                {
+                  "type": "table",
+                  "caption": "Neighbor contacts (write these in by hand; nothing here is saved)",
+                  "columns": [
+                    "Neighbor (name or door)",
+                    "Phone",
+                    "Check-in (text, knock or both)"
+                  ],
+                  "rows": [
+                    [
+                      "",
+                      "",
+                      ""
+                    ],
+                    [
+                      "",
+                      "",
+                      ""
+                    ],
+                    [
+                      "",
+                      "",
+                      ""
+                    ],
+                    [
+                      "",
+                      "",
+                      ""
+                    ]
+                  ],
+                  "blank": true,
+                  "kind": "know"
+                },
+                {
+                  "type": "help",
+                  "buy": [],
+                  "links": [
+                    {
+                      "label": "Older adults and people with disabilities (Ready.gov)",
+                      "url": "https://www.ready.gov/older-adults"
+                    },
+                    {
+                      "label": "Make a plan (Ready.gov)",
+                      "url": "https://www.ready.gov/plan"
+                    }
+                  ],
+                  "kind": "have"
+                }
+              ]
+            },
+            {
+              "id": "skills",
+              "number": 15,
+              "title": "Skills worth learning",
+              "summary": "A few skills make any emergency easier to handle: first aid and CPR, where your shutoffs are, and what to do about gas or a small fire.",
+              "blocks": [
+                {
+                  "type": "checklist",
+                  "items": [
+                    {
+                      "id": "sk-firstaid",
+                      "title": "Take a first aid and CPR class",
+                      "text": "Take a first aid and CPR class. Look for one offered by the Red Cross, your local fire department or your local hospital.",
+                      "link": {
+                        "label": "Find a First Aid/CPR class (American Red Cross)",
+                        "url": "https://www.redcross.org/take-a-class"
+                      }
+                    },
+                    {
+                      "id": "sk-water",
+                      "title": "Find and tag your main water shutoff",
+                      "text": "Find the main water shutoff valve where the line enters your home, tag it, and make sure everyone in your household can close it all the way.",
+                      "link": {
+                        "label": "Safety skills: water, gas and electricity (Ready.gov)",
+                        "url": "https://www.ready.gov/safety-skills"
+                      }
+                    },
+                    {
+                      "id": "sk-panel",
+                      "title": "Find and label your electrical panel",
+                      "text": "Find your electrical panel and label what each breaker controls, so anyone responsible in your household can find it quickly.",
+                      "link": {
+                        "label": "Safety skills: water, gas and electricity (Ready.gov)",
+                        "url": "https://www.ready.gov/safety-skills"
+                      }
+                    },
+                    {
+                      "id": "sk-extinguisher",
+                      "title": "Know how to use a fire extinguisher",
+                      "text": "If you have a fire extinguisher, or once yours arrives, use it only on a small fire, with a clear way out behind you. If you're not sure it's safe, leave and call 911. To use it, remember PASS: Pull the pin, Aim low at the base of the fire, Squeeze the lever slowly and evenly, Sweep the nozzle from side to side. Your fire department can often show you in person.",
+                      "link": {
+                        "label": "Fire extinguishers (U.S. Fire Administration)",
+                        "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/"
+                      }
+                    }
+                  ],
+                  "kind": "do"
+                },
+                {
+                  "type": "callout",
+                  "tone": "danger",
+                  "title": "If you smell gas",
+                  "text": "If you smell gas or hear a hissing sound, leave right away and take everyone with you. Call your gas utility or 911 from outside, well away from the building. Don't try to restore gas yourself; only a qualified professional should turn it back on.",
+                  "kind": "know"
+                },
+                {
+                  "type": "help",
+                  "buy": [],
+                  "links": [
+                    {
+                      "label": "Find a First Aid/CPR class (American Red Cross)",
+                      "url": "https://www.redcross.org/take-a-class"
+                    },
+                    {
+                      "label": "Safety skills: water, gas and electricity (Ready.gov)",
+                      "url": "https://www.ready.gov/safety-skills"
+                    },
+                    {
+                      "label": "Fire extinguishers (U.S. Fire Administration)",
+                      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/"
+                    },
+                    {
+                      "label": "What to do about a gas leak (PHMSA)",
+                      "url": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do"
+                    }
+                  ],
+                  "kind": "have"
+                }
+              ]
+            },
+            {
+              "id": "kids",
+              "number": 16,
               "title": "Kids & morale",
               "summary": "Kids cope better when they have a routine and a job. Keep things predictable and give them a role in the plan.",
               "key": {
@@ -13049,7 +13610,7 @@
             },
             {
               "id": "pets",
-              "number": 15,
+              "number": 17,
               "title": "Pets",
               "summary": "Store 9 pounds of pet food and add 0.35 gallons of water a day for your pets. Keep records and a carrier ready.",
               "key": {
@@ -13136,7 +13697,7 @@
             },
             {
               "id": "leaving-home",
-              "number": 16,
+              "number": 18,
               "title": "Leaving home",
               "summary": "Know where you'd go, how you'd get there and what to take. A public shelter is always your backup.",
               "blocks": [
@@ -13235,7 +13796,7 @@
             },
             {
               "id": "evacuation",
-              "number": 17,
+              "number": 19,
               "title": "When you must leave",
               "summary": "Your fallback is your land, about 120 miles away. Leave early on clear triggers and keep go-bags ready. Your trip needs about 7.2 gallons: fill up completely as soon as a storm or evacuation warning is issued.",
               "key": {
@@ -13807,7 +14368,7 @@
             },
             {
               "id": "budget",
-              "number": 18,
+              "number": 20,
               "title": "Cost by phase",
               "summary": "At the Standard spending level, the whole list is gear $4,300–$9,200 + food and supplies about $400. Phase 1 buys life safety first.",
               "key": {
@@ -14174,7 +14735,7 @@
             },
             {
               "id": "gear",
-              "number": 19,
+              "number": 21,
               "title": "Recommended gear",
               "summary": "Buy to the spec, not the brand. The example models are just a starting point for comparing.",
               "key": {
@@ -14978,7 +15539,7 @@
             },
             {
               "id": "maintenance",
-              "number": 20,
+              "number": 22,
               "title": "Maintenance calendar",
               "summary": "Preparedness only works if it's maintained. Put these on your calendar now.",
               "key": {

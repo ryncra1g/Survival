@@ -13,6 +13,7 @@ import { containerFullLb, mixLabel, slotNote, type ComputedPlan, type GearPick }
 import type { RuleConstants } from "@/lib/rules/constants";
 import { atLeast } from "@/lib/zip/profile";
 import { addHelp } from "./help";
+import { GAS_CALLOUT, neighborContactsTable, neighborSteps, skillSteps } from "./neighborsSkills";
 import { alertLink, evacZoneLink, FEMA_FLOOD_MAP, HOWTO, type OfficialLink } from "@/lib/zip/resources";
 import {
   APARTMENT_GENERATOR_RULE,
@@ -1176,8 +1177,8 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   // 12. Security ----------------------------------------------------------------
   S.push({
     id: "security",
-    title: "Security & neighbors",
-    summaryTemplate: "Keep a low profile and build a small neighbor pod. Neighbors who look out for each other are the best security in a long outage.",
+    title: "Home security",
+    summaryTemplate: "Keep a low profile and keep your home secure. Your neighbors section covers who to check in with.",
     facts: [],
     blocks: [
       {
@@ -1186,11 +1187,26 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           "Low profile: don't post about your supplies; keep stored items out of sight; use curtains at night if you have lights when others don't.",
           ...(hasGen ? ["Chain and lock the generator outdoors, in its safe spot 20+ ft from the house; it's loud and noticeable."] : []),
           "Lock doors and windows; keep exterior lights on a battery or solar motion light.",
-          "Neighbor pod: swap numbers with 3–5 nearby households, share skills (medical, tools, childcare), and check on older neighbors.",
           "If you feel unsafe, leave and call 911. Supplies can be replaced; people can't.",
         ],
       },
     ],
+  });
+
+  // 12b. Your neighbors, and skills worth learning: in every plan (lib/plan/neighborsSkills.ts) -------
+  S.push({
+    id: "neighbors",
+    title: "Your neighbors",
+    summaryTemplate: "Neighbors are often the closest help, and you may be theirs. A phone number, a simple check-in and a place to meet are enough to start.",
+    facts: [],
+    blocks: [check("nb", neighborSteps(cp)), neighborContactsTable()],
+  });
+  S.push({
+    id: "skills",
+    title: "Skills worth learning",
+    summaryTemplate: "A few skills make any emergency easier to handle: first aid and CPR, where your shutoffs are, and what to do about gas or a small fire.",
+    facts: [],
+    blocks: [check("sk", skillSteps(cp)), { type: "callout", tone: "danger", title: GAS_CALLOUT.title, text: GAS_CALLOUT.text }],
   });
 
   // 13. Kids & morale ---------------------------------------------------------------
