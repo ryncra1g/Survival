@@ -112,7 +112,7 @@ function block(b: Block, ctx: { appUrl: string; planId?: string; seen?: Set<stri
       return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0">${b.items.map((i) => `<tr><td valign="top" style="padding:3px 8px 3px 0">&#9744;</td><td style="padding:3px 0">${esc(i.text)}${i.link && !GENERAL_HOWTO.has(i.link.url) && once(ctx, i.link.url) ? `<br>${link(i.link.url, i.link.label, 13)}` : ""}</td></tr>`).join("")}</table>`;
     case "table":
       if (b.detail) return "";
-      return `${b.caption ? `<p class="mu" style="margin:12px 0 4px;font-size:14px;font-weight:600;color:${C.muted}">${esc(b.caption)}</p>` : ""}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0"><tr>${b.columns.map((c) => th(c)).join("")}</tr>${b.rows.map((r) => `<tr>${r.map(td).join("")}</tr>`).join("")}</table>`;
+      return `${b.caption ? `<p class="mu" style="margin:12px 0 4px;font-size:14px;font-weight:600;color:${C.muted}">${esc(b.caption)}</p>` : ""}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0"><tr>${b.columns.map((c) => th(c)).join("")}</tr>${b.rows.map((r) => `<tr>${r.map((v) => (b.blank ? `<td class="c" style="height:30px">&nbsp;</td>` : td(v))).join("")}</tr>`).join("")}</table>`;
     case "ifthen":
       return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0"><tr>${th("If…", "45%")}${th("Then…")}</tr>${b.rows.map((r) => `<tr>${td(r.if)}${td(r.then)}</tr>`).join("")}</table>`;
     case "callout": {
