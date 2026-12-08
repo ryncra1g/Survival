@@ -49,7 +49,7 @@ function shell(title: string, body: string, meta: EmailMeta): string {
 
 function footer(meta: EmailMeta): string {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px"><tr><td class="mu" style="padding:16px 20px;font-size:12px;line-height:1.5;color:${C.muted};text-align:center">
-${esc(meta.mailingAddress)}<br>You're receiving this because you asked for a ${esc(BRAND.name)} emergency plan.<br>
+${esc(meta.mailingAddress)}<br>You're receiving this because you asked ${esc(BRAND.name)} for an emergency plan.<br>
 <a class="mu" href="${esc(meta.unsubscribeUrl)}" style="color:${C.muted}">Unsubscribe</a> · <a class="mu" href="${esc(meta.appUrl)}/privacy" style="color:${C.muted}">Privacy</a> · <a class="mu" href="${esc(meta.appUrl)}/account" style="color:${C.muted}">Manage or delete your data</a></td></tr></table>`;
 }
 
