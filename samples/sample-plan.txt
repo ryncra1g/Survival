@@ -113,7 +113,10 @@ WHEN YOU MUST LEAVE
 Your fallback is your land, about 120 miles away. Leave early on clear triggers and keep go-bags ready. Your trip needs about 7.2 gallons: fill up completely as soon as a storm or evacuation warning is issued.
 
 [ ] Add your backup destination: name, address and how to get there, printed for each go-bag.
+[ ] If you would leave on foot with a young child, decide now how your child would travel and who would carry what.
+[ ] If you will be carrying a child, keep your own go-bag light enough to carry as well.
 IF Mandatory evacuation order for your zone -> Leave immediately.
+IF Getting out on foot with a young child -> Plan for it to take extra time, and leave early, before an order if you can.
 IF Hurricane warning and you're in an evacuation zone or a mobile/weak structure -> Leave before the warning window closes — roads fill fast.
 IF No heat, house below 45°F, and no restoration estimate -> Relocate while roads are passable.
 IF No water and no way to filter/collect -> Relocate.

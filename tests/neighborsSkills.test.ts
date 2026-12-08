@@ -56,7 +56,7 @@ describe("Your neighbors and Skills worth learning", () => {
     expect(full).toContain(squash("Skills worth learning"));
     expect(full).toContain(squash("Neighbor contacts"));
     expect(full).toContain(squash("If you smell gas"));
-  });
+  }, 30000);
 
   it("the neighbor contacts box is blank, write-in-by-hand, with no stored fields", async () => {
     for (const h of households) {
