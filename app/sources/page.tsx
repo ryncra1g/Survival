@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 import { DISCLAIMER, SOURCES } from "@/lib/plan/document";
 
-export const metadata: Metadata = { title: "Sources & safety", description: `Where ${BRAND.name}'s guidance comes from, and its general disclaimers.` };
+export const metadata: Metadata = { title: "Sources & safety", description: `Where the guidance in ${BRAND.name} comes from, and its general disclaimers.` };
 
 /** D9: full sources and general disclaimers live here; the plan keeps the one-line notice and the safety warnings. */
 export default function Sources() {
