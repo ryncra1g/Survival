@@ -13,6 +13,7 @@ import { containerFullLb, mixLabel, slotNote, type ComputedPlan, type GearPick }
 import type { RuleConstants } from "@/lib/rules/constants";
 import { atLeast } from "@/lib/zip/profile";
 import { addHelp } from "./help";
+import { leaveWithSmallChildSteps, smallChildCarryStep, smallChildLeaveRow, smallChildRideText } from "./smallChildren";
 import { GAS_CALLOUT, neighborContactsTable, neighborSteps, skillSteps } from "./neighborsSkills";
 import { alertLink, evacZoneLink, FEMA_FLOOD_MAP, HOWTO, type OfficialLink } from "@/lib/zip/resources";
 import {
@@ -1223,6 +1224,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           "Comfort kit: favorite stuffed animal/blanket, books, cards, coloring, glow sticks.",
           "Put an ID card in each child's go-bag/pocket: name, parent phone numbers, out-of-area contact.",
           "Practice the plan as a game: 'lights-out dinner', a family meeting-place walk.",
+          ...smallChildCarryStep(h.childrenAges),
           "Talk simply and honestly; limit news exposure; ask how they're feeling.",
           ...(h.childrenAges.some((x) => x <= 3) ? ["Toddlers: baby gates and covers near any heater or stove; extra outfits and sleep sacks for cold nights."] : []),
           // Gap G6 (FACTCHECK GAP-6): formula households and tight space.
@@ -1338,6 +1340,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           { text: GAP_TEXT.paratransit, link: HOWTO.disability },
         ]
       : []),
+    ...leaveWithSmallChildSteps(h.childrenAges),
   ];
   const destinationTodo: Step = { id: "evac-destination", text: "Add your backup destination: name, address and how to get there, printed for each go-bag.", link: HOWTO.evacuation };
   if (cp.evacuation) {
@@ -1383,6 +1386,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           rows: [
             { if: "Mandatory evacuation order for your zone", then: "Leave immediately." },
             ...(h.elderlyOrMobility ? [{ if: "A voluntary evacuation is announced", then: "Leave now with anyone who has mobility or medical needs — they need extra time." }] : []),
+            ...smallChildLeaveRow(h.childrenAges),
             ...(atLeast(prof.hurricane, "moderate") ? [{ if: "Hurricane warning and you're in an evacuation zone or a mobile/weak structure", then: "Leave before the warning window closes — roads fill fast." }] : []),
             ...(winter ? [{ if: `No heat, house below ${n(c.heat.evacuateAtF)}°F, and no restoration estimate`, then: "Relocate while roads are passable." }] : []),
             { if: "No water and no way to filter/collect", then: "Relocate." },
@@ -1400,7 +1404,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
                 : []),
             ]
           : [
-              { type: "callout" as const, tone: "warning" as const, title: "No car: plan your ride now", text: `Ask a family member, friend or neighbor now to take you, and agree on the trigger that means "come get ${solo ? "me" : "us"}". Save the number for your county's evacuation-assistance or special-needs transport line, and know the nearest public pickup point. Leave on the first warning, not the order: rides and roads disappear fast.` },
+              { type: "callout" as const, tone: "warning" as const, title: "No car: plan your ride now", text: `Ask a family member, friend or neighbor now to take you, and agree on the trigger that means "come get ${solo ? "me" : "us"}". Save the number for your county's evacuation-assistance or special-needs transport line, and know the nearest public pickup point. Leave on the first warning, not the order: rides and roads disappear fast.${smallChildRideText(h.childrenAges)}` },
             ]),
         { type: "table", caption: rawLand ? "Raw-land gear (nothing is there — bring it all)" : "What to bring", columns: ["Category", "Gear", "Note"], rows: gearRows },
         productsBlock(
@@ -1434,6 +1438,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
           rows: [
             { if: "Mandatory evacuation order for your zone", then: "Leave immediately." },
             ...(h.elderlyOrMobility ? [{ if: "A voluntary evacuation is announced", then: "Leave now with anyone who has mobility or medical needs — they need extra time." }] : []),
+            ...smallChildLeaveRow(h.childrenAges),
             { if: "Home damaged or unsafe (gas smell, structural damage, flooding)", then: "Leave now; call 911/utility from a safe place." },
           ],
         },

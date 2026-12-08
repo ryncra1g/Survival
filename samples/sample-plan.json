@@ -2927,6 +2927,14 @@
               }
             },
             {
+              "id": "kids-carry",
+              "text": "Carrying and moving kids: when you practice the walk to your meeting place, try it with your youngest child carried, and see what works.",
+              "link": {
+                "label": "Make a plan (Ready.gov)",
+                "url": "https://www.ready.gov/plan"
+              }
+            },
+            {
               "id": "kids-60",
               "text": "Talk simply and honestly; limit news exposure; ask how they're feeling.",
               "buy": [
@@ -3180,6 +3188,22 @@
                 "label": "Evacuation (Ready.gov)",
                 "url": "https://www.ready.gov/evacuation"
               }
+            },
+            {
+              "id": "evac-kid-travel",
+              "text": "If you would leave on foot with a young child, decide now how your child would travel and who would carry what.",
+              "link": {
+                "label": "Evacuation (Ready.gov)",
+                "url": "https://www.ready.gov/evacuation"
+              }
+            },
+            {
+              "id": "evac-kid-bag",
+              "text": "If you will be carrying a child, keep your own go-bag light enough to carry as well.",
+              "link": {
+                "label": "Build a kit (Ready.gov)",
+                "url": "https://www.ready.gov/kit"
+              }
             }
           ],
           "kind": "do"
@@ -3190,6 +3214,10 @@
             {
               "if": "Mandatory evacuation order for your zone",
               "then": "Leave immediately."
+            },
+            {
+              "if": "Getting out on foot with a young child",
+              "then": "Plan for it to take extra time, and leave early, before an order if you can."
             },
             {
               "if": "Hurricane warning and you're in an evacuation zone or a mobile/weak structure",
@@ -8658,6 +8686,14 @@
                       }
                     },
                     {
+                      "id": "kids-carry",
+                      "text": "Carrying and moving kids: when you practice the walk to your meeting place, try it with your youngest child carried, and see what works.",
+                      "link": {
+                        "label": "Make a plan (Ready.gov)",
+                        "url": "https://www.ready.gov/plan"
+                      }
+                    },
+                    {
                       "id": "kids-54",
                       "text": "Talk simply and honestly; limit news exposure; ask how they're feeling.",
                       "buy": [
@@ -8911,6 +8947,22 @@
                         "label": "Evacuation (Ready.gov)",
                         "url": "https://www.ready.gov/evacuation"
                       }
+                    },
+                    {
+                      "id": "evac-kid-travel",
+                      "text": "If you would leave on foot with a young child, decide now how your child would travel and who would carry what.",
+                      "link": {
+                        "label": "Evacuation (Ready.gov)",
+                        "url": "https://www.ready.gov/evacuation"
+                      }
+                    },
+                    {
+                      "id": "evac-kid-bag",
+                      "text": "If you will be carrying a child, keep your own go-bag light enough to carry as well.",
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
                     }
                   ],
                   "kind": "do"
@@ -8921,6 +8973,10 @@
                     {
                       "if": "Mandatory evacuation order for your zone",
                       "then": "Leave immediately."
+                    },
+                    {
+                      "if": "Getting out on foot with a young child",
+                      "then": "Plan for it to take extra time, and leave early, before an order if you can."
                     },
                     {
                       "if": "Hurricane warning and you're in an evacuation zone or a mobile/weak structure",
@@ -13568,6 +13624,14 @@
                       }
                     },
                     {
+                      "id": "kids-carry",
+                      "text": "Carrying and moving kids: when you practice the walk to your meeting place, try it with your youngest child carried, and see what works.",
+                      "link": {
+                        "label": "Make a plan (Ready.gov)",
+                        "url": "https://www.ready.gov/plan"
+                      }
+                    },
+                    {
                       "id": "kids-57",
                       "text": "Talk simply and honestly; limit news exposure; ask how they're feeling.",
                       "buy": [
@@ -13821,6 +13885,22 @@
                         "label": "Evacuation (Ready.gov)",
                         "url": "https://www.ready.gov/evacuation"
                       }
+                    },
+                    {
+                      "id": "evac-kid-travel",
+                      "text": "If you would leave on foot with a young child, decide now how your child would travel and who would carry what.",
+                      "link": {
+                        "label": "Evacuation (Ready.gov)",
+                        "url": "https://www.ready.gov/evacuation"
+                      }
+                    },
+                    {
+                      "id": "evac-kid-bag",
+                      "text": "If you will be carrying a child, keep your own go-bag light enough to carry as well.",
+                      "link": {
+                        "label": "Build a kit (Ready.gov)",
+                        "url": "https://www.ready.gov/kit"
+                      }
                     }
                   ],
                   "kind": "do"
@@ -13831,6 +13911,10 @@
                     {
                       "if": "Mandatory evacuation order for your zone",
                       "then": "Leave immediately."
+                    },
+                    {
+                      "if": "Getting out on foot with a young child",
+                      "then": "Plan for it to take extra time, and leave early, before an order if you can."
                     },
                     {
                       "if": "Hurricane warning and you're in an evacuation zone or a mobile/weak structure",

@@ -63,6 +63,16 @@ Answers are version 2 (owner brief D4, D5, D6). Saved version 1 answers are migr
 
 The neighbor contacts box is blank and written by hand: the app stores nothing from it. The gas text only says to leave, call from outside and not restore gas yourself; it gives no shutoff steps. "Security" is now "Home security" (its neighbor line moved to "Your neighbors").
 
+**Leaving on foot with a small child** (children's ages already asked; no new question, no gear, no quantities; `SMALL_CHILD_MAX_AGE` = 5 in `lib/rules/constants.ts`; wording in `lib/plan/smallChildren.ts`; sources and the cut lines in FACTCHECK rows KID-1 to KID-6)
+
+| Answer already given | Changes |
+|---|---|
+| A child aged 5 or younger (any household, any vehicle answer) | In "When you must leave": decide how the child would travel and who would carry what; keep your own go-bag light enough to carry; a "leave now" row (plan for extra time, leave early, before an order if you can). In "Kids & morale": "Carrying and moving kids", a practice walk to the meeting place with the youngest child carried |
+| The same, and no vehicle | The "No car: plan your ride now" box adds the same wording and says children need a car seat, booster or seat belt that fits their age and size on every trip, so ask your ride whether they have one |
+| Children all 6 or older, or none | None of these lines |
+
+It is not tied to the mobility yes/no answer or to the health consent box. No stroller, carrier or wagon wording: no official source was found.
+
 **Considerations by equipment and space**
 
 | Answer | Consideration |

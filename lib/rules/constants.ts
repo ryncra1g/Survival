@@ -14,6 +14,9 @@ export const GO_FURTHER_DAYS = 90;
 /** Blank lines in the hand-written "Neighbor contacts" box (plan, PDF, email): space to write, not a plan quantity. */
 export const NEIGHBOR_CONTACT_ROWS = 4;
 
+/** A child this age or younger counts as a "small child" for leaving on foot (owner decision 2026-12-08: 5 and under). Not a plan quantity. */
+export const SMALL_CHILD_MAX_AGE = 5;
+
 export const DEFAULT_BUCKET_LBS: Record<string, number> = { rice: 33, beans: 30, oats: 20, pasta: 20, milk_powder: 25 };
 
 export const DEFAULT_CONSTANTS = {

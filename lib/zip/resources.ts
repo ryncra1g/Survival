@@ -76,6 +76,7 @@ export const HOWTO = {
   waterSafety: { label: "Make water safe to drink (EPA)", url: "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water" },
   foodSafety: { label: "Food safety in a power outage (FoodSafety.gov)", url: "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage" },
   outageHealth: { label: "Power outage food and water safety (CDC)", url: "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html" },
+  childSeat: { label: "Car seats and booster seats: every trip (CDC)", url: "https://www.cdc.gov/child-passenger-safety/prevention/" },
   evacuation: { label: "Evacuation (Ready.gov)", url: "https://www.ready.gov/evacuation" },
   findShelter: { label: "Find an open shelter (American Red Cross)", url: "https://www.redcross.org/get-help/disaster-relief-and-recovery-services/find-an-open-shelter.html" },
 } satisfies Record<string, OfficialLink>;
