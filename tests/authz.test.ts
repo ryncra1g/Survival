@@ -29,7 +29,7 @@ process.env.ACCOUNTS_ENABLED = "true";
 type Handler = (req: Request, ctx: { params: Promise<{ id: string }> }) => Promise<Response>;
 let R: Record<string, Record<string, Handler>>;
 let ids: { a: string; b: string; planA: string; planAnon: string; nonceA: string; nonceAnon: string };
-let session: { encodeSession: (s: { uid: string; nonce: string; scope: "anon" | "draft" | "full"; exp: number }) => string };
+let session: { encodeSession: (s: { uid: string; nonce: string; scope: "anon" | "draft" | "full"; exp: number }) => string; decodeSession: (raw: string | undefined) => { uid: string; nonce: string; scope: string } | null };
 
 const as = (who: { uid: string; nonce: string; scope: "anon" | "draft" | "full" } | null) => {
   jar.clear();
@@ -245,7 +245,7 @@ describe("security review M1/M2: claiming a plan for an address that already has
     // An anonymous browser (the attacker's) claims its plan for B's address, asking for marketing.
     const anon = { uid: "", nonce: ids.nonceAnon, scope: "anon" as const };
     as(anon);
-    const cookieBefore = jar.get("rp_session");
+    const sessionBefore = session.decodeSession(jar.get("rp_session"));
     const r = await claim.POST(req("POST", "/x", { email: "b@example.com", updates: true }), { params: Promise.resolve({ id: ids.planAnon }) });
     expect(r.status).toBe(200);
     expect((await r.json()).status).toBe("confirm"); // same reply as a new address; no "sent"
@@ -253,7 +253,9 @@ describe("security review M1/M2: claiming a plan for an address that already has
     const after = (await fileStore.getUser(ids.b))!;
     expect(after.followups_opt_in).toBe(false); // consent not forged
     expect(after.unsubscribed_at).toBe("2026-11-01T00:00:00.000Z"); // unsubscribe not reversed
-    expect(jar.get("rp_session")).toBe(cookieBefore); // no session tied to B
+    // No session tied to the address: same browser session (uid, nonce, scope). Only its expiry may move, because using the plan renews an anonymous cookie.
+    const sessionAfter = session.decodeSession(jar.get("rp_session"));
+    expect({ uid: sessionAfter?.uid, nonce: sessionAfter?.nonce, scope: sessionAfter?.scope }).toEqual({ uid: sessionBefore?.uid, nonce: sessionBefore?.nonce, scope: sessionBefore?.scope });
     // A forged claim in the link (signed for another user) is ignored.
     const forged = await issueLink(ids.b, "confirm", claimNext(ids.a, ids.planAnon));
     await verify.GET(new Request(forged));
