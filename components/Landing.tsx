@@ -27,15 +27,15 @@ export function Landing({ cta, footer, sampleLink }: { cta: ReactNode; footer?: 
       {/* Item 8 / DA-9: the emotional promise. True for every test household: about 5 minutes of questions (10–11
           screens), and every plan opens on its first 3 steps (tests/nextSteps.test.ts). */}
       <p className="mt-4 text-base">About 5 minutes of questions, and you leave with 3 things to do first.</p>
-      <p className="mt-1 text-sm text-muted">Free, no sign-up. Every amount is worked out for your household.</p>
+      <p className="mt-1 text-sm text-muted">Free, no sign-up. The amounts of water, food and supplies are worked out for your household.</p>
 
       <section aria-labelledby="how-h" className="mt-10">
         <h2 id="how-h" className="text-xl font-bold">How it works</h2>
         <ol className="mt-3 grid gap-3 sm:grid-cols-3">
           {[
             ["A few quick questions", "Your ZIP, who lives with you, your home, heat and water. No sign-up."],
-            ["Get your plan right away", "Amounts worked out for your household, with the math shown, plus a week-by-week checklist and steps for your area's hazards."],
-            ["Buy only what you're missing", "A shopping list in priority order that skips what you already have at the spending level you choose, from Essential to Premium."],
+            ["Get your plan right away", "Amounts worked out for your household, with the math shown, plus a checklist of what to do this week, this month and later, and steps for your area's hazards."],
+            ["Buy only what you're missing", "A shopping list in priority order at the spending level you choose, from Essential to Premium. Mark what you already have and it drops off the list."],
           ].map(([t, d], i) => (
             <li key={t} className="card p-4">
               <p className="text-sm font-semibold text-brand">Step {i + 1}</p>

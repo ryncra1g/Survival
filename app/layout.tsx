@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: BRAND.name,
     title: `Get what you need. Know what to do. · ${BRAND.name}`,
-    description: "Amounts worked out for your household, with the math shown: water, food and fuel, a week-by-week checklist and steps for your area's hazards. Free, no sign-up.",
+    description: "Amounts worked out for your household, with the math shown: water, food and fuel, a checklist of what to do this week, this month and later, and steps for your area's hazards. Free, no sign-up.",
   },
   twitter: { card: "summary_large_image" },
 };
