@@ -1,6 +1,7 @@
 import "server-only";
 import { isId } from "@/lib/ids";
 import type { Session } from "./session";
+import { slideSession } from "./session";
 import { store, type PlanRow, type QuestionnaireRow } from "./store";
 
 /**
@@ -25,7 +26,10 @@ export async function canAccessQuestionnaire(s: Session | null, q: Questionnaire
  */
 export async function loadPlanFor(s: Session | null, planId: string): Promise<PlanRow | null> {
   const p = await loadPlanForInner(s, planId);
-  if (p) await store.touchQuestionnaire(p.questionnaire_id);
+  if (p) {
+    await store.touchQuestionnaire(p.questionnaire_id);
+    if (s) await slideSession(s); // the browser stays open as long as the plan is in use (up to MAX_SESSION_DAYS)
+  }
   return p;
 }
 
