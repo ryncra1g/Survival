@@ -67,7 +67,7 @@ export function EmailMyPlan({ planId, siteKey = "", onSubmit, idPrefix = "emp" }
     <form onSubmit={submit} noValidate className="card p-4 sm:p-5 space-y-3 no-print" aria-labelledby={`${idPrefix}-h`}>
       <div>
         <h2 id={`${idPrefix}-h`} className="text-lg font-bold">Save my plan</h2>
-        <p className="text-sm text-muted mt-1">Keep it in your inbox with the PDF and fridge checklist attached, plus a link to come back and update it. Optional.</p>
+        <p className="text-sm text-muted mt-1">Keep it in your inbox with the PDF and fridge checklist attached, plus a link back to your plan. On another device, sign in with your email. Optional.</p>
       </div>
       <label htmlFor={`${idPrefix}-email`} className="sr-only">Email</label>
       <div className="flex flex-col sm:flex-row gap-2">

@@ -18,7 +18,7 @@ export default function Sources() {
       </section>
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">Where the guidance comes from</h2>
-        <p>Every amount in your plan is worked out by fixed rules from your answers, with the math shown in the plan. The safety guidance follows these official sources:</p>
+        <p>The amounts in your plan are worked out by fixed rules from your answers, and the key numbers show their math in the plan. The safety guidance follows these official sources:</p>
         <ul className="list-disc pl-5 space-y-1">
           {SOURCES.map((s) => (
             <li key={s.url}><a href={s.url} className="underline" rel="noopener">{s.name}</a></li>

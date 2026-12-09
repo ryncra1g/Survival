@@ -270,11 +270,11 @@ export function planToText(doc: PlanDocument, meta: EmailMeta & { planUrl: strin
 const textFooter = (meta: EmailMeta) => `${meta.mailingAddress}\nUnsubscribe: ${meta.unsubscribeUrl}`;
 
 export function renderConfirmEmail(link: string, meta: EmailMeta) {
-  const body = `<h1 style="margin:0 0 8px;font-size:22px">One tap to get your plan by email</h1><p>Tap below to confirm this is your email. We'll send your plan with a printable PDF and a fridge checklist, and the same link lets you come back and update it.</p>${button(link, "Confirm and send my plan")}<p>${muted("This link expires in 7 days. If you didn't ask for a plan, you can ignore this email and you won't hear from us again.", 13)}</p>`;
+  const body = `<h1 style="margin:0 0 8px;font-size:22px">One tap to get your plan by email</h1><p>Tap below to confirm this is your email. We'll send your plan with a printable PDF and a fridge checklist. This link works once; after that, you can sign in from any device with a new one-time link.</p>${button(link, "Confirm and send my plan")}<p>${muted("This link expires in 7 days. If you didn't ask for a plan, you can ignore this email. We may send one reminder.", 13)}</p>`;
   return {
     subject: "Confirm your email to get your plan",
     html: shell("Confirm your email", body, meta),
-    text: `One tap to get your plan by email\n\nConfirm this is your email and we'll send your plan with a printable PDF and a fridge checklist:\n${link}\n\nThis link expires in 7 days. If you didn't ask for a plan, you can ignore this email.\n\n${textFooter(meta)}`,
+    text: `One tap to get your plan by email\n\nConfirm this is your email and we'll send your plan with a printable PDF and a fridge checklist:\n${link}\n\nThis link expires in 7 days. If you didn't ask for a plan, you can ignore this email. We may send one reminder.\n\n${textFooter(meta)}`,
   };
 }
 
@@ -302,7 +302,7 @@ export type FollowupKind = "day1" | "day3" | "day30" | "winter" | "hurricane";
 export const FOLLOWUP_COPY: Record<FollowupKind, { subject: string; h: string; p: string[] }> = {
   day1: { subject: "Your first 3 steps", h: "Your first 3 steps", p: ["Most of your plan can wait. Start with the first 3 steps at the top of your plan.", "You don't need to do them all today. One is a good start."] },
   day3: { subject: "A quick check-in on your plan", h: "A quick check-in", p: ["Three days ago you made your plan. How is the This week list going?", "If you have a few minutes today, test your CO alarms or start on your first 3 days of water."] },
-  day30: { subject: "Next in your plan: power and food", h: "Next: power and food", p: ["It's been a month. When Phase 1 (CO alarms, water, heat) is done, Phase 2 is power and food.", "Your plan has the food list and fuel math worked out for your household."] },
+  day30: { subject: "Next in your plan: power and food", h: "Next: power and food", p: ["It's been a month. When Phase 1 (CO alarms, water, heat) is done, Phase 2 is power and food.", "Your plan has the food list worked out for your household and, if you plan to run a generator, the fuel math."] },
   winter: { subject: `Your ${BRAND.name} winter check`, h: "Winter check", p: ["Cold weather is coming. Test CO alarms, check your heat plan and warm room, insulate exposed pipes, and refresh propane and sleeping bags.", "Never run a generator or grill indoors or in a garage."] },
   hurricane: { subject: "Hurricane season: a quick check", h: "Hurricane season check", p: ["Hurricane season runs June 1 – November 30. Check your evacuation zone, window protection, insurance and fuel, and keep go-bags ready."] },
 };
