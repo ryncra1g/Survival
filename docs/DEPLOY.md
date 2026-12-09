@@ -3,8 +3,8 @@
 One path: **Vercel (Pro plan, needed for commercial use) + Supabase + Resend + Cloudflare Turnstile.** Do the steps in order. The owner-only steps are marked **(owner)**.
 
 ## 0. Before anything
-1. **(owner)** Choose the final product name. Set `NEXT_PUBLIC_BRAND_NAME` (build-time). The production build refuses the working name on Vercel (`VERCEL_ENV=production`) and on other hosts when `DEPLOY_ENV=production` (`next.config.ts`).
-2. **(owner)** Set `NEXT_PUBLIC_LEGAL_NAME` and `MAILING_ADDRESS`. Have a lawyer review `/terms` and `/privacy`.
+1. **(owner)** The product name is **Porchlight Prep** (chosen 2026-12-09; `docs/naming/DECISION.md`). It is also the built-in default in `lib/brand.ts`, but set `NEXT_PUBLIC_BRAND_NAME=Porchlight Prep` in the build environment so it is explicit (it is read at build time). Check a local `.env.local` does not still override it. The production build refuses the retired working name "ReadyPlan" on Vercel (`VERCEL_ENV=production`) and on other hosts when `DEPLOY_ENV=production` (`next.config.ts`). Website only for now; open name items (domain, handles, attorney review) are in `docs/naming/DECISION.md`.
+2. **(owner)** Set `NEXT_PUBLIC_LEGAL_NAME` (needs the owner's legal name; until then the Terms say "the operator of Porchlight Prep") and `MAILING_ADDRESS`. Have a lawyer review `/terms` and `/privacy` (questions are in `docs/legal/COUNSEL_QUESTIONS.md`).
 3. Run `/release-check` (lint, tests, readiness, build, e2e, smoke, links, reviews) on the commit you will deploy.
 
 ## 1. Supabase
@@ -25,8 +25,10 @@ Create a widget for the domain. Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNST
 ## 4. Vercel
 1. Import the repo. Set every variable below, then deploy and attach the domain.
 2. **`APP_URL` must start with `https://`** (session cookies are Secure only then). Check: `APP_URL=https://<domain> npx tsx scripts/check-app-url.ts` must not print FAIL.
-3. The daily job is in `vercel.json` (`/api/cron/emails`, 15:17 UTC). Vercel sends `Authorization: Bearer $CRON_SECRET`, so `CRON_SECRET` must be set.
-4. Feature flags `ACCOUNTS_ENABLED` and `DIY_TIPS_ENABLED` stay `false` until you decide otherwise.
+3. **Schedule the daily job.** It is in `vercel.json` (`/api/cron/emails`, 15:17 UTC). Vercel sends `Authorization: Bearer $CRON_SECRET`, so `CRON_SECRET` must be set (without it the route answers 401 and nothing runs). This one job sends the follow-up emails **and does the 30-day deletion of plans with no confirmed email, the purge of unconfirmed sign-ups, and the 12-month email-record purge**. The Privacy and Terms promise ("30 days after you last used it") is not true until it runs. On a non-Vercel host, schedule a daily `GET` with that header. Confirm in the Vercel cron log after the first day (the JSON reply shows `purgedAnonymous`, `purgedUnconfirmed`, `purgedEmailEvents`).
+4. Feature flags `ACCOUNTS_ENABLED` and `DIY_TIPS_ENABLED` stay **off** (`false`, or unset) until you decide otherwise. Check both in the Vercel environment before the first deploy.
+5. **Encryption key.** Set `APP_ENCRYPTION_KEY` (32+ random bytes) before the first plan is saved, and keep a copy somewhere safe and separate: if it is lost or changed, every stored answer, plan and communications-plan entry becomes unreadable.
+6. **Supabase row-level security.** `0001_init` enables RLS on all eight tables with no policies, so the public (anon) key can read nothing; only the server's service-role key reads the database. In the Supabase dashboard confirm RLS shows **enabled** on every table, never put the service-role key in a `NEXT_PUBLIC_` variable, and do not add anon policies.
 
 ### Variables (from `.env.example`)
 | Variable | Needed in production | Notes |
@@ -37,16 +39,16 @@ Create a widget for the domain. Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNST
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | yes | empty = demo file store (never in production) |
 | `RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET`, `EMAIL_FROM` | yes | empty key = emails go to `.data/outbox` |
 | `MAILING_ADDRESS` | yes | CAN-SPAM footer |
-| `NEXT_PUBLIC_BRAND_NAME` | yes | final name; build-time |
-| `NEXT_PUBLIC_LEGAL_NAME` | yes | shown in the Terms |
+| `NEXT_PUBLIC_BRAND_NAME` | yes | `Porchlight Prep`; build-time |
+| `NEXT_PUBLIC_LEGAL_NAME` | yes | the owner's legal name; shown in the Terms; not set yet |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | yes | |
 | `ADMIN_EMAILS` | yes | who may open `/admin` |
 | `CRON_SECRET` | yes | |
 | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | optional | without a key the template wording is used |
-| `OWNER_ALERT_EMAIL` | optional | error alerts; empty = off |
-| `CRON_HEARTBEAT_URL` | optional | see `docs/MONITORING.md` |
+| `OWNER_ALERT_EMAIL` | recommended | error alerts (route, time, error; no personal data); empty = off |
+| `CRON_HEARTBEAT_URL` | recommended | the daily job pings it after it runs, so a monitor notices if it stops; see `docs/MONITORING.md` |
 | `DEPLOY_ENV` | other hosts only | `production` on a non-Vercel host |
-| `ACCOUNTS_ENABLED`, `DIY_TIPS_ENABLED` | no | leave `false` |
+| `ACCOUNTS_ENABLED`, `DIY_TIPS_ENABLED` | no | leave off (`false`) |
 
 ## 5. After the first deploy
 1. Open `https://<domain>/api/health` (expect `{"ok":true}`) and set up the uptime monitor and heartbeat in `docs/MONITORING.md`.
