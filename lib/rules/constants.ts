@@ -279,3 +279,6 @@ export function mergeConstants(overrides: unknown): RuleConstants {
   const merged = isObj(overrides) ? merge(DEFAULT_CONSTANTS, overrides) : DEFAULT_CONSTANTS;
   return RuleConstantsSchema.parse(merged) as RuleConstants;
 }
+
+/** The food-safety temperature the guides quote: refrigerated perishables that have warmed to this or above are thrown out (FoodSafety.gov; Ready.gov power outages). Not a plan quantity; a named fact so no page types it. */
+export const FOOD_COLD_LIMIT_F = 40;
