@@ -6,6 +6,7 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import GuidesIndex from "@/app/guides/page";
 import { GuidePage } from "@/components/GuidePage";
+import { menuItems } from "@/lib/menu";
 import { LABELS } from "@/lib/answers/schema";
 import { GUIDES, guidePath } from "@/lib/guides";
 import { citedItems, pageText, uncitedText } from "@/lib/guides/collect";
@@ -51,7 +52,7 @@ const SAFETY_WORDS = /\b(never|always|must|unsafe|danger\w*|safe|safely|boil\w*|
 
 describe("guides: structure", () => {
   it("has guides, with unique slugs, titles and descriptions", () => {
-    expect(GUIDES.length).toBeGreaterThanOrEqual(3);
+    expect(GUIDES).toHaveLength(10);
     for (const k of ["slug", "title", "description"] as const) expect(new Set(GUIDES.map((g) => g[k])).size).toBe(GUIDES.length);
   });
   it.each(GUIDES.map((g) => [g.slug] as const))("%s renders with one h1, a Sources list, Last reviewed and a Build my plan button", (slug) => {
@@ -71,6 +72,19 @@ describe("guides: structure", () => {
     expect(html.match(/<h1[ >]/g)).toHaveLength(1);
     for (const g of GUIDES) expect(html).toContain(`href="${guidePath(g.slug)}"`);
     expect(html).toContain("Last reviewed:");
+  });
+  it("every related guide exists, and every guide is linked from another", () => {
+    const slugs = new Set(GUIDES.map((g) => g.slug));
+    for (const g of GUIDES) {
+      expect(g.related.length, g.slug).toBeGreaterThan(0);
+      for (const r of g.related) expect(slugs.has(r), `${g.slug} -> ${r}`).toBe(true);
+    }
+    for (const g of GUIDES) expect(GUIDES.some((o) => o !== g && o.related.includes(g.slug)), `nothing links to ${g.slug}`).toBe(true);
+  });
+  it("the menu, the footer and About link to /guides", () => {
+    expect(menuItems({ signedIn: false, accounts: false })).toContainEqual({ label: "Guides", href: "/guides" });
+    expect(readFileSync("app/layout.tsx", "utf8")).toContain('href="/guides"');
+    expect(readFileSync("app/about/page.tsx", "utf8")).toContain('href="/guides"');
   });
   it("the sitemap lists /guides and every guide, and robots allows them", () => {
     const urls = sitemap().map((s) => s.url);

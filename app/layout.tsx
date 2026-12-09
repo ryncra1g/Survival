@@ -45,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p className="flex flex-wrap gap-x-4 gap-y-1">
               <Link href="/privacy" className="tap -mx-2 px-2 underline">Privacy</Link>
               <Link href="/terms" className="tap -mx-2 px-2 underline">Terms</Link>
+              <Link href="/guides" className="tap -mx-2 px-2 underline">Guides</Link>
               <Link href="/sources" className="tap -mx-2 px-2 underline">Sources &amp; safety</Link>
               <Link href="/account#data" className="tap -mx-2 px-2 underline">Export or delete my data</Link>
               <a href="https://www.ready.gov" className="tap -mx-2 px-2 underline" rel="noopener">Ready.gov</a>
