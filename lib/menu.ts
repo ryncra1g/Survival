@@ -9,6 +9,7 @@ export type MenuState = { signedIn: boolean; accounts: boolean };
 
 export const VISITOR_ITEMS: { label: string; href: string }[] = [
   { label: "Help", href: "/help" },
+  { label: "Guides", href: "/guides" },
   { label: "About", href: "/about" },
   { label: "Sources & safety", href: "/sources" },
   { label: "Terms", href: "/terms" },
