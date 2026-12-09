@@ -254,9 +254,11 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await land.locator("summary").click();
   await expect(land.getByRole("button", { name: "Add land to my plan" })).toBeDisabled();
   await land.getByLabel(/This is land I own, or the owner has said I can use it/).check();
+  // Wait for the real save (the debounced recompute that carries rawLand: true), not a fixed sleep.
+  const landSaved = page.waitForResponse((r) => r.request().method() === "POST" && r.url().endsWith("/recompute") && r.ok() && (r.request().postData() ?? "").includes('"rawLand":true'));
   await land.getByRole("button", { name: "Add land to my plan" }).click();
   await expect(land.getByRole("button", { name: "Remove land from my plan" })).toBeVisible();
-  await page.waitForTimeout(1500);
+  await landSaved;
   await page.reload();
   await page.getByTestId("raw-land-addon").locator("summary").click();
   await expect(page.getByTestId("raw-land-addon").getByRole("button", { name: "Remove land from my plan" })).toBeVisible();
