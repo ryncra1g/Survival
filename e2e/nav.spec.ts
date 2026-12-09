@@ -31,6 +31,10 @@ async function quickPlan(page: Page): Promise<string> {
   await page.getByRole("button", { name: "Build my free plan" }).click();
   await expect(page).toHaveURL(/\/q\//);
   const id = page.url().split("/q/")[1];
+  // Leave the questionnaire page first: its own draft autosave (empty here) must not land after the build and replace the answers.
+  // (Left on that page, the first live change on the new plan was refused with "This plan can't be updated" about one run in three.)
+  await page.goto("/help");
+  await page.waitForLoadState("networkidle");
   const r = await page.request.post(`/api/questionnaire/${id}/generate`, { data: { answers: SAMPLE, consent: { terms: true, health: true } }, headers: O });
   expect(r.status()).toBe(200);
   return (await r.json()).planId;
@@ -124,10 +128,10 @@ test.describe("phone, 375px: bottom tab bar", () => {
     await page.setViewportSize(SIZE);
     await page.goto(`/plan/${planId}#supplies`);
     await page.locator("details#water").evaluate((d) => ((d as HTMLDetailsElement).open = true));
-    const rebuilt = page.waitForResponse((r) => r.url().endsWith("/recompute") && r.request().method() === "POST");
+    const rebuilt = page.waitForResponse((r) => r.url().endsWith("/recompute") && r.request().method() === "POST" && r.ok() && (r.request().postData() ?? "").includes('"waterFilter":"household"'));
     await page.locator("details#water").getByTestId("water-filter-control").getByRole("button", { name: /^Household filter/ }).click();
     await expect(page.locator("details#water").getByTestId("water-filter-control").getByRole("button", { name: /^Household filter/ })).toHaveAttribute("aria-pressed", "true");
-    await rebuilt; // the plan is rebuilt (the first save on a new plan can be answered "changed elsewhere", and the page then reloads: either way the address must keep the section)
+    await rebuilt; // the plan is rebuilt: the first save on a new plan succeeds
     await page.waitForLoadState("networkidle"); // ...and the page refreshed
     await expect(page).toHaveURL(/#supplies$/);
     await page.reload();
