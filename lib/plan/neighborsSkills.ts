@@ -67,6 +67,10 @@ export function neighborContactsTable(): Block {
   };
 }
 
+/** One line under the blank box: why it saves nothing while the communications plan does (FACTCHECK NB-6). */
+export const NEIGHBOR_SAVE_POINTER =
+  "Want your contacts saved with your plan? The communications plan, in \"Communications, cash & documents\", saves names, phone numbers and meeting places, encrypted with your plan. This box saves nothing.";
+
 export function skillSteps(cp: ComputedPlan): NeighborStep[] {
   const a = cp.answers;
   const apt = a.homeType === "apartment";

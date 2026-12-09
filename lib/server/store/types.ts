@@ -100,6 +100,11 @@ export interface Store {
   createQuestionnaire(q: Omit<QuestionnaireRow, "id" | "created_at" | "updated_at">): Promise<QuestionnaireRow>;
   getQuestionnaire(id: string): Promise<QuestionnaireRow | null>;
   updateQuestionnaire(id: string, patch: Partial<Pick<QuestionnaireRow, "answers" | "complete" | "user_id">>): Promise<void>;
+  /**
+   * Records that the plan built from this questionnaire was used (opened, checked off, edited), which restarts the
+   * 30-day clock for plans with no confirmed email. Writes at most once an hour per questionnaire.
+   */
+  touchQuestionnaire(id: string): Promise<void>;
   /** Privacy: remove questionnaires (and their plans) never linked to an email after N days. Returns count. */
   deleteStaleAnonQuestionnaires(olderThanDays: number): Promise<number>;
   listQuestionnaires(userId: string): Promise<QuestionnaireRow[]>;

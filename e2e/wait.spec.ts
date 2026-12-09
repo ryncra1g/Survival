@@ -31,9 +31,7 @@ test("a long wait shows the mark after about 400 ms: no words, one status line, 
   const t0 = Date.now();
   await page.getByRole("button", { name: "Build my plan" }).click();
   const mark = page.getByTestId("wait-mark");
-  await expect(mark).toHaveCount(0); // not at once
-  await page.waitForTimeout(150);
-  await expect(mark).toHaveCount(0);
+  await expect(mark).toHaveCount(0); // not at once (and "appeared" below must be at least 350 ms, so it was not there before then either)
   await expect(mark).toBeVisible({ timeout: 2000 });
   const appeared = Date.now() - t0;
   expect(appeared).toBeGreaterThanOrEqual(350);
@@ -68,8 +66,18 @@ test("under reduced motion it is a still mark", async ({ page }) => {
 
 test("a quick wait shows no mark at all", async ({ page }) => {
   await atLastScreen(page, 0);
+  // Record the mark if it is ever put on the page (sessionStorage survives the move to the plan page), then wait for the build to finish.
+  await page.evaluate(() => {
+    sessionStorage.removeItem("markSeen");
+    new MutationObserver(() => {
+      if (document.querySelector("[data-testid=wait-mark]")) sessionStorage.setItem("markSeen", "1");
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  });
+  const built = page.waitForResponse((r) => r.url().includes("/api/questionnaire/") && r.url().endsWith("/generate"));
   await page.getByRole("button", { name: "Build my plan" }).click();
-  await page.waitForTimeout(250);
+  await built;
+  await page.waitForURL((u) => u.pathname.startsWith("/plan/"));
+  expect(await page.evaluate(() => sessionStorage.getItem("markSeen"))).toBeNull();
   await expect(page.getByTestId("wait-mark")).toHaveCount(0);
 });
 

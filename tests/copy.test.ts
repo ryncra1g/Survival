@@ -65,7 +65,7 @@ describe("copy never calls the amounts exact (UX-2)", () => {
     expect(hits).toEqual([]);
   });
   it("the front page uses the agreed line, and the estimates wording stays", () => {
-    expect(readFileSync("components/Landing.tsx", "utf8")).toContain("Amounts worked out for your household, with the math shown");
+    expect(readFileSync("components/Landing.tsx", "utf8")).toContain("Amounts worked out for your household, and the key numbers show their math");
     expect(readFileSync("lib/plan/document.ts", "utf8")).toMatch(/Quantities are planning estimates/);
   });
   it("built plans and emails don't say exact amounts either", async () => {

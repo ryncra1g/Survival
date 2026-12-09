@@ -7,6 +7,10 @@ const O = { origin: "http://localhost:3100" };
 async function pick(page: Page, name: string | RegExp) {
   await page.getByRole("button", { name, exact: typeof name === "string" }).first().click();
 }
+/** The autosave the next action triggers (the plan's own recompute, or the checks), so a test waits for the real save, not a timer. Start it before the click and await it after. */
+const saved = (page: Page, tail: "recompute" | "checks", has: string) =>
+  page.waitForResponse((r) => r.url().endsWith(`/${tail}`) && ["POST", "PUT"].includes(r.request().method()) && r.ok() && (r.request().postData() ?? "").includes(has));
+
 const next = (page: Page) => page.getByRole("button", { name: /^(Next|Build my plan)$/ }).click();
 
 /** Start a plan from the front page and build it via the API (same cookies). Returns the plan id. */
@@ -17,7 +21,7 @@ async function quickPlan(page: Page): Promise<string> {
   const id = page.url().split("/q/")[1];
   // Leave the questionnaire page first: its draft autosave (empty here) must not land after the build and replace the answers.
   await page.goto("/help");
-  await page.waitForTimeout(500);
+  await page.waitForLoadState("networkidle"); // nothing from the questionnaire page is still in flight
   const r = await page.request.post(`/api/questionnaire/${id}/generate`, { data: { answers: SAMPLE, consent: { terms: true, health: true } }, headers: O });
   expect(r.status()).toBe(200);
   return (await r.json()).planId;
@@ -180,6 +184,7 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await expect(coCard.getByTestId("buy-note")).toContainText("As an Amazon Associate I earn from qualifying purchases.");
 
   // Ticking a Next-up step shows Undo, counts toward this week, and the next step moves up
+  const doneSaved = saved(page, "checks", "true");
   await dash.getByRole("checkbox", { name: /^Done: Test or install CO alarms/ }).check();
   await expect(dash.getByRole("button", { name: "Undo" })).toBeVisible();
   await expect(dash.getByTestId("stage-progress")).toHaveText(/^1 of \d+ done$/);
@@ -189,10 +194,12 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await expect(overview.getByTestId("overall-progress")).toHaveCount(0);
   await overview.getByText("Shopping list").click();
   const gearTotal = await overview.locator("#shopping").getByRole("checkbox").count();
+  const ownedSaved = saved(page, "recompute", "co-alarm");
   await overview.getByRole("checkbox", { name: "I have: Carbon monoxide alarm" }).check();
   await expect(overview.getByTestId("overall-progress")).toContainText(`You have 1 of ${gearTotal} gear items`);
   await expect(page.getByRole("link", { name: /^Buy carbon monoxide alarm/ })).toHaveCount(0);
-  await page.waitForTimeout(800);
+  await ownedSaved;
+  await doneSaved;
   await page.reload();
   await expect(page.getByTestId("plan-overview").getByTestId("overall-progress")).toContainText(`You have 1 of ${gearTotal} gear items`);
   await expect(page.getByTestId("dashboard").getByTestId("stage-progress")).toHaveText(/^1 of \d+ done$/);
@@ -213,6 +220,7 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await expect(spend.getByRole("button", { name: "Premium" })).toHaveAttribute("aria-pressed", "true");
   await expect(spend.getByTestId("running-total")).not.toHaveText(before);
   const stageFilter = () => page.locator("[data-panel]:not([hidden])").getByTestId("stage-filter"); // directly under the navigation, at the top of each section
+  const stageSaved = saved(page, "checks", "stage-d3");
   await stageFilter().getByRole("button", { name: "3 days" }).click();
   await expect(stageFilter().getByRole("button", { name: "3 days" })).toHaveAttribute("aria-pressed", "true");
   // the shorter lists are views: marking what you have is done on the plan's own list
@@ -220,7 +228,7 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await expect(page.getByTestId("view-only")).toBeVisible();
   await expect(page.locator("#shopping").getByRole("checkbox").first()).toBeDisabled();
   // the list you chose (3 days) is saved with the plan, so the PDF, fridge sheet and email use it, and it survives a reload
-  await page.waitForTimeout(1500);
+  await stageSaved;
   await page.reload();
   await expect(stageFilter().getByRole("button", { name: "3 days" })).toHaveAttribute("aria-pressed", "true");
   await spend.getByRole("button", { name: "Go further: plan for 30 days" }).click();
@@ -239,9 +247,10 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await expect(sp.getByTestId("space-line")).toContainText(/^About .*water containers? .*\(about [\d.]+ cubic feet\)\. Your 3-day kit: /);
   await expect(sp.getByRole("switch", { name: /Short on space/ })).toHaveAttribute("aria-checked", "false");
   await expect(sp.getByTestId("kit-first")).toHaveCount(0);
+  const spaceSaved = saved(page, "recompute", '"shortOnSpace":true');
   await sp.getByRole("switch", { name: /Short on space/ }).click();
   await expect(sp.getByRole("switch", { name: /Short on space/ })).toHaveAttribute("aria-checked", "true");
-  await page.waitForTimeout(1500);
+  await spaceSaved;
   await page.reload();
   await expect(page.getByTestId("spending").getByRole("switch", { name: /Short on space/ })).toHaveAttribute("aria-checked", "true");
   await expect(page.getByTestId("kit-first")).toContainText("Start with your 3-day kit");
@@ -281,15 +290,20 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   // PR 3: the water filter is a control on the Water card, starting at None; choosing one rebuilds the plan and survives a reload.
   const wf = page.locator("details#water").getByTestId("water-filter-control");
   await expect(wf.getByRole("button", { name: /^None/ })).toHaveAttribute("aria-pressed", "true");
+  const filterSaved = saved(page, "recompute", '"waterFilter":"household"');
   await wf.getByRole("button", { name: /^Household filter/ }).click();
   await expect(wf.getByRole("button", { name: /^Household filter/ })).toHaveAttribute("aria-pressed", "true");
-  await page.waitForTimeout(1500);
+  await filterSaved;
   await page.reload();
   await page.locator("details#water > summary").click();
   await expect(page.locator("details#water").getByTestId("water-filter-control").getByRole("button", { name: /^Household filter/ })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("details#water")).toContainText("You already have a household filter");
+  const noneSaved = saved(page, "recompute", '"waterFilter":"none"');
   await page.locator("details#water").getByTestId("water-filter-control").getByRole("button", { name: /^None/ }).click();
   await expect(page.locator("details#water").getByTestId("water-filter-control").getByRole("button", { name: /^None/ })).toHaveAttribute("aria-pressed", "true");
+  // The rebuild refreshes the page and can put the address (and so the selected tab) back to #supplies. Let it finish before the tab clicks below: a late refresh was the cause of the occasional "Do now is not selected" failure.
+  await noneSaved;
+  await page.waitForLoadState("networkidle");
   const waterBox = await page.locator("details#water").boundingBox();
   expect(waterBox!.width).toBeGreaterThan(300); // an opened card spans the full row
   await page.locator("details#water > summary").click();
@@ -312,9 +326,10 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   // UX-13: the high-hazard step comes first now, so find the CO step by its text
   const coBox = page.locator("details#priorities label", { hasText: /^Test or install CO alarms/ }).locator("input[type=checkbox]");
   await expect(coBox).toBeChecked();
+  const tickSaved = saved(page, "checks", "true");
   await page.locator("details#priorities input[type=checkbox]").first().check();
   await expect(page.locator("details#priorities").getByText(/^2 of \d+ done/).first()).toBeVisible();
-  await page.waitForTimeout(800);
+  await tickSaved;
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.locator("details#priorities").evaluate((d) => ((d as HTMLDetailsElement).open = true));
@@ -548,7 +563,7 @@ test("D4 places page: the typed address is printed but never sent anywhere", asy
   await page.emulateMedia({ media: "print" });
   await expect(page.getByTestId("places-print")).toContainText(SENTINEL);
   await page.emulateMedia({ media: "screen" });
-  await page.waitForTimeout(500);
+  await page.waitForLoadState("networkidle"); // anything that was going to be sent has gone
   expect(sent.some((s) => s.includes("Evergreen") || s.includes("742%20Evergreen"))).toBe(false);
 });
 
@@ -595,7 +610,7 @@ test("UX-9: every control on the plan page is at least 44px tall (or has a 44px 
   await page.locator("[data-testid=dashboard] details, [data-testid=plan-overview] details").evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));
   await page.getByTestId("compare-options").locator("details").evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));
   await page.getByTestId("share-menu").locator("summary").first().click();
-  await page.waitForTimeout(300);
+  await expect(page.getByTestId("share-menu")).toHaveAttribute("open", "");
   const small = await page.evaluate(() => {
     const out: string[] = [];
     const els = document.querySelectorAll("a[href], button, summary, input:not([type=hidden]), select, textarea, [role=button]");

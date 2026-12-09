@@ -4,7 +4,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { catIn, catOut, type CatalogDb } from "@/lib/catalog/db";
 import { env } from "../env";
 import { seal, unseal, type Sealed } from "../crypto";
-import { clickCounts } from "./file";
+import { clickCounts, TOUCH_MIN_MS } from "./file";
 import { canonicalCatalogOrder } from "@/lib/catalog/order";
 import type { EmailEventRow, PlanRow, QuestionnaireRow, RuleConstantsRow, Stats, Store, TokenRow, UserRow } from "./types";
 import { AI_COPY_EVENT } from "./types";
@@ -95,6 +95,10 @@ export const supabaseStore: Store = {
     if (patch.complete !== undefined) row.complete = patch.complete;
     if (patch.user_id !== undefined) row.user_id = patch.user_id;
     must(await db().from("questionnaires").update(row).eq("id", id));
+  },
+  async touchQuestionnaire(id) {
+    // Conditional update: only rows not touched in the last hour, so a busy page doesn't write on every request.
+    must(await db().from("questionnaires").update({ updated_at: new Date().toISOString() }).eq("id", id).lt("updated_at", new Date(Date.now() - TOUCH_MIN_MS).toISOString()));
   },
   async deleteStaleAnonQuestionnaires(days) {
     const cutoff = new Date(Date.now() - days * 86_400_000).toISOString();

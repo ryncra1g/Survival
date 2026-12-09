@@ -34,7 +34,7 @@ export function Landing({ cta, footer, sampleLink }: { cta: ReactNode; footer?: 
         <ol className="mt-3 grid gap-3 sm:grid-cols-3">
           {[
             ["A few quick questions", "Your ZIP, who lives with you, your home, heat and water. No sign-up."],
-            ["Get your plan right away", "Amounts worked out for your household, with the math shown, plus a checklist of what to do this week, this month and later, and steps for your area's hazards."],
+            ["Get your plan right away", "Amounts worked out for your household, and the key numbers show their math, plus a checklist of what to do this week, this month and later, and steps for your area's hazards."],
             ["Buy only what you're missing", "A shopping list in priority order at the spending level you choose, from Essential to Premium. Mark what you already have and it drops off the list."],
           ].map(([t, d], i) => (
             <li key={t} className="card p-4">

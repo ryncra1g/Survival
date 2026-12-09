@@ -19,7 +19,17 @@ export async function canAccessQuestionnaire(s: Session | null, q: Questionnaire
   return q.session_nonce === s.nonce && (await nonceStillCounts(q.user_id)); // the browser session that created it
 }
 
+/**
+ * Every way into a plan (opening it, check-offs, inventory, communications plan, recompute, downloads) comes through
+ * here, so an allowed visit is where "last used" is recorded for the 30-day retention clock (Store.touchQuestionnaire).
+ */
 export async function loadPlanFor(s: Session | null, planId: string): Promise<PlanRow | null> {
+  const p = await loadPlanForInner(s, planId);
+  if (p) await store.touchQuestionnaire(p.questionnaire_id);
+  return p;
+}
+
+async function loadPlanForInner(s: Session | null, planId: string): Promise<PlanRow | null> {
   if (!s || !isId(planId)) return null;
   const p = await store.getPlan(planId);
   if (!p) return null;
