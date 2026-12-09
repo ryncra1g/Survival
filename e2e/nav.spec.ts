@@ -124,9 +124,11 @@ test.describe("phone, 375px: bottom tab bar", () => {
     await page.setViewportSize(SIZE);
     await page.goto(`/plan/${planId}#supplies`);
     await page.locator("details#water").evaluate((d) => ((d as HTMLDetailsElement).open = true));
+    const rebuilt = page.waitForResponse((r) => r.url().endsWith("/recompute") && r.request().method() === "POST");
     await page.locator("details#water").getByTestId("water-filter-control").getByRole("button", { name: /^Household filter/ }).click();
     await expect(page.locator("details#water").getByTestId("water-filter-control").getByRole("button", { name: /^Household filter/ })).toHaveAttribute("aria-pressed", "true");
-    await page.waitForTimeout(2000); // the plan is rebuilt and the page refreshed
+    await rebuilt; // the plan is rebuilt (the first save on a new plan can be answered "changed elsewhere", and the page then reloads: either way the address must keep the section)
+    await page.waitForLoadState("networkidle"); // ...and the page refreshed
     await expect(page).toHaveURL(/#supplies$/);
     await page.reload();
     await expect(page.getByRole("tab", { name: "Supplies" })).toHaveAttribute("aria-selected", "true");

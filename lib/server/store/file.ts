@@ -31,6 +31,8 @@ interface DB {
 
 const FILE = path.join(process.env.READYPLAN_DATA_DIR || path.join(process.cwd(), ".data"), "db.json");
 const now = () => new Date().toISOString();
+/** A plan in use is recorded at most this often (see Store.touchQuestionnaire). */
+export const TOUCH_MIN_MS = 3_600_000;
 
 export function clickStats(events: { type: string; provider_id: string | null }[]) {
   const counts = new Map<string, number>();
@@ -140,6 +142,14 @@ export const fileStore: Store = {
       if (patch.complete !== undefined) q.complete = patch.complete;
       if (patch.user_id !== undefined) q.user_id = patch.user_id;
       q.updated_at = now();
+    });
+  },
+  async touchQuestionnaire(id) {
+    const q = load().questionnaires.find((x) => x.id === id);
+    if (!q || Date.now() - Date.parse(q.updated_at) < TOUCH_MIN_MS) return;
+    tx((db) => {
+      const row = db.questionnaires.find((x) => x.id === id);
+      if (row) row.updated_at = now();
     });
   },
   async deleteStaleAnonQuestionnaires(days) {

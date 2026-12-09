@@ -2760,6 +2760,13 @@
           "kind": "know"
         },
         {
+          "type": "bullets",
+          "items": [
+            "Want your contacts saved with your plan? The communications plan, in \"Communications, cash & documents\", saves names, phone numbers and meeting places, encrypted with your plan. This box saves nothing."
+          ],
+          "kind": "know"
+        },
+        {
           "type": "help",
           "buy": [],
           "links": [
@@ -8519,6 +8526,13 @@
                   "kind": "know"
                 },
                 {
+                  "type": "bullets",
+                  "items": [
+                    "Want your contacts saved with your plan? The communications plan, in \"Communications, cash & documents\", saves names, phone numbers and meeting places, encrypted with your plan. This box saves nothing."
+                  ],
+                  "kind": "know"
+                },
+                {
                   "type": "help",
                   "buy": [],
                   "links": [
@@ -13454,6 +13468,13 @@
                     ]
                   ],
                   "blank": true,
+                  "kind": "know"
+                },
+                {
+                  "type": "bullets",
+                  "items": [
+                    "Want your contacts saved with your plan? The communications plan, in \"Communications, cash & documents\", saves names, phone numbers and meeting places, encrypted with your plan. This box saves nothing."
+                  ],
                   "kind": "know"
                 },
                 {

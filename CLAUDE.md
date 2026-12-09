@@ -13,7 +13,7 @@ optionally emails it, and can buy gear through tracked affiliate links. See READ
   back-feeding, no medication dosing, no weapons/tactical content. Required safety text is inserted by code.
   Any change to plan text must keep `npm test` (incl. the 300-household fuzz) passing.
 - **Amazon affiliate links never go in emails or PDFs** (`lib/affiliate.ts` `isAmazon`). Buy links go through `/go/<itemId>`.
-- **Privacy:** ZIP only, no diagnoses, no free-text answers; answers/plans are encrypted (`lib/server/crypto.ts`);
+- **Privacy:** ZIP only, no diagnoses, and no free-text answers in the questionnaire. The one place people type text is the communications plan on the plan page: contact names and phone numbers, meeting places and school pickup. It is stored in the plan's sealed `inventory` column (`lib/plan/comms.ts`), encrypted with the plan, and never goes in an email, the AI writer, `aiSummary` or marketing. The Neighbors box saves nothing (a blank print box). Answers/plans are encrypted (`lib/server/crypto.ts`);
   answers never go in URLs. Email is optional; marketing consent is a separate unticked box.
 - **Every answer must change the plan, and the plan must never sell what someone already has.**
   `tests/pathways.test.ts` enforces it (87 single-answer changes + 96 pairwise households covering all

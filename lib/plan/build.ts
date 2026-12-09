@@ -14,7 +14,7 @@ import type { RuleConstants } from "@/lib/rules/constants";
 import { atLeast } from "@/lib/zip/profile";
 import { addHelp } from "./help";
 import { leaveWithSmallChildSteps, smallChildCarryStep, smallChildLeaveRow, smallChildRideText } from "./smallChildren";
-import { GAS_CALLOUT, neighborContactsTable, neighborSteps, skillSteps } from "./neighborsSkills";
+import { GAS_CALLOUT, NEIGHBOR_SAVE_POINTER, neighborContactsTable, neighborSteps, skillSteps } from "./neighborsSkills";
 import { alertLink, evacZoneLink, FEMA_FLOOD_MAP, HOWTO, type OfficialLink } from "@/lib/zip/resources";
 import {
   APARTMENT_GENERATOR_RULE,
@@ -1200,7 +1200,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
     title: "Your neighbors",
     summaryTemplate: "Neighbors are often the closest help, and you may be theirs. A phone number, a simple check-in and a place to meet are enough to start.",
     facts: [],
-    blocks: [check("nb", neighborSteps(cp)), neighborContactsTable()],
+    blocks: [check("nb", neighborSteps(cp)), neighborContactsTable(), { type: "bullets", items: [NEIGHBOR_SAVE_POINTER] }],
   });
   S.push({
     id: "skills",
