@@ -53,3 +53,9 @@ Create a widget for the domain. Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNST
 2. In `/admin`: mark catalog items reviewed; after Amazon Associates approval, paste the tag. Confirm the Associates statement wording on Amazon's page matches `AMAZON_STATEMENT` in `lib/affiliate.ts`.
 3. Smoke on a phone: build a plan, email it, open both PDFs, comms fill-in, delete data.
 4. Run `npm run catalog-health` monthly.
+
+## 6. Session cookie (from PR D: sliding session)
+- The cookie `rp_session` is signed (HMAC with `SESSION_SECRET`), `HttpOnly`, `SameSite=Lax`, and `Secure` when `APP_URL` is https.
+- Signed-in (full) sessions last a fixed 30 days. Anonymous and draft sessions (a plan with no confirmed email) are renewed for another 30 days when the plan is used, at most once a day, and never past `MAX_SESSION_DAYS` (90) from when the session was made (`lib/server/session.ts`). No environment variable controls this; changing it is a code change.
+- Changing `SESSION_SECRET` signs everyone out (anonymous plans stay on the server but stop opening in their browsers until they expire at 30 days of non-use). Keep it stable between deploys.
+- Check after the first deploy: open a plan on the real domain and confirm the cookie has `Secure` and `HttpOnly`.
