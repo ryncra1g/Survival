@@ -11,14 +11,13 @@ committed are `docs/ux/UX_PASS_<date>.md` and `docs/BACKLOG.md`. Everything else
 `.claude/skills/ux-pass/scripts/` in a separate commit on a separate branch, never in the pass's branch.
 
 `<date>` is today in `YYYY-MM-DD`. A second pass on the same day uses `<date>-2` (then `-3`) for `UX_DATE`, the
-`.data/ux/` folder and the report name, so the earlier pass stays intact for "compare with last pass". All commands run from the repo root in Git Bash. Set
-`NEXT_PUBLIC_BRAND_NAME=ReadyReport` in the shell only, as for `/release-check`. Never turn a flag on outside the
+`.data/ux/` folder and the report name, so the earlier pass stays intact for "compare with last pass". All commands run from the repo root in Git Bash. The brand is the default (Porchlight Prep); don't set `NEXT_PUBLIC_BRAND_NAME` unless testing another name. Never turn a flag on outside the
 test-only server below, never touch `.env*` files, migrations or hosting.
 
 ## 0. Setup
 
 ```bash
-DATE=$(date +%F); export UX_DATE=$DATE NEXT_PUBLIC_BRAND_NAME=ReadyReport
+DATE=$(date +%F); export UX_DATE=$DATE
 git switch claude/readyplan-emergency-app-kge8mc && git pull --ff-only
 git switch -c ux-pass/$DATE
 npx next build

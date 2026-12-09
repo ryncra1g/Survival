@@ -214,7 +214,7 @@ ${shoppingHtml(sp, compact)}
   };
 }
 
-/** e.g. "Your Beforehand report is ready: 90-day plan for Long Island" */
+/** e.g. "Your Porchlight Prep report is ready: 90-day plan for Long Island" */
 export function planSubject(doc: PlanDocument, subtitle: string = doc.subtitle): string {
   const [, region, scenario] = subtitle.split(" · ");
   const adj: Record<string, string> = { "3 days": "3-day", "72 hours": "3-day", /* plans saved before the wording change */ "2 weeks": "2-week", "30 days": "30-day", "90 days": "90-day" };

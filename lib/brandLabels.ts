@@ -8,7 +8,7 @@ import { BRAND } from "./brand";
  *   checklist: the two-page printable (fridge) checklist
  *   report:    the plan as a document: the PDFs, the plan email, the Copy-for-AI text
  *
- * Suffixes are lowercase and work for any name ("Beforehand report", "Calm Prep report"). They never say "family".
+ * Suffixes are lowercase and work for any name ("Porchlight Prep report", "Calm Prep report"). They never say "family".
  */
 export function makeLabels(name: string, file: string) {
   return {

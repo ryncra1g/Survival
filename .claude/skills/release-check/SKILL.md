@@ -1,13 +1,14 @@
 ---
 name: release-check
-description: Run ReadyPlan's full pre-release check (types, unit + safety tests, production build, browser tests, 10-household smoke loop, sample + demo rebuild) and report pass/fail. Use before any deploy or when asked "is it ready to ship?".
+description: Run the full pre-release check (types, unit + safety tests, production build, browser tests, 10-household smoke loop, sample + demo rebuild) and report pass/fail. Use before any deploy or when asked "is it ready to ship?".
 ---
 
 # Release check
 
-0. **Name check:** `NEXT_PUBLIC_BRAND_NAME` must be set in the deploy environment to the final product name.
-   If it's unset or "ReadyPlan" (the working name, already used by another emergency-planning app), STOP: a
-   production deploy is not allowed. Everything else below can still run for a preview.
+0. **Name check:** the product name is Porchlight Prep (the default in `lib/brand.ts`; `NEXT_PUBLIC_BRAND_NAME` should be set to it
+   in the deploy environment so it is explicit). If the deploy environment sets `NEXT_PUBLIC_BRAND_NAME` to "ReadyPlan" (the retired
+   working name, already used by another emergency-planning app), STOP: a production deploy is not allowed (`next.config.ts` also
+   refuses it). Everything else below can still run for a preview.
 
 0b. **Address check:** the production `APP_URL` must start with `https://` (session cookies are Secure only on https; see `lib/server/env.ts`).
    Run `APP_URL=<the production APP_URL> npx tsx scripts/check-app-url.ts` (PowerShell: `$env:APP_URL="<the production APP_URL>"; npx tsx scripts/check-app-url.ts`). If it prints FAIL, STOP: a production deploy is not allowed.

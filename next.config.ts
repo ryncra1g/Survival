@@ -1,10 +1,10 @@
 import type { NextConfig } from "next";
 import { usingWorkingName, WORKING_NAME } from "./lib/brand";
 
-// A production deploy must not ship under the working name (another app already uses it).
+// A production deploy must not ship under the retired working name (another app already uses it). The default name is now the chosen one, so this only trips if NEXT_PUBLIC_BRAND_NAME is set back to it.
 // Vercel sets VERCEL_ENV; on other hosts set DEPLOY_ENV=production. Local and preview builds are unaffected.
 if (usingWorkingName && (process.env.VERCEL_ENV === "production" || process.env.DEPLOY_ENV === "production")) {
-  throw new Error(`NEXT_PUBLIC_BRAND_NAME is unset or still "${WORKING_NAME}" (the working name). Set the final product name before a production deploy.`);
+  throw new Error(`NEXT_PUBLIC_BRAND_NAME is set to "${WORKING_NAME}" (the retired working name). Use the chosen product name (or leave it unset) for a production deploy.`);
 }
 
 /**

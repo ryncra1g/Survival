@@ -4,7 +4,7 @@
  * Flags OFF (plus a DIY_TIPS_ENABLED=true copy of household 2). Template writer only (no LLM).
  * Buy IDs are filtered exactly as the web does (components/StepExtras.tsx productIndex / resolveStep / HelpStrip):
  * only items that are buyable products in this plan get a Buy, so nothing the household already has is sold.
- * Run: NEXT_PUBLIC_BRAND_NAME=ReadyReport npx tsx scripts/review-plans.ts
+ * Run: npx tsx scripts/review-plans.ts
  */
 import fs from "node:fs";
 import path from "node:path";

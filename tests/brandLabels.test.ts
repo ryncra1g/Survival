@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { makeLabels } from "@/lib/brandLabels";
-import { WORKING_NAME } from "@/lib/brand";
+import { BRAND, DEFAULT_NAME, WORKING_NAME, usingWorkingName } from "@/lib/brand";
 import { pageTexts, squash } from "./helpers/pdfText";
 import { buildPlan } from "./helpers/build";
 
@@ -15,18 +15,36 @@ const walk = (dir: string): string[] =>
   });
 
 describe("no hard-coded product name", () => {
-  it("app/, components/ and lib/ never spell the working name or a candidate name (except WORKING_NAME in lib/brand.ts)", () => {
+  it("app/, components/ and lib/ never spell the working name or a candidate name (except lib/brand.ts)", () => {
     const root = path.resolve(__dirname, "..");
     const hits: string[] = [];
     for (const d of ["app", "components", "lib"]) {
       for (const f of walk(path.join(root, d))) {
         if (f.endsWith(path.join("lib", "brand.ts"))) continue;
         const text = fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-        if (/ReadyPlan|Beforehand/.test(text)) hits.push(path.relative(root, f));
+        if (/ReadyPlan|Beforehand|Porchlight|ReadyReport|Kinready|First Things/.test(text)) hits.push(path.relative(root, f));
       }
     }
     expect(hits).toEqual([]);
     expect(WORKING_NAME).toBe("ReadyPlan");
+  });
+
+  it("the chosen name is the default, and the retired working name is not in use", () => {
+    expect(DEFAULT_NAME).toBe("Porchlight Prep");
+    // (NEXT_PUBLIC_BRAND_NAME is not set in the unit tests.)
+    expect(BRAND.name).toBe("Porchlight Prep");
+    expect(BRAND.file).toBe("Porchlight-Prep");
+    expect(BRAND.slug).toBe("porchlight-prep");
+    expect(usingWorkingName).toBe(false);
+  });
+
+  it("the production guard still refuses the retired working name when it is set by hand", async () => {
+    vi.stubEnv("NEXT_PUBLIC_BRAND_NAME", "ReadyPlan");
+    vi.resetModules();
+    const b = await import("@/lib/brand");
+    expect(b.usingWorkingName).toBe(true);
+    vi.unstubAllEnvs();
+    vi.resetModules();
   });
 });
 
