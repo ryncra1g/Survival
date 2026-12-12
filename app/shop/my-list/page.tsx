@@ -12,7 +12,7 @@ export default async function MyList() {
   // Every item the shop can show, at any level, so a saved item still appears whichever level it was ticked at. The page sends only
   // names, our own price estimates and /go/ links; the list itself never leaves this browser.
   const seen = new Map<string, ListItem>();
-  for (const need of NEEDS) for (const level of LEVELS) for (const g of await loadShop(need, level)) for (const i of g.items) if (!seen.has(i.id)) seen.set(i.id, { id: i.id, name: i.name, price: i.price, href: i.href, installed: i.installed });
+  for (const need of NEEDS) for (const level of LEVELS) for (const g of await loadShop(need, level)) for (const i of g.items) if (!seen.has(i.id)) seen.set(i.id, { id: i.id, name: i.name, price: i.price, href: i.href, installed: i.installed, group: i.group, excludes: i.excludes, needs: i.needs });
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 space-y-5 leading-relaxed">
       <p className="text-sm text-muted no-print"><Link href="/shop" className="underline tap">All shop lists</Link></p>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { ShopDisclosure } from "@/components/ShopDisclosure";
 import { groupByKit } from "@/lib/catalog/kitGroups";
+import { listWarnings, needHref, type NeedRef } from "@/lib/shop/crossover";
 import { addItem, readList, removeItem, subscribe } from "@/lib/shop/myList";
 
 /** The ids on this browser's list. Empty on the server and on first paint, so the page renders the same either way. */
@@ -44,14 +45,40 @@ export interface ListItem {
   price: string;
   href: string;
   installed: boolean;
+  group?: string;
+  excludes?: string[];
+  /** Every shop list the item is on (for "Covers"). */
+  needs?: NeedRef[];
 }
 
 /** The list view: what was ticked, with Buy links, Print and Build my plan. Items that are no longer in the shop are skipped. */
 export function MyListView({ items }: { items: ListItem[] }) {
   const ids = useList();
   const mine = ids.map((id) => items.find((i) => i.id === id)).filter((i): i is ListItem => !!i);
+  const warnings = listWarnings(mine);
+  const covered = new Map<string, NeedRef>();
+  for (const i of mine) for (const n of i.needs ?? []) covered.set(n.slug, n);
+  const nameOf = (id: string) => mine.find((i) => i.id === id)?.name ?? id;
   return (
     <div className="space-y-4">
+      {covered.size > 0 && (
+        <p data-testid="list-covers">
+          <strong>Covers:</strong>{" "}
+          {[...covered.values()].map((n, k) => (
+            <span key={n.slug}>{k > 0 && ", "}<Link href={needHref(n.slug)} className="underline">{n.title.toLowerCase()}</Link></span>
+          ))}
+        </p>
+      )}
+      {warnings.map((w, k) => (
+        <div key={k} className="rounded-lg border border-line bg-surface p-3 space-y-2" role="note" data-testid="list-warning">
+          <p>{w.text}</p>
+          <p className="flex flex-wrap gap-2 no-print">
+            {w.kind === "double"
+              ? w.ids.map((id) => <button key={id} type="button" className="btn-ghost" aria-label={`Remove ${nameOf(id)} from my list`} onClick={() => removeItem(id)}>Remove {nameOf(id)}</button>)
+              : <button type="button" className="btn-ghost" aria-label={`Remove ${nameOf(w.remove)} from my list`} onClick={() => removeItem(w.remove)}>Remove {nameOf(w.remove)}</button>}
+          </p>
+        </div>
+      ))}
       {mine.length === 0 ? (
         <p className="rounded-lg border border-line bg-surface p-4" role="status">Nothing on your list yet. Choose &ldquo;Add to my list&rdquo; on any shop list and it will show up here.</p>
       ) : (

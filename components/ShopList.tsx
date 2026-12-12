@@ -1,5 +1,7 @@
 "use client";
+import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { needHref, type NeedRef } from "@/lib/shop/crossover";
 import { KitCard } from "@/components/KitCard";
 import { ShopDisclosure } from "@/components/ShopDisclosure";
 import { groupByKit } from "@/lib/catalog/kitGroups";
@@ -17,6 +19,22 @@ function useIds(read: () => string[], sub: (fn: () => void) => () => void): stri
 export const useListIds = () => useIds(readList, subscribe);
 export const useHaveIds = () => useIds(readHave, subscribeHave);
 
+/** "Also helps with: power outage, go-bag" (links to the other lists this item is on). */
+export function Also({ refs }: { refs: NeedRef[] }) {
+  if (!refs.length) return null;
+  return (
+    <p className="text-sm" data-testid="also-helps">
+      Also helps with:{" "}
+      {refs.map((r, k) => (
+        <span key={r.slug}>
+          {k > 0 && ", "}
+          <Link href={needHref(r.slug)} className="underline">{r.title.toLowerCase()}</Link>
+        </span>
+      ))}
+    </p>
+  );
+}
+
 /** One shop row: name, why, our estimate, then "I have this" (kept only in this browser), Add to my list, and one Buy. */
 export function ShopRow({ item: i, have, onList, inKit }: { item: ShopItem; have: boolean; onList: boolean; inKit?: boolean }) {
   const H = inKit ? "h4" : "h3"; // a kit card's own name is the h3, so its parts sit one level below
@@ -28,6 +46,7 @@ export function ShopRow({ item: i, have, onList, inKit }: { item: ShopItem; have
         {i.why !== i.spec && <p className="g-sub">What to look for: {i.spec}</p>}
         <p className="text-sm">{i.price}</p>
         {i.installed && <p className="text-sm font-semibold">Installed by a licensed pro.</p>}
+        {!inKit && <Also refs={i.also} />}
         <p className="flex flex-wrap items-center gap-3 mt-1 no-print">
           <label className="inline-flex items-center gap-2 min-h-[44px] cursor-pointer">
             <input type="checkbox" className="g-cb" checked={have} onChange={() => (have ? removeHave(i.id) : addHave(i.id))} aria-label={`I have: ${i.name}`} />
@@ -49,6 +68,13 @@ export function ShopRow({ item: i, have, onList, inKit }: { item: ShopItem; have
   );
 }
 
+/** One "Also helps with" line for a whole card: the lists any of its parts is on, once. */
+function KitAlso({ items }: { items: ShopItem[] }) {
+  const seen = new Map<string, NeedRef>();
+  for (const i of items) for (const r of i.also) seen.set(r.slug, r);
+  return <div className="px-3 pt-2"><Also refs={[...seen.values()]} /></div>;
+}
+
 /** The items of one group of Buy buttons: single products as rows, the parts of a kit together in one card. */
 export function ShopList({ items }: { items: ShopItem[] }) {
   const list = new Set(useListIds());
@@ -66,6 +92,7 @@ export function ShopList({ items }: { items: ShopItem[] }) {
         return (
           <li key={g.kit.id} className="py-2" data-testid="kit-row">
             <KitCard headingLevel={3} name={g.kit.name} why={g.kit.why} summary={summary} allOwned={need.length === 0}>
+              <KitAlso items={g.rows} />
               <ul className="divide-y divide-line">{g.rows.map((i) => row(i, true))}</ul>
               {need.length > 0 && (
                 <p className="p-2 no-print">
