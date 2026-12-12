@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { expandLegacy, mainPart } from "@/lib/catalog/kits";
 import { readFileSync } from "node:fs";
 import { catIn, catOut } from "@/lib/catalog/db";
 import { SEED_CATALOG } from "@/lib/catalog/seed";
@@ -16,7 +17,7 @@ describe("gear_catalog mapping (CAT-01)", () => {
   it("an item with every schema field set round-trips, and no schema field is left unmapped", () => {
     const full: CatalogItem = {
       id: "x-full", category: "Test", name: "Every field", spec: "spec", models: ["A", "B"], priceLow: 10.5, priceHigh: 20, tier: 2, phase: 2,
-      priority: 7, qty: "water_jugs", tags: ["mobility", "!apartment"], stage: "w2", shopOk: true, essential: true, group: "water", level: "premium", excludes: ["gas-cans"],
+      priority: 7, qty: "water_jugs", tags: ["mobility", "!apartment"], stage: "w2", shopOk: true, essential: true, group: "water", level: "premium", excludes: ["fuel-cans"],
       requiresGroup: "generator", bundle: true, affiliateUrl: "https://example.com/x", provider: "Example Store", productId: "B0ABCDEFGH", notes: "n", active: false, reviewedAt: "2026-11-25",
     };
     expect(Object.keys(full).sort()).toEqual(Object.keys(CatalogItemSchema.shape).sort());
@@ -37,9 +38,12 @@ describe("gear_catalog mapping (CAT-01)", () => {
     }));
     expect(got.size).toBe(27); // the slot items in the seed when 0009 shipped
     for (const [id, v] of got) {
-      const i = SEED_CATALOG.find((x) => x.id === id);
+      const i = SEED_CATALOG.find((x) => x.id === mainPart(id)); // 0009 names ids that are now retired bundles: their main part carries the slot level
       expect(i, id).toBeDefined();
-      expect(v, id).toEqual({ level: i!.level, excludes: i!.excludes });
+      // The level must match. The seed's excludes may only have GROWN since 0009 (a split kit's level now also drops the parts it
+      // does not want, e.g. the tarp kit drops the tent's tarps); everything 0009 wrote must still be there.
+      expect(v.level, id).toEqual(i!.level);
+      expect(i!.excludes ?? [], id).toEqual(expect.arrayContaining((v.excludes ?? []).flatMap(expandLegacy))); // the ids 0009 names may since have split into parts
     }
   });
 });

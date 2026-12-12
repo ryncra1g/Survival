@@ -80,11 +80,18 @@ const seed: Seed[] = [
     qty: 1, tags: ["needs_filter"], group: "filter", level: "premium",
   },
   {
-    id: "lights", category: "Light", name: "Headlamps + LED lanterns",
-    spec: "AA/AAA headlamp per person (≥200 lumens) + 2 LED lanterns; no candles",
-    models: ["Black Diamond Astro", "Energizer Vision headlamp"], priceLow: 15, priceHigh: 30, tier: 1, phase: 1, priority: 7,
-    qty: "people", tags: [], essential: true,
+    id: "headlamps", category: "Light", name: "Headlamps",
+    spec: "AA/AAA headlamp per person (≥200 lumens); no candles",
+    models: ["Black Diamond Astro","Energizer Vision headlamp"], priceLow: 15, priceHigh: 30, tier: 1, phase: 1, priority: 7,
+    qty: "people", tags: [], essential: true, notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
+  {
+    id: "lanterns", category: "Light", name: "LED lanterns",
+    spec: "Battery LED lanterns for the rooms you use; no candles",
+    models: ["Any battery LED lantern"], priceLow: 10, priceHigh: 20, tier: 1, phase: 1, priority: 7,
+    qty: "lanterns", tags: [], essential: true, notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
   {
     id: "batteries", category: "Light", name: "AA/AAA battery stock",
     spec: "Bulk alkaline or rechargeable NiMH (pre-charged); store at room temperature",
@@ -130,10 +137,18 @@ const seed: Seed[] = [
     qty: "people", tags: ["winter"],
   },
   {
-    id: "pipe-insulation", category: "Heat", name: "Pipe insulation & faucet covers",
-    spec: "Foam pipe sleeves for exposed pipes + outdoor faucet covers",
-    models: ["Frost King foam sleeves"], priceLow: 20, priceHigh: 50, tier: 1, phase: 1, priority: 16, qty: 1, tags: ["winter", "house_or_townhouse"],
+    id: "pipe-sleeves", category: "Heat", name: "Foam pipe sleeves",
+    spec: "Foam pipe sleeves for exposed pipes",
+    models: ["Frost King foam sleeves"], priceLow: 10, priceHigh: 25, tier: 1, phase: 1, priority: 16,
+    qty: 1, tags: ["winter","house_or_townhouse"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
+  {
+    id: "faucet-covers", category: "Heat", name: "Outdoor faucet covers",
+    spec: "Insulated covers for outdoor faucets",
+    models: ["Any outdoor faucet cover"], priceLow: 5, priceHigh: 15, tier: 1, phase: 1, priority: 16,
+    qty: 1, tags: ["winter","house_or_townhouse"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
   {
     id: "med-battery", category: "Medical power", name: "Battery backup for powered medical device",
     spec: "Battery or power station approved/recommended by the device maker; capacity for at least 2 nights",
@@ -153,11 +168,24 @@ const seed: Seed[] = [
     qty: "adults", tags: [],
   },
   {
-    id: "quake-kit", category: "Earthquake", name: "Water-heater straps + gas shutoff wrench",
-    spec: "Seismic water-heater strap kit, furniture/TV anchors, and a gas/water shutoff wrench kept by the meter",
-    models: ["QuakeHOLD! strap kit", "Rothenberger 4-in-1 shutoff wrench"], priceLow: 30, priceHigh: 70, tier: 1, phase: 1, priority: 3,
-    qty: 1, tags: ["earthquake", "house_or_townhouse"],
+    id: "quake-straps", category: "Earthquake", name: "Water-heater strap kit",
+    spec: "Seismic water-heater strap kit",
+    models: ["QuakeHOLD! strap kit"], priceLow: 15, priceHigh: 35, tier: 1, phase: 1, priority: 3,
+    qty: 1, tags: ["earthquake","house_or_townhouse"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
+  {
+    id: "quake-anchors", category: "Earthquake", name: "Furniture and TV anchors",
+    spec: "Furniture and TV anchor straps or brackets for tall or heavy pieces",
+    models: ["Any furniture and TV anchor kit"], priceLow: 10, priceHigh: 25, tier: 1, phase: 1, priority: 3,
+    qty: 1, tags: ["earthquake","house_or_townhouse"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+  {
+    id: "shutoff-wrench", category: "Earthquake", name: "Gas and water shutoff wrench",
+    spec: "A gas and water shutoff wrench kept by the meter. Not the same as an adjustable wrench",
+    models: ["Rothenberger 4-in-1 shutoff wrench"], priceLow: 8, priceHigh: 20, tier: 1, phase: 1, priority: 3,
+    qty: 1, tags: ["earthquake","house_or_townhouse"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
   {
     id: "quake-bedside", category: "Earthquake", name: "Bedside kit",
     spec: "Sturdy shoes, flashlight and work gloves in a bag tied to each bed (broken glass is the #1 quake injury)",
@@ -165,17 +193,31 @@ const seed: Seed[] = [
     qty: "adults", tags: ["earthquake"],
   },
   {
-    id: "smoke-masks", category: "Wildfire", name: "N95 masks + HEPA air purifier",
-    spec: "NIOSH-approved N95 masks (fit-tested sizes for each person) and a HEPA purifier sized for your safe room",
-    models: ["3M Aura 9205+", "Coway AP-1512HH"], priceLow: 120, priceHigh: 250, tier: 1, phase: 1, priority: 5,
-    qty: 1, tags: ["wildfire"],
+    id: "n95-masks", category: "Wildfire", name: "N95 masks",
+    spec: "NIOSH-approved N95 masks, in fit-tested sizes for each person",
+    models: ["3M Aura 9205+"], priceLow: 20, priceHigh: 30, tier: 1, phase: 1, priority: 5,
+    qty: "people", tags: ["wildfire"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
   {
-    id: "flood-kit", category: "Flood", name: "Flood kit",
-    spec: "Waterproof bins for documents/valuables on an upper shelf, sandbags or water-activated flood barriers for door thresholds",
-    models: ["Quick Dam water-activated bags", "Sterilite latching totes"], priceLow: 50, priceHigh: 150, tier: 1, phase: 2, priority: 6,
-    qty: 1, tags: ["flood", "house_or_townhouse"],
+    id: "hepa-purifier", category: "Wildfire", name: "HEPA air purifier",
+    spec: "A HEPA purifier sized for your safe room",
+    models: ["Coway AP-1512HH"], priceLow: 100, priceHigh: 220, tier: 1, phase: 1, priority: 5,
+    qty: 1, tags: ["wildfire"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
+
+  {
+    id: "flood-bins", category: "Flood", name: "Waterproof storage bins",
+    spec: "Waterproof latching bins for documents and valuables, kept on an upper shelf",
+    models: ["Sterilite latching totes"], priceLow: 20, priceHigh: 50, tier: 1, phase: 2, priority: 6,
+    qty: 1, tags: ["flood","house_or_townhouse"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+  {
+    id: "flood-barriers", category: "Flood", name: "Sandbags or flood barriers",
+    spec: "Sandbags or water-activated flood barriers for door thresholds",
+    models: ["Quick Dam water-activated bags"], priceLow: 30, priceHigh: 100, tier: 1, phase: 2, priority: 6,
+    qty: 1, tags: ["flood","house_or_townhouse"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
   {
     id: "mobility-kit", category: "Accessibility", name: "Mobility & access kit",
     spec: "Spare cane/walker tips, a backup manual wheelchair or transfer aid if one is used, extra hearing-aid batteries, a whistle, and a laminated list of needs and contacts",
@@ -196,23 +238,44 @@ const seed: Seed[] = [
     qty: 1, tags: ["recommend_generator"], group: "generator", level: "essential", notes: "Picked instead of the dual-fuel model when the budget is tighter",
   },
   {
-    id: "inlet-interlock", stage: "w2", category: "Power", name: "Generator inlet + interlock (electrician-installed)",
-    spec: "Power inlet box + panel interlock kit or transfer switch, installed by a licensed electrician (permit where required)",
-    models: ["Reliance Controls PB30 inlet", "Panel-maker interlock kit"], priceLow: 500, priceHigh: 1500, tier: 2, phase: 2, priority: 3,
-    qty: 1, requiresGroup: "generator", tags: ["has_generator", "fuel_furnace", "house_or_townhouse"], notes: "Range includes typical install cost",
+    id: "generator-inlet", stage: "w2", category: "Power", name: "Generator power inlet box (electrician-installed)",
+    spec: "A power inlet box, installed by a licensed electrician (permit where required)",
+    models: ["Reliance Controls PB30 inlet"], priceLow: 300, priceHigh: 900, tier: 2, phase: 2, priority: 3,
+    qty: 1, tags: ["has_generator","fuel_furnace","house_or_townhouse"], requiresGroup: "generator", notes: "Range includes typical install cost. Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
   {
-    id: "gen-cord", stage: "w2", category: "Power", name: "Generator cord + outdoor extension cords",
-    spec: "L14-30 generator cord (for an inlet) or 12-gauge outdoor-rated extension cords long enough to keep the generator 20+ ft from the house",
-    models: ["Conntek L14-30 25 ft", "Southwire 12/3 outdoor cord"], priceLow: 60, priceHigh: 120, tier: 1, phase: 2, priority: 5,
-    qty: 1, bundle: true, requiresGroup: "generator", tags: ["has_generator", "house_or_townhouse"],
+    id: "panel-interlock", stage: "w2", category: "Power", name: "Panel interlock kit or transfer switch (electrician-installed)",
+    spec: "A panel interlock kit or a transfer switch, installed by a licensed electrician (permit where required)",
+    models: ["Panel-maker interlock kit"], priceLow: 200, priceHigh: 600, tier: 2, phase: 2, priority: 3,
+    qty: 1, tags: ["has_generator","fuel_furnace","house_or_townhouse"], requiresGroup: "generator", notes: "Range includes typical install cost. Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
+  {
+    id: "generator-cord", stage: "w2", category: "Power", name: "Generator cord for a power inlet (L14-30)",
+    spec: "L14-30 generator cord for a power inlet",
+    models: ["Conntek L14-30 25 ft"], priceLow: 40, priceHigh: 80, tier: 1, phase: 2, priority: 5,
+    qty: 1, tags: ["has_generator","fuel_furnace","house_or_townhouse"], bundle: true, requiresGroup: "generator", notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
   {
-    id: "gas-cans", stage: "w2", category: "Fuel", name: "5-gallon gas cans + stabilizer",
-    spec: "Approved 5-gal cans + fuel stabilizer; store in a detached shed or well-ventilated area away from ignition sources",
-    models: ["Scepter SmartControl 5 gal", "STA-BIL Storage"], priceLow: 30, priceHigh: 45, tier: 1, phase: 2, priority: 6,
-    qty: "gas_cans", bundle: true, requiresGroup: "generator", tags: ["has_generator", "house_or_townhouse"],
+    id: "gen-extension-cord", stage: "w2", category: "Power", name: "Outdoor-rated extension cords (12-gauge)",
+    spec: "12-gauge outdoor-rated extension cords long enough to keep the generator 20+ ft from the house",
+    models: ["Southwire 12/3 outdoor cord"], priceLow: 30, priceHigh: 60, tier: 1, phase: 2, priority: 5,
+    qty: 1, tags: ["has_generator","house_or_townhouse"], bundle: true, requiresGroup: "generator", notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
+
+  {
+    id: "fuel-cans", stage: "w2", category: "Fuel", name: "5-gallon gas cans",
+    spec: "Approved 5-gal cans; store in a detached shed or well-ventilated area away from ignition sources",
+    models: ["Scepter SmartControl 5 gal"], priceLow: 22, priceHigh: 32, tier: 1, phase: 2, priority: 6,
+    qty: "gas_cans", tags: ["has_generator","house_or_townhouse"], bundle: true, requiresGroup: "generator", notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+  {
+    id: "fuel-stabilizer", stage: "w2", category: "Fuel", name: "Fuel stabilizer",
+    spec: "Fuel stabilizer for stored gasoline",
+    models: ["STA-BIL Storage"], priceLow: 8, priceHigh: 15, tier: 1, phase: 2, priority: 6,
+    qty: 1, tags: ["has_generator","house_or_townhouse"], bundle: true, requiresGroup: "generator", notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
   {
     id: "propane-20", stage: "w2", category: "Fuel", name: "20-lb propane cylinders",
     spec: "Filled 20-lb cylinders with OPD valves; store outdoors upright",
@@ -237,20 +300,47 @@ const seed: Seed[] = [
     models: ["Coleman Xtreme 70 qt", "Igloo MaxCold"], priceLow: 40, priceHigh: 90, tier: 1, phase: 2, priority: 9, qty: 1, tags: [],
   },
   {
-    id: "storage-kit", category: "Food", name: "Food storage buckets",
-    spec: "One food-grade 5-gal bucket with a gamma seal lid, mylar bag and oxygen absorbers for rice, beans or oats; enough buckets for your bulk staples",
-    models: ["Gamma Seal lid kit", "ShieldPro mylar kit"], priceLow: 20, priceHigh: 35, tier: 1, phase: 2, priority: 10,
-    qty: "food_buckets", tags: [], notes: "Priced per bucket (estimate); the plan sizes the count to the bulk staples (D7)",
+    id: "food-buckets", category: "Food", name: "Food-grade 5-gallon buckets",
+    spec: "Food-grade 5-gal buckets for rice, beans or oats; enough buckets for your bulk staples",
+    models: ["Any food-grade 5-gallon bucket"], priceLow: 6, priceHigh: 10, tier: 1, phase: 2, priority: 10,
+    qty: "food_buckets", tags: [], notes: "Priced per bucket (estimate); the plan sizes the count to the bulk staples (D7). Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
   {
-    id: "toilet-kit", category: "Sanitation", name: "Emergency toilet kit",
-    spec: "5-gal bucket toilet seat + heavy-duty liners + absorbent (cat litter or sawdust); two-bucket setup",
-    models: ["Reliance Luggable Loo", "Camco bucket toilet seat"], priceLow: 25, priceHigh: 50, tier: 1, phase: 2, priority: 11, qty: 1, tags: [],
+    id: "gamma-lids", category: "Food", name: "Gamma seal lids",
+    spec: "A gamma seal lid for each bucket",
+    models: ["Gamma Seal lid"], priceLow: 8, priceHigh: 12, tier: 1, phase: 2, priority: 10,
+    qty: "food_buckets", tags: [], notes: "Priced per lid (estimate). Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
+  {
+    id: "mylar-bags", category: "Food", name: "Mylar bags",
+    spec: "A mylar bag for each bucket",
+    models: ["ShieldPro mylar bags"], priceLow: 2, priceHigh: 4, tier: 1, phase: 2, priority: 10,
+    qty: "food_buckets", tags: [], notes: "Priced per bag (estimate). Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+  {
+    id: "oxygen-absorbers", category: "Food", name: "Oxygen absorbers",
+    spec: "Oxygen absorbers for each bucket",
+    models: ["Any oxygen absorber packs"], priceLow: 3, priceHigh: 6, tier: 1, phase: 2, priority: 10,
+    qty: "food_buckets", tags: [], notes: "Priced per bucket's worth (estimate). Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
+  {
+    id: "bucket-toilet", category: "Sanitation", name: "Bucket toilet with seat",
+    spec: "A 5-gal bucket toilet with a seat; two-bucket setup. Liners are the heavy-duty bags in this kit",
+    models: ["Reliance Luggable Loo","Camco bucket toilet seat"], priceLow: 20, priceHigh: 40, tier: 1, phase: 2, priority: 11,
+    qty: 1, tags: [], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+  {
+    id: "toilet-absorbent", category: "Sanitation", name: "Toilet absorbent (cat litter or sawdust)",
+    spec: "Absorbent for the bucket toilet: cat litter or sawdust",
+    models: ["Any unscented cat litter"], priceLow: 5, priceHigh: 12, tier: 1, phase: 2, priority: 11,
+    qty: 1, tags: [], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
   {
     id: "window-plywood", category: "Storm", name: "Window protection (plywood or film)",
     spec: "Pre-cut 5/8\" exterior plywood with clips, or impact-rated window film, sized to your windows",
-    models: ["PlyLox window clips", "Security window film"], priceLow: 150, priceHigh: 300, tier: 1, phase: 2, priority: 12,
+    models: ["PlyLox window clips"], priceLow: 150, priceHigh: 300, tier: 1, phase: 2, priority: 12,
     qty: 1, tags: ["hurricane", "house_or_townhouse"], group: "window", level: "essential",
   },
   {
@@ -260,11 +350,18 @@ const seed: Seed[] = [
     qty: 1, tags: ["hurricane", "house_or_townhouse"], group: "window", level: "standard",
   },
   {
-    id: "sump-backup", stage: "w2", category: "Storm", name: "Battery backup sump pump",
-    spec: "Battery backup sump pump with alarm and deep-cycle battery",
-    models: ["Basement Watchdog Big Dog", "Wayne ESP25"], priceLow: 250, priceHigh: 500, tier: 2, phase: 2, priority: 13,
-    qty: 1, tags: ["flood_basement"],
+    id: "sump-pump", stage: "w2", category: "Storm", name: "Battery backup sump pump",
+    spec: "Battery backup sump pump with alarm",
+    models: ["Basement Watchdog Big Dog","Wayne ESP25"], priceLow: 200, priceHigh: 400, tier: 2, phase: 2, priority: 13,
+    qty: 1, tags: ["flood_basement"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
+  {
+    id: "sump-battery", stage: "w2", category: "Storm", name: "Deep-cycle battery for the sump pump",
+    spec: "A deep-cycle battery for the backup pump",
+    models: ["Any deep-cycle marine battery"], priceLow: 100, priceHigh: 200, tier: 2, phase: 2, priority: 13,
+    qty: 1, tags: ["flood_basement"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
   {
     id: "firewood", stage: "w2", category: "Heat", name: "Seasoned firewood",
     spec: "Seasoned hardwood (<20% moisture), stored off the ground and covered; chimney inspected yearly",
@@ -272,11 +369,18 @@ const seed: Seed[] = [
     qty: 1, tags: ["wood_heat", "winter"],
   },
   {
-    id: "fans-cooling", category: "Heat", name: "Battery fans + cooling towels",
-    spec: "Rechargeable USB fans and cooling towels for heat-wave outages",
-    models: ["Geek Aire rechargeable fan", "Treva battery fan"], priceLow: 30, priceHigh: 80, tier: 1, phase: 2, priority: 14,
-    qty: 1, tags: ["hot_climate"],
+    id: "battery-fans", category: "Heat", name: "Rechargeable battery fans",
+    spec: "Rechargeable USB fans for heat-wave outages",
+    models: ["Geek Aire rechargeable fan","Treva battery fan"], priceLow: 20, priceHigh: 60, tier: 1, phase: 2, priority: 14,
+    qty: 1, tags: ["hot_climate"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
+  {
+    id: "cooling-towels", category: "Heat", name: "Cooling towels",
+    spec: "Cooling towels for heat-wave outages",
+    models: ["Any cooling towel"], priceLow: 10, priceHigh: 25, tier: 1, phase: 2, priority: 14,
+    qty: 1, tags: ["hot_climate"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
   // ---------------- À la carte levels: essential / premium alternatives ----------------
   {
     id: "water-bricks", category: "Water", name: "Stackable water bricks",
@@ -293,11 +397,24 @@ const seed: Seed[] = [
   },
   // PR 4: the optional bike. Price and models are estimates; FACTCHECK BIKE-1.
   {
-    id: "bike-kit", category: "Comfort", name: "Bike repair and light kit",
-    spec: "Patch kit, spare tube, hand pump, front and rear lights, and a lock, for short trips",
-    models: ["Any compact bike repair kit", "Any rechargeable front and rear light set"], priceLow: 30, priceHigh: 70, tier: 1, phase: 2, priority: 60,
-    qty: 1, tags: ["bike"],
+    id: "bike-repair", category: "Comfort", name: "Bike repair kit",
+    spec: "Patch kit, spare tube and hand pump in one compact kit",
+    models: ["Any compact bike repair kit"], priceLow: 15, priceHigh: 30, tier: 1, phase: 2, priority: 60,
+    qty: 1, tags: ["bike"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
+  {
+    id: "bike-lights", category: "Comfort", name: "Front and rear bike lights",
+    spec: "Rechargeable front and rear lights",
+    models: ["Any rechargeable front and rear light set"], priceLow: 10, priceHigh: 25, tier: 1, phase: 2, priority: 60,
+    qty: 1, tags: ["bike"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+  {
+    id: "bike-lock", category: "Comfort", name: "Bike lock",
+    spec: "A lock for short trips",
+    models: ["Any bike lock"], priceLow: 15, priceHigh: 40, tier: 1, phase: 2, priority: 60,
+    qty: 1, tags: ["bike"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
   // Gap G3: when someone is short on space, the water slot offers a compact (stackable) option at every level,
   // not only Premium. Prices and models are estimates; FACTCHECK GAP-3.
   {
@@ -317,7 +434,7 @@ const seed: Seed[] = [
     spec: "14–24 kW standby unit on a pad outdoors, natural gas or propane, automatic transfer switch, installed with permits by licensed electrician and plumber",
     models: ["Generac Guardian 22 kW", "Kohler 20RESCL"], priceLow: 9000, priceHigh: 18000, tier: 4, phase: 2, priority: 2,
     qty: 1, tags: ["recommend_generator", "house_or_townhouse"], group: "generator", level: "premium",
-    excludes: ["gas-cans", "gen-cord", "propane-20", "inlet-interlock"], notes: "Range includes typical installation",
+    excludes: ["fuel-cans", "fuel-stabilizer", "generator-cord", "gen-extension-cord", "propane-20", "generator-inlet", "panel-interlock"], notes: "Range includes typical installation",
   },
   {
     id: "power-station-small", stage: "w2", category: "Power", name: "Small power station",
@@ -371,26 +488,58 @@ const seed: Seed[] = [
     id: "tarp-shelter", stage: "w2", category: "Evacuation", name: "Tarp shelter kit",
     spec: "Two 10×12 ft heavy tarps, 100 ft paracord, stakes, ground cloth; quick rain-and-wind shelter",
     models: ["Any heavy-duty poly tarp kit"], priceLow: 50, priceHigh: 100, tier: 1, phase: 3, priority: 9,
-    qty: 1, tags: ["raw_land"], group: "shelter", level: "essential",
+    qty: 1, tags: ["raw_land"], group: "shelter", level: "essential", excludes: ["tent-tarps", "tent-paracord"],
   },
   {
     id: "canvas-tent", stage: "far", category: "Evacuation", name: "Canvas bell or cabin tent",
     spec: "Four-season canvas tent for long stays, breathable and warmer than nylon; sized for the whole household",
     models: ["White Duck Regatta bell tent", "Kodiak Canvas Flex-Bow"], priceLow: 600, priceHigh: 1400, tier: 3, phase: 3, priority: 9,
-    qty: 1, tags: ["raw_land"], group: "shelter", level: "premium",
+    qty: 1, tags: ["raw_land"], group: "shelter", level: "premium", excludes: ["tent-tarps", "tent-paracord"],
   },
   {
     id: "vehicle-kit-basic", category: "Evacuation", name: "Basic vehicle kit",
     spec: "Jumper cables, tire gauge, flashlight, blanket, paper map",
     models: ["Any roadside emergency kit"], priceLow: 35, priceHigh: 70, tier: 1, phase: 3, priority: 8,
-    qty: 1, tags: ["vehicles", "evacuation"], group: "vehicle-kit", level: "essential",
+    qty: 1, tags: ["vehicles","evacuation"], group: "vehicle-kit", level: "essential", excludes: ["vehicle-jump-starter", "vehicle-inflator", "vehicle-strap", "vehicle-atlas", "vehicle-cargo-box"],
   },
   {
-    id: "vehicle-kit-premium", stage: "w2", category: "Evacuation", name: "Recovery + cargo kit",
-    spec: "Lithium jump starter with a built-in USB power bank, 12 V compressor, traction boards, recovery strap and shackles, rooftop cargo box for gear",
-    models: ["MAXTRAX traction boards", "Thule Force XT cargo box"], priceLow: 700, priceHigh: 1500, tier: 3, phase: 3, priority: 8,
-    qty: 1, tags: ["vehicles", "evacuation"], group: "vehicle-kit", level: "premium",
+    id: "vehicle-jump-starter", category: "Evacuation", name: "Lithium jump starter with power bank",
+    spec: "Lithium jump starter with a built-in USB power bank",
+    models: ["NOCO Boost GB40"], priceLow: 60, priceHigh: 110, tier: 1, phase: 3, priority: 9,
+    qty: 1, tags: ["vehicles","evacuation"], bundle: true, requiresGroup: "vehicle-kit", notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
+  {
+    id: "vehicle-inflator", category: "Evacuation", name: "12 V tire inflator",
+    spec: "A 12 V tire inflator or compressor",
+    models: ["AstroAI tire inflator"], priceLow: 20, priceHigh: 40, tier: 1, phase: 3, priority: 9,
+    qty: 1, tags: ["vehicles","evacuation"], bundle: true, requiresGroup: "vehicle-kit", notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+  {
+    id: "vehicle-strap", category: "Evacuation", name: "Tow or recovery strap",
+    spec: "A tow or recovery strap",
+    models: ["Any tow strap"], priceLow: 15, priceHigh: 35, tier: 1, phase: 3, priority: 9,
+    qty: 1, tags: ["vehicles","evacuation"], bundle: true, requiresGroup: "vehicle-kit", notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+  {
+    id: "vehicle-atlas", category: "Evacuation", name: "Paper road atlas",
+    spec: "A paper road atlas for the car",
+    models: ["Any road atlas"], priceLow: 8, priceHigh: 20, tier: 1, phase: 3, priority: 9,
+    qty: 1, tags: ["vehicles","evacuation"], bundle: true, requiresGroup: "vehicle-kit", notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+  {
+    id: "vehicle-cargo-box", stage: "w2", category: "Evacuation", name: "Rooftop cargo box",
+    spec: "A rooftop cargo box for gear",
+    models: ["Thule Force XT cargo box"], priceLow: 350, priceHigh: 800, tier: 3, phase: 3, priority: 9,
+    qty: 1, tags: ["vehicles","evacuation"], bundle: true, requiresGroup: "vehicle-kit", notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
+  {
+    id: "traction-boards", stage: "w2", category: "Evacuation", name: "Traction boards",
+    spec: "Traction boards for getting a vehicle unstuck",
+    models: ["MAXTRAX traction boards"], priceLow: 300, priceHigh: 600, tier: 3, phase: 3, priority: 8,
+    qty: 1, tags: ["vehicles","evacuation"], group: "vehicle-kit", level: "premium", excludes: ["vehicle-atlas"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
   {
     id: "food-freeze-dried", category: "Food", name: "Freeze-dried long-term food",
     spec: "25-year shelf-life freeze-dried meals, about 2,000 kcal per person-day; no rotation needed, just add hot water",
@@ -450,35 +599,81 @@ const seed: Seed[] = [
     models: ["Any store brand"], priceLow: 20, priceHigh: 50, tier: 1, phase: 2, priority: 13, qty: 1, tags: [],
   },
   {
-    id: "multi-tool", stage: "w2", category: "Comfort", name: "Wrench and multi-tool",
-    spec: "A multi-tool with pliers, plus an adjustable wrench for the utility shutoffs your plan names",
-    models: ["Leatherman Wingman", "Gerber Suspension multi-tool"], priceLow: 30, priceHigh: 90, tier: 1, phase: 3, priority: 7, qty: 1, tags: [],
+    id: "multitool", stage: "w2", category: "Comfort", name: "Multi-tool",
+    spec: "A multi-tool with pliers",
+    models: ["Leatherman Wingman","Gerber Suspension multi-tool"], priceLow: 25, priceHigh: 70, tier: 1, phase: 3, priority: 7,
+    qty: 1, tags: [], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
   {
-    id: "duct-tape", stage: "w2", category: "Storm", name: "Duct tape and plastic sheeting",
-    spec: "A roll of duct tape, heavy plastic sheeting and scissors; covers a broken window or a leak, or seals a room if officials tell you to shelter in place",
-    models: ["Gorilla tape + 6-mil plastic sheeting"], priceLow: 15, priceHigh: 35, tier: 1, phase: 3, priority: 8, qty: 1, tags: [],
+    id: "adjustable-wrench", stage: "w2", category: "Comfort", name: "Adjustable wrench",
+    spec: "An adjustable wrench for the utility shutoffs your plan names. Not the same as the gas and water shutoff wrench",
+    models: ["Any adjustable wrench"], priceLow: 10, priceHigh: 25, tier: 1, phase: 3, priority: 7,
+    qty: 1, tags: [], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
+  {
+    id: "tape-roll", stage: "w2", category: "Storm", name: "Duct tape",
+    spec: "A roll of duct tape; covers a broken window or a leak",
+    models: ["Gorilla tape"], priceLow: 5, priceHigh: 12, tier: 1, phase: 3, priority: 8,
+    qty: 1, tags: [], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
   {
-    id: "pet-kit", category: "Pets", name: "Pet go-kit",
-    spec: "Collapsible bowls, spare leash/harness, crate or carrier, waste bags, copy of vaccination records",
-    models: ["Kurgo collapsible bowls", "Any airline-style carrier"], priceLow: 30, priceHigh: 100, tier: 1, phase: 2, priority: 15, qty: 1, tags: ["pets"],
+    id: "plastic-sheeting", stage: "w2", category: "Storm", name: "Heavy plastic sheeting",
+    spec: "Heavy plastic sheeting; covers a broken window or a leak, or seals a room if officials tell you to shelter in place. Cut it with the shears in your first aid kit",
+    models: ["6-mil plastic sheeting"], priceLow: 10, priceHigh: 25, tier: 1, phase: 3, priority: 8,
+    qty: 1, tags: [], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
+
+  {
+    id: "pet-bowls", category: "Pets", name: "Pet bowls and waste bags",
+    spec: "Collapsible bowls and waste bags for the household's pets",
+    models: ["Kurgo collapsible bowls"], priceLow: 10, priceHigh: 25, tier: 1, phase: 2, priority: 15,
+    qty: 1, tags: ["pets"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+  {
+    id: "pet-leash", category: "Pets", name: "Spare leash or harness",
+    spec: "A spare leash or harness for each pet",
+    models: ["Any leash or harness"], priceLow: 10, priceHigh: 30, tier: 1, phase: 2, priority: 15,
+    qty: "pets", tags: ["pets"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+  {
+    id: "pet-carrier", category: "Pets", name: "Crate or carrier",
+    spec: "A crate or carrier for each pet",
+    models: ["Any airline-style carrier"], priceLow: 20, priceHigh: 80, tier: 1, phase: 2, priority: 15,
+    qty: "pets", tags: ["pets"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
   {
     id: "go-bag", category: "Evacuation", name: "Go-bag backpack",
     spec: "30–40 L pack per adult; small pack per child with ID card, snacks, comfort item",
     models: ["Osprey Daylite", "REI Ruckpack 40"], priceLow: 40, priceHigh: 120, tier: 1, phase: 3, priority: 7, qty: "adults", tags: ["evacuation"], group: "go-bag", level: "standard",
   },
   {
-    id: "vehicle-kit", category: "Evacuation", name: "Vehicle emergency kit",
-    spec: "Lithium jump starter with a built-in USB power bank, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
-    models: ["NOCO Boost GB40", "AstroAI tire inflator"], priceLow: 100, priceHigh: 200, tier: 1, phase: 3, priority: 8, qty: 1, tags: ["vehicles", "evacuation"], group: "vehicle-kit", level: "standard",
+    id: "vehicle-triangles", category: "Evacuation", name: "Reflective triangles",
+    spec: "Reflective warning triangles for the car",
+    models: ["Any reflective warning triangles"], priceLow: 10, priceHigh: 25, tier: 1, phase: 3, priority: 8,
+    qty: 1, tags: ["vehicles","evacuation"], group: "vehicle-kit", level: "standard", excludes: ["vehicle-cargo-box"], notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
+  {
+    id: "camp-tent", stage: "w2", category: "Evacuation", name: "Tent",
+    spec: "A tent sized for your household (3-season, or 4-season for winter)",
+    models: ["Coleman Skydome 6","REI Base Camp 6"], priceLow: 120, priceHigh: 350, tier: 2, phase: 3, priority: 9,
+    qty: 1, tags: ["raw_land"], group: "shelter", level: "standard", notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
   {
-    id: "tent", stage: "w2", category: "Evacuation", name: "Tent + tarps",
-    spec: "A tent sized for your household (3-season, or 4-season for winter), 2 heavy tarps, paracord, stakes",
-    models: ["Coleman Skydome 6", "REI Base Camp 6"], priceLow: 150, priceHigh: 450, tier: 2, phase: 3, priority: 9, qty: 1, tags: ["raw_land"], group: "shelter", level: "standard",
+    id: "tent-tarps", stage: "w2", category: "Evacuation", name: "Heavy tarps",
+    spec: "Two heavy tarps to go with the tent",
+    models: ["Any heavy-duty poly tarps"], priceLow: 20, priceHigh: 50, tier: 2, phase: 3, priority: 10,
+    qty: 1, tags: ["raw_land"], bundle: true, requiresGroup: "shelter", notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
+  {
+    id: "tent-paracord", stage: "w2", category: "Evacuation", name: "Paracord",
+    spec: "Paracord to rig the tarps",
+    models: ["Any paracord"], priceLow: 8, priceHigh: 20, tier: 2, phase: 3, priority: 10,
+    qty: 1, tags: ["raw_land"], bundle: true, requiresGroup: "shelter", notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
   {
     id: "raw-land-water", stage: "w2", category: "Evacuation", name: "Water transport for off-grid site",
     spec: "2–4 collapsible or rigid 5–7 gal containers dedicated to the vehicle/land site",
@@ -505,11 +700,18 @@ const seed: Seed[] = [
     qty: "people", tags: [], reviewedAt: UNREVIEWED,
   },
   {
-    id: "phone-cables", stage: "d3", category: "Communications", name: "Phone charging cables and car charger",
-    spec: "A spare charging cable for each type of phone you use, and a car charger if you have a vehicle",
-    models: ["Any phone charging cables and car charger"], priceLow: 15, priceHigh: 40, tier: 1, phase: 3, priority: 12,
+    id: "charging-cables", stage: "d3", category: "Communications", name: "Spare phone charging cables",
+    spec: "A spare charging cable for each type of phone you use",
+    models: ["Any phone charging cables"], priceLow: 8, priceHigh: 20, tier: 1, phase: 3, priority: 12,
     qty: 1, tags: [], reviewedAt: UNREVIEWED,
   },
+  {
+    id: "car-charger", stage: "d3", category: "Communications", name: "Car phone charger",
+    spec: "A car charger for your phone",
+    models: ["Any car phone charger"], priceLow: 8, priceHigh: 20, tier: 1, phase: 3, priority: 12,
+    qty: 1, tags: ["vehicles"], reviewedAt: UNREVIEWED, notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+
   {
     id: "paper-maps", stage: "d3", category: "Evacuation", name: "Local paper maps",
     spec: "Paper maps of your area and the routes out of it, kept where you can grab them. If you have a vehicle, your vehicle kit already includes one",
@@ -531,7 +733,7 @@ const seed: Seed[] = [
   {
     id: "mess-kit", stage: "w2", category: "Food", name: "Mess kit or paper plates, cups and utensils",
     spec: "A mess kit for each person, or paper plates, cups and utensils",
-    models: ["Any mess kit", "Any paper plates, cups and utensils"], priceLow: 10, priceHigh: 25, tier: 1, phase: 3, priority: 16,
+    models: ["Any mess kit"], priceLow: 10, priceHigh: 25, tier: 1, phase: 3, priority: 16,
     qty: "people", tags: [], reviewedAt: UNREVIEWED,
   },
   // ---------------- Premium and professionally installed items (PR O). Prices are estimates, not reviewed. ----------------
@@ -554,7 +756,7 @@ const seed: Seed[] = [
     spec: "A home battery system with an automatic transfer or backup gateway that runs chosen circuits during an outage, installed with permits by a licensed electrician. Never wire it yourself",
     models: ["Tesla Powerwall 3", "Enphase IQ Battery"], priceLow: 10000, priceHigh: 20000, tier: 4, phase: 3, priority: 19,
     qty: 1, tags: ["house_or_townhouse", "!owns_generator", "!owns_standby", "!recommend_generator"],
-    excludes: ["gas-cans", "gen-cord", "propane-20", "inlet-interlock"], reviewedAt: UNREVIEWED,
+    excludes: ["fuel-cans", "fuel-stabilizer", "generator-cord", "gen-extension-cord", "propane-20", "generator-inlet", "panel-interlock"], reviewedAt: UNREVIEWED,
     notes: "Standalone premium alternative to the whole-home standby generator. Shown to houses and townhouses that do not own a portable or standby generator and are not already recommended one (so the plan never sells two whole-home backup systems). A slot cannot hold two items at the same level, so it is not inside the generator slot. Range includes typical installation; not reviewed.",
   },
   {

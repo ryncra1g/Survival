@@ -15,7 +15,7 @@ import { SAMPLE_HOUSEHOLD } from "./fixtures/households";
 const NOW = new Date("2026-11-18");
 const plan = (a: Answers) => generatePlan(a, C, SEED_CATALOG, { useLlm: false, now: NOW });
 const RANK = { mix: -1, essential: 0, standard: 1, premium: 2 } as const;
-const FUEL_GEAR = ["gas-cans", "gen-cord", "propane-20", "inlet-interlock", "buddy-heater", "propane-1lb", "camp-stove"];
+const FUEL_GEAR = ["fuel-cans", "fuel-stabilizer", "generator-cord", "gen-extension-cord", "propane-20", "generator-inlet", "panel-interlock", "buddy-heater", "propane-1lb", "camp-stove"];
 
 describe("à la carte levels: 10 households × every slot × every level", () => {
   it.each(PERSONAS.map((p) => [p.name, p.a] as const))("%s", async (_name, base) => {
@@ -53,7 +53,7 @@ describe("à la carte levels: 10 households × every slot × every level", () =>
           if (opt.itemId === "food-diy") expect(fm.readyCost, why).toBe(0);
         }
         // a standby generator replaces fuel cans, cords, the inlet and propane cylinders
-        if (opt.itemId === "generator-standby") for (const id of ["gas-cans", "gen-cord", "propane-20", "inlet-interlock"]) expect(all.some((p) => p.item.id === id), `${why} ${id}`).toBe(false);
+        if (opt.itemId === "generator-standby") for (const id of ["fuel-cans", "fuel-stabilizer", "generator-cord", "gen-extension-cord", "propane-20", "generator-inlet", "panel-interlock"]) expect(all.some((p) => p.item.id === id), `${why} ${id}`).toBe(false);
         // apartments never get fuel-burning gear at any level
         if (a.homeType === "apartment") for (const id of FUEL_GEAR) expect(all.some((p) => p.item.id === id), `${why} ${id}`).toBe(false);
         // the plan shows the chosen level wherever the slot appears

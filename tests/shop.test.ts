@@ -9,6 +9,7 @@ import type { CatalogItem, Level } from "@/lib/catalog/types";
 import { DEFAULT_CONSTANTS as C } from "@/lib/rules/constants";
 import { lintText } from "@/lib/safety/linter";
 import { CO_RULE, INDOOR_HEATER_RULE } from "@/lib/safety/required";
+import { expandLegacy } from "@/lib/catalog/kits";
 import { LIST_KEY, addItem, clearList, readList, removeItem, resetMemory } from "@/lib/shop/myList";
 import { itemsAtLevel } from "@/lib/shop/levels";
 import { NEEDS, itemsForNeed, needDescription, needTitle } from "@/lib/shop/needs";
@@ -36,7 +37,7 @@ describe("every shop page", () => {
       for (const g of h.split(/<section[^>]*aria-labelledby="g\d"/).slice(1)) expect(g.indexOf("affiliate-disclosure"), level).toBeGreaterThanOrEqual(0), expect(g.indexOf("affiliate-disclosure"), level).toBeLessThan(g.indexOf(">Buy<") === -1 ? Infinity : g.indexOf(">Buy<"));
       for (const m of h.matchAll(/<a [^>]*href="([^"]*)"/g)) expect(m[1], `${need.slug} ${level}`).toMatch(/^(\/go\/[a-z0-9-]+|\/(?!\/)[^"]*)$/);
       for (const m of h.matchAll(/href="(\/go\/[^"]+)"/g)) expect(SEED_CATALOG.some((i) => `/go/${i.id}` === m[1])).toBe(true);
-      expect(h).not.toMatch(/<img|<picture|<svg|srcset|background-image/i);
+      expect(h).not.toMatch(/<img|<picture|srcset|background-image/i);
       expect(h).not.toMatch(/★|stars?\b|customer review|\d+ ratings?/i);
     }
   });
@@ -85,8 +86,9 @@ describe("every shop page", () => {
       const copy = text(
         h
           .replace(/<h1[^>]*>[^<]*<\/h1>/g, "") // the title may name the plan's own 3-day horizon (LABELS.scenarioDays)
-          .replace(/<h3[^>]*>[^<]*<\/h3>/g, "")
-          .replace(/<p class="text-sm text-muted">What to look for:[^<]*<\/p>/g, "")
+          .replace(/<h[34][^>]*>[^<]*<\/h[34]>/g, "")
+          .replace(/<p class="g-sub">What to look for:[^<]*<\/p>/g, "")
+          .replace(/<p class="g-sub" data-testid="kit-summary">[^<]*<\/p>/g, "")
           .replace(/<p class="text-sm">Estimate:[^<]*<\/p>/g, "")
           .replace(/<div class="rounded-lg border border-line bg-surface p-4" role="note">[\s\S]*?<\/div>/g, ""),
       );
@@ -138,7 +140,7 @@ describe("the level switch", () => {
   });
 
   it("respects excludes: an item an included item replaces is not listed (the standby generator replaces the fuel cans, cord and inlet)", () => {
-    const withStandby = itemsAtLevel(SEED_CATALOG.filter((i) => ["generator-standby", "gas-cans", "gen-cord", "inlet-interlock", "propane-20"].includes(i.id)), "premium", C.budget.tierBySpending).map((i) => i.id);
+    const withStandby = itemsAtLevel(SEED_CATALOG.filter((i) => ["generator-standby", "fuel-cans", "generator-cord", "generator-inlet", "propane-20"].includes(i.id)), "premium", C.budget.tierBySpending).map((i) => i.id);
     expect(withStandby).toEqual(["generator-standby"]);
     for (const need of NEEDS) for (const level of LEVELS) {
       const ids = new Set(view(need, level, true).flatMap((g) => g.items.map((i) => i.id)));
@@ -161,15 +163,15 @@ describe("what production shows", () => {
 
   it("shows only items the owner marked reviewed for the shop; the demo shows all of them", () => {
     expect(ids(view(power, "standard", false))).toEqual([]); // nothing is marked in the seed, so production lists nothing
-    const marked = catalog((it) => (["lights", "radio"].includes(it.id) ? { shopOk: true } : {}));
-    expect(ids(view(power, "standard", false, marked)).sort()).toEqual(["lights", "radio"]);
+    const marked = catalog((it) => (["batteries", "radio"].includes(it.id) ? { shopOk: true } : {}));
+    expect(ids(view(power, "standard", false, marked)).sort()).toEqual(["batteries", "radio"]);
     expect(ids(view(power, "standard", true)).length).toBeGreaterThan(2);
   });
 
   it("never shows an inactive item, a stale one or one with no Buy destination, even in the demo", () => {
-    const some = catalog((it) => (it.id === "lights" ? { active: false } : it.id === "radio" ? { reviewedAt: "2020-01-01" } : {}));
+    const some = catalog((it) => (it.id === "batteries" ? { active: false } : it.id === "radio" ? { reviewedAt: "2020-01-01" } : {}));
     const got = ids(view(power, "standard", true, some));
-    expect(got).not.toContain("lights");
+    expect(got).not.toContain("batteries");
     expect(got).not.toContain("radio");
     const go = NEEDS.find((n) => n.slug === "go-bag")!;
     expect(ids(view(go, "essential", true))).not.toContain("go-bag-basic"); // "use a backpack you own": no Buy link
@@ -182,7 +184,7 @@ describe("what production shows", () => {
 
   it("installed items say so", () => {
     const h = html(power, "premium");
-    expect(h).toContain("Installed by a licensed professional.");
+    expect(h).toContain("Installed by a licensed pro.");
   });
 });
 
@@ -215,7 +217,7 @@ describe("the other lists, links and sitemap (PR Q)", () => {
   });
 
   it("every item named in a need exists in the catalog", () => {
-    for (const need of NEEDS) for (const id of need.ids) expect(SEED_CATALOG.some((i) => i.id === id), `${need.slug}: ${id}`).toBe(true);
+    for (const need of NEEDS) for (const id of need.ids.flatMap(expandLegacy)) expect(SEED_CATALOG.some((i) => i.id === id), `${need.slug}: ${id}`).toBe(true);
     for (const need of NEEDS) for (const g of need.groups) expect(SEED_CATALOG.some((i) => i.group === g), `${need.slug}: ${g}`).toBe(true);
   });
 });
@@ -230,10 +232,10 @@ describe("My list", () => {
     const s = fake();
     vi.stubGlobal("localStorage", s);
     resetMemory();
-    addItem("lights"); addItem("radio"); addItem("lights");
-    expect(readList()).toEqual(["lights", "radio"]);
-    expect(JSON.parse(s.data.get(LIST_KEY)!)).toEqual(["lights", "radio"]);
-    removeItem("lights");
+    addItem("batteries"); addItem("radio"); addItem("batteries");
+    expect(readList()).toEqual(["batteries", "radio"]);
+    expect(JSON.parse(s.data.get(LIST_KEY)!)).toEqual(["batteries", "radio"]);
+    removeItem("batteries");
     expect(readList()).toEqual(["radio"]);
     vi.unstubAllGlobals();
   });
@@ -241,10 +243,10 @@ describe("My list", () => {
   it("works with storage blocked: the list lives in the page's memory and nothing throws", () => {
     vi.stubGlobal("localStorage", { getItem: () => { throw new Error("blocked"); }, setItem: () => { throw new Error("blocked"); } });
     resetMemory();
-    expect(() => addItem("lights")).not.toThrow();
+    expect(() => addItem("batteries")).not.toThrow();
     addItem("radio");
-    expect(readList()).toEqual(["lights", "radio"]);
-    removeItem("lights");
+    expect(readList()).toEqual(["batteries", "radio"]);
+    removeItem("batteries");
     expect(readList()).toEqual(["radio"]);
     expect(() => clearList()).not.toThrow();
     expect(readList()).toEqual([]);
@@ -257,10 +259,10 @@ describe("My list", () => {
     resetMemory();
     s.data.set(LIST_KEY, "{not json");
     expect(readList()).toEqual([]);
-    s.data.set(LIST_KEY, JSON.stringify(["lights", "<script>", 5, "../x", "radio"]));
-    expect(readList()).toEqual(["lights", "radio"]);
+    s.data.set(LIST_KEY, JSON.stringify(["batteries", "<script>", 5, "../x", "radio"]));
+    expect(readList()).toEqual(["batteries", "radio"]);
     expect(() => addItem("<script>")).not.toThrow();
-    expect(readList()).toEqual(["lights", "radio"]);
+    expect(readList()).toEqual(["batteries", "radio"]);
     vi.unstubAllGlobals();
   });
 

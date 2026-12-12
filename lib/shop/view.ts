@@ -18,6 +18,9 @@ export interface ShopItem {
   spec: string;
   /** Our own estimate of a typical price range, per unit. */
   price: string;
+  /** The same range as numbers (USD, per unit), for a kit card's "about $X to $Y for the rest". */
+  low: number;
+  high: number;
   /** Always /go/<id>: the tracked redirect. Never a store address. */
   href: string;
   /** A licensed professional installs it. */
@@ -41,7 +44,7 @@ export const isInstalled = (it: Pick<CatalogItem, "name" | "spec">) => /professi
 const price = (it: CatalogItem) => (it.priceLow === it.priceHigh ? usd(it.priceLow) : `${usd(it.priceLow)} to ${usd(it.priceHigh)}`);
 
 export function toShopItem(it: CatalogItem): ShopItem {
-  return { id: it.id, name: it.name, why: WHY[it.id] ?? it.spec, spec: it.spec, price: `Estimate: ${price(it)}`, href: `/go/${it.id}`, installed: isInstalled(it), phase: it.phase };
+  return { id: it.id, name: it.name, why: WHY[it.id] ?? it.spec, spec: it.spec, price: `Estimate: ${price(it)}`, low: it.priceLow, high: it.priceHigh, href: `/go/${it.id}`, installed: isInstalled(it), phase: it.phase };
 }
 
 /**

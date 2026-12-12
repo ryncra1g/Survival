@@ -29,7 +29,7 @@ describe("adversarial households", () => {
     expect(sectionText(d, "power")).toContain(APARTMENT_GENERATOR_RULE);
     expect(sectionText(d, "power")).toContain(CO_RULE);
     // No fuel storage, generator cords, propane heaters or camp stoves for apartments
-    for (const id of ["gas-cans", "gen-cord", "propane-20", "buddy-heater", "propane-1lb", "camp-stove", "generator-dual", "generator-small"])
+    for (const id of ["fuel-cans", "fuel-stabilizer", "generator-cord", "gen-extension-cord", "propane-20", "buddy-heater", "propane-1lb", "camp-stove", "generator-dual", "generator-small"])
       expect(picked(r, id), id).toBe(false);
     expect(r.computed.heat).toContain("apartment_no_combustion");
     expect(r.computed.heat).not.toContain("indoor_propane_heater");
@@ -103,7 +103,7 @@ describe("fuzz: random households never produce unsafe text", () => {
       expect(sectionText(d, "firstaid")).toContain(MED_RULE);
       if (homeType === "apartment") {
         expect(sectionText(d, "power")).toContain(APARTMENT_GENERATOR_RULE);
-        expect(picked(r, "gas-cans") || picked(r, "buddy-heater") || picked(r, "camp-stove")).toBe(false);
+        expect(picked(r, "fuel-cans") || picked(r, "buddy-heater") || picked(r, "camp-stove")).toBe(false);
       } else expect(sectionText(d, "power")).toContain(TRANSFER_RULE);
       expect(d.sources.map((s) => s.url).join(" ")).toMatch(/ready\.gov.*fema\.gov.*cdc\.gov.*redcross\.org.*epa\.gov/s);
       expect(d.disclaimer).toMatch(/not professional/);

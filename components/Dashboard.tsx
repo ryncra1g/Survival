@@ -10,6 +10,9 @@ import { useLive, type LiveState } from "./useLiveOwned";
 import { Chevron } from "./Chevron";
 import { Notice } from "./Notice";
 import { ReadyMark } from "./Illustration";
+import { KitCard } from "./KitCard";
+import { legacyParents } from "@/lib/catalog/kits";
+import { groupByKit } from "@/lib/catalog/kitGroups";
 import { BuyNote, StepExtras, type StepView } from "./StepExtras";
 import { howToText, nextSteps, REASSURANCE, startHeading } from "@/lib/plan/nextSteps";
 
@@ -252,7 +255,8 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
   };
   const farDays = (lv.settings.scenarioDays ?? 14) > 14 ? (lv.settings.scenarioDays as number) : 0;
   // Plans from before the live plan keep their old "I have this" ticks: the first change sends them along as owned.
-  const isHave = (id: string) => (lv.enabled ? lv.owned.has(id) || (!!checks[gotId(id)] && !lv.touched.has(id)) : !!checks[gotId(id)]);
+  const gotAny = (id: string) => [id, ...legacyParents(id)].some((x) => !!checks[gotId(x)]);
+  const isHave = (id: string) => (lv.enabled ? lv.owned.has(id) || (gotAny(id) && !lv.touched.has(id)) : gotAny(id));
   const legacyTicks = (overview?.gear ?? []).filter((g) => checks[gotId(g.itemId)]).map((g) => g.itemId);
   const setHave = (id: string, want: boolean) => {
     if (!lv.enabled) return toggle(gotId(id));
@@ -379,15 +383,16 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
                 <div key={ph} className="mt-4">
                   <h3 className="text-sm font-semibold">{PHASE[ph]}</h3>
                   <ul className="mt-1 divide-y divide-line">
-                    {rows.map((g) => {
+                    {groupByKit(rows, (g) => isHave(g.itemId)).map((grp) => {
+                      const row = (g: (typeof rows)[number]) => {
                       const have = isHave(g.itemId);
                       return (
-                        <li key={g.itemId} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2" data-testid="gear-row">
-                          <label className="flex min-w-0 flex-1 basis-[13rem] cursor-pointer items-start gap-3">
-                            <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[var(--brand)]" checked={have} disabled={lv.enabled && !editable} onChange={() => setHave(g.itemId, !have)} aria-label={`I have: ${g.name}`} />
+                        <li key={g.itemId} className="g-row" data-testid="gear-row">
+                          <label className="g-lab">
+                            <input type="checkbox" className="g-cb" checked={have} disabled={lv.enabled && !editable} onChange={() => setHave(g.itemId, !have)} aria-label={`I have: ${g.name}`} />
                             <span className={`min-w-0 ${have ? "text-muted line-through" : ""}`}>
-                              <span className="line-clamp-2" data-testid="gear-name" title={g.name}>{g.name}</span>
-                              <span className="block text-sm text-muted tabular">
+                              <span className="line-clamp-2" data-testid="gear-name">{g.name}</span>
+                              <span className="g-sub">
                                 {(g.have ?? 0) > 0 && <span data-testid="have-note">You have {g.have} of {g.need}. Buy {g.qty}: </span>}
                                 <span className="whitespace-nowrap" data-testid="gear-price">{g.qty > 1 ? `${g.qty} × ${usdRange(g.low / g.qty, g.high / g.qty)} = ` : ""}{usdRange(g.low, g.high)}</span>
                                 {g.later && <span className="ml-2 text-xs rounded px-1.5 py-0.5 bg-bg border border-line">set aside for later</span>}
@@ -396,8 +401,20 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
                           </label>
                           {lv.enabled && editable && !have && (g.need ?? g.qty) > 1 && <HaveAmount name={g.name} need={g.need ?? g.qty} value={lv.amounts[g.itemId] ?? g.have ?? 0} onAmount={(n) => (n >= (g.need ?? g.qty) ? setHave(g.itemId, true) : lv.setAmount(g.itemId, n))} />}
                           {!have && buyHref[g.itemId] && (
-                            <a href={buyHref[g.itemId]} target="_blank" rel="sponsored nofollow noopener noreferrer" className="btn-ghost shrink-0 text-brand min-h-[44px] border border-line" aria-label={`Buy ${g.name} (opens a store)`}>Buy</a>
+                            <a href={buyHref[g.itemId]} target="_blank" rel="sponsored nofollow noopener noreferrer" className="g-buy" aria-label={`Buy ${g.name} (opens a store)`}>Buy</a>
                           )}
+                        </li>
+                      );
+                      };
+                      if (grp.kind === "row") return row(grp.row);
+                      const need = grp.rows.filter((g) => !isHave(g.itemId));
+                      const lo = need.reduce((t, g) => t + g.low, 0), hi = need.reduce((t, g) => t + g.high, 0);
+                      const summary = `${grp.rows.length} items · ${grp.rows.length - need.length} you have${need.length ? ` · about ${usdRange(lo, hi)} for the rest` : ""}`;
+                      return (
+                        <li key={grp.kit.id} className="py-2" data-testid="kit-row">
+                          <KitCard name={grp.kit.name} why={grp.kit.why} summary={summary} allOwned={need.length === 0}>
+                            <ul className="divide-y divide-line">{grp.rows.map(row)}</ul>
+                          </KitCard>
                         </li>
                       );
                     })}

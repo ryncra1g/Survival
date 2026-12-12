@@ -2,7 +2,8 @@ import { hasHouseholdFilter, hasPersonalFilter, isDrive, isShortOnSpace, spendin
 import { itemStage } from "@/lib/catalog/stage";
 import { horizonStage, STAGE_LIST_NAME, stageRank, type CatalogItem, type StageTag } from "@/lib/catalog/types";
 import { atLeast, lookupZip, type ZipProfile } from "@/lib/zip/profile";
-import { DEFAULT_BUCKET_LBS, type RuleConstants } from "./constants";
+import { DEFAULT_BUCKET_LBS, DEFAULT_CONSTANTS, type RuleConstants } from "./constants";
+import { LEVEL_NAME } from "@/lib/catalog/kits";
 
 /**
  * Deterministic rules layer. Every number that appears anywhere in a plan is computed here.
@@ -599,7 +600,7 @@ export function isStale(item: CatalogItem, now: Date, c: RuleConstants): boolean
   return (now.getTime() - reviewed.getTime()) / 86_400_000 > c.catalog.staleAfterDays;
 }
 
-export function resolveQty(item: CatalogItem, ctx: { water: WaterResult; power: PowerResult; h: Household; a: Answers; foodKcal: number; foodBuckets?: number }): number {
+export function resolveQty(item: CatalogItem, ctx: { water: WaterResult; power: PowerResult; h: Household; a: Answers; foodKcal: number; foodBuckets?: number; c?: Pick<RuleConstants, "lights"> }): number {
   if (typeof item.qty === "number") return item.qty;
   switch (item.qty) {
     case "co_alarms":
@@ -624,6 +625,10 @@ export function resolveQty(item: CatalogItem, ctx: { water: WaterResult; power: 
       return ctx.a.floors + (ctx.a.hasBasement ? 1 : 0);
     case "gas_cans":
       return ctx.power.gasCans;
+    case "lanterns":
+      return (ctx.c ?? DEFAULT_CONSTANTS).lights.lanternsPerHome;
+    case "pets":
+      return ctx.h.petCount;
     default:
       return 1;
   }
@@ -659,7 +664,7 @@ export function computeBudget(
   c: RuleConstants,
   catalog: CatalogItem[],
   tags: Set<string>,
-  ctx: { water: WaterResult; power: PowerResult; h: Household; a: Answers; foodKcal: number; foodBuckets?: number },
+  ctx: { water: WaterResult; power: PowerResult; h: Household; a: Answers; foodKcal: number; foodBuckets?: number; c?: Pick<RuleConstants, "lights"> },
   consumables: ConsumableLine[],
   now: Date,
   /** D7: include ration & freeze-dried kits as gear (the food mix has a kits share). */
@@ -808,7 +813,7 @@ export function computeBudget(
           .sort((x, y) => LEVEL_RANK[x.item.level ?? "standard"] - LEVEL_RANK[y.item.level ?? "standard"])
           .map((o) => {
             const b = bundleFor(o);
-            return { level: (o.item.level ?? "standard") as SlotLevel, itemId: o.item.id, name: o.item.name, qty: o.need, low: o.low + b.reduce((t, x) => t + x.low, 0), high: o.high + b.reduce((t, x) => t + x.high, 0), ...((lb) => (lb ? { heavyLb: lb } : {}))(heavyLb(o.item)) };
+            return { level: (o.item.level ?? "standard") as SlotLevel, itemId: o.item.id, name: LEVEL_NAME[o.item.id] ?? o.item.name, qty: o.need, low: o.low + b.reduce((t, x) => t + x.low, 0), high: o.high + b.reduce((t, x) => t + x.high, 0), ...((lb) => (lb ? { heavyLb: lb } : {}))(heavyLb(o.item)) };
           }),
       });
     if (fit) {
@@ -973,7 +978,7 @@ export function computePlan(a: Answers, c: RuleConstants, catalog: CatalogItem[]
   }
   if (pets) consumables.push({ key: "pet_food", label: `Pet food (${pets.foodLbs} lb)`, phase: 2, cost: pets.cost });
 
-  const ctx = { water, power, h, a, foodKcal: foodMix.kcal.kits, foodBuckets: foodMix.bulk.buckets };
+  const ctx = { water, power, h, a, foodKcal: foodMix.kcal.kits, foodBuckets: foodMix.bulk.buckets, c };
   const budget = computeBudget(a, c, catalog, tags, ctx, consumables, now, foodMix.kcal.kits > 0);
   const fd = catalog.find((i) => i.id === "food-freeze-dried" && i.active);
   if (fd) {

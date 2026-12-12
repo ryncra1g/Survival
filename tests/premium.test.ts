@@ -35,8 +35,10 @@ describe("premium and installed items (PR O)", () => {
   });
 
   it("the jump starter with a power bank is a spec check on the two kits that already have a jump starter, not a new item", () => {
-    for (const id of ["vehicle-kit", "vehicle-kit-premium"]) expect(item(id).spec, id).toMatch(/jump starter with a built-in USB power bank/);
-    expect(SEED_CATALOG.filter((i) => /jump/i.test(i.id + i.name))).toEqual([]);
+    // The jump starter with a power bank is its own single-product item now (PR S), shared by the standard and premium vehicle kits.
+    expect(item("vehicle-jump-starter").spec).toMatch(/built-in USB power bank/);
+    for (const kit of ["vehicle-triangles", "traction-boards"]) expect(item(kit).excludes ?? [], kit).not.toContain("vehicle-jump-starter");
+    expect(SEED_CATALOG.filter((i) => /jump/i.test(i.id + i.name)).map((i) => i.id)).toEqual(["vehicle-jump-starter"]);
   });
 
   it("the installed items say who installs them, and the home-owner items carry the renter wording", () => {

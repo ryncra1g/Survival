@@ -35,9 +35,9 @@ describe("catalog stage tags", () => {
     for (const i of SEED_CATALOG) expect(STAGES, i.id).toContain(i.stage);
     const at = (s: string) => SEED_CATALOG.filter((i) => i.stage === s).map((i) => i.id);
     // needed from day 1, whatever the length
-    for (const id of ["co-alarm", "water-jug", "water-bricks", "lights", "radio", "first-aid", "power-bank", "toilet-kit", "med-battery", "flood-kit", "go-bag", "buddy-heater", "sleep-system", "window-plywood", "food-freeze-dried", "storage-kit"]) expect(stageOf.get(id), id).toBe("d3");
+    for (const id of ["co-alarm", "water-jug", "water-bricks", "headlamps", "radio", "first-aid", "power-bank", "bucket-toilet", "med-battery", "flood-bins", "go-bag", "buddy-heater", "sleep-system", "window-plywood", "food-freeze-dried", "food-buckets"]) expect(stageOf.get(id), id).toBe("d3");
     // bigger gear for outages of up to 2 weeks
-    for (const id of ["generator-small", "generator-dual", "gen-cord", "gas-cans", "inlet-interlock", "firewood", "water-drum", "power-station", "power-station-house", "window-protection", "sump-backup", "camp-stove", "coolers", "gmrs"]) expect(stageOf.get(id), id).toBe("w2");
+    for (const id of ["generator-small", "generator-dual", "generator-cord", "fuel-cans", "generator-inlet", "firewood", "water-drum", "power-station", "power-station-house", "window-protection", "sump-pump", "camp-stove", "coolers", "gmrs"]) expect(stageOf.get(id), id).toBe("w2");
     // Go further only (the satellite messenger moved here, owner decision)
     for (const id of ["sat-messenger", "generator-standby", "solar-panel", "power-station-large", "power-station-house-large", "canvas-tent", "raw-land-cabin"]) expect(stageOf.get(id), id).toBe("far");
     expect(at("d3").length + at("w2").length + at("far").length).toBe(SEED_CATALOG.length);
@@ -150,7 +150,7 @@ describe("safety text travels with its item", () => {
     expect(three).toContain("Connecting a generator to your house");
     expect(three).toMatch(/Fuel math at/);
     const ids = await bought(owns, 3);
-    for (const id of ["gas-cans", "gen-cord"]) expect(ids, id).toContain(id);
+    for (const id of ["fuel-cans", "generator-cord"]) expect(ids, id).toContain(id);
   });
 
   it("window protection text comes with its item: the 3-day plan lists the plywood/film option", async () => {

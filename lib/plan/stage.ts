@@ -12,9 +12,38 @@ import { type StageKey } from "./short";
  * fridge sheet and email data) are only used on the server, and were about two thirds of what the page sent. Nothing stored or
  * printed changes: the PDF, sheet and email read the stored plan. Do not call `defaultStage` on this copy (it reads `print`).
  */
+type Gear = NonNullable<PlanDocument["overview"]>["gear"][number];
+/**
+ * A shopping-list line without the values that read the same when absent (the page treats a missing "later" as false, a missing
+ * "have" as 0 and a missing "need" as the amount left to buy). Only the copy sent to the browser is trimmed.
+ */
+const slimLine = (g: Gear): Gear => {
+  const { later, have, need, ...rest } = g;
+  return { ...rest, ...(later ? { later } : {}), ...(have ? { have } : {}), ...(need !== undefined && need !== g.qty + (have ?? 0) ? { need } : {}) } as Gear;
+};
+/** A product row without what the page never reads (the category and the email flag are for the PDF and email, which read the stored plan). */
+const slimProducts = (sec: Section): Section => ({
+  ...sec,
+  blocks: sec.blocks.map((b) =>
+    b.type === "products"
+      ? { ...b, items: b.items.map(({ category: _c, emailSafe: _e, later, ...rest }) => ({ ...rest, ...(later ? { later } : {}) }) as typeof b.items[number]) }
+      : b,
+  ),
+});
+
 export function docForWeb(doc: PlanDocument): PlanDocument {
-  if (!doc.overview?.stages) return doc;
-  return { ...doc, overview: { ...doc.overview, stages: doc.overview.stages.map((s) => (s.print ? { ...s, print: undefined } : s)) } };
+  const sections = doc.sections.map(slimProducts);
+  if (!doc.overview) return { ...doc, sections };
+  const ov = doc.overview;
+  return {
+    ...doc,
+    sections,
+    overview: {
+      ...ov,
+      gear: ov.gear.map(slimLine),
+      ...(ov.stages ? { stages: ov.stages.map((st) => ({ ...st, gear: st.gear.map(slimLine), ...(st.print ? { print: undefined } : {}) })) } : {}),
+    },
+  };
 }
 
 export function docForStage(doc: PlanDocument, stage: StageKey): PlanDocument {

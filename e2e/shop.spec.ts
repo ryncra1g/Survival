@@ -40,10 +40,10 @@ test("a shop list that does not exist is a 404 page, not an error", async ({ pag
 
 test("My list: add and remove at phone width, view it, and print", async ({ page }) => {
   await page.goto("/shop/power-outage");
-  const first = page.locator("main li[data-item]").first();
+  const first = page.locator("main li[data-item]:visible").first();
   const id = await first.getAttribute("data-item");
-  await first.getByRole("button", { name: /^Add .* to my list$/ }).click();
-  await expect(first.getByRole("button", { name: /^Remove .* from my list$/ })).toHaveAttribute("aria-pressed", "true");
+  await first.getByRole("button", { name: /^Add to my list: / }).click();
+  await expect(first.getByRole("button", { name: /^On my list \(remove\): / })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("link", { name: "My list (1)" })).toBeVisible();
   await page.getByRole("link", { name: "My list (1)" }).click();
   await expect(page).toHaveURL(/\/shop\/my-list$/);
@@ -68,7 +68,7 @@ test("My list: add and remove at phone width, view it, and print", async ({ page
 
 test("My list keeps what was ticked after a reload (saved in this browser only)", async ({ page }) => {
   await page.goto("/shop/go-bag");
-  await page.locator("main li[data-item]").first().getByRole("button", { name: /^Add .* to my list$/ }).click();
+  await page.locator("main li[data-item]:visible").first().getByRole("button", { name: /^Add to my list: / }).click();
   await page.goto("/shop/my-list");
   await expect(page.getByTestId("my-list").locator("li")).toHaveCount(1);
   expect((await page.context().cookies()).filter((c) => /list|shop/i.test(c.name))).toEqual([]); // no cookie for it
@@ -79,7 +79,7 @@ test("My list works with browser storage blocked (kept in the page until it is c
   await ctx.addInitScript(() => { Object.defineProperty(window, "localStorage", { get() { throw new Error("blocked"); } }); });
   const page = await ctx.newPage();
   await page.goto("/shop/food-storage");
-  await page.locator("main li[data-item]").first().getByRole("button", { name: /^Add .* to my list$/ }).click();
+  await page.locator("main li[data-item]:visible").first().getByRole("button", { name: /^Add to my list: / }).click();
   await expect(page.getByRole("link", { name: "My list (1)" })).toBeVisible();
   await page.getByRole("link", { name: "My list (1)" }).click(); // an in-app link, so the page's memory carries over
   await expect(page.getByTestId("my-list").locator("li")).toHaveCount(1);

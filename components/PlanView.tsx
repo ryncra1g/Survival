@@ -11,6 +11,8 @@ import { LiveProvider, type LiveState } from "./useLiveOwned";
 import { WaterFilterControl } from "./WaterFilterControl";
 import { CHAPTER_ICON, Icon, SECTION_ICON } from "./Icon";
 import { Chevron } from "./Chevron";
+import { KitCard } from "./KitCard";
+import { groupByKit } from "@/lib/catalog/kitGroups";
 import { CommsFill, type CommsArea } from "./CommsFill";
 import { groupIntoChapters } from "@/lib/plan/chapters";
 import { BRAND } from "@/lib/brand";
@@ -96,8 +98,9 @@ function BlockView({ b, planId, buyHref, sectionId, onChoose, ctx }: { b: Block;
           {b.compact && <p className="text-sm text-muted -mt-1 mb-2">What to look for is in <a href="#gear" className="tap-inline underline">Recommended gear</a>.</p>}
           {b.items.some((i) => i.buyable) && <p className="text-sm text-ink mb-2" data-testid="affiliate-disclosure"><strong>Affiliate links:</strong> {BRAND.name} may earn a commission if you buy through these Buy links, at no extra cost to you. {AMAZON_STATEMENT} <a href="/sources#affiliate" className="tap-inline underline">Details</a></p>}
           <ul className="divide-y divide-line border-y border-line">
-            {b.items.map((i) => (
-              <li key={i.itemId} className={`${b.compact ? "py-2 items-center" : "py-3 items-start"} flex flex-wrap gap-x-3`}>
+            {(() => {
+              const itemRow = (i: (typeof b.items)[number]) => (
+              <li key={i.itemId} className={b.compact ? "g-row" : "g-row g-top"}>
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">
                     {i.name} {i.qty && <span className="text-muted font-normal whitespace-nowrap">{i.qty}</span>} {i.later && <span className="text-xs align-middle rounded px-1.5 py-0.5 bg-bg border border-line font-normal">set aside for later</span>}
@@ -108,7 +111,7 @@ function BlockView({ b, planId, buyHref, sectionId, onChoose, ctx }: { b: Block;
                 </div>
                 {i.buyable && (
                   <BuyIfNeeded itemId={i.itemId}>
-                  <a href={buyHref ? buyHref(i.itemId) : `/go/${encodeURIComponent(i.itemId)}?p=${planId}&src=web`} target="_blank" rel="sponsored nofollow noopener noreferrer" className="btn-ghost shrink-0 text-brand min-h-[44px]" aria-label={`Buy ${i.name} (opens a store, affiliate link)`}>
+                  <a href={buyHref ? buyHref(i.itemId) : `/go/${encodeURIComponent(i.itemId)}?p=${planId}&src=web`} target="_blank" rel="sponsored nofollow noopener noreferrer" className="g-buy" aria-label={`Buy ${i.name} (opens a store, affiliate link)`}>
                     Buy
                   </a>
                   </BuyIfNeeded>
@@ -121,7 +124,17 @@ function BlockView({ b, planId, buyHref, sectionId, onChoose, ctx }: { b: Block;
                   </div>
                 )}
               </li>
-            ))}
+              );
+              return groupByKit(b.items).map((grp) =>
+                grp.kind === "row" ? itemRow(grp.row) : (
+                  <li key={grp.kit.id} className="py-2" data-testid="kit-row">
+                    <KitCard name={grp.kit.name} why={grp.kit.why} summary={`${grp.rows.length} items`}>
+                      <ul className="divide-y divide-line">{grp.rows.map(itemRow)}</ul>
+                    </KitCard>
+                  </li>
+                ),
+              );
+            })()}
           </ul>
         </div>
       );

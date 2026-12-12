@@ -23,7 +23,7 @@ describe("focus-group personas (regressions for issues they raised)", () => {
   it("Seattle family gets earthquake steps and the quake kit", async () => {
     const { text, picked } = await run("Sam & Lee");
     expect(text).toMatch(/Drop, cover and hold on/);
-    expect(picked("quake-kit")).toBe(true);
+    expect(picked("quake-straps")).toBe(true);
   });
   it("New Orleans gets flood guidance", async () => {
     const { text } = await run("Tasha");
@@ -33,16 +33,16 @@ describe("focus-group personas (regressions for issues they raised)", () => {
     const { text, picked } = await run("Gil & Rosa");
     expect(text).toMatch(/can't run central AC/);
     expect(text).toMatch(/Air quality index/);
-    expect(picked("smoke-masks")).toBe(true);
+    expect(picked("n95-masks")).toBe(true);
   });
   it("older/mobility households are told to register with the special-needs program", async () => {
     for (const n of ["Ray & June", "The Olsons"]) expect((await run(n)).text).toMatch(/special-needs \(access & functional needs\) registry/);
   });
   it("owners of a portable generator with a fuel furnace get the inlet/interlock and fuel cans", async () => {
     const { picked, r } = await run("The Olsons");
-    const offered = picked("inlet-interlock") || r.computed.budget.deferred.some((d) => d.item.id === "inlet-interlock" && /budget/.test(d.reason ?? ""));
+    const offered = picked("generator-inlet") || r.computed.budget.deferred.some((d) => d.item.id === "generator-inlet" && /budget/.test(d.reason ?? ""));
     expect(offered).toBe(true);
-    expect(picked("gas-cans")).toBe(true);
+    expect(picked("fuel-cans")).toBe(true);
     expect(picked("generator-dual") || picked("generator-small")).toBe(false);
   });
   it("standby generator owners aren't sold a well transfer switch", async () => {

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { ShopDisclosure } from "@/components/ShopDisclosure";
+import { groupByKit } from "@/lib/catalog/kitGroups";
 import { addItem, readList, removeItem, subscribe } from "@/lib/shop/myList";
 
 /** The ids on this browser's list. Empty on the server and on first paint, so the page renders the same either way. */
@@ -58,17 +59,28 @@ export function MyListView({ items }: { items: ListItem[] }) {
           <h2 id="mylist-h" className="text-lg font-semibold">On your list</h2>
           <div data-testid="affiliate-disclosure"><ShopDisclosure /></div>
           <ul className="divide-y divide-line border-y border-line" data-testid="my-list">
-            {mine.map((i) => (
+            {(() => {
+              const row = (i: ListItem) => (
               <li key={i.id} className="py-3 space-y-1" data-item={i.id}>
-                <h3 className="font-semibold">{i.name}</h3>
+                <h3 className="font-semibold break-words">{i.name}</h3>
                 <p className="text-sm">{i.price}</p>
-                {i.installed && <p className="text-sm font-semibold">Installed by a licensed professional.</p>}
+                {i.installed && <p className="text-sm font-semibold">Installed by a licensed pro.</p>}
                 <p className="flex flex-wrap gap-3 items-center">
                   <a href={i.href} className="btn" rel="sponsored nofollow noopener" aria-label={`Buy ${i.name}`}>Buy</a>
                   <button type="button" className="btn-ghost no-print" aria-label={`Remove ${i.name} from my list`} onClick={() => removeItem(i.id)}>Remove</button>
                 </p>
               </li>
-            ))}
+            );
+              return groupByKit(mine.map((i) => ({ ...i, itemId: i.id }))).map((g) =>
+                g.kind === "row" ? row(g.row) : (
+                  <li key={g.kit.id} className="py-3" data-testid="kit-row">
+                    <h3 className="font-semibold">{g.kit.name}</h3>
+                    <p className="g-sub">{g.kit.why}</p>
+                    <ul className="divide-y divide-line">{g.rows.map(row)}</ul>
+                  </li>
+                ),
+              );
+            })()}
           </ul>
         </section>
       )}

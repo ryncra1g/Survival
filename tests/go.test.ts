@@ -51,7 +51,7 @@ describe("/go hardening", () => {
   it("another address is counted separately", async () => {
     ip = "203.0.113.5";
     const before = await clicks();
-    await hit("lights");
+    await hit("headlamps");
     expect((await clicks()) - before).toBe(1);
   });
   it("Buy links in the web plan say noreferrer", () => {

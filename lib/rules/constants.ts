@@ -140,6 +140,8 @@ export const DEFAULT_CONSTANTS = {
   },
   /** Space (PR 5): physical conversions, not estimates. 1 US gallon is 0.13368 cubic feet (231 cubic inches); a food-grade bucket is 5 gallons. */
   space: { cuFtPerGallon: 0.13368, bucketGallons: 5 },
+  /** Light: LED lanterns per home. From the "2 LED lanterns" the plan's light item has always listed; no official source gives a count (FACTCHECK SPLIT-1). */
+  lights: { lanternsPerHome: 2 },
   catalog: {
     /** Items not reviewed within this many days are hidden from plans and flagged in admin. */
     staleAfterDays: 183,
@@ -250,6 +252,7 @@ export const RuleConstantsSchema = z.object({
     tierBySpending: z.record(z.string(), num),
   }),
   space: z.object({ cuFtPerGallon: z.number().positive(), bucketGallons: z.number().positive() }),
+  lights: z.object({ lanternsPerHome: z.number().int().nonnegative() }),
   catalog: z.object({ staleAfterDays: z.number().positive() }),
   heat: z.object({ warmRoomAtF: z.number(), evacuateAtF: z.number(), pipeFreezeRiskOutdoorF: z.number() }),
   food: z.object({ fridgeSafeHours: num, fullFreezerSafeHours: num, halfFreezerSafeHours: num }),

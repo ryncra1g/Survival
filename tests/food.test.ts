@@ -51,8 +51,8 @@ describe("D7: food approaches", () => {
     expect(ready.readyCost).toBe(Math.round((food.totalKcal / 1000) * C.foodMix.readyCostPer1000Kcal));
     const plan = (lvl: "essential" | "standard") => computePlan(withGearChoice(SAMPLE_HOUSEHOLD, "food", lvl), C, SEED_CATALOG, NOW);
     const b = plan("essential").budget; // bought now, or listed as "buy next" when the budget is full
-    expect([...b.picks, ...b.deferred].find((p) => p.item.id === "storage-kit")?.qty).toBe(bulk.bulk.buckets);
-    expect([...plan("standard").budget.picks, ...plan("standard").budget.deferred].some((p) => p.item.id === "storage-kit")).toBe(false);
+    expect([...b.picks, ...b.deferred].find((p) => p.item.id === "food-buckets")?.qty).toBe(bulk.bulk.buckets);
+    expect([...plan("standard").budget.picks, ...plan("standard").budget.deferred].some((p) => p.item.id === "food-buckets")).toBe(false);
   });
 
   it("sample household (recommended mix): 8 buckets, hand-computed", () => {

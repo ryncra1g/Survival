@@ -90,21 +90,21 @@ describe("the optional bike and the 'Getting around' card", () => {
     expect(s.title).toBe("Getting around");
     const list = steps(r.document, "getting-around");
     expect(list.map((i) => i.text)).toEqual([BIKE_TEXT.kit, BIKE_TEXT.water, BIKE_TEXT.hazards, BIKE_TEXT.tell]);
-    expect(list[0].buy).toEqual(["bike-kit"]);
+    expect(list[0].buy).toEqual(["bike-repair"]);
     expect(list[0].link).toBeUndefined(); // an ordinary kit: no official page to point to
     expect(list[2].link?.url).toBe("https://www.ready.gov/floods");
-    expect(r.computed.budget.picks.some((p) => p.item.id === "bike-kit") || r.computed.budget.deferred.some((p) => p.item.id === "bike-kit")).toBe(true);
+    expect(r.computed.budget.picks.some((p) => p.item.id === "bike-repair") || r.computed.budget.deferred.some((p) => p.item.id === "bike-repair")).toBe(true);
     expect(JSON.stringify(s.blocks)).toContain("official evacuation orders override this plan");
     expect(groupIntoChapters(r.document.sections).find((c) => c.id === "leaving")!.items.map((x) => x.id)).toContain("getting-around");
     expect(lintDocument(r.document)).toEqual([]);
     const none = await buildPlan(A({ bike: false }));
     expect(none.document.sections.some((x) => x.id === "getting-around")).toBe(false);
-    expect([...none.computed.budget.picks, ...none.computed.budget.deferred].some((p) => p.item.id === "bike-kit")).toBe(false);
+    expect([...none.computed.budget.picks, ...none.computed.budget.deferred].some((p) => p.item.id === "bike-repair")).toBe(false);
   });
 
   it("never sells a bike kit someone owns, and works for every persona", async () => {
-    const owned = await buildPlan(A({ bike: true, ownedItems: ["bike-kit"] }));
-    expect([...owned.computed.budget.picks, ...owned.computed.budget.deferred].some((p) => p.item.id === "bike-kit")).toBe(false);
+    const owned = await buildPlan(A({ bike: true, ownedItems: ["bike-repair"] }));
+    expect([...owned.computed.budget.picks, ...owned.computed.budget.deferred].some((p) => p.item.id === "bike-repair")).toBe(false);
     for (const p of PERSONAS) {
       const r = await buildPlan({ ...p.a, bike: true });
       expect(r.document.sections.some((x) => x.id === "getting-around")).toBe(true);
@@ -113,7 +113,7 @@ describe("the optional bike and the 'Getting around' card", () => {
   }, 60_000);
 
   it("is catalog data tagged 'bike', and every new line has a 'needs owner fact-check' row", () => {
-    expect(SEED_CATALOG.find((i) => i.id === "bike-kit")!.tags).toEqual(["bike"]);
+    expect(SEED_CATALOG.find((i) => i.id === "bike-repair")!.tags).toEqual(["bike"]);
     for (const t of [...Object.values(BIKE_TEXT), PHEV_ADVICE]) {
       const row = FACTCHECK.split("\n").find((l) => /^\| (BIKE|PHEV)-/.test(l) && l.includes(t));
       expect(row, t).toBeTruthy();

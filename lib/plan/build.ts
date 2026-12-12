@@ -338,15 +338,16 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
     items: picks.map((p) => ({
       itemId: p.item.id,
       name: p.item.name,
-      category: p.item.category,
-      spec: p.item.spec,
-      models: p.item.models,
+      category: compact ? "" : p.item.category,
+      // The compact shopping list shows name, amount, price and Buy only ("What to look for" is in Recommended gear), so it carries no spec or models.
+      spec: compact ? "" : p.item.spec,
+      models: compact ? [] : p.item.models,
       price: `Typical ${usdRange(p.item.priceLow, p.item.priceHigh)} each`,
       qty: p.qty > 1 ? `× ${n(p.qty)}` : "",
       buyable: isBuyable(p),
       emailSafe: emailSafeBuyUrl(p.item, c.affiliate.amazonTag),
       group: p.item.group,
-      levels: levelsFor(p.item.group),
+      levels: compact ? undefined : levelsFor(p.item.group),
       ...(unavailableByGroup.get(p.item.group ?? "") ? { slotNote: slotNote(unavailableByGroup.get(p.item.group ?? "")!) } : {}),
       later: later(p),
     })),
@@ -508,8 +509,8 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
     });
   if (hasGen && cp.flags.furnaceNeedsPower && !apt)
     month.push("Get a licensed electrician's quote for a generator power inlet + interlock (or transfer switch) so the generator can safely run your furnace.");
-  if (winter && !apt) month.push({ text: "Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines).", buy: ["pipe-insulation"] });
-  if (cp.pets) month.push({ text: `Stock ${kitWords} of pet food; ask your vet how to keep extra medication on hand if your pet takes any.`, buy: ["pet-kit"] });
+  if (winter && !apt) month.push({ text: "Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines).", buy: ["pipe-sleeves"] });
+  if (cp.pets) month.push({ text: `Stock ${kitWords} of pet food; ask your vet how to keep extra medication on hand if your pet takes any.`, buy: ["pet-bowls"] });
   if (cp.evacuation) month.push({ text: prof.wildfire === "high" ? "Check your go-bag against the go-bag list (see the Evacuation section)." : solo ? "Pack your go-bag (see the Evacuation section)." : "Pack a go-bag for each person (see the Evacuation section).", buy: ["go-bag", "go-bag-kit", "go-bag-basic"] });
   if (atLeast(prof.hurricane, "moderate")) month.push({ text: "Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait).", link: FEMA_FLOOD_MAP });
   // PR N: free steps (text only, no product). Fixed ids, so other checklist ids don't shift.
@@ -525,10 +526,10 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
 
   if (a.scenarioDays >= 30)
     d60.push(cp.foodMix.bulk.totalLbs ? `Complete the full ${LABELS.scenarioDays[a.scenarioDays]} food list: ${n(cp.foodMix.bulk.totalLbs)} lb of bulk staples plus the rest of your food mix.` : `Complete the full ${LABELS.scenarioDays[a.scenarioDays]} food supply: ${n(cp.food.totalKcal)} calories in all (see Food).`);
-  if (pw.generatorStatus === "recommended") d60.push({ text: "Buy the generator and fuel storage; test-run it outdoors, 20+ ft from the house, under load.", buy: ["generator-dual", "generator-small", "gas-cans"] });
+  if (pw.generatorStatus === "recommended") d60.push({ text: "Buy the generator and fuel storage; test-run it outdoors, 20+ ft from the house, under load.", buy: ["generator-dual", "generator-small", "fuel-cans"] });
   if (pw.generatorStatus === "owned_portable") d60.push("Service your generator (oil, plug, fresh stabilized fuel) and test-run it under load outdoors.");
   if (w.filterDays > 0) d60.push({ text: `Set up water filtration + collection for days ${n(w.storedDays + 1)}–${n(a.scenarioDays)} (${n(w.filterGal)} gallons).`, buy: ["filter-gravity", "filter-gravity-bag", "filter-basic"] });
-  d60.push({ text: "Assemble the sanitation kit (two-bucket toilet, bags, absorbent).", buy: ["toilet-kit"] });
+  d60.push({ text: "Assemble the sanitation kit (two-bucket toilet, bags, absorbent).", buy: ["bucket-toilet"] });
   if (atLeast(prof.hurricane, "moderate") && !apt) d60.push({ text: "Pre-cut and label window protection.", buy: ["window-plywood", "window-protection"] });
   if (d60.length < 3) d60.push("Rotate the first stored water and check expiration dates.");
   // After the filler check: this step has its own id, and must not change which counter-numbered steps exist.
@@ -715,17 +716,17 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   // Fixed ids so adding one never shifts other checklist ids (and saved ticks).
   const storeTips: Step[] = [];
   if (a.storage.includes("basement"))
-    storeTips.push({ id: "store-basement", text: a.hasBasement && atLeast(prof.flood, "moderate") ? "Basement: water and canned food on shelves at least a foot off the floor (your area floods); nothing you'd need in a flood down there." : "Basement: cool and dark, ideal for water and staples; keep them on shelves, off bare concrete.", buy: ["water-drum", "storage-kit", "water-jug"], link: HOWTO.kit });
+    storeTips.push({ id: "store-basement", text: a.hasBasement && atLeast(prof.flood, "moderate") ? "Basement: water and canned food on shelves at least a foot off the floor (your area floods); nothing you'd need in a flood down there." : "Basement: cool and dark, ideal for water and staples; keep them on shelves, off bare concrete.", buy: ["water-drum", "food-buckets", "water-jug"], link: HOWTO.kit });
   if (a.storage.includes("garage"))
-    storeTips.push({ id: "store-garage", text: "Garage: water jugs and bulk staples in sealed bins, away from the car's exhaust, chemicals and direct sun; not for anything that spoils in heat.", buy: ["storage-kit", "water-jug", "water-drum"], link: HOWTO.kit });
+    storeTips.push({ id: "store-garage", text: "Garage: water jugs and bulk staples in sealed bins, away from the car's exhaust, chemicals and direct sun; not for anything that spoils in heat.", buy: ["food-buckets", "water-jug", "water-drum"], link: HOWTO.kit });
   if (a.storage.includes("shed"))
-    storeTips.push({ id: "store-shed", text: "Shed: the right place for gas cans and propane cylinders (detached from the house); too hot or cold for food, water and medicine.", buy: ["gas-cans", "propane-20"], link: HOWTO.powerOutages });
+    storeTips.push({ id: "store-shed", text: "Shed: the right place for gas cans and propane cylinders (detached from the house); too hot or cold for food, water and medicine.", buy: ["fuel-cans", "propane-20"], link: HOWTO.powerOutages });
   if (a.storage.includes("closets"))
-    storeTips.push({ id: "store-closets", text: lightWater ? `Closets: ${liftable(c)} jugs on the floor or a low shelf, food in labelled bins at waist height, go-bags by the door. ${KEEP_WATER_CLOSE}` : "Closets: water bricks or 7-gallon jugs on the floor, food in labelled bins on the top shelf, go-bags by the door.", buy: ["water-compact-brick", "water-bricks", "water-compact-brick-basic", "water-jug", "storage-kit"], link: HOWTO.kit });
+    storeTips.push({ id: "store-closets", text: lightWater ? `Closets: ${liftable(c)} jugs on the floor or a low shelf, food in labelled bins at waist height, go-bags by the door. ${KEEP_WATER_CLOSE}` : "Closets: water bricks or 7-gallon jugs on the floor, food in labelled bins on the top shelf, go-bags by the door.", buy: ["water-compact-brick", "water-bricks", "water-compact-brick-basic", "water-jug", "food-buckets"], link: HOWTO.kit });
   if (a.storage.includes("other_indoor"))
-    storeTips.push({ id: "store-other-indoor", text: lightWater ? `Other indoor space (a spare room, under the stairs or beds): ${liftable(c)} jugs and labelled bins at waist height, away from heaters and direct sun.` : "Other indoor space (a spare room, under the stairs or beds): water bricks and labelled bins, away from heaters and direct sun.", buy: ["water-compact-brick", "water-bricks", "water-compact-brick-basic", "storage-kit", "water-jug"], link: HOWTO.kit });
+    storeTips.push({ id: "store-other-indoor", text: lightWater ? `Other indoor space (a spare room, under the stairs or beds): ${liftable(c)} jugs and labelled bins at waist height, away from heaters and direct sun.` : "Other indoor space (a spare room, under the stairs or beds): water bricks and labelled bins, away from heaters and direct sun.", buy: ["water-compact-brick", "water-bricks", "water-compact-brick-basic", "food-buckets", "water-jug"], link: HOWTO.kit });
   if (a.hasShed && !a.storage.includes("shed"))
-    storeTips.push({ id: "store-shed-fuel", text: "Shed: even if it isn't right for supplies, it's the place for gas cans and propane cylinders, away from the house.", buy: ["gas-cans", "propane-20"], link: HOWTO.powerOutages });
+    storeTips.push({ id: "store-shed-fuel", text: "Shed: even if it isn't right for supplies, it's the place for gas cans and propane cylinders, away from the house.", buy: ["fuel-cans", "propane-20"], link: HOWTO.powerOutages });
   if (a.storage.includes("none"))
     storeTips.push({
       id: "store-none",
@@ -1284,7 +1285,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       blocks: [
         { type: "paragraph", text: BIKE_TEXT.scope },
         check("bike", [
-          { text: BIKE_TEXT.kit, buy: ["bike-kit"] },
+          { text: BIKE_TEXT.kit, buy: ["bike-repair"] },
           BIKE_TEXT.water,
           { text: BIKE_TEXT.hazards, link: HOWTO.floods },
           BIKE_TEXT.tell,

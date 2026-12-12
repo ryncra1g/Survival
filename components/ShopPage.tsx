@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { MyListLink, MyListToggle } from "@/components/MyList";
+import { MyListLink } from "@/components/MyList";
+import { ShopList } from "@/components/ShopList";
 import { ShopDisclosure } from "@/components/ShopDisclosure";
 import { LEVEL_LABEL, LEVELS, type Level } from "@/lib/catalog/types";
 import { needPath, type Need } from "@/lib/shop/needs";
@@ -39,22 +40,7 @@ export function ShopPage({ need, groups, level }: { need: Need; groups: ShopGrou
       {groups.map((g) => (
         <section key={g.phase} className="space-y-3" aria-labelledby={`g${g.phase}`}>
           <h2 id={`g${g.phase}`} className="text-lg font-semibold">{g.heading}</h2>
-          <div data-testid="affiliate-disclosure"><ShopDisclosure /></div>
-          <ul className="divide-y divide-line border-y border-line">
-            {g.items.map((i) => (
-              <li key={i.id} className="py-3 space-y-1" data-item={i.id}>
-                <h3 className="font-semibold">{i.name}</h3>
-                <p>{i.why}</p>
-                {i.why !== i.spec && <p className="text-sm text-muted">What to look for: {i.spec}</p>}
-                <p className="text-sm">{i.price}</p>
-                {i.installed && <p className="text-sm font-semibold">Installed by a licensed professional.</p>}
-                <p className="flex flex-wrap gap-3 items-center">
-                  <a href={i.href} className="btn" rel="sponsored nofollow noopener" aria-label={`Buy ${i.name}`}>Buy</a>
-                  <MyListToggle id={i.id} name={i.name} />
-                </p>
-              </li>
-            ))}
-          </ul>
+          <ShopList items={g.items} />
         </section>
       ))}
 
