@@ -2,6 +2,7 @@ import { buyUrl } from "@/lib/affiliate";
 import type { CatalogItem, Level } from "@/lib/catalog/types";
 import { usd } from "@/lib/plan/format";
 import type { RuleConstants } from "@/lib/rules/constants";
+import { alsoHelps, type NeedRef } from "./crossover";
 import { itemsAtLevel } from "./levels";
 import { itemsForNeed, type Need } from "./needs";
 import { rankItems } from "./rank";
@@ -21,6 +22,13 @@ export interface ShopItem {
   /** The same range as numbers (USD, per unit), for a kit card's "about $X to $Y for the rest". */
   low: number;
   high: number;
+  /** The other shop lists this item is on ("Also helps with"), computed from the lists. */
+  also: NeedRef[];
+  /** Every list this item is on (My list's "Covers"). */
+  needs: NeedRef[];
+  /** For My list's warnings: the slot it fills and what it replaces (the plan's own group and excludes). */
+  group?: string;
+  excludes?: string[];
   /** Always /go/<id>: the tracked redirect. Never a store address. */
   href: string;
   /** A licensed professional installs it. */
@@ -43,8 +51,8 @@ export const PHASE_HEADING: Record<1 | 2 | 3, string> = {
 export const isInstalled = (it: Pick<CatalogItem, "name" | "spec">) => /professionally installed/i.test(it.name) || /installed (with permits )?by a licensed/i.test(it.spec);
 const price = (it: CatalogItem) => (it.priceLow === it.priceHigh ? usd(it.priceLow) : `${usd(it.priceLow)} to ${usd(it.priceHigh)}`);
 
-export function toShopItem(it: CatalogItem): ShopItem {
-  return { id: it.id, name: it.name, why: WHY[it.id] ?? it.spec, spec: it.spec, price: `Estimate: ${price(it)}`, low: it.priceLow, high: it.priceHigh, href: `/go/${it.id}`, installed: isInstalled(it), phase: it.phase };
+export function toShopItem(it: CatalogItem, current?: string): ShopItem {
+  return { also: alsoHelps(it, current), needs: alsoHelps(it), id: it.id, name: it.name, why: WHY[it.id] ?? it.spec, spec: it.spec, group: it.group, excludes: it.excludes, price: `Estimate: ${price(it)}`, low: it.priceLow, high: it.priceHigh, href: `/go/${it.id}`, installed: isInstalled(it), phase: it.phase };
 }
 
 /**
@@ -63,7 +71,7 @@ export function buildShop(
   const ranked = rankItems(itemsAtLevel(shown, opts.level, opts.constants.budget.tierBySpending));
   const groups: ShopGroup[] = [];
   for (const phase of [1, 2, 3] as const) {
-    const items = ranked.filter((it) => it.phase === phase).map(toShopItem);
+    const items = ranked.filter((it) => it.phase === phase).map((it) => toShopItem(it, need.slug));
     if (items.length) groups.push({ phase, heading: PHASE_HEADING[phase], items });
   }
   return groups;

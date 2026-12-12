@@ -278,6 +278,10 @@ Buy links search the first named model, so a bundled item ("Water-heater straps 
 - **Kept whole** (allowlist in `tests/split.test.ts`, a reason each): sold as one product (pre-packed go-bag, water drum kit, first aid kit, tarp kit, basic vehicle kit), "or" alternatives (window protection, the period supplies line), no Buy link because it is "use what you own" (bedside kit, mobility kit, comfort kit), and everyday consumables with one generic search (hygiene supplies, trash bags with ties, reference booklet with notebook and pencil, AA and AAA batteries: owner decision).
 - **Guard test.** `tests/split.test.ts` fails if an item name joins products with "+", "&" or " and " (unless allowlisted with a reason), if an item lists several example models without saying what one kind of product they are, or if an old id has no mapping.
 
+### Shop crossover (PR R)
+
+Pure shop-side help; no answer, no plan change. An item shows "Also helps with: <list>, <list>" (links), computed from the lists (`lib/shop/crossover.ts`), never typed per item; a kit card shows it once for all its parts. My list shows "Covers: <lists>" (the union of the lists its items are on) and two gentle warnings that never change the list by themselves: "You have two <slot> picks. Most households need one." (two items of one slot, each with a Remove button) and "<item> already includes <item>." (the same `excludes` the plan uses, with a Remove button for the included one). Tested with browser storage blocked.
+
 ## Prices and totals (owner decisions, 2026-11-30)
 
 - Every price and total is shown rounded: the nearest $100, or the nearest $10 under $100 ("under $10" for tiny prices). Display only (`roundPrice`, `usd`, `usdRange` in `lib/plan/format.ts`); the engine's values stay exact. Cash on hand is advice, not a price, so it stays exact (`usdExact`).

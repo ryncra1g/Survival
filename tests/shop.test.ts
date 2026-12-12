@@ -89,6 +89,7 @@ describe("every shop page", () => {
           .replace(/<h[34][^>]*>[^<]*<\/h[34]>/g, "")
           .replace(/<p class="g-sub">What to look for:[^<]*<\/p>/g, "")
           .replace(/<p class="g-sub" data-testid="kit-summary">[^<]*<\/p>/g, "")
+          .replace(/<p class="text-sm" data-testid="also-helps">[\s\S]*?<\/p>/g, "") // list names ("Water for 3 days") come from LABELS.scenarioDays
           .replace(/<p class="text-sm">Estimate:[^<]*<\/p>/g, "")
           .replace(/<div class="rounded-lg border border-line bg-surface p-4" role="note">[\s\S]*?<\/div>/g, ""),
       );
