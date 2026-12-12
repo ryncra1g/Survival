@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { expandHave, expandOwned } from "@/lib/catalog/kits";
 
 /**
  * Questionnaire answers. Every field is an enum, boolean or bounded number —
@@ -123,12 +124,12 @@ const AnswersObject = z
     /** À la carte overrides, e.g. { generator: "premium", water: "essential" }. Optional. */
     gearChoices: z.partialRecord(z.enum(GEAR_SLOTS), GearLevel).optional(),
     /** Catalog items the household already owns (the dashboard's "I have this"). The plan never offers them again. */
-    ownedItems: z.array(z.string().regex(/^[a-z0-9-]{1,40}$/)).max(100).optional(),
+    ownedItems: z.array(z.string().regex(/^[a-z0-9-]{1,40}$/)).max(200).optional(),
     /**
      * "I have some of it": how many units of a gear line the household already has (a count of the item's own unit),
      * and "food" = days of food. The need never changes; only the amount to buy drops (buy = need - have, never below 0).
      */
-    haveAmounts: z.record(z.string().regex(/^[a-z0-9-]{1,40}$/), z.number().int().min(0).max(10_000)).refine((o) => Object.keys(o).length <= 100, "Too many items").optional(),
+    haveAmounts: z.record(z.string().regex(/^[a-z0-9-]{1,40}$/), z.number().int().min(0).max(10_000)).refine((o) => Object.keys(o).length <= 200, "Too many items").optional(),
   })
   .superRefine((a, ctx) => {
     if (isDrive(a.evacuation.destination) && !a.evacuation.distanceMiles) {
@@ -140,7 +141,19 @@ const AnswersObject = z
   });
 
 /** Every parse migrates older saved answers first, so v1 plans, drafts and fixtures keep working. */
-export const AnswersSchema = z.preprocess((raw) => normalizeEvac(normalizePresence(migrateAnswers(raw))), AnswersObject);
+export const AnswersSchema = z.preprocess((raw) => normalizeEvac(normalizePresence(expandLegacyItems(migrateAnswers(raw)))), AnswersObject);
+
+/**
+ * An id that used to be one bundle is now several single-product items (lib/catalog/kits.ts). Saved answers that name the old id
+ * count for every part it became: owned items expand to all parts, and "I have some of it" counts apply to each part. Idempotent.
+ */
+function expandLegacyItems(raw: unknown): unknown {
+  if (!isObj(raw)) return raw;
+  const out: Obj = { ...raw };
+  if (Array.isArray(raw.ownedItems)) out.ownedItems = expandOwned(raw.ownedItems.filter((x): x is string => typeof x === "string"));
+  if (isObj(raw.haveAmounts)) out.haveAmounts = expandHave(Object.fromEntries(Object.entries(raw.haveAmounts).filter(([, v]) => typeof v === "number")) as Record<string, number>);
+  return out;
+}
 
 export type Answers = z.infer<typeof AnswersObject>;
 export type PetGroupT = z.infer<typeof PetGroup>;

@@ -290,7 +290,7 @@ export interface Flag { kind: "item-unreached" | "no-change" | "owned-offered" |
 /** Supplies a household must not be offered, given something it already has. */
 const OWNS: { have: string; answers: Answers; notOffered: (id: string, i: CatalogItem) => boolean; why: string }[] = [
   { have: "a portable generator", answers: variant("portable generator"), notOffered: (_id, i) => i.group === "generator", why: "generator slot" },
-  { have: "a standby generator", answers: variant("standby generator"), notOffered: (_id, i) => i.group === "generator" || ["gas-cans", "gen-cord", "propane-20", "inlet-interlock"].includes(i.id), why: "generator slot and its accessories" },
+  { have: "a standby generator", answers: variant("standby generator"), notOffered: (_id, i) => i.group === "generator" || ["fuel-cans", "fuel-stabilizer", "generator-cord", "gen-extension-cord", "propane-20", "generator-inlet", "panel-interlock"].includes(i.id), why: "generator slot and its accessories" },
   { have: "solar + battery", answers: variant("solar + battery"), notOffered: (id, i) => i.group === "battery-house" || id === "solar-panel", why: "house battery and solar panels" },
   { have: "a household water filter", answers: variant("household filter"), notOffered: (_id, i) => i.group === "filter", why: "filter slot" },
   { have: "both filters", answers: variant("both filters"), notOffered: (_id, i) => i.group === "filter", why: "filter slot" },

@@ -198,7 +198,7 @@ describe("whole plan", () => {
   });
   it("gas cans are only bought together with a generator", () => {
     const hasGen = cp.budget.picks.some((p) => p.item.group === "generator");
-    const hasCans = cp.budget.picks.some((p) => p.item.id === "gas-cans");
+    const hasCans = cp.budget.picks.some((p) => p.item.id === "fuel-cans");
     expect(hasCans).toBe(hasGen);
   });
   it("well and medical device flags", () => {

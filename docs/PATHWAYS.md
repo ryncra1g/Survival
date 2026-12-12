@@ -268,6 +268,16 @@ A public, no-account part of the site (no forms, no tracking, no new cookies). I
 
 Winter storm, hurricane and flood, earthquake, and wildfire and smoke join the first four (eight lists). The winter page inserts `INDOOR_HEATER_RULE` and `CO_RULE` by code. "My list" (`/shop/my-list`) keeps ticked item ids only in this browser (localStorage in try/catch, an in-page copy when storage is blocked), shows them with Buy links, Print and Build my plan, and says it is not carried into the plan; it is not in the sitemap and is blocked in robots. The menu and footer link to `/shop`; each guide has a plain link to its shop list; the sitemap lists `/shop` and the eight lists.
 
+## PR S: one catalog item = one purchasable product
+
+Buy links search the first named model, so a bundled item ("Water-heater straps + gas shutoff wrench") linked to only part of the bundle. Each bundle is now several single-product items (`lib/catalog/kits.ts`), and the screens show them as one group card (a "kit") with the parts as rows. No answer changes; what changes is which items a household sees, with the same gating and the same budget tier, stage and phase on every part of a bundle.
+
+- **Retired ids.** The old ids (`quake-kit`, `lights`, `storage-kit`, …) are no longer catalog items. `LEGACY_PARTS` maps each to everything it became; the answers parser expands saved `ownedItems` (every part owned) and `haveAmounts` (the count carries to each part), the inventory and old check-offs read through the same map, the shop's My list expands on read, and `/go/<old id>` goes to the main part. Expanding twice changes nothing (a part's id is never a retired id).
+- **Slot kits.** The vehicle kit (standard and premium levels) and the tent use the engine's bundle mechanism: the level item plus bundle parts (the slot's `bundleFor`), with each level's `excludes` dropping the parts it does not want (the basic kit drops them all; the premium kit drops the road atlas). A level's price is the sum of its parts.
+- **New quantity rules.** `lanterns` (constant, 2 per home, FACTCHECK SPLIT-1) and `pets` (the number of pets: a leash and a carrier for each; bowls and waste bags are one set for the household). Everything else reuses `people`, `food_buckets`, `gas_cans` or one.
+- **Kept whole** (allowlist in `tests/split.test.ts`, a reason each): sold as one product (pre-packed go-bag, water drum kit, first aid kit, tarp kit, basic vehicle kit), "or" alternatives (window protection, the period supplies line), no Buy link because it is "use what you own" (bedside kit, mobility kit, comfort kit), and everyday consumables with one generic search (hygiene supplies, trash bags with ties, reference booklet with notebook and pencil, AA and AAA batteries: owner decision).
+- **Guard test.** `tests/split.test.ts` fails if an item name joins products with "+", "&" or " and " (unless allowlisted with a reason), if an item lists several example models without saying what one kind of product they are, or if an old id has no mapping.
+
 ## Prices and totals (owner decisions, 2026-11-30)
 
 - Every price and total is shown rounded: the nearest $100, or the nearest $10 under $100 ("under $10" for tiny prices). Display only (`roundPrice`, `usd`, `usdRange` in `lib/plan/format.ts`); the engine's values stay exact. Cash on hand is advice, not a price, so it stays exact (`usdExact`).

@@ -39,7 +39,7 @@ describe("water containers for households with mobility needs (UX-12, owner deci
         expect(t).toContain(KEEP_WATER_CLOSE);
         expect(t).not.toMatch(/\d+ 7-gal jugs?\b/);
         // Compare options for the water slot: the heavy levels are there, not selected, each with its weight.
-        const slot = r.document.sections.flatMap((s) => s.blocks).flatMap((b) => (b.type === "products" ? b.items : [])).find((i) => i.group === "water")!;
+        const slot = r.document.sections.flatMap((s) => s.blocks).flatMap((b) => (b.type === "products" && !b.compact ? b.items : [])).find((i) => i.group === "water")!;
         const heavyLevels = slot.levels!.filter((l) => l.heavyLb);
         expect(heavyLevels.map((l) => l.level).sort()).toEqual(["premium", "standard"]);
         expect(heavyLevels.every((l) => !l.selected)).toBe(true);

@@ -7,7 +7,7 @@ import { PERSONAS } from "./fixtures/personas";
 import { buildPlan } from "./helpers/build";
 
 /** Owner decisions 2026-12-06: the basics are on the lists, the basic filter is on the 2-week list. Sources in docs/FACTCHECK.md BASIC-1 to BASIC-5 (and BASIC-6 for the filter). */
-const BASICS = { "can-opener": "d3", "trash-bags": "d3", "hygiene-kit": "d3", "multi-tool": "w2", "duct-tape": "w2" } as const;
+const BASICS = { "can-opener": "d3", "trash-bags": "d3", "hygiene-kit": "d3", "multitool": "w2", "tape-roll": "w2" } as const;
 const ids = (doc: Awaited<ReturnType<typeof buildPlan>>["document"], stage: "d3" | "w2" | "far") =>
   new Set(docForStage(doc, stage).sections.flatMap((s) => s.blocks).flatMap((b) => (b.type === "products" ? b.items.map((i) => i.itemId) : [])));
 const A = (o: Parameters<typeof at>[0]) => at(o);

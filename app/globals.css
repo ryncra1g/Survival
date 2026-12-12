@@ -100,6 +100,21 @@ table, .tabular { font-variant-numeric: tabular-nums; }
   .tiles { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.25rem), 1fr)); }
   .btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1rem; border-radius: .6rem; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
   /* UX-9: 44px hit areas. .tap for a standalone link; .tap-inline for a link inside a sentence (padded hit area, same line spacing). */
+  /* Gear rows and kit cards (the same look as the long Tailwind class lists they replace; short names keep the page small). */
+  .g-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: .75rem; row-gap: .25rem; padding: .5rem 0; }
+  .g-top { align-items: flex-start; padding: .75rem 0; }
+  .g-lab { display: flex; min-width: 0; flex: 1 1 13rem; cursor: pointer; align-items: flex-start; gap: .75rem; }
+  .g-cb { margin-top: .25rem; width: 1.25rem; height: 1.25rem; flex-shrink: 0; accent-color: var(--brand); }
+  .g-sub { display: block; font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .g-buy { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 44px; padding: 0 1rem; border-radius: .6rem; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--brand); }
+  .k-card { border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); }
+  .k-done { background: var(--bg); }
+  .k-head { display: flex; align-items: stretch; }
+  .k-txt { min-width: 0; flex: 1; padding: .5rem .75rem; }
+  .k-btn { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 48px; min-height: 48px; }
+  .k-rows { border-top: 1px solid var(--line); }
+  .k-rows ul { padding: 0 .5rem; }
+  @media (min-width: 640px) { .k-btn { display: none; } }
   .tap { display: inline-flex; align-items: center; min-height: 44px; }
   .tap-inline { display: inline-block; padding: 14px 6px; margin: -14px -6px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: .9rem; }

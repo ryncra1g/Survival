@@ -97,7 +97,7 @@ function pairwiseHouseholds(): Answers[] {
   return out;
 }
 
-const COMBUSTION_ITEMS = ["gas-cans", "gen-cord", "propane-20", "buddy-heater", "propane-1lb", "camp-stove", "generator-dual", "generator-small", "inlet-interlock"];
+const COMBUSTION_ITEMS = ["fuel-cans", "fuel-stabilizer", "generator-cord", "gen-extension-cord", "propane-20", "buddy-heater", "propane-1lb", "camp-stove", "generator-dual", "generator-small", "generator-inlet", "panel-interlock"];
 
 describe("pairwise: what people have (or don't) steers products, skills and considerations", () => {
   it("covers every pair of answers and every rule holds", async () => {
@@ -143,7 +143,7 @@ describe("pairwise: what people have (or don't) steers products, skills and cons
       expect(section(r, "evacuation"), why).toBe(true);
       expect(t, why).toContain("Official evacuation orders override this plan");
       expect(t, why).toContain("Add your backup destination");
-      if (!a.pets.length) expect(offered(r, "pet-kit"), why).toBe(false);
+      if (!a.pets.length) expect(offered(r, "pet-bowls"), why).toBe(false);
       if (!a.childrenAges.length) expect(offered(r, "morale-kit"), why).toBe(false);
       const slot = (g: string) => r.computed.budget.slots.some((x) => x.group === g);
       if (!drive) expect(slot("go-bag") || slot("shelter"), why).toBe(false);

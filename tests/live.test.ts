@@ -103,7 +103,7 @@ describe("POST /api/plans/[id]/recompute", () => {
     as(NONCE);
     await store.updatePlan(planId, { checks: { "week-1": true } });
     const before = await store.getPlan(planId);
-    const target = (await gearIds()).find((i) => !i.startsWith("water-") && i !== "storage-kit")!;
+    const target = (await gearIds()).find((i) => !i.startsWith("water-") && i !== "food-buckets")!;
     const res = await post(planId, { rev: 0, ownedItems: [target] });
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ ok: true, rev: 1, ownedItems: [target] });

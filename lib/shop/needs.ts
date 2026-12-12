@@ -1,5 +1,6 @@
 import { BRAND } from "@/lib/brand";
 import { LABELS } from "@/lib/answers/schema";
+import { expandLegacy } from "@/lib/catalog/kits";
 import type { CatalogItem } from "@/lib/catalog/types";
 import { CO_RULE, INDOOR_HEATER_RULE, TRANSFER_RULE } from "@/lib/safety/required";
 
@@ -129,7 +130,7 @@ export const needDescription = (n: Need) => `${n.card} Our own price ranges, ran
 /** Which catalog items a need lists (before the level, the review gate and the Buy-link gate). */
 export function itemsForNeed(need: Need, catalog: readonly CatalogItem[]): CatalogItem[] {
   return catalog.filter(
-    (it) => need.ids.includes(it.id) || (it.group !== undefined && need.groups.includes(it.group)) || it.tags.some((t) => !t.startsWith("!") && need.tags.includes(t)),
+    (it) => need.ids.flatMap(expandLegacy).includes(it.id) || (it.group !== undefined && need.groups.includes(it.group)) || it.tags.some((t) => !t.startsWith("!") && need.tags.includes(t)),
   );
 }
 

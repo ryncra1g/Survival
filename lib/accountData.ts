@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { expandLegacy, legacyParents } from "@/lib/catalog/kits";
 
 /**
  * Accounts track (Batch D, behind ACCOUNTS_ENABLED): the data a household keeps coming back to.
@@ -21,8 +22,11 @@ export type Inventory = z.infer<typeof InventorySchema>;
 
 /** Have it already, or bought it: the plan stops suggesting it and its Buy buttons disappear. */
 export const owned = (inv: Inventory | null | undefined, itemId: string) => {
-  const s = inv?.[itemId]?.status;
-  return s === "have" || s === "bought";
+  // An item that used to be part of one bundle counts as owned when the old bundle was (lib/catalog/kits.ts).
+  return [itemId, ...legacyParents(itemId)].some((id) => {
+    const s = inv?.[id]?.status;
+    return s === "have" || s === "bought";
+  });
 };
 
 /** The "I have this" ticks from before inventory existed (got-<itemId>) become "have", once. */
@@ -31,7 +35,7 @@ export function seedInventory(inv: Inventory | null | undefined, checks: Record<
   delete (out as Record<string, unknown>)["_comms"]; // the communications entries share the sealed column; they are not inventory items
   for (const [k, v] of Object.entries(checks ?? {})) {
     const id = k.startsWith("got-") ? k.slice(4) : null;
-    if (v && id && /^[a-z0-9-]{1,40}$/.test(id) && !out[id]) out[id] = { status: "have" };
+    if (v && id && /^[a-z0-9-]{1,40}$/.test(id)) for (const part of expandLegacy(id)) if (!out[part]) out[part] = { status: "have" };
   }
   return out;
 }

@@ -9,6 +9,7 @@ import { CHAPTER_ICON, ICON_PATHS, SECTION_ICON, type IconName } from "@/lib/ico
 import { groupIntoChapters } from "@/lib/plan/chapters";
 import { firstScreen, howToText, REASSURANCE } from "@/lib/plan/nextSteps";
 import { STAGE } from "@/lib/plan/priority";
+import { groupByKit } from "@/lib/catalog/kitGroups";
 import { alsoInFullPlan, FULL_PLAN_LINE, GO_FURTHER_LINE, shortBlocks, shortPlan, type ShortPlan, type StageKey } from "@/lib/plan/short";
 import { listTotals, totalsLine, usdRange } from "@/lib/plan/format";
 
@@ -182,12 +183,16 @@ function BlockView({ b, seen, sectionId, gear }: { b: Block; seen: Set<string>; 
           {b.caption ? <Text style={s.caption} minPresenceAhead={60}>{pdfSafe(b.caption)}</Text> : null}
           <Table
             columns={["Item", "Look for", "Examples", "Price"]}
-            rows={b.items.map((i) => [
-              `${i.category}: ${i.name}${i.qty ? ` ${i.qty}` : ""}${i.later ? " (set aside for later)" : ""}`,
-              i.spec + (i.levels ? `\nLevels: ${i.levels.map((l) => `${l.selected ? "[x] " : ""}${l.level[0].toUpperCase() + l.level.slice(1)} ${l.price}`).join(" · ")}` : ""),
-              i.models.join("; "),
-              i.price,
-            ])}
+            rows={groupByKit(b.items).flatMap((g) => {
+              const row = (i: Extract<Block, { type: "products" }>["items"][number], indent: boolean) => [
+                `${indent ? "   - " : `${i.category}: `}${i.name}${i.qty ? ` ${i.qty}` : ""}${i.later ? " (set aside for later)" : ""}`,
+                i.spec + (i.levels ? `\nLevels: ${i.levels.map((l) => `${l.selected ? "[x] " : ""}${l.level[0].toUpperCase() + l.level.slice(1)} ${l.price}`).join(" · ")}` : ""),
+                i.models.join("; "),
+                i.price,
+              ];
+              // One kit = a group line, then its parts indented (each part is its own item to buy).
+              return g.kind === "row" ? [row(g.row, false)] : [[`${g.kit.name} (${g.rows.length} items)`, g.kit.why, "", ""], ...g.rows.map((r) => row(r, true))];
+            })}
             widths={[3, 5, 3, 2]}
           />
         </View>
