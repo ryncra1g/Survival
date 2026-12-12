@@ -70,6 +70,8 @@ export const HOWTO = {
   firstAidClass: { label: "Find a First Aid/CPR class (American Red Cross)", url: "https://www.redcross.org/take-a-class" },
   safetySkills: { label: "Safety skills: water, gas and electricity (Ready.gov)", url: "https://www.ready.gov/safety-skills" },
   smokeAlarms: { label: "Smoke alarms (U.S. Fire Administration)", url: "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/" },
+  satellitePhone: { label: "iPhone 14 or later: Emergency SOS via satellite, with a demo (Apple Support)", url: "https://support.apple.com/en-us/101573" },
+  evBidirectional: { label: "Bidirectional charging and electric vehicles (U.S. Department of Energy)", url: "https://www.energy.gov/cmei/femp/bidirectional-charging-and-electric-vehicles-mobile-storage" },
   extinguisher: { label: "Fire extinguishers (U.S. Fire Administration)", url: "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/" },
   gasLeak: { label: "What to do about a gas leak (PHMSA)", url: "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do" },
   co: { label: "Carbon monoxide safety (CDC)", url: "https://www.cdc.gov/carbon-monoxide/about/index.html" },
