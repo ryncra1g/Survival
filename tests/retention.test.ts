@@ -136,3 +136,32 @@ describe("30-day deletion counts from last use", () => {
     expect(await store.getUser(idle.id)).toBeNull();
   });
 });
+
+describe("the last-used write never fails a plan read", () => {
+  it("a throwing touch still returns the plan, and logs only a fixed tag and the error name", async () => {
+    const { p, session } = await anonPlan("n-touch-fails");
+    const touch = vi.spyOn(store, "touchQuestionnaire").mockRejectedValue(new Error(`db down for ${p.id} ${session.nonce} a@b.co`));
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const got = await loadPlanFor(session, p.id);
+      expect(got?.id).toBe(p.id);
+      expect(touch).toHaveBeenCalled();
+      const logged = warn.mock.calls.flat().join(" ");
+      expect(logged).toContain("[plan] last-used write failed");
+      for (const secret of [p.id, session.nonce, "a@b.co", "db down"]) expect(logged).not.toContain(secret);
+    } finally {
+      touch.mockRestore();
+      warn.mockRestore();
+    }
+  });
+
+  it("a failing plan read still fails", async () => {
+    const { p, session } = await anonPlan("n-read-fails");
+    const get = vi.spyOn(store, "getPlan").mockRejectedValue(new Error("read failed"));
+    try {
+      await expect(loadPlanFor(session, p.id)).rejects.toThrow("read failed");
+    } finally {
+      get.mockRestore();
+    }
+  });
+});

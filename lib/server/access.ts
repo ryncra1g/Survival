@@ -25,12 +25,27 @@ export async function canAccessQuestionnaire(s: Session | null, q: Questionnaire
  * here, so an allowed visit is where "last used" is recorded for the 30-day retention clock (Store.touchQuestionnaire).
  */
 export async function loadPlanFor(s: Session | null, planId: string): Promise<PlanRow | null> {
-  const p = await loadPlanForInner(s, planId);
-  if (p) {
-    await store.touchQuestionnaire(p.questionnaire_id);
-    if (s) await slideSession(s); // the browser stays open as long as the plan is in use (up to MAX_SESSION_DAYS)
-  }
+  const p = await loadPlanForInner(s, planId); // a failure here is a real failure and still throws
+  if (p) await recordUse(s, p.questionnaire_id);
   return p;
+}
+
+/**
+ * "Last used" bookkeeping is best effort: the plan was already read, so a failed write (a database error on the touch, a
+ * cookie that can't be set) must never fail the read. Logged with a fixed tag and the error's name only: no ids, no email,
+ * no message text (messages can carry row data).
+ */
+async function recordUse(s: Session | null, questionnaireId: string): Promise<void> {
+  try {
+    await store.touchQuestionnaire(questionnaireId);
+  } catch (e) {
+    console.warn("[plan] last-used write failed:", e instanceof Error ? e.name : "error");
+  }
+  try {
+    if (s) await slideSession(s); // the browser stays open as long as the plan is in use (up to MAX_SESSION_DAYS)
+  } catch (e) {
+    console.warn("[plan] session renewal failed:", e instanceof Error ? e.name : "error");
+  }
 }
 
 async function loadPlanForInner(s: Session | null, planId: string): Promise<PlanRow | null> {
