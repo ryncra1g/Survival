@@ -43,7 +43,9 @@ const stageOf = (tags: string[] | null): "d3" | "w2" | "far" | undefined => {
 /** The store name and product id ride in `tags` too ("provider:Walmart", "pid:B0ABCDEFGH"): no new column, no migration. */
 const PROVIDER_TAG = /^provider:(.+)$/;
 const PID_TAG = /^pid:(.+)$/;
-const RIDES = (t: string) => STAGE_TAG.test(t) || PROVIDER_TAG.test(t) || PID_TAG.test(t);
+/** "shop:ok" rides in `tags` too: the owner has reviewed the item for the public shop (typed in the Tags field, or the checkbox). */
+const SHOP_TAG = "shop:ok";
+const RIDES = (t: string) => STAGE_TAG.test(t) || PROVIDER_TAG.test(t) || PID_TAG.test(t) || t === SHOP_TAG;
 const tagValue = (tags: string[] | null, re: RegExp) => (tags ?? []).map((t) => re.exec(t)).find(Boolean)?.[1];
 
 const stageField = (tags: string[] | null) => {
@@ -65,6 +67,7 @@ export const catOut = (r: CatalogDb): CatalogItem => ({
   qty: /^\d+$/.test(r.qty) ? Number(r.qty) : r.qty,
   tags: (r.tags ?? []).filter((t) => !RIDES(t)),
   ...stageField(r.tags),
+  ...((r.tags ?? []).includes(SHOP_TAG) ? { shopOk: true } : {}),
   ...(tagValue(r.tags, PROVIDER_TAG) ? { provider: tagValue(r.tags, PROVIDER_TAG) } : {}),
   ...(tagValue(r.tags, PID_TAG) ? { productId: tagValue(r.tags, PID_TAG) } : {}),
   essential: r.essential,
@@ -91,7 +94,7 @@ export const catIn = (i: CatalogItem): CatalogDb => ({
   phase: i.phase,
   priority: i.priority,
   qty: String(i.qty),
-  tags: [...i.tags.filter((t) => !RIDES(t)), ...(i.stage ? [`stage:${i.stage}`] : []), ...(i.provider ? [`provider:${i.provider}`] : []), ...(i.productId ? [`pid:${i.productId}`] : [])],
+  tags: [...i.tags.filter((t) => !RIDES(t)), ...(i.stage ? [`stage:${i.stage}`] : []), ...(i.shopOk || i.tags.includes(SHOP_TAG) ? [SHOP_TAG] : []), ...(i.provider ? [`provider:${i.provider}`] : []), ...(i.productId ? [`pid:${i.productId}`] : [])],
   essential: i.essential,
   item_group: i.group ?? null,
   level: i.level ?? null,

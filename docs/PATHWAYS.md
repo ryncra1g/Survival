@@ -254,6 +254,16 @@ Six standalone items (no slot; no new slot, and no non-product levels), each sho
 - **Small UPS for the modem and router** (`ups-router`): tier 2 and up; not a generator and not for medical devices.
 - **Jump starter with a built-in power bank**: not a new item. The two vehicle kits that already list a jump starter now say "with a built-in USB power bank".
 
+## Shop by need (/shop, PRs P and Q)
+
+A public, no-account part of the site (no forms, no tracking, no new cookies). It does not read answers and is not part of the plan, so no answer changes it and nothing here changes a plan.
+
+- **Which items:** each need (`lib/shop/needs.ts`) picks catalog items by slot (`group`), hazard tag and a few named ids. Only items that are active, not stale, have a Buy destination, and (in production) carry the "Reviewed for the public shop" mark set in /admin (the `shop:ok` tag; the demo shows all). Nothing in the seed is marked: the owner marks items.
+- **Order:** the catalog's phase (safety first), then the plan's own priority, then the id (`lib/shop/rank.ts`, which never sees a price, link or commission; `tests/shop.test.ts` fails if it does or if shuffling them changes the order).
+- **Level switch** (default Standard, plain links): slot items show the chosen level, or the nearest lower one if the slot has none; standalone items show when their budget tier fits the level; whatever an item replaces (`excludes`) is dropped.
+- **Disclosure** sits above every group of Buy buttons, with the sitewide line in the footer. **Buy links** are `/go/<itemId>` only. No store photos, prices, ratings or reviews. Prices are the catalog's own estimates.
+- **Required safety text** is inserted by code where the page involves fuel or a generator (the power outage page: `CO_RULE`, `TRANSFER_RULE`).
+
 ## Prices and totals (owner decisions, 2026-11-30)
 
 - Every price and total is shown rounded: the nearest $100, or the nearest $10 under $100 ("under $10" for tiny prices). Display only (`roundPrice`, `usd`, `usdRange` in `lib/plan/format.ts`); the engine's values stay exact. Cash on hand is advice, not a price, so it stays exact (`usdExact`).

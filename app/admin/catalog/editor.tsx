@@ -101,6 +101,7 @@ function ItemForm({ item, onSave, onCancel, today }: { item: CatalogItem; onSave
       <div className="flex gap-4 items-center text-sm">
         <label className="flex gap-2"><input type="checkbox" checked={f.essential} onChange={(e) => setF({ ...f, essential: e.target.checked })} /> Essential</label>
         <label className="flex gap-2"><input type="checkbox" checked={f.active} onChange={(e) => setF({ ...f, active: e.target.checked })} /> Active</label>
+        <label className="flex gap-2"><input type="checkbox" checked={!!f.shopOk} onChange={(e) => setF({ ...f, shopOk: e.target.checked })} /> Reviewed for the public shop (/shop shows only these)</label>
       </div>
       <div className="sm:col-span-2 flex gap-3">
         <button className="btn">Save</button>

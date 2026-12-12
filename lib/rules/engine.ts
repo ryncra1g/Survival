@@ -651,7 +651,7 @@ export function containerGallons(it: Pick<CatalogItem, "qty">, c: Pick<RuleConst
 }
 
 function tagsMatch(item: CatalogItem, tags: Set<string>): boolean {
-  return item.tags.every((t) => (t.startsWith("!") ? !tags.has(t.slice(1)) : tags.has(t)));
+  return item.tags.every((t) => t === "shop:ok" || (t.startsWith("!") ? !tags.has(t.slice(1)) : tags.has(t))); // "shop:ok" is the owner's shop review mark, not a condition
 }
 
 export function computeBudget(
