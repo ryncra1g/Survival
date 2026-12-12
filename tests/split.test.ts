@@ -148,13 +148,13 @@ describe("old ids carry over (saved plans, inventory, check-offs, My list)", () 
 });
 
 describe("new quantity rules (hand-computed)", () => {
-  it("lanterns: the constant, from the '2 LED lanterns' the light item always listed", async () => {
-    expect(C.lights.lanternsPerHome).toBe(2);
+  it("lanterns: one per home by default (the constant); a second is an optional backup row", async () => {
+    expect(C.lights.lanternsPerHome).toBe(1);
     const r = await plan(SAMPLE_HOUSEHOLD as Answers);
     const lanterns = r.computed.budget.picks.find((p) => p.item.id === "lanterns")!;
-    expect(lanterns.need).toBe(2); // 2 per home, whatever the household size
+    expect(lanterns.need).toBe(1); // 1 per home, whatever the household size
     const big = await plan(at({ ...SAMPLE_HOUSEHOLD, adults: 4 }) as Answers);
-    expect(big.computed.budget.picks.find((p) => p.item.id === "lanterns")!.need).toBe(2);
+    expect(big.computed.budget.picks.find((p) => p.item.id === "lanterns")!.need).toBe(1);
   });
 
   it("headlamps and N95 masks: one per person (existing 'people' rule)", async () => {

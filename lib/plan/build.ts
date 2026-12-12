@@ -290,6 +290,11 @@ export function buildTokens(cp: ComputedPlan): Record<string, string> {
 }
 
 /** The shopping list lines for one run of the rules engine (what to buy, what the plan needs, what is already had). */
+/** Optional extras as shopping-list lines (never part of gearLines, totals or progress). */
+export function optionalLines(cp: Pick<ComputedPlan, "budget">) {
+  return (cp.budget.optional ?? []).map((p) => ({ itemId: p.item.id, name: p.item.name, qty: p.qty, need: p.need ?? p.qty, have: p.have ?? 0, phase: p.phase, low: p.low, high: p.high, later: false }));
+}
+
 export function gearLines(cp: Pick<ComputedPlan, "budget">) {
   return [...cp.budget.picks, ...cp.budget.deferred].map((p) => ({ itemId: p.item.id, name: p.item.name, qty: p.qty, need: p.need ?? p.qty, have: p.have ?? 0, phase: p.phase, low: p.low, high: p.high, later: p.status === "deferred" }));
 }
@@ -346,6 +351,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       qty: p.qty > 1 ? `× ${n(p.qty)}` : "",
       buyable: isBuyable(p),
       emailSafe: emailSafeBuyUrl(p.item, c.affiliate.amazonTag),
+      ...(p.optional ? { optional: true } : {}),
       group: p.item.group,
       levels: compact ? undefined : levelsFor(p.item.group),
       ...(unavailableByGroup.get(p.item.group ?? "") ? { slotNote: slotNote(unavailableByGroup.get(p.item.group ?? "")!) } : {}),
@@ -1501,7 +1507,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
     summaryTemplate: "Buy to the spec, not the brand. The example models are just a starting point for comparing.",
     facts: [],
     blocks: [
-      productsBlock([...b.picks, ...b.deferred], (p) => p.status === "deferred"),
+      productsBlock([...b.picks, ...b.deferred, ...(b.optional ?? [])], (p) => p.status === "deferred"),
       { type: "paragraph", text: `Catalog last reviewed: ${[...b.picks, ...b.deferred].map((p) => p.item.reviewedAt).sort()[0] ?? "n/a"}. Check prices, recalls and current reviews before you buy.` },
     ],
   });
@@ -1541,6 +1547,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       { key: "cash", value: usdExact(cp.cash.total), label: "cash on hand", math: `${usdExact(cp.cash.perAdult)} × ${plural(a.adults, "adult")}`, anchor: "comms" },
     ],
     gear: gearLines(cp),
+    ...(optionalLines(cp).length ? { optional: optionalLines(cp) } : {}),
     owned: cp.budget.owned,
   };
   return {

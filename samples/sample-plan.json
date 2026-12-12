@@ -378,12 +378,12 @@
             },
             {
               "itemId": "lanterns",
-              "name": "LED lanterns",
+              "name": "LED lantern",
               "category": "",
               "spec": "",
               "models": [],
               "price": "Typical $10–$20 each",
-              "qty": "× 2",
+              "qty": "",
               "buyable": true,
               "emailSafe": false,
               "later": false
@@ -3402,7 +3402,7 @@
               "itemId": "go-bag",
               "name": "Go-bag backpack",
               "category": "Evacuation",
-              "spec": "30–40 L pack per adult; small pack per child with ID card, snacks, comfort item",
+              "spec": "30–40 L pack for each adult",
               "models": [
                 "Osprey Daylite",
                 "REI Ruckpack 40"
@@ -3994,9 +3994,9 @@
               "Essential"
             ],
             [
-              "  LED lanterns",
-              "× 2",
-              "$20–$40",
+              "  LED lantern",
+              "",
+              "$10–$20",
               "Essential"
             ],
             [
@@ -4665,14 +4665,14 @@
             },
             {
               "itemId": "lanterns",
-              "name": "LED lanterns",
+              "name": "LED lantern",
               "category": "Light",
-              "spec": "Battery LED lanterns for the rooms you use; no candles",
+              "spec": "A battery LED lantern for the room you use most; no candles",
               "models": [
                 "Any battery LED lantern"
               ],
               "price": "Typical $10–$20 each",
-              "qty": "× 2",
+              "qty": "",
               "buyable": true,
               "emailSafe": false,
               "later": false
@@ -5437,7 +5437,7 @@
               "itemId": "go-bag",
               "name": "Go-bag backpack",
               "category": "Evacuation",
-              "spec": "30–40 L pack per adult; small pack per child with ID card, snacks, comfort item",
+              "spec": "30–40 L pack for each adult",
               "models": [
                 "Osprey Daylite",
                 "REI Ruckpack 40"
@@ -5782,6 +5782,21 @@
               "buyable": true,
               "emailSafe": false,
               "later": false
+            },
+            {
+              "itemId": "lantern-backup",
+              "name": "Backup LED lantern",
+              "category": "Light",
+              "spec": "A second battery LED lantern, so there is light in another room if one fails; no candles",
+              "models": [
+                "Any battery LED lantern"
+              ],
+              "price": "Typical $10–$20 each",
+              "qty": "",
+              "buyable": true,
+              "emailSafe": false,
+              "optional": true,
+              "later": false
             }
           ],
           "kind": "have"
@@ -5862,8 +5877,8 @@
   "overview": {
     "budget": {
       "label": "Standard",
-      "totalLow": 6504,
-      "totalHigh": 11995,
+      "totalLow": 6494,
+      "totalHigh": 11975,
       "suppliesCost": 1680
     },
     "stats": [
@@ -5987,13 +6002,13 @@
       },
       {
         "itemId": "lanterns",
-        "name": "LED lanterns",
-        "qty": 2,
-        "need": 2,
+        "name": "LED lantern",
+        "qty": 1,
+        "need": 1,
         "have": 0,
         "phase": 1,
-        "low": 20,
-        "high": 40,
+        "low": 10,
+        "high": 20,
         "later": false
       },
       {
@@ -6712,6 +6727,19 @@
         "later": false
       }
     ],
+    "optional": [
+      {
+        "itemId": "lantern-backup",
+        "name": "Backup LED lantern",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 1,
+        "low": 10,
+        "high": 20,
+        "later": false
+      }
+    ],
     "owned": [],
     "stages": [
       {
@@ -6798,13 +6826,13 @@
           },
           {
             "itemId": "lanterns",
-            "name": "LED lanterns",
-            "qty": 2,
-            "need": 2,
+            "name": "LED lantern",
+            "qty": 1,
+            "need": 1,
             "have": 0,
             "phase": 1,
-            "low": 20,
-            "high": 40,
+            "low": 10,
+            "high": 20,
             "later": false
           },
           {
@@ -7204,8 +7232,21 @@
             "later": false
           }
         ],
-        "totalLow": 1532,
-        "totalHigh": 3306,
+        "optional": [
+          {
+            "itemId": "lantern-backup",
+            "name": "Backup LED lantern",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 10,
+            "high": 20,
+            "later": false
+          }
+        ],
+        "totalLow": 1522,
+        "totalHigh": 3286,
         "suppliesCost": 81,
         "print": {
           "subtitle": "4 people · Long Island · 3 days · Standard spending",
@@ -7592,12 +7633,12 @@
                     },
                     {
                       "itemId": "lanterns",
-                      "name": "LED lanterns",
+                      "name": "LED lantern",
                       "category": "",
                       "spec": "",
                       "models": [],
                       "price": "Typical $10–$20 each",
-                      "qty": "× 2",
+                      "qty": "",
                       "buyable": true,
                       "emailSafe": false,
                       "later": false
@@ -10376,7 +10417,7 @@
                       "itemId": "go-bag",
                       "name": "Go-bag backpack",
                       "category": "Evacuation",
-                      "spec": "30–40 L pack per adult; small pack per child with ID card, snacks, comfort item",
+                      "spec": "30–40 L pack for each adult",
                       "models": [
                         "Osprey Daylite",
                         "REI Ruckpack 40"
@@ -10785,9 +10826,9 @@
               "id": "budget",
               "number": 20,
               "title": "Cost by phase",
-              "summary": "At the Standard spending level, the whole list is gear $1,500–$3,200 + food and supplies about $80. Phase 1 buys life safety first.",
+              "summary": "At the Standard spending level, the whole list is gear $1,400–$3,200 + food and supplies about $80. Phase 1 buys life safety first.",
               "key": {
-                "value": "$1,500–$3,200",
+                "value": "$1,400–$3,200",
                 "label": "gear, plus food and supplies about $80"
               },
               "blocks": [
@@ -10861,9 +10902,9 @@
                       "Essential"
                     ],
                     [
-                      "  LED lanterns",
-                      "× 2",
-                      "$20–$40",
+                      "  LED lantern",
+                      "",
+                      "$10–$20",
                       "Essential"
                     ],
                     [
@@ -11127,7 +11168,7 @@
                     [
                       "Total",
                       "",
-                      "gear $1,500–$3,200 + food and supplies about $80",
+                      "gear $1,400–$3,200 + food and supplies about $80",
                       ""
                     ]
                   ],
@@ -11304,14 +11345,14 @@
                     },
                     {
                       "itemId": "lanterns",
-                      "name": "LED lanterns",
+                      "name": "LED lantern",
                       "category": "Light",
-                      "spec": "Battery LED lanterns for the rooms you use; no candles",
+                      "spec": "A battery LED lantern for the room you use most; no candles",
                       "models": [
                         "Any battery LED lantern"
                       ],
                       "price": "Typical $10–$20 each",
-                      "qty": "× 2",
+                      "qty": "",
                       "buyable": true,
                       "emailSafe": false,
                       "later": false
@@ -11713,7 +11754,7 @@
                       "itemId": "go-bag",
                       "name": "Go-bag backpack",
                       "category": "Evacuation",
-                      "spec": "30–40 L pack per adult; small pack per child with ID card, snacks, comfort item",
+                      "spec": "30–40 L pack for each adult",
                       "models": [
                         "Osprey Daylite",
                         "REI Ruckpack 40"
@@ -11872,6 +11913,21 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "later": false
+                    },
+                    {
+                      "itemId": "lantern-backup",
+                      "name": "Backup LED lantern",
+                      "category": "Light",
+                      "spec": "A second battery LED lantern, so there is light in another room if one fails; no candles",
+                      "models": [
+                        "Any battery LED lantern"
+                      ],
+                      "price": "Typical $10–$20 each",
+                      "qty": "",
+                      "buyable": true,
+                      "emailSafe": false,
+                      "optional": true,
                       "later": false
                     }
                   ],
@@ -12041,13 +12097,13 @@
           },
           {
             "itemId": "lanterns",
-            "name": "LED lanterns",
-            "qty": 2,
-            "need": 2,
+            "name": "LED lantern",
+            "qty": 1,
+            "need": 1,
             "have": 0,
             "phase": 1,
-            "low": 20,
-            "high": 40,
+            "low": 10,
+            "high": 20,
             "later": false
           },
           {
@@ -12711,8 +12767,21 @@
             "later": false
           }
         ],
-        "totalLow": 4912,
-        "totalHigh": 10244,
+        "optional": [
+          {
+            "itemId": "lantern-backup",
+            "name": "Backup LED lantern",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 10,
+            "high": 20,
+            "later": false
+          }
+        ],
+        "totalLow": 4902,
+        "totalHigh": 10224,
         "suppliesCost": 359,
         "print": {
           "subtitle": "4 people · Long Island · 2 weeks · Standard spending",
@@ -13120,12 +13189,12 @@
                     },
                     {
                       "itemId": "lanterns",
-                      "name": "LED lanterns",
+                      "name": "LED lantern",
                       "category": "",
                       "spec": "",
                       "models": [],
                       "price": "Typical $10–$20 each",
-                      "qty": "× 2",
+                      "qty": "",
                       "buyable": true,
                       "emailSafe": false,
                       "later": false
@@ -16059,7 +16128,7 @@
                       "itemId": "go-bag",
                       "name": "Go-bag backpack",
                       "category": "Evacuation",
-                      "spec": "30–40 L pack per adult; small pack per child with ID card, snacks, comfort item",
+                      "spec": "30–40 L pack for each adult",
                       "models": [
                         "Osprey Daylite",
                         "REI Ruckpack 40"
@@ -16561,9 +16630,9 @@
               "id": "budget",
               "number": 20,
               "title": "Cost by phase",
-              "summary": "At the Standard spending level, the whole list is gear $4,600–$9,900 + food and supplies about $400. Phase 1 buys life safety first.",
+              "summary": "At the Standard spending level, the whole list is gear $4,500–$9,900 + food and supplies about $400. Phase 1 buys life safety first.",
               "key": {
-                "value": "$4,600–$9,900",
+                "value": "$4,500–$9,900",
                 "label": "gear, plus food and supplies about $400"
               },
               "blocks": [
@@ -16643,9 +16712,9 @@
                       "Essential"
                     ],
                     [
-                      "  LED lanterns",
-                      "× 2",
-                      "$20–$40",
+                      "  LED lantern",
+                      "",
+                      "$10–$20",
                       "Essential"
                     ],
                     [
@@ -16723,7 +16792,7 @@
                     [
                       "  Phase 1 subtotal",
                       "",
-                      "~$1,600",
+                      "~$1,500",
                       ""
                     ],
                     [
@@ -17053,7 +17122,7 @@
                     [
                       "Total",
                       "",
-                      "gear $4,600–$9,900 + food and supplies about $400",
+                      "gear $4,500–$9,900 + food and supplies about $400",
                       ""
                     ]
                   ],
@@ -17246,14 +17315,14 @@
                     },
                     {
                       "itemId": "lanterns",
-                      "name": "LED lanterns",
+                      "name": "LED lantern",
                       "category": "Light",
-                      "spec": "Battery LED lanterns for the rooms you use; no candles",
+                      "spec": "A battery LED lantern for the room you use most; no candles",
                       "models": [
                         "Any battery LED lantern"
                       ],
                       "price": "Typical $10–$20 each",
-                      "qty": "× 2",
+                      "qty": "",
                       "buyable": true,
                       "emailSafe": false,
                       "later": false
@@ -17914,7 +17983,7 @@
                       "itemId": "go-bag",
                       "name": "Go-bag backpack",
                       "category": "Evacuation",
-                      "spec": "30–40 L pack per adult; small pack per child with ID card, snacks, comfort item",
+                      "spec": "30–40 L pack for each adult",
                       "models": [
                         "Osprey Daylite",
                         "REI Ruckpack 40"
@@ -18251,6 +18320,21 @@
                       "buyable": true,
                       "emailSafe": false,
                       "later": false
+                    },
+                    {
+                      "itemId": "lantern-backup",
+                      "name": "Backup LED lantern",
+                      "category": "Light",
+                      "spec": "A second battery LED lantern, so there is light in another room if one fails; no candles",
+                      "models": [
+                        "Any battery LED lantern"
+                      ],
+                      "price": "Typical $10–$20 each",
+                      "qty": "",
+                      "buyable": true,
+                      "emailSafe": false,
+                      "optional": true,
+                      "later": false
                     }
                   ],
                   "kind": "have"
@@ -18423,13 +18507,13 @@
           },
           {
             "itemId": "lanterns",
-            "name": "LED lanterns",
-            "qty": 2,
-            "need": 2,
+            "name": "LED lantern",
+            "qty": 1,
+            "need": 1,
             "have": 0,
             "phase": 1,
-            "low": 20,
-            "high": 40,
+            "low": 10,
+            "high": 20,
             "later": false
           },
           {
@@ -19148,8 +19232,21 @@
             "later": false
           }
         ],
-        "totalLow": 6504,
-        "totalHigh": 11995,
+        "optional": [
+          {
+            "itemId": "lantern-backup",
+            "name": "Backup LED lantern",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 1,
+            "low": 10,
+            "high": 20,
+            "later": false
+          }
+        ],
+        "totalLow": 6494,
+        "totalHigh": 11975,
         "suppliesCost": 1680
       }
     ],

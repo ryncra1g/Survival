@@ -185,13 +185,13 @@ function BlockView({ b, seen, sectionId, gear }: { b: Block; seen: Set<string>; 
             columns={["Item", "Look for", "Examples", "Price"]}
             rows={groupByKit(b.items).flatMap((g) => {
               const row = (i: Extract<Block, { type: "products" }>["items"][number], indent: boolean) => [
-                `${indent ? "   - " : `${i.category}: `}${i.name}${i.qty ? ` ${i.qty}` : ""}${i.later ? " (set aside for later)" : ""}`,
+                `${indent ? "   - " : `${i.category}: `}${i.name}${i.qty ? ` ${i.qty}` : ""}${i.later ? " (set aside for later)" : ""}${i.optional ? " (optional)" : ""}`,
                 i.spec + (i.levels ? `\nLevels: ${i.levels.map((l) => `${l.selected ? "[x] " : ""}${l.level[0].toUpperCase() + l.level.slice(1)} ${l.price}`).join(" · ")}` : ""),
                 i.models.join("; "),
                 i.price,
               ];
               // One kit = a group line, then its parts indented (each part is its own item to buy).
-              return g.kind === "row" ? [row(g.row, false)] : [[`${g.kit.name} (${g.rows.length} items)`, g.kit.why, "", ""], ...g.rows.map((r) => row(r, true))];
+              return g.kind === "row" ? [row(g.row, false)] : [[`${g.kit.name} (${g.rows.filter((r) => !r.optional).length} items)`, g.kit.why, "", ""], ...g.rows.map((r) => row(r, true))];
             })}
             widths={[3, 5, 3, 2]}
           />

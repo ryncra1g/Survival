@@ -13,6 +13,7 @@ import { CHAPTER_ICON, Icon, SECTION_ICON } from "./Icon";
 import { Chevron } from "./Chevron";
 import { KitCard } from "./KitCard";
 import { groupByKit } from "@/lib/catalog/kitGroups";
+import { OPTIONAL_HEADING } from "@/lib/catalog/kits";
 import { CommsFill, type CommsArea } from "./CommsFill";
 import { groupIntoChapters } from "@/lib/plan/chapters";
 import { BRAND } from "@/lib/brand";
@@ -99,11 +100,11 @@ function BlockView({ b, planId, buyHref, sectionId, onChoose, ctx }: { b: Block;
           {b.items.some((i) => i.buyable) && <p className="text-sm text-ink mb-2" data-testid="affiliate-disclosure"><strong>Affiliate links:</strong> {BRAND.name} may earn a commission if you buy through these Buy links, at no extra cost to you. {AMAZON_STATEMENT} <a href="/sources#affiliate" className="tap-inline underline">Details</a></p>}
           <ul className="divide-y divide-line border-y border-line">
             {(() => {
-              const itemRow = (i: (typeof b.items)[number]) => (
-              <li key={i.itemId} className={b.compact ? "g-row" : "g-row g-top"}>
+              const itemRow = (i: (typeof b.items)[number], headed = false) => (
+              <li key={i.itemId} className={`${b.compact ? "g-row" : "g-row g-top"}${i.optional ? " opacity-70" : ""}`} data-optional={i.optional ? "true" : undefined}>
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">
-                    {i.name} {i.qty && <span className="text-muted font-normal whitespace-nowrap">{i.qty}</span>} {i.later && <span className="text-xs align-middle rounded px-1.5 py-0.5 bg-bg border border-line font-normal">set aside for later</span>}
+                    {i.optional && !headed ? "Optional: " : ""}{i.name} {i.qty && <span className="text-muted font-normal whitespace-nowrap">{i.qty}</span>} {i.later && <span className="text-xs align-middle rounded px-1.5 py-0.5 bg-bg border border-line font-normal">set aside for later</span>}
                   </p>
                   {!b.compact && <p className="text-sm text-muted mt-0.5">{i.spec}</p>}
                   <p className="text-sm mt-0.5">{i.price}{!b.compact && i.models.length ? ` · e.g. ${i.models.join("; ")}` : ""}</p>
@@ -128,8 +129,14 @@ function BlockView({ b, planId, buyHref, sectionId, onChoose, ctx }: { b: Block;
               return groupByKit(b.items).map((grp) =>
                 grp.kind === "row" ? itemRow(grp.row) : (
                   <li key={grp.kit.id} className="py-2" data-testid="kit-row">
-                    <KitCard name={grp.kit.name} why={grp.kit.why} summary={`${grp.rows.length} items`}>
-                      <ul className="divide-y divide-line">{grp.rows.map(itemRow)}</ul>
+                    <KitCard name={grp.kit.name} why={grp.kit.why} summary={`${grp.rows.filter((r) => !r.optional).length} items`}>
+                      <ul className="divide-y divide-line">{grp.rows.filter((r) => !r.optional).map((r) => itemRow(r))}</ul>
+                      {grp.rows.some((r) => r.optional) && (
+                        <div data-testid="optional-rows">
+                          {OPTIONAL_HEADING[grp.kit.id] && <p className="px-3 pt-2 text-sm font-semibold" data-testid="optional-heading">{OPTIONAL_HEADING[grp.kit.id]}</p>}
+                          <ul className="divide-y divide-line">{grp.rows.filter((r) => r.optional).map((r) => itemRow(r, !!OPTIONAL_HEADING[grp.kit.id]))}</ul>
+                        </div>
+                      )}
                     </KitCard>
                   </li>
                 ),

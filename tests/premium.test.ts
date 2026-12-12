@@ -13,7 +13,7 @@ import { SAMPLE_HOUSEHOLD, at } from "./fixtures/households";
 const NOW = new Date("2026-11-18");
 const plan = (a: Answers) => generatePlan(a, C, SEED_CATALOG, { useLlm: false, now: NOW });
 type Plan = Awaited<ReturnType<typeof plan>>;
-const offered = (r: Plan, id: string) => [...r.computed.budget.picks, ...r.computed.budget.deferred].some((p) => p.item.id === id);
+const offered = (r: Plan, id: string) => [...r.computed.budget.picks, ...r.computed.budget.deferred, ...(r.computed.budget.optional ?? []).filter((p) => p.qty > 0)].some((p) => p.item.id === id);
 const ids = ["starlink-mini", "mesh-radios", "battery-whole-home", "seismic-gas-valve", "leak-shutoff-valve", "ups-router"] as const;
 const item = (id: string) => SEED_CATALOG.find((i) => i.id === id)!;
 

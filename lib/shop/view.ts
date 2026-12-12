@@ -34,9 +34,13 @@ export interface ShopItem {
   /** A licensed professional installs it. */
   installed: boolean;
   phase: 1 | 2 | 3;
+  /** An optional extra: listed in the Optional section at the end, never added by a card's "Add the ones I need". */
+  optional?: boolean;
 }
 
 export interface ShopGroup {
+  /** The optional section at the end sets this; its phase is only used for the order. */
+  optional?: boolean;
   phase: 1 | 2 | 3;
   heading: string;
   items: ShopItem[];
@@ -52,7 +56,7 @@ export const isInstalled = (it: Pick<CatalogItem, "name" | "spec">) => /professi
 const price = (it: CatalogItem) => (it.priceLow === it.priceHigh ? usd(it.priceLow) : `${usd(it.priceLow)} to ${usd(it.priceHigh)}`);
 
 export function toShopItem(it: CatalogItem, current?: string): ShopItem {
-  return { also: alsoHelps(it, current), needs: alsoHelps(it), id: it.id, name: it.name, why: WHY[it.id] ?? it.spec, spec: it.spec, group: it.group, excludes: it.excludes, price: `Estimate: ${price(it)}`, low: it.priceLow, high: it.priceHigh, href: `/go/${it.id}`, installed: isInstalled(it), phase: it.phase };
+  return { also: alsoHelps(it, current), needs: alsoHelps(it), id: it.id, name: it.name, why: WHY[it.id] ?? it.spec, spec: it.spec, group: it.group, excludes: it.excludes, price: `Estimate: ${price(it)}`, low: it.priceLow, high: it.priceHigh, href: `/go/${it.id}`, installed: isInstalled(it), phase: it.phase, ...(it.optional ? { optional: true } : {}) };
 }
 
 /**
@@ -71,8 +75,11 @@ export function buildShop(
   const ranked = rankItems(itemsAtLevel(shown, opts.level, opts.constants.budget.tierBySpending));
   const groups: ShopGroup[] = [];
   for (const phase of [1, 2, 3] as const) {
-    const items = ranked.filter((it) => it.phase === phase).map((it) => toShopItem(it, need.slug));
+    const items = ranked.filter((it) => it.phase === phase && !it.optional).map((it) => toShopItem(it, need.slug));
     if (items.length) groups.push({ phase, heading: PHASE_HEADING[phase], items });
   }
+  // Optional extras come last, in their own section.
+  const extras = ranked.filter((it) => it.optional).map((it) => toShopItem(it, need.slug));
+  if (extras.length) groups.push({ phase: 3, optional: true, heading: "Optional extras", items: extras });
   return groups;
 }

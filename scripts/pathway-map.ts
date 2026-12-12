@@ -70,7 +70,7 @@ function factsOf(r: Plan): Facts {
   const all = strings.join("\n");
   const required = new Set(REQUIRED_NAMES.filter((k) => all.includes(String((REQUIRED as Record<string, unknown>)[k]).slice(0, 60))));
   const gear = new Map<string, GearFact>();
-  for (const p of [...r.computed.budget.picks, ...r.computed.budget.deferred])
+  for (const p of [...r.computed.budget.picks, ...r.computed.budget.deferred, ...(r.computed.budget.optional ?? [])])
     gear.set(p.item.id, { slot: p.item.group ?? "-", level: p.item.level ?? "-", qty: p.qty, qtyKey: typeof p.item.qty === "number" ? `fixed ${p.item.qty}` : p.item.qty, phase: p.phase, status: p.status, excludes: p.item.excludes ?? [], name: p.item.name });
   const fc = fridgeContent(doc);
   return {

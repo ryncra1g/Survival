@@ -71,6 +71,8 @@ export const WHY: Record<string, string> = {
   gmrs: "Handheld radios with more range than the simple ones.",
   "sat-messenger": "Sends short texts and calls for help with no cell service. It needs a monthly plan.",
   "mesh-radios": "Small radios that pass short text messages with no cell service. Set them up and charge them first.",
+  "kids-pack": "A small pack of the child's own, so they carry a few things themselves.",
+  "lantern-backup": "A second lantern gives light in another room if one fails.",
   "reference-booklet": "A printed guide, with paper and a pencil, works with no power or signal.",
   "quake-anchors": "Anchors keep tall furniture and TVs from falling on people.",
   "shutoff-wrench": "The right tool for the gas and water shutoffs, kept by the meter.",

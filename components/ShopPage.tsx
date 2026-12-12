@@ -38,8 +38,8 @@ export function ShopPage({ need, groups, level }: { need: Need; groups: ShopGrou
       {groups.length === 0 && <p className="rounded-lg border border-line bg-surface p-4">Nothing is listed here yet. Build your plan to see what applies to you.</p>}
 
       {groups.map((g) => (
-        <section key={g.phase} className="space-y-3" aria-labelledby={`g${g.phase}`}>
-          <h2 id={`g${g.phase}`} className="text-lg font-semibold">{g.heading}</h2>
+        <section key={g.optional ? "opt" : g.phase} className="space-y-3" aria-labelledby={g.optional ? "g9" : `g${g.phase}`}>
+          <h2 id={g.optional ? "g9" : `g${g.phase}`} className="text-lg font-semibold">{g.heading}</h2>
           <ShopList items={g.items} />
         </section>
       ))}

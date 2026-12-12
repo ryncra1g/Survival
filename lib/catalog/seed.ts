@@ -1,3 +1,4 @@
+import { SMALL_CHILD_MAX_AGE } from "@/lib/rules/constants";
 import type { CatalogItem } from "./types";
 
 /**
@@ -86,10 +87,17 @@ const seed: Seed[] = [
     qty: "people", tags: [], essential: true, notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
   },
   {
-    id: "lanterns", category: "Light", name: "LED lanterns",
-    spec: "Battery LED lanterns for the rooms you use; no candles",
+    id: "lanterns", category: "Light", name: "LED lantern",
+    spec: "A battery LED lantern for the room you use most; no candles",
     models: ["Any battery LED lantern"], priceLow: 10, priceHigh: 20, tier: 1, phase: 1, priority: 7,
     qty: "lanterns", tags: [], essential: true, notes: "Split from a bundled item; the price is an estimate and the sum of the parts stays within the old range. Not re-reviewed.",
+  },
+  {
+    id: "lantern-backup", category: "Light", name: "Backup LED lantern",
+    spec: "A second battery LED lantern, so there is light in another room if one fails; no candles",
+    models: ["Any battery LED lantern"], priceLow: 10, priceHigh: 20, tier: 1, phase: 1, priority: 7,
+    qty: 1, tags: [], optional: true, reviewedAt: UNREVIEWED,
+    notes: "Optional extra (PR U): not in the default list, total or progress. Same product as the lantern; its own Buy and I have this.",
   },
 
   {
@@ -645,8 +653,15 @@ const seed: Seed[] = [
 
   {
     id: "go-bag", category: "Evacuation", name: "Go-bag backpack",
-    spec: "30–40 L pack per adult; small pack per child with ID card, snacks, comfort item",
+    spec: "30–40 L pack for each adult",
     models: ["Osprey Daylite", "REI Ruckpack 40"], priceLow: 40, priceHigh: 120, tier: 1, phase: 3, priority: 7, qty: "adults", tags: ["evacuation"], group: "go-bag", level: "standard",
+  },
+  {
+    id: "kids-pack", category: "Evacuation", name: "Child's go-bag (small backpack)",
+    spec: `A small backpack sized for a child, packed with an ID card, snacks, water and a comfort item. One for each child older than ${SMALL_CHILD_MAX_AGE}; for a younger child an adult carries their supplies`,
+    models: ["Any small child's backpack"], priceLow: 15, priceHigh: 40, tier: 1, phase: 3, priority: 7,
+    qty: "child_packs", tags: ["evacuation", "children"], reviewedAt: UNREVIEWED,
+    notes: "Added in PR U (owner decision). Quantity: one per child older than SMALL_CHILD_MAX_AGE (lib/rules/constants.ts); a younger child's supplies go in an adult's bag. Estimate, not reviewed.",
   },
   {
     id: "vehicle-triangles", category: "Evacuation", name: "Reflective triangles",
@@ -761,10 +776,10 @@ const seed: Seed[] = [
   },
   {
     id: "seismic-gas-valve", stage: "w2", category: "Earthquake", name: "Automatic seismic gas shutoff valve (professionally installed)",
-    spec: "A valve on your gas line that shuts the gas off by itself when it senses strong shaking, installed by a licensed plumber (ask your gas utility what it allows). If you own your home (renters: ask your landlord). Only the utility turns gas back on",
-    models: ["Any certified earthquake gas shutoff valve"], priceLow: 250, priceHigh: 750, tier: 2, phase: 3, priority: 20,
-    qty: 1, tags: ["earthquake", "house_or_townhouse"], reviewedAt: UNREVIEWED,
-    notes: "Shown in earthquake-risk ZIPs for houses and townhouses (the questionnaire does not ask whether you own or rent). Range includes typical installation (estimate from consumer sites).",
+    spec: "A valve on your gas line that shuts the gas off by itself when it senses strong shaking, installed by a licensed plumber (ask your gas utility what it allows). If you own your home (renters: ask your landlord). Only the utility turns gas back on. Ask your insurer whether it affects your policy",
+    models: ["Any certified earthquake gas shutoff valve"], priceLow: 250, priceHigh: 750, tier: 2, phase: 1, priority: 3,
+    qty: 1, tags: ["earthquake", "house_or_townhouse"], optional: true, reviewedAt: UNREVIEWED,
+    notes: "Optional extra (PR U): an extra precaution, not in the default list, total or progress. Shown in earthquake-risk ZIPs for houses and townhouses (the questionnaire does not ask whether you own or rent). Range includes typical installation (estimate from consumer sites).",
   },
   {
     id: "leak-shutoff-valve", stage: "w2", category: "Water", name: "Smart water-leak shutoff valve (professionally installed)",

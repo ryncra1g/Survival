@@ -34,7 +34,7 @@ export const NEEDS: Need[] = [
       "When the power goes out you want light you can trust, a way to hear alerts, and phones and the internet that keep working. This list starts with the basics, then moves up to backup power. Pick the level that fits your household, and build your plan to see what you actually need.",
     groups: ["generator", "battery-apt", "battery-house", "two-way"],
     tags: [],
-    ids: ["co-alarm", "lights", "batteries", "radio", "power-bank", "ups-router", "inlet-interlock", "gen-cord", "gas-cans", "solar-panel", "battery-whole-home", "starlink-mini", "mesh-radios"],
+    ids: ["co-alarm", "lights", "batteries", "radio", "power-bank", "ups-router", "inlet-interlock", "gen-cord", "gas-cans", "solar-panel", "battery-whole-home", "starlink-mini", "mesh-radios", "lantern-backup"],
     safety: [
       { title: "Generators and carbon monoxide", text: CO_RULE },
       { title: "Connecting a generator to your house", text: TRANSFER_RULE },
@@ -70,7 +70,7 @@ export const NEEDS: Need[] = [
       "A go-bag is a bag packed in advance so you can leave quickly with what each person needs. This list covers the bag, a few small items that fit inside, and a kit for the car if you have one. Build your plan to get one for each person, with your own amounts.",
     groups: ["go-bag", "vehicle-kit"],
     tags: [],
-    ids: ["whistle", "mylar-blankets", "phone-cables", "paper-maps", "fire-starter", "first-aid", "lights", "docs-pouch", "hygiene-kit", "power-bank"],
+    ids: ["kids-pack", "whistle", "mylar-blankets", "phone-cables", "paper-maps", "fire-starter", "first-aid", "lights", "docs-pouch", "hygiene-kit", "power-bank"],
     safety: [],
   },
   {

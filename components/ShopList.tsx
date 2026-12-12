@@ -5,6 +5,7 @@ import { needHref, type NeedRef } from "@/lib/shop/crossover";
 import { KitCard } from "@/components/KitCard";
 import { ShopDisclosure } from "@/components/ShopDisclosure";
 import { groupByKit } from "@/lib/catalog/kitGroups";
+import { ROW_NOTES } from "@/lib/catalog/kits";
 import { addHave, addItems, readHave, readList, removeHave, removeItem, subscribe, subscribeHave } from "@/lib/shop/myList";
 import { addItem } from "@/lib/shop/myList";
 import type { ShopItem } from "@/lib/shop/view";
@@ -41,10 +42,11 @@ export function ShopRow({ item: i, have, onList, inKit }: { item: ShopItem; have
   return (
     <li className={`g-row g-top${have ? " opacity-70" : ""}`} data-item={i.id}>
       <div className="min-w-0 flex-1">
-        <H className="font-semibold break-words">{i.name}</H>
+        <H className="font-semibold break-words">{i.optional ? "Optional: " : ""}{i.name}</H>
         <p>{i.why}</p>
         {i.why !== i.spec && <p className="g-sub">What to look for: {i.spec}</p>}
         <p className="text-sm">{i.price}</p>
+        {i.optional && (ROW_NOTES[i.id] ?? []).map((t) => <p key={t} className="text-sm">{t}</p>)}
         {i.installed && <p className="text-sm font-semibold">Installed by a licensed pro.</p>}
         {!inKit && <Also refs={i.also} />}
         <p className="flex flex-wrap items-center gap-3 mt-1 no-print">
@@ -86,9 +88,10 @@ export function ShopList({ items }: { items: ShopItem[] }) {
     <ul className="divide-y divide-line border-y border-line">
       {groupByKit(items.map((i) => ({ ...i, itemId: i.id })), (i) => have.has(i.id)).map((g) => {
         if (g.kind === "row") return row(g.row);
-        const need = g.rows.filter((i) => !have.has(i.id));
+        const need = g.rows.filter((i) => !have.has(i.id) && !i.optional); // an optional part is never counted or added by the card
         const lo = need.reduce((t, i) => t + i.low, 0), hi = need.reduce((t, i) => t + i.high, 0);
-        const summary = `${g.rows.length} items · ${g.rows.length - need.length} you have${need.length ? ` · about ${range(lo, hi)} for the rest` : ""}`;
+        const req = g.rows.filter((i) => !i.optional);
+        const summary = `${req.length} items · ${req.length - need.length} you have${need.length ? ` · about ${range(lo, hi)} for the rest` : ""}`;
         return (
           <li key={g.kit.id} className="py-2" data-testid="kit-row">
             <KitCard headingLevel={3} name={g.kit.name} why={g.kit.why} summary={summary} allOwned={need.length === 0}>
