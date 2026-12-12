@@ -44,4 +44,5 @@ export const freshGuide: Guide = {
   ],
   sources: [READY_FOOD, HOWTO.kit, HOWTO.plan, HOWTO.foodSafety],
   related: ["how-much-water-to-store", "how-much-food-to-store", "building-a-go-bag"],
+  shop: "food-storage",
 };

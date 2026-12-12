@@ -1,18 +1,11 @@
 import Link from "next/link";
-import { AFFILIATE_DISCLOSURE, AMAZON_STATEMENT } from "@/lib/affiliate";
+import { MyListLink, MyListToggle } from "@/components/MyList";
+import { ShopDisclosure } from "@/components/ShopDisclosure";
 import { LEVEL_LABEL, LEVELS, type Level } from "@/lib/catalog/types";
 import { needPath, type Need } from "@/lib/shop/needs";
 import type { ShopGroup } from "@/lib/shop/view";
 
-/** The statement shown next to every group of Buy buttons (the same wording as the sitewide line). */
-export function ShopDisclosure() {
-  return (
-    <p className="text-sm" data-testid="affiliate-disclosure">
-      <strong>Affiliate links:</strong> {AFFILIATE_DISCLOSURE} {AMAZON_STATEMENT}{" "}
-      <Link href="/sources#affiliate" className="underline">Details</Link>
-    </p>
-  );
-}
+export { ShopDisclosure };
 
 /** One shop list, server-rendered. The only links off the site are the /go/<item> redirects. No photos, store prices, ratings or reviews. */
 export function ShopPage({ need, groups, level }: { need: Need; groups: ShopGroup[]; level: Level }) {
@@ -21,6 +14,7 @@ export function ShopPage({ need, groups, level }: { need: Need; groups: ShopGrou
       <p className="text-sm text-muted"><Link href="/shop" className="underline tap">All shop lists</Link></p>
       <h1 className="text-2xl font-bold">{need.title}</h1>
       <p className="text-lg">{need.summary}</p>
+      <MyListLink />
       <p className="text-sm text-muted">Safety comes first, then the order your plan uses. Price and commission never change the order. Prices are our own estimates.</p>
 
       <nav aria-label="Level" className="flex flex-wrap gap-2">
@@ -45,7 +39,7 @@ export function ShopPage({ need, groups, level }: { need: Need; groups: ShopGrou
       {groups.map((g) => (
         <section key={g.phase} className="space-y-3" aria-labelledby={`g${g.phase}`}>
           <h2 id={`g${g.phase}`} className="text-lg font-semibold">{g.heading}</h2>
-          <ShopDisclosure />
+          <div data-testid="affiliate-disclosure"><ShopDisclosure /></div>
           <ul className="divide-y divide-line border-y border-line">
             {g.items.map((i) => (
               <li key={i.id} className="py-3 space-y-1" data-item={i.id}>
@@ -54,7 +48,10 @@ export function ShopPage({ need, groups, level }: { need: Need; groups: ShopGrou
                 {i.why !== i.spec && <p className="text-sm text-muted">What to look for: {i.spec}</p>}
                 <p className="text-sm">{i.price}</p>
                 {i.installed && <p className="text-sm font-semibold">Installed by a licensed professional.</p>}
-                <p><a href={i.href} className="btn" rel="sponsored nofollow noopener" aria-label={`Buy ${i.name}`}>Buy</a></p>
+                <p className="flex flex-wrap gap-3 items-center">
+                  <a href={i.href} className="btn" rel="sponsored nofollow noopener" aria-label={`Buy ${i.name}`}>Buy</a>
+                  <MyListToggle id={i.id} name={i.name} />
+                </p>
               </li>
             ))}
           </ul>

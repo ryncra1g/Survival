@@ -51,4 +51,5 @@ export const goBagGuide: Guide = {
   ],
   sources: [HOWTO.kit, RED_CROSS_KIT, HOWTO.evacuation],
   related: ["when-you-must-leave", "planning-with-a-young-child", "keeping-supplies-fresh"],
+  shop: "go-bag",
 };

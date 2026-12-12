@@ -55,4 +55,5 @@ export const generatorGuide: Guide = {
   ],
   sources: [HOWTO.co, HOWTO.powerOutages, HOWTO.outageHealth],
   related: ["what-to-do-in-a-power-outage", "keeping-supplies-fresh", "how-much-water-to-store"],
+  shop: "power-outage",
 };
