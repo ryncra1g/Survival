@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MyListLink } from "@/components/MyList";
+import { BackToPlan } from "@/components/PlanMemory";
 import { ShopDisclosure } from "@/components/ShopDisclosure";
 import { BRAND } from "@/lib/brand";
 import { NEEDS, needPath } from "@/lib/shop/needs";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function ShopIndex() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 space-y-5 leading-relaxed">
+      <BackToPlan />
       <h1 className="text-2xl font-bold">Shop by need</h1>
       <p>Pick what you are getting ready for and see the gear that fits. Each list puts safety first, then follows the order your plan uses. Price and commission never change the order, and the price ranges are our own estimates.</p>
       <div data-testid="affiliate-disclosure"><ShopDisclosure /></div>

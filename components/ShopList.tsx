@@ -40,7 +40,7 @@ export function Also({ refs }: { refs: NeedRef[] }) {
 export function ShopRow({ item: i, have, onList, inKit }: { item: ShopItem; have: boolean; onList: boolean; inKit?: boolean }) {
   const H = inKit ? "h4" : "h3"; // a kit card's own name is the h3, so its parts sit one level below
   return (
-    <li className={`g-row g-top${have ? " opacity-70" : ""}`} data-item={i.id}>
+    <li className={`g-row g-top${have ? " opacity-70" : ""}`} data-item={i.id} data-ess={i.ess ? undefined : "no"}>
       <div className="min-w-0 flex-1">
         <H className="font-semibold break-words">{i.optional ? "Optional: " : ""}{i.name}</H>
         <p>{i.why}</p>
@@ -93,7 +93,7 @@ export function ShopList({ items }: { items: ShopItem[] }) {
         const req = g.rows.filter((i) => !i.optional);
         const summary = `${req.length} items · ${req.length - need.length} you have${need.length ? ` · about ${range(lo, hi)} for the rest` : ""}`;
         return (
-          <li key={g.kit.id} className="py-2" data-testid="kit-row">
+          <li key={g.kit.id} className="py-2" data-testid="kit-row" data-ess={g.rows.some((r) => r.ess) ? undefined : "no"}>
             <KitCard headingLevel={3} name={g.kit.name} why={g.kit.why} summary={summary} allOwned={need.length === 0}>
               <KitAlso items={g.rows} />
               <ul className="divide-y divide-line">{g.rows.map((i) => row(i, true))}</ul>

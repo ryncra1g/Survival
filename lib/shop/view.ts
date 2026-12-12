@@ -2,6 +2,7 @@ import { buyUrl } from "@/lib/affiliate";
 import type { CatalogItem, Level } from "@/lib/catalog/types";
 import { usd } from "@/lib/plan/format";
 import type { RuleConstants } from "@/lib/rules/constants";
+import { isEssential } from "@/lib/catalog/essentials";
 import { alsoHelps, type NeedRef } from "./crossover";
 import { itemsAtLevel } from "./levels";
 import { itemsForNeed, type Need } from "./needs";
@@ -34,6 +35,8 @@ export interface ShopItem {
   /** A licensed professional installs it. */
   installed: boolean;
   phase: 1 | 2 | 3;
+  /** A must-have (lib/catalog/essentials.ts), for the "Essentials only" view. */
+  ess?: boolean;
   /** An optional extra: listed in the Optional section at the end, never added by a card's "Add the ones I need". */
   optional?: boolean;
 }
@@ -56,7 +59,7 @@ export const isInstalled = (it: Pick<CatalogItem, "name" | "spec">) => /professi
 const price = (it: CatalogItem) => (it.priceLow === it.priceHigh ? usd(it.priceLow) : `${usd(it.priceLow)} to ${usd(it.priceHigh)}`);
 
 export function toShopItem(it: CatalogItem, current?: string): ShopItem {
-  return { also: alsoHelps(it, current), needs: alsoHelps(it), id: it.id, name: it.name, why: WHY[it.id] ?? it.spec, spec: it.spec, group: it.group, excludes: it.excludes, price: `Estimate: ${price(it)}`, low: it.priceLow, high: it.priceHigh, href: `/go/${it.id}`, installed: isInstalled(it), phase: it.phase, ...(it.optional ? { optional: true } : {}) };
+  return { also: alsoHelps(it, current), needs: alsoHelps(it), id: it.id, name: it.name, why: WHY[it.id] ?? it.spec, spec: it.spec, group: it.group, excludes: it.excludes, price: `Estimate: ${price(it)}`, low: it.priceLow, high: it.priceHigh, href: `/go/${it.id}`, installed: isInstalled(it), phase: it.phase, ...(it.optional ? { optional: true } : {}), ...(isEssential(it) ? { ess: true } : {}) };
 }
 
 /**

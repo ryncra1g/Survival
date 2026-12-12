@@ -202,6 +202,9 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   await doneSaved;
   await page.reload();
   await expect(page.getByTestId("plan-overview").getByTestId("overall-progress")).toContainText(`You have 1 of ${gearTotal} gear items`);
+  // PR V: the plan page remembers its own address in this tab (for the store's "Back to my plan"); the Buy links on the page carry no plan id
+  expect(await page.evaluate(() => sessionStorage.getItem("last-plan"))).toBe(new URL(page.url()).pathname);
+  for (const h of await page.locator("a[href^='/go/']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) expect(h, h).toMatch(/^\/go\/[a-z0-9-]+$/);
   await expect(page.getByTestId("dashboard").getByTestId("stage-progress")).toHaveText(/^1 of \d+ done$/);
   // PR 1, the live plan: the plan was rebuilt without the alarm (it sits under "You already have"), and un-ticking brings it back.
   await page.getByTestId("plan-overview").getByText("Shopping list").click();
@@ -226,7 +229,7 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   // the shorter lists are views: marking what you have is done on the plan's own list
   if (!(await page.locator("#shopping").evaluate((e) => (e as HTMLDetailsElement).open))) await page.getByTestId("plan-overview").getByText("Shopping list").click();
   await expect(page.getByTestId("view-only")).toBeVisible();
-  await expect(page.locator("#shopping").getByRole("checkbox").first()).toBeDisabled();
+  await expect(page.locator("#shopping").getByTestId("gear-row").first().getByRole("checkbox")).toBeDisabled();
   // the list you chose (3 days) is saved with the plan, so the PDF, fridge sheet and email use it, and it survives a reload
   await stageSaved;
   await page.reload();

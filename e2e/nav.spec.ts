@@ -75,7 +75,7 @@ test.describe("phone, 375px: bottom tab bar", () => {
       expect((await label.boundingBox())!.height, `${t.label} is on one line`).toBeLessThan(20);
     }
     // the bar is a single row of the five labels (the short ones), each with an icon
-    await expect(page.getByTestId("plan-nav").locator("svg")).toHaveCount(5);
+    await expect(page.getByTestId("plan-nav").locator("svg")).toHaveCount(6);
     // the end of the page is not hidden behind the bar
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const navTop = (await page.getByTestId("plan-nav").boundingBox())!.y;

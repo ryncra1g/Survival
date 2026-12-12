@@ -19,6 +19,7 @@ import type { ComputedPlan } from "@/lib/rules/engine";
 import { flags } from "@/lib/flags";
 import { KeepOpen } from "@/components/KeepOpen";
 import { PlanView } from "@/components/PlanView";
+import { RememberPlan } from "@/components/PlanMemory";
 import { ResendConfirm } from "@/components/ResendConfirm";
 import type { PlanDocument } from "@/lib/plan/document";
 import { isId } from "@/lib/ids";
@@ -90,6 +91,7 @@ export default async function PlanPage({ params, searchParams }: { params: Promi
 
       <KeepOpen planId={plan.id} />
       {/* Dashboard first (what to do next); then ways to keep the plan; then the plan itself. */}
+      <RememberPlan />
       <PlanView
         top={
           <>

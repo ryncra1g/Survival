@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { EssentialsToggle } from "@/components/EssentialsToggle";
 import { MyListLink } from "@/components/MyList";
+import { BackToPlan } from "@/components/PlanMemory";
 import { ShopList } from "@/components/ShopList";
 import { ShopDisclosure } from "@/components/ShopDisclosure";
 import { LEVEL_LABEL, LEVELS, type Level } from "@/lib/catalog/types";
@@ -12,12 +14,14 @@ export { ShopDisclosure };
 export function ShopPage({ need, groups, level }: { need: Need; groups: ShopGroup[]; level: Level }) {
   return (
     <article className="mx-auto max-w-2xl px-4 py-10 space-y-5 leading-relaxed">
+      <BackToPlan />
       <p className="text-sm text-muted"><Link href="/shop" className="underline tap">All shop lists</Link></p>
       <h1 className="text-2xl font-bold">{need.title}</h1>
       <p className="text-lg">{need.summary}</p>
       <MyListLink />
       <p className="text-sm text-muted">Safety comes first, then the order your plan uses. Price and commission never change the order. Prices are our own estimates.</p>
 
+      <EssentialsToggle />
       <nav aria-label="Level" className="flex flex-wrap gap-2">
         {LEVELS.map((l) =>
           l === level ? (
@@ -38,7 +42,7 @@ export function ShopPage({ need, groups, level }: { need: Need; groups: ShopGrou
       {groups.length === 0 && <p className="rounded-lg border border-line bg-surface p-4">Nothing is listed here yet. Build your plan to see what applies to you.</p>}
 
       {groups.map((g) => (
-        <section key={g.optional ? "opt" : g.phase} className="space-y-3" aria-labelledby={g.optional ? "g9" : `g${g.phase}`}>
+        <section key={g.optional ? "opt" : g.phase} data-ess={g.items.some((i) => i.ess) ? undefined : "no"} className="space-y-3" aria-labelledby={g.optional ? "g9" : `g${g.phase}`}>
           <h2 id={g.optional ? "g9" : `g${g.phase}`} className="text-lg font-semibold">{g.heading}</h2>
           <ShopList items={g.items} />
         </section>
