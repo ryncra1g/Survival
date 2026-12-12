@@ -34,7 +34,7 @@ const USER_COLS = "id,email,consent_at,double_opt_in_at,unsubscribed_at,followup
 const iso = (v: string | null): string | null => (v ? new Date(v).toISOString() : null);
 const isoReq = (v: string): string => new Date(v).toISOString();
 const uOut = (r: UserRow): UserRow => ({ ...r, consent_at: isoReq(r.consent_at), double_opt_in_at: iso(r.double_opt_in_at), unsubscribed_at: iso(r.unsubscribed_at), created_at: isoReq(r.created_at) });
-const qOut = ({ answers_json, ...r }: QDb): QuestionnaireRow => ({ ...r, created_at: isoReq(r.created_at), updated_at: isoReq(r.updated_at), answers: unseal(answers_json) });
+const qOut = ({ answers_json, ...r }: QDb): QuestionnaireRow => ({ ...r, created_at: isoReq(r.created_at), updated_at: isoReq(r.updated_at), last_used_at: isoReq(r.last_used_at ?? r.updated_at), answers: unseal(answers_json) });
 const pOut = ({ computed_quantities_json, plan_json, consent_json, inventory_json, ...r }: PDb): PlanRow => ({
   ...r,
   emailed_at: iso(r.emailed_at),
@@ -98,11 +98,12 @@ export const supabaseStore: Store = {
   },
   async touchQuestionnaire(id) {
     // Conditional update: only rows not touched in the last hour, so a busy page doesn't write on every request.
-    must(await db().from("questionnaires").update({ updated_at: new Date().toISOString() }).eq("id", id).lt("updated_at", new Date(Date.now() - TOUCH_MIN_MS).toISOString()));
+    // (Writes last_used_at only; updated_at keeps meaning "answers last changed".)
+    must(await db().from("questionnaires").update({ last_used_at: new Date().toISOString() }).eq("id", id).lt("last_used_at", new Date(Date.now() - TOUCH_MIN_MS).toISOString()));
   },
   async deleteStaleAnonQuestionnaires(days) {
     const cutoff = new Date(Date.now() - days * 86_400_000).toISOString();
-    const r = await db().from("questionnaires").delete({ count: "exact" }).is("user_id", null).lt("updated_at", cutoff);
+    const r = await db().from("questionnaires").delete({ count: "exact" }).is("user_id", null).lt("updated_at", cutoff).lt("last_used_at", cutoff); // both old: the later of the two counts
     if (r.error) throw new Error(r.error.message);
     return r.count ?? 0;
   },

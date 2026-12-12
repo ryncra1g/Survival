@@ -25,7 +25,11 @@ const outbox = () => (fs.existsSync(path.join(dir, "outbox")) ? fs.readdirSync(p
 /** Move rows back in time (the file store stamps "now"): created_at / updated_at by id. */
 function age(table: "users" | "plans" | "questionnaires", id: string, iso: string) {
   const db = JSON.parse(fs.readFileSync(dbFile, "utf8"));
-  for (const r of db[table]) if (r.id === id) (r as Record<string, string>)[table === "questionnaires" ? "updated_at" : "created_at"] = iso;
+  for (const r of db[table]) if (r.id === id) {
+    const row = r as Record<string, string>;
+    if (table === "questionnaires") row.updated_at = row.last_used_at = iso; // answers last changed and plan last used
+    else row.created_at = iso;
+  }
   fs.writeFileSync(dbFile, JSON.stringify(db));
 }
 
