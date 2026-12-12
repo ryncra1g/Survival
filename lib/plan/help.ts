@@ -64,6 +64,7 @@ const STEP_RULES: Rule[] = [
   [/Headlamp|Flashlight|shoes and a flashlight/i, () => ({ buy: ["lights", "quake-bedside", "batteries"], link: HOWTO.kit })],
   [/Copies of ID|documents/i, () => ({ buy: ["docs-pouch", "flood-kit"], link: HOWTO.kit })],
   [/Child ID card|ID card in each child/i, () => ({ buy: ["morale-kit"], link: HOWTO.kids })],
+  [/offline maps/i, () => ({ buy: ["paper-maps", "vehicle-kit", "vehicle-kit-basic"], link: HOWTO.kit })],
   [/Change of clothes|Rain layer|Whistle/i, () => ({ buy: [...GO_BAG, "whistle", "mylar-blankets", "fire-starter"], link: HOWTO.kit })],
   [/Jump starter|road map|Blankets|Phone chargers/i, () => ({ buy: VEHICLE, link: READY_EVACUATION })],
   // First aid

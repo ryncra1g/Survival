@@ -16,7 +16,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 | Per-slot gear choices mapped | 30 |
 | Planned inputs with no equivalent in the code yet | 0 |
 | Catalog items | 87 (reached: 87) |
-| Reference links seen | 37 (without a FACTCHECK row: 0) |
+| Reference links seen | 39 (without a FACTCHECK row: 0) |
 | **Flags** | **0** |
 | – input values that change nothing | 0 |
 | – catalog items no input reaches | 0 |
@@ -269,7 +269,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 - **Recommendations:** + Buy the rest of your Phase 1 (life safety) gear: 16 items, about $600–$1,200. · + Buy your Phase 2 (power & comfort) gear: 6 items, about $500–$1,100. · + Buy your Phase 3 upgrades: 12 items, about $400–$1,000. · + Fill spare containers and pots with tap water. · + Swap phone numbers with one or two neighbors on your floor or near your door. Save them in your phone and wri… · + …and 1 more · − Find and label your main water shutoff, gas shutoff and electrical panel. · − Buy the rest of your Phase 1 (life safety) gear: 19 items, about $700–$1,500. · − Do the pipe-freeze prep in section 5 (insulate exposed pipes, know how to drain lines). · − Pre-cut and label window protection. · − Buy your Phase 2 (power & comfort) gear: 7 items, about $500–$1,000. · − …and 5 more
 - **Other plan text:** +17 / −62 lines (e.g. + Apartment, 2 floors · + Optional · + …and 15 more · − House, 2 floors · − Find your water, gas and power shutoffs · − …and 60 more)
-- **Required safety text:** + safety callout "Generators and apartments" · − safety callout "Connecting a generator to your house" · + required text `APARTMENT_GENERATOR_RULE` · − required text `INDOOR_HEATER_RULE` · − required text `TRANSFER_RULE`
+- **Required safety text:** + safety callout "Generators and apartments" · − safety callout "Connecting a generator to your house" · + required text `APARTMENT_GENERATOR_RULE` · − required text `INDOOR_HEATER_RULE` · − required text `NEVER_BACKFEED` · − required text `TRANSFER_RULE`
 - **Supplies to buy:** + `power-station` [battery-apt/standard] ×1 (quantity: fixed 1; phase 2) · − `buddy-heater` (no longer relevant to this household) · − `propane-1lb` (no longer relevant to this household) · − `pipe-insulation` (no longer relevant to this household) · − `flood-kit` (no longer relevant to this household) · − `window-protection` (no longer relevant to this household) · − `power-station-house` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); storm list: + Fill spare containers and pots with tap water.; − Fill the bathtub water bladder and spare containers.
 
@@ -389,7 +389,7 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### no vehicle
 
-- **Recommendations:** + Buy your Phase 3 upgrades: 13 items, about $700–$1,700. · + Confirm your ride to your friends/family and a backup ride; save your county's evacuation-assistance number. · + Pick one way to leave without a car: a ride from family or friends, or public transit. Then ask them now. · − Keep every gas vehicle at least half full. · − Buy your Phase 3 upgrades: 13 items, about $800–$1,900. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Fuel or charge vehicles. · − Keep a list in the glove box of what to load: go-bags, documents, medicines, water, chargers, pet carriers. · − …and 6 more
+- **Recommendations:** + Download offline maps of your area on your phone, and keep a paper map in your go-bag. · + Buy your Phase 3 upgrades: 13 items, about $700–$1,700. · + Confirm your ride to your friends/family and a backup ride; save your county's evacuation-assistance number. · + Pick one way to leave without a car: a ride from family or friends, or public transit. Then ask them now. · − Keep every gas vehicle at least half full. · − Download offline maps of your area on your phone, and keep a paper map in the car. · − Buy your Phase 3 upgrades: 13 items, about $800–$1,900. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Fuel or charge vehicles. · − …and 7 more
 - **Other plan text:** +11 / −20 lines (e.g. + Your fallback is a friend or family member's home, about 120 miles away. With n… · + No car: plan your ride now · + …and 9 more · − Gasoline · − Your fallback is a friend or family member's home, about 120 miles away. Leave… · − …and 18 more)
 - **Supplies to buy:** + `paper-maps` [-] ×1 (quantity: fixed 1; phase 3) · − `vehicle-kit` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); storm list: + Check on elderly or disabled neighbors.; − Fuel or charge vehicles.
@@ -401,8 +401,9 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### vehicle: EV
 
-- **Recommendations:** + Keep your EV at least half charged day to day, and charge it fully when severe weather is forecast. · − Keep every gas vehicle at least half full. · − Never store spare gasoline inside the car cabin
-- **Other plan text:** +4 / −3 lines (e.g. + Electric (EV) · + Your fallback is a friend or family member's home, about 120 miles away. Leave… · + …and 2 more · − Gasoline · − Your fallback is a friend or family member's home, about 120 miles away. Leave… · − …and 1 more)
+- **Recommendations:** + Keep your EV at least half charged day to day, and charge it fully when severe weather is forecast. · + If you have an EV, use it to power your home or devices only as your owner's manual allows, and for a home, o… · − Keep every gas vehicle at least half full. · − Never store spare gasoline inside the car cabin
+- **Other plan text:** +5 / −3 lines (e.g. + Electric (EV) · + Bidirectional charging and electric vehicles (U.S. Department of Energy) · + …and 3 more · − Gasoline · − Your fallback is a friend or family member's home, about 120 miles away. Leave… · − …and 1 more)
+- **References:** + Bidirectional charging and electric vehicles (U.S. Department of Energy) (https://www.energy.gov/cmei/femp/bidirectional-charging-and-electric-vehicles-mobile-storage) · FACTCHECK STEP-5, STEP-6
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); first 3, fridge sheet unchanged
 
 #### vehicle: hybrid
@@ -520,14 +521,14 @@ Every input, what it adds or removes, the safety text it triggers, the reference
 
 #### no vehicle: a ride from family or friends
 
-- **Recommendations:** + Buy your Phase 3 upgrades: 13 items, about $700–$1,700. · + Confirm your ride to your friends/family and a backup ride; save your county's evacuation-assistance number. · + Ask whoever will give you a ride to commit now, and agree on a pickup point and a backup ride. · − Keep every gas vehicle at least half full. · − Buy your Phase 3 upgrades: 13 items, about $800–$1,900. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Fuel or charge vehicles. · − Keep a list in the glove box of what to load: go-bags, documents, medicines, water, chargers, pet carriers. · − …and 6 more
+- **Recommendations:** + Download offline maps of your area on your phone, and keep a paper map in your go-bag. · + Buy your Phase 3 upgrades: 13 items, about $700–$1,700. · + Confirm your ride to your friends/family and a backup ride; save your county's evacuation-assistance number. · + Ask whoever will give you a ride to commit now, and agree on a pickup point and a backup ride. · − Keep every gas vehicle at least half full. · − Download offline maps of your area on your phone, and keep a paper map in the car. · − Buy your Phase 3 upgrades: 13 items, about $800–$1,900. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Fuel or charge vehicles. · − …and 7 more
 - **Other plan text:** +11 / −20 lines (e.g. + Your fallback is a friend or family member's home, about 120 miles away. With n… · + No car: plan your ride now · + …and 9 more · − Gasoline · − Your fallback is a friend or family member's home, about 120 miles away. Leave… · − …and 18 more)
 - **Supplies to buy:** + `paper-maps` [-] ×1 (quantity: fixed 1; phase 3) · − `vehicle-kit` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); storm list: + Check on elderly or disabled neighbors.; − Fuel or charge vehicles.
 
 #### no vehicle: public transit
 
-- **Recommendations:** + Buy your Phase 3 upgrades: 13 items, about $700–$1,700. · + Confirm your ride to your friends/family and a backup ride; save your county's evacuation-assistance number. · + Find out which transit routes run during an evacuation and where you would board, on your transit agency's em… · − Keep every gas vehicle at least half full. · − Buy your Phase 3 upgrades: 13 items, about $800–$1,900. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Fuel or charge vehicles. · − Keep a list in the glove box of what to load: go-bags, documents, medicines, water, chargers, pet carriers. · − …and 6 more
+- **Recommendations:** + Download offline maps of your area on your phone, and keep a paper map in your go-bag. · + Buy your Phase 3 upgrades: 13 items, about $700–$1,700. · + Confirm your ride to your friends/family and a backup ride; save your county's evacuation-assistance number. · + Find out which transit routes run during an evacuation and where you would board, on your transit agency's em… · − Keep every gas vehicle at least half full. · − Download offline maps of your area on your phone, and keep a paper map in the car. · − Buy your Phase 3 upgrades: 13 items, about $800–$1,900. · − Drive the route to your friends/family and back; note fuel stops and alternates. · − Fuel or charge vehicles. · − …and 7 more
 - **Other plan text:** +11 / −20 lines (e.g. + Your fallback is a friend or family member's home, about 120 miles away. With n… · + No car: plan your ride now · + …and 9 more · − Gasoline · − Your fallback is a friend or family member's home, about 120 miles away. Leave… · − …and 18 more)
 - **Supplies to buy:** + `paper-maps` [-] ×1 (quantity: fixed 1; phase 3) · − `vehicle-kit` (no longer relevant to this household)
 - **PDF / fridge checklist / email:** the plan PDF and the email show the same plan text and supplies (default stages); storm list: + Check on elderly or disabled neighbors.; − Fuel or charge vehicles.
@@ -861,7 +862,7 @@ No household is offered two items from the same slot at once.
 
 ### Reference links without a FACTCHECK.md row
 
-0 of 37 links have no row naming them as a source in docs/FACTCHECK.md. They are official pages (Ready.gov, FEMA, CDC, EPA, state and county emergency management); the rows in FACTCHECK.md were added for new sentences, not for every link.
+0 of 39 links have no row naming them as a source in docs/FACTCHECK.md. They are official pages (Ready.gov, FEMA, CDC, EPA, state and county emergency management); the rows in FACTCHECK.md were added for new sentences, not for every link.
 
 | Site | Links without a row |
 |---|---|

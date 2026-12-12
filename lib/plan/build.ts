@@ -23,6 +23,7 @@ import {
   INDOOR_HEATER_RULE,
   MED_RULE,
   TRANSFER_RULE,
+  NEVER_BACKFEED,
 } from "@/lib/safety/required";
 import { DISCLAIMER, SOURCES, type Block, type Overview, type PlanDocument, type Section } from "./document";
 import { fillTokens, lowerFirst, n, plural, range, usd, usdExact, usdRange } from "./format";
@@ -511,6 +512,12 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
   if (cp.pets) month.push({ text: `Stock ${kitWords} of pet food; ask your vet how to keep extra medication on hand if your pet takes any.`, buy: ["pet-kit"] });
   if (cp.evacuation) month.push({ text: prof.wildfire === "high" ? "Check your go-bag against the go-bag list (see the Evacuation section)." : solo ? "Pack your go-bag (see the Evacuation section)." : "Pack a go-bag for each person (see the Evacuation section).", buy: ["go-bag", "go-bag-kit", "go-bag-basic"] });
   if (atLeast(prof.hurricane, "moderate")) month.push({ text: "Check your flood zone and evacuation zone; review insurance (flood insurance has a 30-day wait).", link: FEMA_FLOOD_MAP });
+  // PR N: free steps (text only, no product). Fixed ids, so other checklist ids don't shift.
+  month.push({ id: "month-satellite", text: "Check whether your phone can text by satellite when there's no signal, and try its demo.", link: HOWTO.satellitePhone });
+  month.push({ id: "month-offline-maps", text: a.vehicleFuels.length > 0 ? "Download offline maps of your area on your phone, and keep a paper map in the car." : "Download offline maps of your area on your phone, and keep a paper map in your go-bag." });
+  month.push({ id: "month-offline-reference", text: "Print your plan and your fridge checklist, plus the Ready.gov and Red Cross guides you may need, and keep them where you can reach them with no power or signal.", link: HOWTO.plan });
+  if (a.vehicleFuels.includes("ev"))
+    month.push({ id: "month-ev-power", text: `If you have an EV, use it to power your home or devices only as your owner's manual allows, and for a home, only through a bidirectional charger with a transfer or isolation system, installed by a licensed electrician. ${NEVER_BACKFEED}`, link: HOWTO.evBidirectional });
   // D4: the preferred approach and where they could go. Fixed ids, so other checklist ids don't shift.
   month.push(approachStep(a));
   const dest = destinationStep(a);

@@ -239,6 +239,10 @@ Eight items with no new question or answer. Seven apply to every household (smok
 - The hygiene kit's spec now includes hand sanitizer. The go-bag checklist's first clothing line is now "Pack a change of clothes and sturdy shoes for each person", followed by "Rain layer, hat, gloves".
 - New items carry a review date that shows them as "due" in /admin (see `UNREVIEWED` in `lib/catalog/seed.ts`); the owner reviews them there.
 
+## PR N: free steps (text only)
+
+Four steps in the "this month" list, with no product and no Buy button. Three apply to every household: check satellite texting and try its demo, download offline maps and keep a paper map (in the car when the household has a vehicle, otherwise in the go-bag), and keep printed copies of the plan, fridge checklist and Ready.gov / Red Cross guides. The fourth shows only when a vehicle is an EV (`vehicleFuels` includes "ev"; a plug-in hybrid does not get it): use the vehicle to power a home or devices only as the owner's manual allows, and for a home only through a bidirectional charger with a transfer or isolation system installed by a licensed electrician, followed by the existing never-back-feed rule (`NEVER_BACKFEED`, the first sentence of `TRANSFER_RULE`). `tests/steps.test.ts` requires each step to carry help (a link or a Buy option).
+
 ## Prices and totals (owner decisions, 2026-11-30)
 
 - Every price and total is shown rounded: the nearest $100, or the nearest $10 under $100 ("under $10" for tiny prices). Display only (`roundPrice`, `usd`, `usdRange` in `lib/plan/format.ts`); the engine's values stay exact. Cash on hand is advice, not a price, so it stays exact (`usdExact`).

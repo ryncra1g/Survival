@@ -8,8 +8,12 @@ export const CO_RULE =
   "Keep generators outdoors at least 20 feet from doors, windows and vents, with the exhaust pointed away from buildings. " +
   "Put battery-powered or battery-backup CO alarms on every level and outside sleeping areas. If a CO alarm sounds or anyone feels dizzy, headachy or nauseous, get everyone outside to fresh air right away and call 911.";
 
+/** The never-back-feed sentence, also used on its own (the EV step). TRANSFER_RULE is this plus the connection rule, word for word as before. */
+export const NEVER_BACKFEED =
+  "Never back-feed your house through a dryer outlet or any double-male (\"suicide\") cord — it can electrocute you, your neighbors and utility line workers, and start fires.";
+
 export const TRANSFER_RULE =
-  "Never back-feed your house through a dryer outlet or any double-male (\"suicide\") cord — it can electrocute you, your neighbors and utility line workers, and start fires. " +
+  NEVER_BACKFEED + " " +
   "Power house circuits only through a power inlet with an interlock or a transfer switch installed by a licensed electrician. Until then, plug appliances directly into the generator with outdoor-rated extension cords.";
 
 export const MED_RULE =
