@@ -455,7 +455,7 @@
     "vehicles": 2
   },
   "budget": {
-    "totalMid": 8150,
+    "totalMid": 8255,
     "phases": [
       {
         "phase": 1,
@@ -471,9 +471,9 @@
       },
       {
         "phase": 3,
-        "includedMid": 1833,
-        "includedLow": 1050,
-        "includedHigh": 2615
+        "includedMid": 1938,
+        "includedLow": 1110,
+        "includedHigh": 2765
       }
     ],
     "consumables": [
@@ -1999,7 +1999,7 @@
           "id": "vehicle-kit",
           "category": "Evacuation",
           "name": "Vehicle emergency kit",
-          "spec": "Lithium jump starter, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
+          "spec": "Lithium jump starter with a built-in USB power bank, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
           "models": [
             "NOCO Boost GB40",
             "AstroAI tire inflator"
@@ -2260,14 +2260,46 @@
         "mid": 70,
         "phase": 3,
         "status": "included"
+      },
+      {
+        "item": {
+          "stage": "w2",
+          "essential": false,
+          "notes": "For a modem and router only. Not a generator and not for medical devices.",
+          "reviewedAt": "2026-08-15",
+          "id": "ups-router",
+          "category": "Power",
+          "name": "Small battery backup (UPS) for the modem and router",
+          "spec": "A small uninterruptible power supply that keeps your modem and router on through a short outage. Check that its rating covers the modem and router together (their labels list the watts)",
+          "models": [
+            "Any small UPS for a modem and router"
+          ],
+          "priceLow": 60,
+          "priceHigh": 150,
+          "tier": 2,
+          "phase": 3,
+          "priority": 22,
+          "qty": 1,
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "low": 60,
+        "high": 150,
+        "mid": 105,
+        "phase": 3,
+        "status": "included"
       }
     ],
     "deferred": [],
     "staleHidden": [],
     "cutFirst": [
+      "Small battery backup (UPS) for the modem and router",
       "Mess kit or paper plates, cups and utensils",
-      "Printed emergency reference booklet, paper and pencil",
-      "Waterproof matches or lighter"
+      "Printed emergency reference booklet, paper and pencil"
     ],
     "slots": [
       {
