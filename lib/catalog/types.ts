@@ -94,6 +94,11 @@ export const CatalogItemSchema = z.object({
   productId: z.string().regex(/^[A-Za-z0-9-]{4,20}$/, "Product id: letters, numbers and hyphens, 4 to 20 characters").optional(),
   notes: z.string().default(""),
   active: z.boolean().default(true),
+  /**
+   * The owner has reviewed this item for the public shop (/shop). Stored in the item's `tags` as "shop:ok" (lib/catalog/db.ts),
+   * so it needs no database column. Production shows only items with this set; the demo shows all. Never set by code.
+   */
+  shopOk: z.boolean().optional(),
   reviewedAt: z.string(), // ISO date
 });
 
