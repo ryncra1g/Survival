@@ -154,4 +154,6 @@ table, .tabular { font-variant-numeric: tabular-nums; }
 @keyframes wm-ring { 0%, 100% { opacity: 0.85 } 50% { opacity: 1 } }
 
 /* "Essentials only" (components/EssentialsToggle.tsx): hides the rows marked data-ess="no". A view only; counts and totals do not change. */
-html[data-essentials="on"] [data-ess="no"] { display: none; }
+html[data-essentials="on"] [data-ess="no"]:not([data-reveal="1"] [data-ess="no"]) { display: none; }
+/* A card's "N more items (not essential)" button shows only while the filter is on. */
+html:not([data-essentials="on"]) .k-more { display: none; }

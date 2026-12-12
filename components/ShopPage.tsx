@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EssentialsToggle } from "@/components/EssentialsToggle";
 import { MyListLink } from "@/components/MyList";
+import { BackToPlan } from "@/components/PlanMemory";
 import { ShopList } from "@/components/ShopList";
 import { ShopDisclosure } from "@/components/ShopDisclosure";
 import { LEVEL_LABEL, LEVELS, type Level } from "@/lib/catalog/types";
@@ -13,6 +14,7 @@ export { ShopDisclosure };
 export function ShopPage({ need, groups, level }: { need: Need; groups: ShopGroup[]; level: Level }) {
   return (
     <article className="mx-auto max-w-2xl px-4 py-10 space-y-5 leading-relaxed">
+      <BackToPlan />
       <p className="text-sm text-muted"><Link href="/shop" className="underline tap">All shop lists</Link></p>
       <h1 className="text-2xl font-bold">{need.title}</h1>
       <p className="text-lg">{need.summary}</p>

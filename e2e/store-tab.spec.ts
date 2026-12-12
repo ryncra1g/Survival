@@ -75,3 +75,61 @@ test("the Supplies tab's Recommended gear has the same Essentials only switch", 
   expect(await rows.count()).toBe(total);
   await ctx.close();
 });
+
+test("Essentials only in a mixed card: only the essential rows, plus a muted button that reveals the card's other rows; the summary stays the full count", async ({ browser }) => {
+  const ctx = await browser.newContext({ ...devices["iPhone 13"], baseURL: "http://localhost:3100" });
+  const page = await ctx.newPage();
+  await page.goto("/sample");
+  await page.waitForLoadState("networkidle");
+  if (!(await page.locator("#shopping").evaluate((e) => (e as HTMLDetailsElement).open))) await page.locator("#shopping > summary").click();
+  const card = page.getByTestId("kit-card").filter({ hasText: "Lights" }).first(); // headlamps and the lantern are essential; the backup lantern is optional
+  await card.getByRole("button", { name: /Show the parts of Lights/ }).click();
+  const summary = await card.getByTestId("kit-summary").innerText();
+  const optional = card.getByTestId("gear-row-optional");
+  await expect(optional).toBeVisible();
+  await expect(card.getByTestId("kit-more")).toBeHidden(); // the button only exists while the filter is on
+  await page.locator("#shopping").getByTestId("essentials-toggle").getByRole("checkbox").check();
+  await expect(card.getByTestId("gear-row")).toHaveCount(2);
+  await expect(card.getByTestId("gear-row").first()).toBeVisible();
+  await expect(optional).toBeHidden();
+  const more = card.getByTestId("kit-more");
+  await expect(more).toHaveText("1 more item (not essential)");
+  expect(await card.getByTestId("kit-summary").innerText()).toBe(summary); // still the full count
+  await more.click();
+  await expect(optional).toBeVisible();
+  await expect(more).toHaveText("Hide the non-essential items");
+  expect(await card.getByTestId("kit-summary").innerText()).toBe(summary);
+  await more.click();
+  await expect(optional).toBeHidden();
+  await ctx.close();
+});
+
+const PLAN = "/plan/0a1b2c3d-1111-4222-8333-444455556666";
+test("Back to my plan: shown on the store only when this tab has opened a plan, and the plan id is never in a shop or /go address", async ({ browser }) => {
+  const ctx = await browser.newContext({ ...devices["iPhone 13"], baseURL: "http://localhost:3100" });
+  const page = await ctx.newPage();
+  for (const path of ["/shop", "/shop/go-bag", "/shop/my-list"]) {
+    await page.goto(path);
+    await expect(page.getByTestId("back-to-plan")).toHaveCount(0); // no plan opened in this tab: no link
+  }
+  await page.evaluate((p) => sessionStorage.setItem("last-plan", p), PLAN);
+  const id = PLAN.split("/")[2];
+  for (const path of ["/shop", "/shop/go-bag", "/shop/power-outage", "/shop/my-list"]) {
+    await page.goto(path);
+    const back = page.getByTestId("back-to-plan");
+    await expect(back).toHaveText("Back to my plan");
+    await expect(back).toHaveAttribute("href", PLAN);
+    // no /shop or /go link, and no query string anywhere, carries the plan id
+    const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+    for (const h of hrefs) {
+      if (h.startsWith("/shop") || h.startsWith("/go/")) { expect(h, h).not.toContain(id); expect(h, h).not.toContain("?p="); }
+    }
+    expect(page.url()).not.toContain(id);
+    expect(new URL(page.url()).search).not.toContain(id);
+  }
+  // a stored value that is not a plan address is ignored
+  await page.evaluate(() => sessionStorage.setItem("last-plan", "https://evil.example/plan/0a1b2c3d-1111-4222-8333-444455556666"));
+  await page.goto("/shop");
+  await expect(page.getByTestId("back-to-plan")).toHaveCount(0);
+  await ctx.close();
+});

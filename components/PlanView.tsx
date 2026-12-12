@@ -114,7 +114,7 @@ function BlockView({ b, planId, buyHref, sectionId, onChoose, ctx }: { b: Block;
                 </div>
                 {i.buyable && (
                   <BuyIfNeeded itemId={i.itemId}>
-                  <a href={buyHref ? buyHref(i.itemId) : `/go/${encodeURIComponent(i.itemId)}?p=${planId}&src=web`} target="_blank" rel="sponsored nofollow noopener noreferrer" className="g-buy" aria-label={`Buy ${i.name} (opens a store, affiliate link)`}>
+                  <a href={buyHref ? buyHref(i.itemId) : `/go/${encodeURIComponent(i.itemId)}`} target="_blank" rel="sponsored nofollow noopener noreferrer" className="g-buy" aria-label={`Buy ${i.name} (opens a store, affiliate link)`}>
                     Buy
                   </a>
                   </BuyIfNeeded>
@@ -276,7 +276,7 @@ export function PlanView({
   onChoose?: ChooseFn;
 }) {
   const chapters = groupIntoChapters(doc.sections);
-  const ctx: Ctx = { ...(live && comms ? { comms: { planId, live, initial: comms, area } } : {}), products: productIndex(doc), href: (id) => (buyHref ? buyHref(id) : `/go/${encodeURIComponent(id)}?p=${planId}&src=web`), affiliate: true, budget: doc.overview?.budget, diyTips, inventoryHref: inventoryBase ? (id) => `${inventoryBase}#${id}` : undefined, ownedNames };
+  const ctx: Ctx = { ...(live && comms ? { comms: { planId, live, initial: comms, area } } : {}), products: productIndex(doc), href: (id) => (buyHref ? buyHref(id) : `/go/${encodeURIComponent(id)}`), affiliate: true, budget: doc.overview?.budget, diyTips, inventoryHref: inventoryBase ? (id) => `${inventoryBase}#${id}` : undefined, ownedNames };
   return (
     <ChecksProvider planId={planId} initial={checks} sync={sync}>
     <LiveProvider planId={planId} live={live}>
