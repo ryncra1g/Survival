@@ -264,6 +264,10 @@ A public, no-account part of the site (no forms, no tracking, no new cookies). I
 - **Disclosure** sits above every group of Buy buttons, with the sitewide line in the footer. **Buy links** are `/go/<itemId>` only. No store photos, prices, ratings or reviews. Prices are the catalog's own estimates.
 - **Required safety text** is inserted by code where the page involves fuel or a generator (the power outage page: `CO_RULE`, `TRANSFER_RULE`).
 
+### Shop by need: the other four lists, My list and links (PR Q)
+
+Winter storm, hurricane and flood, earthquake, and wildfire and smoke join the first four (eight lists). The winter page inserts `INDOOR_HEATER_RULE` and `CO_RULE` by code. "My list" (`/shop/my-list`) keeps ticked item ids only in this browser (localStorage in try/catch, an in-page copy when storage is blocked), shows them with Buy links, Print and Build my plan, and says it is not carried into the plan; it is not in the sitemap and is blocked in robots. The menu and footer link to `/shop`; each guide has a plain link to its shop list; the sitemap lists `/shop` and the eight lists.
+
 ## Prices and totals (owner decisions, 2026-11-30)
 
 - Every price and total is shown rounded: the nearest $100, or the nearest $10 under $100 ("under $10" for tiny prices). Display only (`roundPrice`, `usd`, `usdRange` in `lib/plan/format.ts`); the engine's values stay exact. Cash on hand is advice, not a price, so it stays exact (`usdExact`).

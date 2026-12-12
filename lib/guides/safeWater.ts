@@ -43,4 +43,5 @@ export const safeWaterGuide: Guide = {
   ],
   sources: [HOWTO.cdcWater, HOWTO.waterSafety, READY_WATER],
   related: ["how-much-water-to-store", "building-a-go-bag", "what-to-do-in-a-power-outage"],
+  shop: "three-day-water",
 };

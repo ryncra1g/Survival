@@ -56,4 +56,5 @@ export const outageGuide: Guide = {
   ],
   sources: [HOWTO.powerOutages, HOWTO.foodSafety, HOWTO.outageHealth, READY_ALERTS],
   related: ["generator-and-carbon-monoxide-safety", "how-much-food-to-store", "how-much-water-to-store"],
+  shop: "power-outage",
 };
