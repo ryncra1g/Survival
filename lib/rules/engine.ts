@@ -486,6 +486,7 @@ export function computeTags(a: Answers, profile: ZipProfile, power: PowerResult,
   if (a.hasBasement && atLeast(profile.flood, "moderate")) t.add("flood_basement");
   if (a.waterSource === "well" && power.generatorStatus !== "owned_standby") t.add("well");
   if (power.generatorStatus === "owned_portable") t.add("owns_generator");
+  if (power.generatorStatus === "owned_standby") t.add("owns_standby"); // whole-home backup the household already has (PR O: no second one is offered)
   if (power.generatorStatus === "solar_battery") t.add("owns_solar");
   if (atLeast(profile.earthquake, "moderate")) t.add("earthquake");
   if (atLeast(profile.wildfire, "moderate")) t.add("wildfire");
