@@ -31,9 +31,9 @@ export const NEEDS: Need[] = [
     card: "Light, charging, backup power and the safe way to run it.",
     summary:
       "When the power goes out you want light you can trust, a way to hear alerts, and phones and the internet that keep working. This list starts with the basics, then moves up to backup power. Pick the level that fits your household, and build your plan to see what you actually need.",
-    groups: ["generator", "battery-apt", "battery-house"],
+    groups: ["generator", "battery-apt", "battery-house", "two-way"],
     tags: [],
-    ids: ["co-alarm", "lights", "batteries", "radio", "power-bank", "ups-router", "inlet-interlock", "gen-cord", "gas-cans", "solar-panel", "battery-whole-home", "starlink-mini"],
+    ids: ["co-alarm", "lights", "batteries", "radio", "power-bank", "ups-router", "inlet-interlock", "gen-cord", "gas-cans", "solar-panel", "battery-whole-home", "starlink-mini", "mesh-radios"],
     safety: [
       { title: "Generators and carbon monoxide", text: CO_RULE },
       { title: "Connecting a generator to your house", text: TRANSFER_RULE },
@@ -70,6 +70,53 @@ export const NEEDS: Need[] = [
     groups: ["go-bag", "vehicle-kit"],
     tags: [],
     ids: ["whistle", "mylar-blankets", "phone-cables", "paper-maps", "fire-starter", "first-aid", "lights", "docs-pouch", "hygiene-kit", "power-bank"],
+    safety: [],
+  },
+  {
+    slug: "winter-storm",
+    title: "Winter storm",
+    card: "Warmth, light and keeping pipes from freezing.",
+    summary:
+      "A winter storm can leave you without power and heat for days. This list is about staying warm safely: sleeping gear, a heater made for indoor use if you choose one, pipe protection, and light and alerts. Build your plan to see what your home and your weather call for.",
+    groups: [],
+    tags: ["winter"],
+    ids: ["co-alarm", "mylar-blankets", "lights", "batteries", "radio", "power-bank"],
+    safety: [
+      { title: "Indoor heaters", text: INDOOR_HEATER_RULE },
+      { title: "Carbon monoxide", text: CO_RULE },
+    ],
+  },
+  {
+    slug: "hurricane-and-flood",
+    title: "Hurricane and flood",
+    card: "Protect windows, keep water out, and have light and alerts.",
+    summary:
+      "Hurricanes and floods bring high wind, rising water and long outages. This list covers protecting windows, flood supplies for the home, a way to store water before a storm, and light, alerts and a place for your papers. Build your plan to see what applies where you live.",
+    groups: ["window"],
+    tags: ["hurricane", "flood", "flood_basement"],
+    ids: ["tub-bladder", "duct-tape", "radio", "lights", "batteries", "power-bank", "docs-pouch", "co-alarm"],
+    safety: [],
+  },
+  {
+    slug: "earthquake",
+    title: "Earthquake",
+    card: "Secure your home, and keep a light and shoes by the bed.",
+    summary:
+      "Earthquakes come with no warning, so most of this list is what you set up ahead of time: straps and anchors, a kit by the bed, a whistle, first aid and a way to cut off gas with the help of a professional. Build your plan to see what applies to your home.",
+    groups: [],
+    tags: ["earthquake"],
+    ids: ["first-aid", "whistle", "lights", "radio", "docs-pouch", "mylar-blankets"],
+    safety: [],
+  },
+  {
+    slug: "wildfire-and-smoke",
+    title: "Wildfire and smoke",
+    card: "Clean air at home, a go-bag, and alerts.",
+    summary:
+      "Wildfire smoke can reach far beyond the fire, and a fire can force you to leave quickly. This list covers cleaner air at home, a go-bag, alerts and your papers. Build your plan to see what applies to your area and your household.",
+    groups: ["go-bag", "vehicle-kit"],
+    tags: ["wildfire"],
+    ids: ["radio", "whistle", "docs-pouch", "first-aid", "lights", "power-bank", "co-alarm"],
     safety: [],
   },
 ];

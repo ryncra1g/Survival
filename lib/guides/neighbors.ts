@@ -47,4 +47,5 @@ export const neighborsGuide: Guide = {
   ],
   sources: [HOWTO.olderAdults, HOWTO.plan, HOWTO.powerOutages],
   related: ["what-to-do-in-a-power-outage", "when-you-must-leave", "planning-with-a-young-child"],
+  shop: "power-outage",
 };

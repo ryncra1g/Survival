@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -8,6 +8,8 @@ import { SEED_CATALOG } from "@/lib/catalog/seed";
 import type { CatalogItem, Level } from "@/lib/catalog/types";
 import { DEFAULT_CONSTANTS as C } from "@/lib/rules/constants";
 import { lintText } from "@/lib/safety/linter";
+import { CO_RULE, INDOOR_HEATER_RULE } from "@/lib/safety/required";
+import { LIST_KEY, addItem, clearList, readList, removeItem, resetMemory } from "@/lib/shop/myList";
 import { itemsAtLevel } from "@/lib/shop/levels";
 import { NEEDS, itemsForNeed, needDescription, needTitle } from "@/lib/shop/needs";
 import { rankItems } from "@/lib/shop/rank";
@@ -108,7 +110,8 @@ describe("the order", () => {
     for (const need of NEEDS) {
       const base = view(need, "standard", true).flatMap((g) => g.items.map((i) => i.id));
       const shuffled = catalog((it) => ({ priceLow: 9999 - it.priceLow, priceHigh: 99999 - it.priceHigh, affiliateUrl: it.id.length % 2 ? "https://example.com/p" : null, notes: "commission 90%" }));
-      expect(view(need, "standard", true, shuffled).flatMap((g) => g.items.map((i) => i.id)), need.slug).toEqual(base);
+      // (an item that gains a Buy link can newly appear, since a link is what lets it be listed; the order of the rest must not move)
+      expect(view(need, "standard", true, shuffled).flatMap((g) => g.items.map((i) => i.id)).filter((id) => base.includes(id)), need.slug).toEqual(base);
     }
   });
 
@@ -180,5 +183,91 @@ describe("what production shows", () => {
   it("installed items say so", () => {
     const h = html(power, "premium");
     expect(h).toContain("Installed by a licensed professional.");
+  });
+});
+
+describe("the other lists, links and sitemap (PR Q)", () => {
+  it("there are eight lists, each with items at every level in the demo", () => {
+    expect(NEEDS.map((n) => n.slug)).toEqual(["power-outage", "three-day-water", "food-storage", "go-bag", "winter-storm", "hurricane-and-flood", "earthquake", "wildfire-and-smoke"]);
+    for (const need of NEEDS) for (const level of LEVELS) expect(view(need, level, true).length, `${need.slug} ${level}`).toBeGreaterThan(0);
+  });
+
+  it("the winter page inserts the indoor-heater and carbon monoxide text by code, and lists the heater only with it", () => {
+    const winter = NEEDS.find((n) => n.slug === "winter-storm")!;
+    expect(winter.safety.map((s) => s.text)).toEqual([INDOOR_HEATER_RULE, CO_RULE]);
+    const t = text(html(winter, "standard"));
+    for (const s of winter.safety) expect(t).toContain(norm(s.text));
+  });
+
+  it("menu, footer, sitemap, robots and related guides link to the shop, and My list stays out of the sitemap and robots allow list", async () => {
+    const { menuItems } = await import("@/lib/menu");
+    expect(menuItems({ signedIn: false, accounts: false })).toContainEqual({ label: "Shop by need", href: "/shop" });
+    const sitemap = (await import("@/app/sitemap")).default().map((e) => e.url);
+    for (const p of ["/shop", ...NEEDS.map((n) => `/shop/${n.slug}`)]) expect(sitemap.some((u) => u.endsWith(p)), p).toBe(true);
+    expect(sitemap.some((u) => u.includes("my-list"))).toBe(false);
+    const rules = (await import("@/app/robots")).default().rules;
+    const r = Array.isArray(rules) ? rules[0] : rules;
+    expect(r.allow).toContain("/shop");
+    expect(r.disallow).toContain("/shop/my-list");
+    expect(fs.readFileSync("app/layout.tsx", "utf8")).toContain('href="/shop"');
+    const { GUIDES } = await import("@/lib/guides");
+    for (const g of GUIDES) expect(NEEDS.some((n) => n.slug === g.shop), `${g.slug} links to a real list`).toBe(true);
+  });
+
+  it("every item named in a need exists in the catalog", () => {
+    for (const need of NEEDS) for (const id of need.ids) expect(SEED_CATALOG.some((i) => i.id === id), `${need.slug}: ${id}`).toBe(true);
+    for (const need of NEEDS) for (const g of need.groups) expect(SEED_CATALOG.some((i) => i.group === g), `${need.slug}: ${g}`).toBe(true);
+  });
+});
+
+describe("My list", () => {
+  const fake = () => {
+    const data = new Map<string, string>();
+    return { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v), removeItem: (k: string) => void data.delete(k), data };
+  };
+
+  it("saves ids only, in this browser's storage, and reads them back", () => {
+    const s = fake();
+    vi.stubGlobal("localStorage", s);
+    resetMemory();
+    addItem("lights"); addItem("radio"); addItem("lights");
+    expect(readList()).toEqual(["lights", "radio"]);
+    expect(JSON.parse(s.data.get(LIST_KEY)!)).toEqual(["lights", "radio"]);
+    removeItem("lights");
+    expect(readList()).toEqual(["radio"]);
+    vi.unstubAllGlobals();
+  });
+
+  it("works with storage blocked: the list lives in the page's memory and nothing throws", () => {
+    vi.stubGlobal("localStorage", { getItem: () => { throw new Error("blocked"); }, setItem: () => { throw new Error("blocked"); } });
+    resetMemory();
+    expect(() => addItem("lights")).not.toThrow();
+    addItem("radio");
+    expect(readList()).toEqual(["lights", "radio"]);
+    removeItem("lights");
+    expect(readList()).toEqual(["radio"]);
+    expect(() => clearList()).not.toThrow();
+    expect(readList()).toEqual([]);
+    vi.unstubAllGlobals();
+  });
+
+  it("ignores a damaged or hostile saved value", () => {
+    const s = fake();
+    vi.stubGlobal("localStorage", s);
+    resetMemory();
+    s.data.set(LIST_KEY, "{not json");
+    expect(readList()).toEqual([]);
+    s.data.set(LIST_KEY, JSON.stringify(["lights", "<script>", 5, "../x", "radio"]));
+    expect(readList()).toEqual(["lights", "radio"]);
+    expect(() => addItem("<script>")).not.toThrow();
+    expect(readList()).toEqual(["lights", "radio"]);
+    vi.unstubAllGlobals();
+  });
+
+  it("the key comes from the brand, and the page says the list is not carried into the plan", () => {
+    expect(LIST_KEY.startsWith(BRAND.slug)).toBe(true);
+    const page = fs.readFileSync("app/shop/my-list/page.tsx", "utf8");
+    expect(page).toMatch(/isn&rsquo;t carried into your plan/);
+    expect(page).toMatch(/robots: \{ index: false/);
   });
 });

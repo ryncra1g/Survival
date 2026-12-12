@@ -42,4 +42,5 @@ export const childGuide: Guide = {
   ],
   sources: [HOWTO.kids, HOWTO.childSeat, HOWTO.evacuation, HOWTO.plan],
   related: ["when-you-must-leave", "building-a-go-bag", "talking-to-your-neighbors"],
+  shop: "go-bag",
 };

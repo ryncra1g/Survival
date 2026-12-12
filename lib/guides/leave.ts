@@ -67,4 +67,5 @@ export const leaveGuide: Guide = {
   ],
   sources: [HOWTO.evacuation, READY_ALERTS, HOWTO.findShelter, HOWTO.pets, HOWTO.plan],
   related: ["building-a-go-bag", "talking-to-your-neighbors", "planning-with-a-young-child"],
+  shop: "go-bag",
 };

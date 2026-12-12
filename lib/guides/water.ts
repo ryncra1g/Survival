@@ -71,4 +71,5 @@ export const waterGuide: Guide = {
   ],
   sources: [READY_WATER, HOWTO.kit, HOWTO.waterSafety, HOWTO.cdcWater],
   related: ["making-water-safe-in-an-emergency", "how-much-food-to-store", "keeping-supplies-fresh"],
+  shop: "three-day-water",
 };

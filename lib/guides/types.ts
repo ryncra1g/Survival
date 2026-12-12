@@ -39,6 +39,8 @@ export interface Guide {
   sources: OfficialLink[];
   /** Slugs of related guides. */
   related: string[];
+  /** The slug of the shop list (lib/shop/needs.ts) this guide links to. A plain link, never a Buy link. */
+  shop?: string;
 }
 
 export const item = (text: string, row?: string, src?: string): Item => ({ text, ...(row ? { row } : {}), ...(src ? { src } : {}) });

@@ -5,8 +5,8 @@ import { ACCOUNT_ITEMS, menuItems, planIdFromPath, planMenuItems } from "@/lib/m
 const labels = (s: Parameters<typeof menuItems>[0]) => menuItems(s).map((i) => i.label);
 
 describe("site menu (D9)", () => {
-  it("visitor: Sign in, Help, Guides, About, Sources & safety, Terms, Privacy", () => {
-    expect(labels({ signedIn: false, accounts: false })).toEqual(["Sign in", "Help", "Guides", "About", "Sources & safety", "Terms", "Privacy"]);
+  it("visitor: Sign in, Help, Guides, Shop by need, About, Sources & safety, Terms, Privacy", () => {
+    expect(labels({ signedIn: false, accounts: false })).toEqual(["Sign in", "Help", "Guides", "Shop by need", "About", "Sources & safety", "Terms", "Privacy"]);
     expect(labels({ signedIn: false, accounts: true })).toEqual(labels({ signedIn: false, accounts: false }));
   });
   it("signed in with accounts off shows only what exists today", () => {

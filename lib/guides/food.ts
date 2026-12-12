@@ -64,4 +64,5 @@ export const foodGuide: Guide = {
   ],
   sources: [READY_FOOD, HOWTO.foodSafety, HOWTO.lowCost, HOWTO.kit],
   related: ["what-to-do-in-a-power-outage", "keeping-supplies-fresh", "how-much-water-to-store"],
+  shop: "food-storage",
 };

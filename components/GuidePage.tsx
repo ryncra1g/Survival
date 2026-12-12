@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { guideBySlug, guidePath } from "@/lib/guides";
 import { reviewedLabel, GUIDES_LAST_REVIEWED } from "@/lib/guides/reviewed";
+import { needBySlug, needPath } from "@/lib/shop/needs";
 import type { Block, Guide } from "@/lib/guides/types";
 
 /** One guide, server-rendered: no client JavaScript, no forms, no tracking. */
@@ -67,6 +68,9 @@ export function GuidePage({ guide }: { guide: Guide }) {
             {related.map((g) => <li key={g.slug}><Link href={guidePath(g.slug)} className="underline">{g.title}</Link></li>)}
           </ul>
         </section>
+      )}
+      {guide.shop && needBySlug(guide.shop) && (
+        <p>Looking for gear to go with this? See the <Link href={needPath(guide.shop)} className="underline">{needBySlug(guide.shop)!.title.toLowerCase()} shop list</Link>.</p>
       )}
       <p className="text-sm text-muted">Last reviewed: <time dateTime={GUIDES_LAST_REVIEWED}>{reviewedLabel()}</time></p>
       <p><Link href="/start" className="btn">Build my plan</Link></p>

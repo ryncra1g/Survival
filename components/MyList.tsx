@@ -1,0 +1,81 @@
+"use client";
+
+import Link from "next/link";
+import { useSyncExternalStore } from "react";
+import { ShopDisclosure } from "@/components/ShopDisclosure";
+import { addItem, readList, removeItem, subscribe } from "@/lib/shop/myList";
+
+/** The ids on this browser's list. Empty on the server and on first paint, so the page renders the same either way. */
+function useList(): string[] {
+  const snap = useSyncExternalStore(subscribe, () => readList().join(","), () => "");
+  return snap ? snap.split(",") : [];
+}
+
+/** One tick per shop item: "Add to my list" / "On my list. Remove". */
+export function MyListToggle({ id, name }: { id: string; name: string }) {
+  const on = useList().includes(id);
+  return (
+    <button
+      type="button"
+      className="btn-ghost no-print"
+      aria-pressed={on}
+      aria-label={on ? `Remove ${name} from my list` : `Add ${name} to my list`}
+      onClick={() => (on ? removeItem(id) : addItem(id))}
+    >
+      {on ? "On my list (remove)" : "Add to my list"}
+    </button>
+  );
+}
+
+/** A link to the list with how many items are on it. */
+export function MyListLink() {
+  const n = useList().length;
+  return (
+    <p className="no-print">
+      <Link href="/shop/my-list" className="underline tap">My list{n > 0 ? ` (${n})` : ""}</Link>
+    </p>
+  );
+}
+
+export interface ListItem {
+  id: string;
+  name: string;
+  price: string;
+  href: string;
+  installed: boolean;
+}
+
+/** The list view: what was ticked, with Buy links, Print and Build my plan. Items that are no longer in the shop are skipped. */
+export function MyListView({ items }: { items: ListItem[] }) {
+  const ids = useList();
+  const mine = ids.map((id) => items.find((i) => i.id === id)).filter((i): i is ListItem => !!i);
+  return (
+    <div className="space-y-4">
+      {mine.length === 0 ? (
+        <p className="rounded-lg border border-line bg-surface p-4" role="status">Nothing on your list yet. Choose &ldquo;Add to my list&rdquo; on any shop list and it will show up here.</p>
+      ) : (
+        <section className="space-y-3" aria-labelledby="mylist-h">
+          <h2 id="mylist-h" className="text-lg font-semibold">On your list</h2>
+          <div data-testid="affiliate-disclosure"><ShopDisclosure /></div>
+          <ul className="divide-y divide-line border-y border-line" data-testid="my-list">
+            {mine.map((i) => (
+              <li key={i.id} className="py-3 space-y-1" data-item={i.id}>
+                <h3 className="font-semibold">{i.name}</h3>
+                <p className="text-sm">{i.price}</p>
+                {i.installed && <p className="text-sm font-semibold">Installed by a licensed professional.</p>}
+                <p className="flex flex-wrap gap-3 items-center">
+                  <a href={i.href} className="btn" rel="sponsored nofollow noopener" aria-label={`Buy ${i.name}`}>Buy</a>
+                  <button type="button" className="btn-ghost no-print" aria-label={`Remove ${i.name} from my list`} onClick={() => removeItem(i.id)}>Remove</button>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <p className="flex flex-wrap gap-3 no-print">
+        {mine.length > 0 && <button type="button" className="btn-ghost" onClick={() => window.print()}>Print</button>}
+        <Link href="/start" className="btn">Build my plan</Link>
+      </p>
+    </div>
+  );
+}
