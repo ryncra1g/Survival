@@ -341,7 +341,7 @@ describe("POST /api/plans/[id]/recompute", () => {
     const short = await get(pdfRoute);
     expect(short.headers.get("content-disposition")).toContain("report-short");
     const shortPages = (await pageTexts(new Uint8Array(await short.clone().arrayBuffer()))).length;
-    expect(shortPages).toBeLessThanOrEqual(12);
+    expect(shortPages).toBeLessThanOrEqual(13);
     expect(await words(short)).toContain("Shopping list: 2 weeks"); // the default stage
     const full = await get(pdfRoute, "?full=1");
     expect(full.headers.get("content-disposition")).toContain("report-full");

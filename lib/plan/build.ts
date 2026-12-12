@@ -1415,7 +1415,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
         ...(ev.vehicles ? [{ type: "subheading" as const, text: "Vehicle kit" }] : []),
         ...(ev.vehicles ? [check("veh", ["Jump starter, tire inflator, tow strap", "Paper road map with 2 routes marked", "Blankets, water, snacks", "Phone chargers", "Flashlight, reflective triangles", ...(a.vehicleFuels.some((v) => v !== "ev") ? ["Never store spare gasoline inside the car cabin"] : [])])] : []),
         { type: "subheading", text: ev.vehicles ? "Go-bag (one per person)" : "Go-bag (one per person; pack light enough to carry and walk with)" },
-        check("gobag", [hasPersonalFilter(a) ? { text: "Water (1 L) and your straw or bottle filter", link: HOWTO.waterSafety } : "Water (1 L) and filter bottle", "3 days of snacks", "Change of clothes, rain layer, hat, gloves", "Headlamp + batteries", "Medications (7-day supply), glasses", "Copies of ID and medication list", "Cash in small bills", "Whistle, mask, hand sanitizer", ...(h.children ? ["Child ID card and comfort item"] : []), ...(cp.pets ? ["Pet food, leash, records"] : [])]),
+        check("gobag", [hasPersonalFilter(a) ? { text: "Water (1 L) and your straw or bottle filter", link: HOWTO.waterSafety } : "Water (1 L) and filter bottle", "3 days of snacks", "Pack a change of clothes and sturdy shoes for each person", "Rain layer, hat, gloves", "Headlamp + batteries", "Medications (7-day supply), glasses", "Copies of ID and medication list", "Cash in small bills", "Whistle, mask, hand sanitizer", ...(h.children ? ["Child ID card and comfort item"] : []), ...(cp.pets ? ["Pet food, leash, records"] : [])]),
         ...(rawLand ? [{ type: "callout" as const, tone: "danger" as const, title: "Tents and fumes", text: "Never use a heater, stove, grill or generator inside a tent or vehicle. Cook and run generators in the open, away from where people sleep." }] : []),
       ],
     });
@@ -1444,7 +1444,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
         },
         ...(dest === "public_shelter" ? [{ type: "paragraph" as const, text: `Shelters open when officials announce them: check your county's alerts and local news.${a.pets.length ? " Most public shelters allow only service animals, so plan where your pets would go." : ""}` }] : []),
         { type: "subheading", text: "Go-bag (one per person; pack light enough to carry)" },
-        check("gobag", [hasPersonalFilter(a) ? { text: "Water (1 L) and your straw or bottle filter", link: HOWTO.waterSafety } : "Water (1 L) and filter bottle", "3 days of snacks", "Change of clothes, rain layer, hat, gloves", "Headlamp + batteries", "Medications (7-day supply), glasses", "Copies of ID and medication list", "Cash in small bills", "Whistle, mask, hand sanitizer", ...(h.children ? ["Child ID card and comfort item"] : []), ...(cp.pets ? ["Pet food, leash, records"] : [])]),
+        check("gobag", [hasPersonalFilter(a) ? { text: "Water (1 L) and your straw or bottle filter", link: HOWTO.waterSafety } : "Water (1 L) and filter bottle", "3 days of snacks", "Pack a change of clothes and sturdy shoes for each person", "Rain layer, hat, gloves", "Headlamp + batteries", "Medications (7-day supply), glasses", "Copies of ID and medication list", "Cash in small bills", "Whistle, mask, hand sanitizer", ...(h.children ? ["Child ID card and comfort item"] : []), ...(cp.pets ? ["Pet food, leash, records"] : [])]),
       ],
     });
   }

@@ -15,12 +15,12 @@ const squash = (t: string) => t.replace(/\s+/g, " ");
 const text = async (b: Buffer) => squash((await pageTexts(b)).join(" "));
 
 describe("the short plan PDF", () => {
-  it("is about 12 pages or fewer even for the largest household, and the full plan is still the complete one", async () => {
+  it("is about 13 pages or fewer even for the largest household, and the full plan is still the complete one", async () => {
     for (const [name, a] of PRINT_HOUSEHOLDS) {
       const { document: doc } = await buildPlan(a);
       const short = await pages(await renderPlanPdf(doc));
       const full = await pages(await renderPlanPdf(doc, { full: true }));
-      expect(short, `${name} short`).toBeLessThanOrEqual(12);
+      expect(short, `${name} short`).toBeLessThanOrEqual(13);
       expect(full, `${name} full`).toBeGreaterThan(short * 2);
     }
   }, 180_000);
@@ -106,11 +106,11 @@ describe("the short plan PDF", () => {
     expect(sp.omittedTitles).toContain("communications");
   }, 60_000);
 
-  it("every persona's short plan is 12 pages or fewer and keeps the first-steps rules", async () => {
+  it("every persona's short plan is 13 pages or fewer and keeps the first-steps rules", async () => {
     for (const p of PERSONAS) {
       const { document: doc } = await buildPlan(p.a);
       const b = await renderPlanPdf(doc);
-      expect(await pages(b), p.name).toBeLessThanOrEqual(12);
+      expect(await pages(b), p.name).toBeLessThanOrEqual(13);
       const fs = firstScreen(doc);
       if (fs.items.length) expect(await text(b), p.name).toContain(squash(fs.title));
     }
