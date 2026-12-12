@@ -8,6 +8,13 @@ import type { CatalogItem } from "./types";
  * `qty` strings are resolved by the rules engine (see lib/rules/gear.ts).
  */
 const R = "2026-11-01";
+/**
+ * Items added without an owner review (PR M and later). Their prices and specs are estimates, so they get a review date old
+ * enough to show as "due for a re-check" in /admin (over 90 days) but not yet old enough for the engine to hide them from new
+ * plans (183 days). It is NOT a real review date: the owner reviews each item, then uses Mark reviewed. If an item is never
+ * reviewed, the engine stops offering it on its own about 183 days after this date.
+ */
+const UNREVIEWED = "2026-08-15";
 
 type Seed = Omit<CatalogItem, "affiliateUrl" | "notes" | "active" | "essential" | "reviewedAt" | "stage"> &
   Partial<Pick<CatalogItem, "essential" | "notes" | "reviewedAt" | "stage">>;
@@ -439,7 +446,7 @@ const seed: Seed[] = [
   },
   {
     id: "hygiene-kit", stage: "d3", category: "Sanitation", name: "Hygiene and period supplies",
-    spec: "Toilet paper, soap, toothbrushes and toothpaste, moist towelettes, and pads, tampons or other period products for anyone who uses them",
+    spec: "Toilet paper, soap, hand sanitizer, toothbrushes and toothpaste, moist towelettes, and pads, tampons or other period products for anyone who uses them",
     models: ["Any store brand"], priceLow: 20, priceHigh: 50, tier: 1, phase: 2, priority: 13, qty: 1, tags: [],
   },
   {
@@ -476,6 +483,56 @@ const seed: Seed[] = [
     id: "raw-land-water", stage: "w2", category: "Evacuation", name: "Water transport for off-grid site",
     spec: "2–4 collapsible or rigid 5–7 gal containers dedicated to the vehicle/land site",
     models: ["Reliance Aqua-Tainer 7 gal", "Scepter 5 gal"], priceLow: 40, priceHigh: 90, tier: 1, phase: 3, priority: 10, qty: 1, tags: ["raw_land"],
+  },
+  // ---------------- Basic kit items from the Ready.gov "Build a kit" list (PR M). Prices are estimates, not reviewed. ----------------
+  {
+    id: "smoke-alarm", stage: "d3", category: "Life safety", name: "Smoke alarms",
+    spec: "Smoke alarms, or smoke and CO combination alarms. Put them where the official guidance says (U.S. Fire Administration, linked in your plan's Day 0 section)",
+    models: ["Any smoke alarm or smoke and CO combination alarm"], priceLow: 15, priceHigh: 60, tier: 1, phase: 1, priority: 3,
+    qty: 1, tags: [], reviewedAt: UNREVIEWED,
+    notes: "Quantity is 1 (a pack) on purpose: the right count depends on bedrooms and levels, which the questionnaire does not ask. Placement is by the linked official guidance.",
+  },
+  {
+    id: "whistle", stage: "d3", category: "Communications", name: "Emergency whistle",
+    spec: "A loud whistle to signal for help, one for each person; keep it on the go-bag or a lanyard",
+    models: ["Any emergency whistle"], priceLow: 5, priceHigh: 15, tier: 1, phase: 1, priority: 15,
+    qty: "people", tags: [], reviewedAt: UNREVIEWED,
+  },
+  {
+    id: "mylar-blankets", stage: "d3", category: "Heat", name: "Emergency (mylar) blankets",
+    spec: "Foil emergency blankets, one for each person; light, cheap and small enough for a go-bag or the car",
+    models: ["Any emergency mylar blankets"], priceLow: 8, priceHigh: 20, tier: 1, phase: 3, priority: 11,
+    qty: "people", tags: [], reviewedAt: UNREVIEWED,
+  },
+  {
+    id: "phone-cables", stage: "d3", category: "Communications", name: "Phone charging cables and car charger",
+    spec: "A spare charging cable for each type of phone you use, and a car charger if you have a vehicle",
+    models: ["Any phone charging cables and car charger"], priceLow: 15, priceHigh: 40, tier: 1, phase: 3, priority: 12,
+    qty: 1, tags: [], reviewedAt: UNREVIEWED,
+  },
+  {
+    id: "paper-maps", stage: "d3", category: "Evacuation", name: "Local paper maps",
+    spec: "Paper maps of your area and the routes out of it, kept where you can grab them. If you have a vehicle, your vehicle kit already includes one",
+    models: ["Any local road map or atlas"], priceLow: 5, priceHigh: 25, tier: 1, phase: 3, priority: 13,
+    qty: 1, tags: ["!vehicles"], reviewedAt: UNREVIEWED,
+  },
+  {
+    id: "fire-starter", stage: "w2", category: "Comfort", name: "Waterproof matches or lighter",
+    spec: "Waterproof matches, or a lighter, in a waterproof container, kept in your kit. For outdoor use only",
+    models: ["Any waterproof matches or lighter with a waterproof case"], priceLow: 8, priceHigh: 20, tier: 1, phase: 3, priority: 14,
+    qty: 1, tags: [], reviewedAt: UNREVIEWED,
+  },
+  {
+    id: "reference-booklet", stage: "w2", category: "First aid", name: "Printed emergency reference booklet, paper and pencil",
+    spec: "A printed first-aid and emergency reference booklet, plus paper and a pencil for notes, so you can use them with no power or signal",
+    models: ["Any first-aid and emergency guide booklet"], priceLow: 10, priceHigh: 30, tier: 1, phase: 3, priority: 15,
+    qty: 1, tags: [], reviewedAt: UNREVIEWED,
+  },
+  {
+    id: "mess-kit", stage: "w2", category: "Food", name: "Mess kit or paper plates, cups and utensils",
+    spec: "A mess kit for each person, or paper plates, cups and utensils",
+    models: ["Any mess kit", "Any paper plates, cups and utensils"], priceLow: 10, priceHigh: 25, tier: 1, phase: 3, priority: 16,
+    qty: "people", tags: [], reviewedAt: UNREVIEWED,
   },
 ];
 
