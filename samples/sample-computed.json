@@ -455,13 +455,13 @@
     "vehicles": 2
   },
   "budget": {
-    "totalMid": 7884,
+    "totalMid": 8150,
     "phases": [
       {
         "phase": 1,
-        "includedMid": 1688,
-        "includedLow": 1216,
-        "includedHigh": 2157
+        "includedMid": 1766,
+        "includedLow": 1251,
+        "includedHigh": 2277
       },
       {
         "phase": 2,
@@ -471,9 +471,9 @@
       },
       {
         "phase": 3,
-        "includedMid": 1645,
-        "includedLow": 945,
-        "includedHigh": 2345
+        "includedMid": 1833,
+        "includedLow": 1050,
+        "includedHigh": 2615
       }
     ],
     "consumables": [
@@ -611,6 +611,38 @@
         "low": 30,
         "high": 80,
         "mid": 55,
+        "phase": 1,
+        "status": "included"
+      },
+      {
+        "item": {
+          "stage": "d3",
+          "essential": false,
+          "notes": "Quantity is 1 (a pack) on purpose: the right count depends on bedrooms and levels, which the questionnaire does not ask. Placement is by the linked official guidance.",
+          "reviewedAt": "2026-08-15",
+          "id": "smoke-alarm",
+          "category": "Life safety",
+          "name": "Smoke alarms",
+          "spec": "Smoke alarms, or smoke and CO combination alarms. Put them where the official guidance says (U.S. Fire Administration, linked in your plan's Day 0 section)",
+          "models": [
+            "Any smoke alarm or smoke and CO combination alarm"
+          ],
+          "priceLow": 15,
+          "priceHigh": 60,
+          "tier": 1,
+          "phase": 1,
+          "priority": 3,
+          "qty": 1,
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "low": 15,
+        "high": 60,
+        "mid": 38,
         "phase": 1,
         "status": "included"
       },
@@ -1050,6 +1082,38 @@
         "low": 160,
         "high": 360,
         "mid": 260,
+        "phase": 1,
+        "status": "included"
+      },
+      {
+        "item": {
+          "stage": "d3",
+          "essential": false,
+          "notes": "",
+          "reviewedAt": "2026-08-15",
+          "id": "whistle",
+          "category": "Communications",
+          "name": "Emergency whistle",
+          "spec": "A loud whistle to signal for help, one for each person; keep it on the go-bag or a lanyard",
+          "models": [
+            "Any emergency whistle"
+          ],
+          "priceLow": 5,
+          "priceHigh": 15,
+          "tier": 1,
+          "phase": 1,
+          "priority": 15,
+          "qty": "people",
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 4,
+        "need": 4,
+        "have": 0,
+        "low": 20,
+        "high": 60,
+        "mid": 40,
         "phase": 1,
         "status": "included"
       },
@@ -1559,7 +1623,7 @@
           "id": "hygiene-kit",
           "category": "Sanitation",
           "name": "Hygiene and period supplies",
-          "spec": "Toilet paper, soap, toothbrushes and toothpaste, moist towelettes, and pads, tampons or other period products for anyone who uses them",
+          "spec": "Toilet paper, soap, hand sanitizer, toothbrushes and toothpaste, moist towelettes, and pads, tampons or other period products for anyone who uses them",
           "models": [
             "Any store brand"
           ],
@@ -2035,14 +2099,175 @@
         "mid": 65,
         "phase": 3,
         "status": "included"
+      },
+      {
+        "item": {
+          "stage": "d3",
+          "essential": false,
+          "notes": "",
+          "reviewedAt": "2026-08-15",
+          "id": "mylar-blankets",
+          "category": "Heat",
+          "name": "Emergency (mylar) blankets",
+          "spec": "Foil emergency blankets, one for each person; light, cheap and small enough for a go-bag or the car",
+          "models": [
+            "Any emergency mylar blankets"
+          ],
+          "priceLow": 8,
+          "priceHigh": 20,
+          "tier": 1,
+          "phase": 3,
+          "priority": 11,
+          "qty": "people",
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 4,
+        "need": 4,
+        "have": 0,
+        "low": 32,
+        "high": 80,
+        "mid": 56,
+        "phase": 3,
+        "status": "included"
+      },
+      {
+        "item": {
+          "stage": "d3",
+          "essential": false,
+          "notes": "",
+          "reviewedAt": "2026-08-15",
+          "id": "phone-cables",
+          "category": "Communications",
+          "name": "Phone charging cables and car charger",
+          "spec": "A spare charging cable for each type of phone you use, and a car charger if you have a vehicle",
+          "models": [
+            "Any phone charging cables and car charger"
+          ],
+          "priceLow": 15,
+          "priceHigh": 40,
+          "tier": 1,
+          "phase": 3,
+          "priority": 12,
+          "qty": 1,
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "low": 15,
+        "high": 40,
+        "mid": 28,
+        "phase": 3,
+        "status": "included"
+      },
+      {
+        "item": {
+          "stage": "w2",
+          "essential": false,
+          "notes": "",
+          "reviewedAt": "2026-08-15",
+          "id": "fire-starter",
+          "category": "Comfort",
+          "name": "Waterproof matches or lighter",
+          "spec": "Waterproof matches, or a lighter, in a waterproof container, kept in your kit. For outdoor use only",
+          "models": [
+            "Any waterproof matches or lighter with a waterproof case"
+          ],
+          "priceLow": 8,
+          "priceHigh": 20,
+          "tier": 1,
+          "phase": 3,
+          "priority": 14,
+          "qty": 1,
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "low": 8,
+        "high": 20,
+        "mid": 14,
+        "phase": 3,
+        "status": "included"
+      },
+      {
+        "item": {
+          "stage": "w2",
+          "essential": false,
+          "notes": "",
+          "reviewedAt": "2026-08-15",
+          "id": "reference-booklet",
+          "category": "First aid",
+          "name": "Printed emergency reference booklet, paper and pencil",
+          "spec": "A printed first-aid and emergency reference booklet, plus paper and a pencil for notes, so you can use them with no power or signal",
+          "models": [
+            "Any first-aid and emergency guide booklet"
+          ],
+          "priceLow": 10,
+          "priceHigh": 30,
+          "tier": 1,
+          "phase": 3,
+          "priority": 15,
+          "qty": 1,
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "low": 10,
+        "high": 30,
+        "mid": 20,
+        "phase": 3,
+        "status": "included"
+      },
+      {
+        "item": {
+          "stage": "w2",
+          "essential": false,
+          "notes": "",
+          "reviewedAt": "2026-08-15",
+          "id": "mess-kit",
+          "category": "Food",
+          "name": "Mess kit or paper plates, cups and utensils",
+          "spec": "A mess kit for each person, or paper plates, cups and utensils",
+          "models": [
+            "Any mess kit",
+            "Any paper plates, cups and utensils"
+          ],
+          "priceLow": 10,
+          "priceHigh": 25,
+          "tier": 1,
+          "phase": 3,
+          "priority": 16,
+          "qty": "people",
+          "tags": [],
+          "affiliateUrl": null,
+          "active": true
+        },
+        "qty": 4,
+        "need": 4,
+        "have": 0,
+        "low": 40,
+        "high": 100,
+        "mid": 70,
+        "phase": 3,
+        "status": "included"
       }
     ],
     "deferred": [],
     "staleHidden": [],
     "cutFirst": [
-      "Water transport for off-grid site",
-      "Duct tape and plastic sheeting",
-      "Wrench and multi-tool"
+      "Mess kit or paper plates, cups and utensils",
+      "Printed emergency reference booklet, paper and pencil",
+      "Waterproof matches or lighter"
     ],
     "slots": [
       {

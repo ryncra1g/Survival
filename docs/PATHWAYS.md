@@ -228,6 +228,17 @@ Each catalog item has a stage tag, the first list it appears in (`stage` in `lib
 - A catalog row with no stage tag (production not re-seeded yet) uses the seed's stage for that item id; an item the seed does not know defaults to 2 weeks, never 3 days (`itemStage`, `lib/catalog/stage.ts`). Re-run `npm run seed` to write the tags.
 - A gear choice whose level is on a longer list than the one being built (a standby generator on a 2-week plan) falls back to the next level down, and the slot says so in one line: "The whole-home standby generator is on your Go further list." Never a silent swap.
 
+## PR M: basic kit items (Ready.gov "Build a kit" list)
+
+Eight items with no new question or answer. Seven apply to every household (smoke alarms, whistle, emergency (mylar) blankets, phone cables and car charger, waterproof matches or lighter, printed reference booklet with paper and pencil, mess kit or paper plates, cups and utensils). Once an item is in the plan, "I have this" and `ownedItems` remove it like any other, so the plan never sells what someone already has (`tests/pathways.test.ts`).
+
+- **Local paper maps** (`paper-maps`): tag `!vehicles`. A household with a vehicle gets the paper map from its vehicle kit (the kit specs list one), so it is not offered twice.
+- **Fire starter** (`fire-starter`): no gating (owner decision); the spec says outdoor use only, in line with the plan's no-fuel-burning-indoors rules and its "flashlights, not candles".
+- **Smoke alarms** (`smoke-alarm`): quantity 1 (a pack). The right count depends on bedrooms and levels, which the questionnaire does not ask, so no number is computed; the spec points to the U.S. Fire Administration placement guidance (linked from the Day 0 section). A computed quantity would go through /change-rules with a sourced constant.
+- Stages: whistle, blankets, cables, maps and smoke alarms are on the 3-day list; matches, the reference booklet and the mess kit start at 2 weeks.
+- The hygiene kit's spec now includes hand sanitizer. The go-bag checklist's first clothing line is now "Pack a change of clothes and sturdy shoes for each person", followed by "Rain layer, hat, gloves".
+- New items carry a review date that shows them as "due" in /admin (see `UNREVIEWED` in `lib/catalog/seed.ts`); the owner reviews them there.
+
 ## Prices and totals (owner decisions, 2026-11-30)
 
 - Every price and total is shown rounded: the nearest $100, or the nearest $10 under $100 ("under $10" for tiny prices). Display only (`roundPrice`, `usd`, `usdRange` in `lib/plan/format.ts`); the engine's values stay exact. Cash on hand is advice, not a price, so it stays exact (`usdExact`).

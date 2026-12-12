@@ -39,4 +39,4 @@ describe("page weight", () => {
   }, 300_000);
 });
 const SENT_CEILING_KB = 125; // largest persona today: about 100
-const HTML_CEILING_KB = 360; // largest persona today: about 316
+const HTML_CEILING_KB = 380; // largest persona today: about 360 (was 360, raised with the owner's OK when PR M added eight kit items)
