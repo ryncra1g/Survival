@@ -41,7 +41,8 @@ export function docForWeb(doc: PlanDocument): PlanDocument {
     overview: {
       ...ov,
       gear: ov.gear.map(slimLine),
-      ...(ov.stages ? { stages: ov.stages.map((st) => ({ ...st, gear: st.gear.map(slimLine), ...(st.print ? { print: undefined } : {}) })) } : {}),
+      ...(ov.optional ? { optional: ov.optional.map(slimLine) } : {}),
+      ...(ov.stages ? { stages: ov.stages.map((st) => ({ ...st, gear: st.gear.map(slimLine), ...(st.optional ? { optional: st.optional.map(slimLine) } : {}), ...(st.print ? { print: undefined } : {}) })) } : {}),
     },
   };
 }

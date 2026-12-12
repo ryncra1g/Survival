@@ -106,6 +106,8 @@ export const BlockSchema = z.discriminatedUnion("type", [
         levels: z.array(LevelOptionSchema).optional(),
         /** One line when the level the person chose is on a longer list ("The standby generator is on your Go further list."). */
         slotNote: z.string().optional(),
+        /** An optional extra: shown below the required parts, never counted in a total, a progress count or a card's summary. */
+        optional: z.boolean().optional(),
         /** False for Amazon links (not allowed in email/PDF); emails link back to the plan page instead. */
         emailSafe: z.boolean().default(false),
         later: z.boolean(),
@@ -147,6 +149,8 @@ export const OverviewSchema = z.object({
   budget: z.object({ label: z.string(), totalLow: z.number(), totalHigh: z.number(), suppliesCost: z.number().optional() }).optional(),
   stats: z.array(z.object({ key: z.string(), value: z.string(), label: z.string(), math: z.string(), anchor: z.string() })),
   gear: z.array(GearLineSchema),
+  /** Optional extras for this plan (never in `gear`, totals or progress); same line shape. */
+  optional: z.array(GearLineSchema).optional(),
   /** Space the stored water and food buckets take: the whole plan, and the 3-day kit (cubic feet). */
   space: z
     .object({
@@ -168,6 +172,7 @@ export const OverviewSchema = z.object({
         label: z.string(),
         days: z.number(),
         gear: z.array(GearLineSchema),
+        optional: z.array(GearLineSchema).optional(),
         totalLow: z.number(),
         totalHigh: z.number(),
         /** The food and supplies lines inside the totals (gear = total - this). */

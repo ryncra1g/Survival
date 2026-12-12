@@ -5,7 +5,7 @@ import { computePlan, type ComputedPlan } from "@/lib/rules/engine";
 import { GO_FURTHER_DAYS, type RuleConstants } from "@/lib/rules/constants";
 import { lintDocument } from "@/lib/safety/linter";
 import { writeSummaries } from "@/lib/llm/writer";
-import { assembleDocument, buildDraft, gearLines, planTotals } from "./build";
+import { assembleDocument, buildDraft, gearLines, optionalLines, planTotals } from "./build";
 import type { PlanDocument } from "./document";
 import type { OnStage } from "./stages";
 import { lookupZip } from "@/lib/zip/profile";
@@ -72,6 +72,7 @@ export async function generatePlan(
       const cp = days === answers.scenarioDays ? computed : computePlan({ ...answers, scenarioDays: days as Answers["scenarioDays"] }, constants, catalog, opts.now);
       if (key === "d3") kit = cp.space;
       const gear = gearLines(cp);
+      const optional = optionalLines(cp);
       // A stage that is not the plan's own horizon gets its own header, key amounts and short sections, built by the rules for
       // that many days (template wording), so what the short plan, the fridge sheet and the email print matches the list they print.
       let print: NonNullable<NonNullable<typeof document.overview>["stages"]>[number]["print"];
@@ -86,7 +87,7 @@ export async function generatePlan(
           sections: key === "far" ? doc2.sections.filter((s) => !sameAsPlan(s)) : doc2.sections,
         };
       }
-      return { key, label, days, gear, ...planTotals(cp), ...(print ? { print } : {}) };
+      return { key, label, days, gear, ...(optional.length ? { optional } : {}), ...planTotals(cp), ...(print ? { print } : {}) };
     });
     document.overview.space = { fullCuFt: computed.space.totalCuFt, kitCuFt: kit.totalCuFt, containers: computed.space.containers, containerGal: computed.space.containerGal, buckets: computed.space.buckets, kitContainers: computed.space.containerGal ? Math.ceil(kit.waterGal / computed.space.containerGal) : 0, kitBuckets: kit.buckets };
   }

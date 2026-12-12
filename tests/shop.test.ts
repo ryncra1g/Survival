@@ -120,8 +120,13 @@ describe("the order", () => {
 
   it("each need's output is ordered by phase, then priority", () => {
     for (const need of NEEDS) for (const level of LEVELS) {
-      const flat = view(need, level, true).flatMap((g) => g.items.map((i) => SEED_CATALOG.find((c) => c.id === i.id)!));
+      const flat = view(need, level, true).filter((g) => !g.optional).flatMap((g) => g.items.map((i) => SEED_CATALOG.find((c) => c.id === i.id)!));
       expect(flat.map((i) => [i.phase, i.priority]), `${need.slug} ${level}`).toEqual([...flat].sort((a, b) => a.phase - b.phase || a.priority - b.priority || (a.id < b.id ? -1 : 1)).map((i) => [i.phase, i.priority]));
+    }
+    for (const need of NEEDS) for (const level of LEVELS) {
+      const gs = view(need, level, true);
+      const at = gs.findIndex((g) => g.optional);
+      if (at >= 0) expect(at, `${need.slug} ${level}: the Optional section is last`).toBe(gs.length - 1);
     }
   });
 });

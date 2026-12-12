@@ -99,6 +99,11 @@ export const CatalogItemSchema = z.object({
    * so it needs no database column. Production shows only items with this set; the demo shows all. Never set by code.
    */
   shopOk: z.boolean().optional(),
+  /**
+   * An optional extra: never in the default list, total or progress. It is shown below the required parts of its card (as
+   * "Optional: …"), with its own "I have this" and Buy. Stored in the item's `tags` as "optional" (lib/catalog/db.ts), so it needs no column.
+   */
+  optional: z.boolean().optional(),
   reviewedAt: z.string(), // ISO date
 });
 

@@ -19,7 +19,7 @@ test("the shopping list shows each old bundle as one card: expand and collapse, 
     const rows = card.getByTestId("gear-row");
     await expect(rows).toHaveCount(2);
     // each row: its own Buy to /go/<itemId> (no "buy all")
-    const hrefs = await card.locator("a[aria-label^='Buy ']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+    const hrefs = await card.getByTestId("gear-row").locator("a[aria-label^='Buy ']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
     expect(hrefs.length).toBe(2);
     for (const h of hrefs) expect(h).toMatch(/^\/go\/[a-z0-9-]+(\?|$)/);
     expect(new Set(hrefs.map((h) => h.split("?")[0])).size).toBe(2);
@@ -28,9 +28,9 @@ test("the shopping list shows each old bundle as one card: expand and collapse, 
     await expect(card.getByTestId("kit-summary")).toContainText("2 items · 0 you have");
     if (width === 390) {
       // (once, at the end: ticking rebuilds the live plan, so the second pass would see a different list)
-      await card.getByRole("checkbox", { name: /^I have: LED lanterns/ }).check();
+      await card.getByRole("checkbox", { name: /^I have: LED lantern/ }).check();
       await expect(card.getByTestId("kit-summary")).toContainText("1 you have");
-      await expect(card.locator("a[aria-label^='Buy ']")).toHaveCount(1);
+      await expect(card.getByTestId("gear-row").locator("a[aria-label^='Buy ']")).toHaveCount(1);
     }
     // collapsing keeps the header where it was on the screen
     const before = (await toggle.boundingBox())!.y;
@@ -60,7 +60,7 @@ for (const width of [390, 320]) {
       await toggle.click();
       const rows = card.locator("li[data-item]");
       await expect(rows).toHaveCount(3);
-      for (const href of await card.locator("a[aria-label^='Buy ']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) expect(href).toMatch(/^\/go\/[a-z0-9-]+$/);
+      for (const href of await card.locator("li[data-item]:not([data-item='lantern-backup']) a[aria-label^='Buy ']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) expect(href).toMatch(/^\/go\/[a-z0-9-]+$/);
       // mark one part as owned on this page, then add the ones still needed: only the other two are added
       await card.getByRole("checkbox", { name: /^I have: Gas and water shutoff wrench/ }).check();
       await expect(card.getByTestId("kit-summary")).toContainText("1 you have");

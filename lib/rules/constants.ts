@@ -140,8 +140,8 @@ export const DEFAULT_CONSTANTS = {
   },
   /** Space (PR 5): physical conversions, not estimates. 1 US gallon is 0.13368 cubic feet (231 cubic inches); a food-grade bucket is 5 gallons. */
   space: { cuFtPerGallon: 0.13368, bucketGallons: 5 },
-  /** Light: LED lanterns per home. From the "2 LED lanterns" the plan's light item has always listed; no official source gives a count (FACTCHECK SPLIT-1). */
-  lights: { lanternsPerHome: 2 },
+  /** Light: LED lanterns per home by default (one; a second is an optional backup row). No official source gives a count (FACTCHECK SPLIT-1). */
+  lights: { lanternsPerHome: 1 },
   catalog: {
     /** Items not reviewed within this many days are hidden from plans and flagged in admin. */
     staleAfterDays: 183,

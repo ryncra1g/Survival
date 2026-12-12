@@ -2,7 +2,7 @@ import { hasHouseholdFilter, hasPersonalFilter, isDrive, isShortOnSpace, spendin
 import { itemStage } from "@/lib/catalog/stage";
 import { horizonStage, STAGE_LIST_NAME, stageRank, type CatalogItem, type StageTag } from "@/lib/catalog/types";
 import { atLeast, lookupZip, type ZipProfile } from "@/lib/zip/profile";
-import { DEFAULT_BUCKET_LBS, DEFAULT_CONSTANTS, type RuleConstants } from "./constants";
+import { DEFAULT_BUCKET_LBS, DEFAULT_CONSTANTS, SMALL_CHILD_MAX_AGE, type RuleConstants } from "./constants";
 import { LEVEL_NAME } from "@/lib/catalog/kits";
 
 /**
@@ -525,6 +525,8 @@ export function computeTags(a: Answers, profile: ZipProfile, power: PowerResult,
 // ---------------------------------------------------------------- gear + budget
 export interface GearPick {
   item: CatalogItem;
+  /** True for an optional extra (never counted in the default list). */
+  optional?: boolean;
   /** What to buy: need minus what the household already has (never below 0). Costs below are for this amount. */
   qty: number;
   /** What the plan needs of this item (never changed by what someone has) and how many they already have. */
@@ -582,6 +584,8 @@ export interface Slot {
   unavailable?: { level: string; itemId: string; name: string; stage: StageTag };
 }
 export interface BudgetResult {
+  /** Optional extras (catalog `optional`): never in picks, totals or progress. Priced and counted on their own. */
+  optional?: GearPick[];
   totalMid: number;
   phases: BudgetPhase[];
   consumables: ConsumableLine[];
@@ -629,6 +633,9 @@ export function resolveQty(item: CatalogItem, ctx: { water: WaterResult; power: 
       return (ctx.c ?? DEFAULT_CONSTANTS).lights.lanternsPerHome;
     case "pets":
       return ctx.h.petCount;
+    case "child_packs":
+      // A child's own pack for each child older than SMALL_CHILD_MAX_AGE; for a younger child the adult carries their supplies.
+      return ctx.a.childrenAges.filter((age) => age > SMALL_CHILD_MAX_AGE).length;
     default:
       return 1;
   }
@@ -656,7 +663,7 @@ export function containerGallons(it: Pick<CatalogItem, "qty">, c: Pick<RuleConst
 }
 
 function tagsMatch(item: CatalogItem, tags: Set<string>): boolean {
-  return item.tags.every((t) => t === "shop:ok" || (t.startsWith("!") ? !tags.has(t.slice(1)) : tags.has(t))); // "shop:ok" is the owner's shop review mark, not a condition
+  return item.tags.every((t) => t === "shop:ok" || t === "optional" || (t.startsWith("!") ? !tags.has(t.slice(1)) : tags.has(t))); // "shop:ok" is the owner's shop review mark, not a condition
 }
 
 export function computeBudget(
@@ -695,7 +702,7 @@ export function computeBudget(
   const horizonRank = stageRank(horizonStage(a.scenarioDays));
   const stagedOut = catalog.filter((it) => it.active && it.group && it.group !== "food" && choices[it.group] === it.level && tagsMatch(it, tags) && !ownedIds.has(it.id) && !ownedGroups.has(it.group) && !excluded.has(it.id) && stageRank(itemStage(it)) > horizonRank);
   const candidates = catalog.filter((it) => {
-    if (!it.active || !tagsMatch(it, tags)) return false;
+    if (!it.active || !tagsMatch(it, tags) || it.optional) return false; // optional extras are listed apart (BudgetResult.optional), never in the default list
     // Not before its stage (3 days, 2 weeks, Go further). Accessories for a generator the household already owns (fuel cans, cord,
     // inlet) are needed from day 1, so they are on every list.
     const stage = it.tags.includes("has_generator") && tags.has("owns_generator") ? "d3" : itemStage(it);
@@ -862,7 +869,17 @@ export function computeBudget(
   // D3: safety items always come first (CO alarms, then water, then first aid). The sort is stable and uses
   // only the item's role, never price or commission, so everything else keeps the engine's order.
   const ordered = [...picks].sort((x, y) => safetyRank(x) - safetyRank(y));
-  return { totalMid: round(spent, 0), phases, consumables, ongoingCost, picks: ordered.filter(keep), deferred: deferred.filter(keep), staleHidden, cutFirst, slots, owned: [...ownedItems, ...[...coveredByAmount.values()].filter((it) => !ownedIds.has(it.id))].map((it) => ({ itemId: it.id, name: it.name })) };
+  // Optional extras: the ones that apply to this household, with what is still to buy (an owned one shows as owned). Not in any total.
+  const optional: GearPick[] = catalog
+    .filter((it) => it.optional && it.active && tagsMatch(it, tags) && stageRank(itemStage(it)) <= stageRank(horizonStage(a.scenarioDays)) && !isStale(it, now, c))
+    .map((item) => {
+      const need = resolveQty(item, ctx);
+      const have = ownedIds.has(item.id) ? need : Math.min(need, Math.max(0, a.haveAmounts?.[item.id] ?? 0));
+      const qty = need - have;
+      return { item, qty, need, have, low: item.priceLow * qty, high: item.priceHigh * qty, mid: round((item.priceLow + item.priceHigh) * qty / 2, 0), phase: item.phase, status: "included" as const, optional: true };
+    })
+    .filter((p) => (p.need ?? 0) > 0);
+  return { optional, totalMid: round(spent, 0), phases, consumables, ongoingCost, picks: ordered.filter(keep), deferred: deferred.filter(keep), staleHidden, cutFirst, slots, owned: [...ownedItems, ...[...coveredByAmount.values()].filter((it) => !ownedIds.has(it.id))].map((it) => ({ itemId: it.id, name: it.name })) };
 }
 
 /** D3: CO alarms, water and first aid lead the shopping list. Everything else ranks after them, unchanged. */

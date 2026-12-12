@@ -193,7 +193,7 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   // Item 2: the gear count is hidden until something is marked owned.
   await expect(overview.getByTestId("overall-progress")).toHaveCount(0);
   await overview.getByText("Shopping list").click();
-  const gearTotal = await overview.locator("#shopping input[type=checkbox]").count();
+  const gearTotal = await overview.locator("#shopping [data-testid=gear-row] input[type=checkbox]").count();
   const ownedSaved = saved(page, "recompute", "co-alarm");
   await overview.getByRole("checkbox", { name: "I have: Carbon monoxide alarm" }).check();
   await expect(overview.getByTestId("overall-progress")).toContainText(`You have 1 of ${gearTotal} gear items`);

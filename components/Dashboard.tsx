@@ -11,7 +11,7 @@ import { Chevron } from "./Chevron";
 import { Notice } from "./Notice";
 import { ReadyMark } from "./Illustration";
 import { KitCard } from "./KitCard";
-import { legacyParents } from "@/lib/catalog/kits";
+import { legacyParents, OPTIONAL_HEADING, ROW_NOTES } from "@/lib/catalog/kits";
 import { groupByKit } from "@/lib/catalog/kitGroups";
 import { BuyNote, StepExtras, type StepView } from "./StepExtras";
 import { howToText, nextSteps, REASSURANCE, startHeading } from "@/lib/plan/nextSteps";
@@ -234,6 +234,8 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
   const stage = stages.find((s) => s.key === stageKey) ?? horizon;
   const editable = !stage || stage.days === horizonDays;
   const gear = stage?.gear ?? overview?.gear ?? [];
+  // Optional extras: never in `gear`, so never in the progress count, the totals or the "left to buy" list.
+  const optionalGear = stage?.optional ?? overview?.optional ?? [];
   const spending = lv.settings.spending ?? "standard";
   const short = lv.settings.shortOnSpace === true;
   const kitStage = stages.find((s) => s.key === "d3");
@@ -378,23 +380,26 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
             {left.some((g) => buyHref[g.itemId]) && <BuyNote affiliate={affiliate} className="mt-2" />}
             {([1, 2, 3] as const).map((ph) => {
               const rows = gear.filter((g) => g.phase === ph);
-              if (!rows.length) return null;
+              const all: ((typeof rows)[number] & { optional?: boolean })[] = [...rows, ...optionalGear.filter((g) => g.phase === ph).map((g) => ({ ...g, optional: true }))];
+              if (!all.length) return null;
               return (
                 <div key={ph} className="mt-4">
                   <h3 className="text-sm font-semibold">{PHASE[ph]}</h3>
                   <ul className="mt-1 divide-y divide-line">
-                    {groupByKit(rows, (g) => isHave(g.itemId)).map((grp) => {
-                      const row = (g: (typeof rows)[number]) => {
+                    {groupByKit(all, (g) => isHave(g.itemId)).map((grp) => {
+                      const row = (g: (typeof all)[number], headed = false) => {
                       const have = isHave(g.itemId);
+                      const opt = !!g.optional;
                       return (
-                        <li key={g.itemId} className="g-row" data-testid="gear-row">
+                        <li key={g.itemId} className={opt ? "g-row opacity-70" : "g-row"} data-testid={opt ? "gear-row-optional" : "gear-row"}>
                           <label className="g-lab">
                             <input type="checkbox" className="g-cb" checked={have} disabled={lv.enabled && !editable} onChange={() => setHave(g.itemId, !have)} aria-label={`I have: ${g.name}`} />
                             <span className={`min-w-0 ${have ? "text-muted line-through" : ""}`}>
-                              <span className="line-clamp-2" data-testid="gear-name">{g.name}</span>
+                              <span className="line-clamp-2" data-testid="gear-name">{opt && !headed ? "Optional: " : ""}{g.name}</span>
                               <span className="g-sub">
                                 {(g.have ?? 0) > 0 && <span data-testid="have-note">You have {g.have} of {g.need}. Buy {g.qty}: </span>}
                                 <span className="whitespace-nowrap" data-testid="gear-price">{g.qty > 1 ? `${g.qty} × ${usdRange(g.low / g.qty, g.high / g.qty)} = ` : ""}{usdRange(g.low, g.high)}</span>
+                                {opt && (ROW_NOTES[g.itemId] ?? []).map((t) => <span key={t} className="block">{t}</span>)}
                                 {g.later && <span className="ml-2 text-xs rounded px-1.5 py-0.5 bg-bg border border-line">set aside for later</span>}
                               </span>
                             </span>
@@ -407,13 +412,22 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
                       );
                       };
                       if (grp.kind === "row") return row(grp.row);
-                      const need = grp.rows.filter((g) => !isHave(g.itemId));
+                      const req = grp.rows.filter((g) => !g.optional);
+                      const opts = grp.rows.filter((g) => g.optional);
+                      const heading = OPTIONAL_HEADING[grp.kit.id];
+                      const need = req.filter((g) => !isHave(g.itemId));
                       const lo = need.reduce((t, g) => t + g.low, 0), hi = need.reduce((t, g) => t + g.high, 0);
-                      const summary = `${grp.rows.length} items · ${grp.rows.length - need.length} you have${need.length ? ` · about ${usdRange(lo, hi)} for the rest` : ""}`;
+                      const summary = `${req.length} items · ${req.length - need.length} you have${need.length ? ` · about ${usdRange(lo, hi)} for the rest` : ""}`;
                       return (
                         <li key={grp.kit.id} className="py-2" data-testid="kit-row">
                           <KitCard name={grp.kit.name} why={grp.kit.why} summary={summary} allOwned={need.length === 0}>
-                            <ul className="divide-y divide-line">{grp.rows.map(row)}</ul>
+                            <ul className="divide-y divide-line">{req.map((g) => row(g))}</ul>
+                            {opts.length > 0 && (
+                              <div data-testid="optional-rows">
+                                {heading && <p className="px-3 pt-2 text-sm font-semibold" data-testid="optional-heading">{heading}</p>}
+                                <ul className="divide-y divide-line">{opts.map((g) => row(g, !!heading))}</ul>
+                              </div>
+                            )}
                           </KitCard>
                         </li>
                       );

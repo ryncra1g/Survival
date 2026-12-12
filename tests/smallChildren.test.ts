@@ -94,8 +94,12 @@ describe("leaving on foot with a small child", () => {
     // No new products or amounts: the same products with and without the lines (children themselves change kits, so compare ages 7 vs 4).
     const seven = await plan(withAges(SAMPLE_HOUSEHOLD, [7], noCar));
     const four = await plan(withAges(SAMPLE_HOUSEHOLD, [4], noCar));
-    const ids = (d: PlanDocument) => JSON.stringify(d.sections.flatMap((s) => s.blocks).filter((b) => b.type === "products"));
+    // (A child older than the small-child age gets a pack of their own, PR U; a younger child's things go in an adult's bag.)
+    const ids = (d: PlanDocument) => JSON.stringify(d.sections.flatMap((s) => s.blocks).filter((b) => b.type === "products").map((b) => (b.type === "products" ? { ...b, items: b.items.filter((i) => i.itemId !== "kids-pack") } : b)));
     expect(ids(four)).toBe(ids(seven));
+    const packs = (d: PlanDocument) => d.sections.flatMap((s) => s.blocks).flatMap((b) => (b.type === "products" ? b.items : [])).filter((i) => i.itemId === "kids-pack").length;
+    expect(packs(four)).toBe(0);
+    expect(packs(seven)).toBeGreaterThan(0);
     expect(without.sections.some((s) => s.id === "kids")).toBe(false);
   });
 

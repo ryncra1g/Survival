@@ -282,6 +282,13 @@ Buy links search the first named model, so a bundled item ("Water-heater straps 
 
 Pure shop-side help; no answer, no plan change. An item shows "Also helps with: <list>, <list>" (links), computed from the lists (`lib/shop/crossover.ts`), never typed per item; a kit card shows it once for all its parts. My list shows "Covers: <lists>" (the union of the lists its items are on) and two gentle warnings that never change the list by themselves: "You have two <slot> picks. Most households need one." (two items of one slot, each with a Remove button) and "<item> already includes <item>." (the same `excludes` the plan uses, with a Remove button for the included one). Tested with browser storage blocked.
 
+## PR U: child's go-bag, one lantern, optional extras
+
+- **Child's go-bag (`kids-pack`)**: tags `evacuation` and `children`; quantity `child_packs` = the number of children **older than `SMALL_CHILD_MAX_AGE`** (5), one each. A child 5 or younger gets no pack of their own: an adult carries their supplies and the existing small-child wording applies ("keep your own go-bag light enough to carry as well"). A household with only small children is never offered it. It sits in the "Go-bags" card next to the adult go-bag; the adult go-bag items no longer describe a child's pack, so no household is offered two (`tests/optional.test.ts`).
+- **Lanterns:** `lights.lanternsPerHome` is 1. A second lantern is **optional** (`lantern-backup`).
+- **Optional extras (`optional` on a catalog item; tag `optional` in the database):** never in the default list, total, progress or a card's "N items · M you have · about $X to $Y" line, and they never block "You have everything here". The engine lists them apart (`budget.optional`, `overview.optional`); the card shows them below the required parts, muted ("Optional: …"), each with its own "I have this" and Buy; the shop puts them in an "Optional extras" section at the end and a card's "Add the ones I need" never adds them; the PDF and email mark "(optional)".
+- **Earthquake:** the straps, furniture anchors and shutoff wrench stay for quake-zone houses. The automatic seismic gas shutoff valve is optional, under "Extra precautions (optional)", "Installed by a licensed pro", and "Ask your insurer whether it affects your policy" (no claim about discounts).
+
 ## Prices and totals (owner decisions, 2026-11-30)
 
 - Every price and total is shown rounded: the nearest $100, or the nearest $10 under $100 ("under $10" for tiny prices). Display only (`roundPrice`, `usd`, `usdRange` in `lib/plan/format.ts`); the engine's values stay exact. Cash on hand is advice, not a price, so it stays exact (`usdExact`).

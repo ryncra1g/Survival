@@ -14,7 +14,8 @@ export interface Kit {
 
 export const KITS: Record<string, Kit> = {
   "quake-safety": { name: "Earthquake home safety", why: "Secure what can fall, and be ready to shut off gas and water." },
-  lights: { name: "Lights", why: "Hands-free light for each person, and lanterns for the rooms you use." },
+  lights: { name: "Lights", why: "Hands-free light for each person, and a lantern for the room you use." },
+  "go-bags": { name: "Go-bags", why: "A bag for each adult, and a small one for each older child." },
   "smoke-air": { name: "Clean air for smoke days", why: "Masks for going out and a purifier for the room you stay in." },
   flood: { name: "Flood protection", why: "Keep papers dry and water away from doors." },
   "generator-hookup": { name: "Generator hookup", why: "The safe ways to power the house from a generator." },
@@ -35,8 +36,9 @@ export const KITS: Record<string, Kit> = {
 
 /** item id → kit id. An item not listed here is a single product and shows as a plain row. */
 export const KIT_OF: Record<string, string> = {
-  "quake-straps": "quake-safety", "quake-anchors": "quake-safety", "shutoff-wrench": "quake-safety",
-  "headlamps": "lights", lanterns: "lights",
+  "go-bag": "go-bags", "go-bag-basic": "go-bags", "go-bag-kit": "go-bags", "kids-pack": "go-bags",
+  "quake-straps": "quake-safety", "quake-anchors": "quake-safety", "shutoff-wrench": "quake-safety", "seismic-gas-valve": "quake-safety",
+  "headlamps": "lights", lanterns: "lights", "lantern-backup": "lights",
   "n95-masks": "smoke-air", "hepa-purifier": "smoke-air",
   "flood-bins": "flood", "flood-barriers": "flood",
   "generator-inlet": "generator-hookup", "panel-interlock": "generator-hookup", "generator-cord": "generator-hookup", "gen-extension-cord": "generator-hookup",
@@ -85,6 +87,12 @@ export const LEVEL_NAME: Record<string, string> = {
   "traction-boards": "Recovery and cargo kit",
   "camp-tent": "Tent and tarps",
 };
+
+/** A heading above a card's optional rows ("Extra precautions (optional)"); a card without one labels each optional row "Optional: …". */
+export const OPTIONAL_HEADING: Record<string, string> = { "quake-safety": "Extra precautions (optional)" };
+
+/** Plain lines under a row, for the plan's dashboard (the shop and plan pages show the item's spec, which says the same). */
+export const ROW_NOTES: Record<string, string[]> = { "seismic-gas-valve": ["Installed by a licensed pro.", "Ask your insurer whether it affects your policy."] };
 
 /** Every id the old id stands for (itself when it was never a bundle). */
 export const expandLegacy = (id: string): string[] => LEGACY_PARTS[id] ?? [id];

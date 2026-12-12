@@ -45,7 +45,8 @@ const PROVIDER_TAG = /^provider:(.+)$/;
 const PID_TAG = /^pid:(.+)$/;
 /** "shop:ok" rides in `tags` too: the owner has reviewed the item for the public shop (typed in the Tags field, or the checkbox). */
 const SHOP_TAG = "shop:ok";
-const RIDES = (t: string) => STAGE_TAG.test(t) || PROVIDER_TAG.test(t) || PID_TAG.test(t) || t === SHOP_TAG;
+const OPTIONAL_TAG = "optional";
+const RIDES = (t: string) => STAGE_TAG.test(t) || PROVIDER_TAG.test(t) || PID_TAG.test(t) || t === SHOP_TAG || t === OPTIONAL_TAG;
 const tagValue = (tags: string[] | null, re: RegExp) => (tags ?? []).map((t) => re.exec(t)).find(Boolean)?.[1];
 
 const stageField = (tags: string[] | null) => {
@@ -68,6 +69,7 @@ export const catOut = (r: CatalogDb): CatalogItem => ({
   tags: (r.tags ?? []).filter((t) => !RIDES(t)),
   ...stageField(r.tags),
   ...((r.tags ?? []).includes(SHOP_TAG) ? { shopOk: true } : {}),
+  ...((r.tags ?? []).includes(OPTIONAL_TAG) ? { optional: true } : {}),
   ...(tagValue(r.tags, PROVIDER_TAG) ? { provider: tagValue(r.tags, PROVIDER_TAG) } : {}),
   ...(tagValue(r.tags, PID_TAG) ? { productId: tagValue(r.tags, PID_TAG) } : {}),
   essential: r.essential,
@@ -94,7 +96,7 @@ export const catIn = (i: CatalogItem): CatalogDb => ({
   phase: i.phase,
   priority: i.priority,
   qty: String(i.qty),
-  tags: [...i.tags.filter((t) => !RIDES(t)), ...(i.stage ? [`stage:${i.stage}`] : []), ...(i.shopOk || i.tags.includes(SHOP_TAG) ? [SHOP_TAG] : []), ...(i.provider ? [`provider:${i.provider}`] : []), ...(i.productId ? [`pid:${i.productId}`] : [])],
+  tags: [...i.tags.filter((t) => !RIDES(t)), ...(i.stage ? [`stage:${i.stage}`] : []), ...(i.shopOk || i.tags.includes(SHOP_TAG) ? [SHOP_TAG] : []), ...(i.optional || i.tags.includes(OPTIONAL_TAG) ? [OPTIONAL_TAG] : []), ...(i.provider ? [`provider:${i.provider}`] : []), ...(i.productId ? [`pid:${i.productId}`] : [])],
   essential: i.essential,
   item_group: i.group ?? null,
   level: i.level ?? null,
