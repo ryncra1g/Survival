@@ -387,7 +387,7 @@ const seed: Seed[] = [
   },
   {
     id: "vehicle-kit-premium", stage: "w2", category: "Evacuation", name: "Recovery + cargo kit",
-    spec: "Lithium jump starter, 12 V compressor, traction boards, recovery strap and shackles, rooftop cargo box for gear",
+    spec: "Lithium jump starter with a built-in USB power bank, 12 V compressor, traction boards, recovery strap and shackles, rooftop cargo box for gear",
     models: ["MAXTRAX traction boards", "Thule Force XT cargo box"], priceLow: 700, priceHigh: 1500, tier: 3, phase: 3, priority: 8,
     qty: 1, tags: ["vehicles", "evacuation"], group: "vehicle-kit", level: "premium",
   },
@@ -471,7 +471,7 @@ const seed: Seed[] = [
   },
   {
     id: "vehicle-kit", category: "Evacuation", name: "Vehicle emergency kit",
-    spec: "Lithium jump starter, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
+    spec: "Lithium jump starter with a built-in USB power bank, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
     models: ["NOCO Boost GB40", "AstroAI tire inflator"], priceLow: 100, priceHigh: 200, tier: 1, phase: 3, priority: 8, qty: 1, tags: ["vehicles", "evacuation"], group: "vehicle-kit", level: "standard",
   },
   {
@@ -533,6 +533,50 @@ const seed: Seed[] = [
     spec: "A mess kit for each person, or paper plates, cups and utensils",
     models: ["Any mess kit", "Any paper plates, cups and utensils"], priceLow: 10, priceHigh: 25, tier: 1, phase: 3, priority: 16,
     qty: "people", tags: [], reviewedAt: UNREVIEWED,
+  },
+  // ---------------- Premium and professionally installed items (PR O). Prices are estimates, not reviewed. ----------------
+  {
+    id: "starlink-mini", stage: "far", category: "Communications", name: "Backup satellite internet (Starlink Mini)",
+    spec: "A compact satellite internet dish for a laptop or phone hotspot when home internet is down. Needs a clear view of the sky and a monthly service plan, and runs from a power station (see your power section)",
+    models: ["Starlink Mini"], priceLow: 250, priceHigh: 500, tier: 3, phase: 3, priority: 17,
+    qty: 1, tags: [], reviewedAt: UNREVIEWED,
+    notes: "Standalone premium item (no slot), shown from the $1,500 tier up. The monthly service plan is extra and varies by plan (estimate: about $30 to $120 a month; check the maker's site). No affiliate program known, so the Buy button is a plain search with no commission; paste the maker's own page in the Buy link field if you prefer it.",
+  },
+  {
+    id: "mesh-radios", stage: "far", category: "Communications", name: "Mesh text radios (Meshtastic-compatible)",
+    spec: "Small battery radios that pass short text messages between each other with no cell service, so neighbors or household members can text across a neighborhood. Set them up and charge them before you need them; range varies with terrain and buildings",
+    models: ["Any Meshtastic-compatible radio"], priceLow: 40, priceHigh: 120, tier: 3, phase: 3, priority: 18,
+    qty: 1, tags: [], reviewedAt: UNREVIEWED,
+    notes: "Standalone premium item (no slot). The Neighbors section links to it from the shop (PR Q), not with a Buy button. Priced per radio; you need at least two to talk to each other.",
+  },
+  {
+    id: "battery-whole-home", stage: "far", category: "Power", name: "Whole-home battery backup (professionally installed)",
+    spec: "A home battery system with an automatic transfer or backup gateway that runs chosen circuits during an outage, installed with permits by a licensed electrician. Never wire it yourself",
+    models: ["Tesla Powerwall 3", "Enphase IQ Battery"], priceLow: 10000, priceHigh: 20000, tier: 4, phase: 3, priority: 19,
+    qty: 1, tags: ["house_or_townhouse", "!owns_generator", "!owns_standby", "!recommend_generator"],
+    excludes: ["gas-cans", "gen-cord", "propane-20", "inlet-interlock"], reviewedAt: UNREVIEWED,
+    notes: "Standalone premium alternative to the whole-home standby generator. Shown to houses and townhouses that do not own a portable or standby generator and are not already recommended one (so the plan never sells two whole-home backup systems). A slot cannot hold two items at the same level, so it is not inside the generator slot. Range includes typical installation; not reviewed.",
+  },
+  {
+    id: "seismic-gas-valve", stage: "w2", category: "Earthquake", name: "Automatic seismic gas shutoff valve (professionally installed)",
+    spec: "A valve on your gas line that shuts the gas off by itself when it senses strong shaking, installed by a licensed plumber (ask your gas utility what it allows). If you own your home (renters: ask your landlord). Only the utility turns gas back on",
+    models: ["Any certified earthquake gas shutoff valve"], priceLow: 250, priceHigh: 750, tier: 2, phase: 3, priority: 20,
+    qty: 1, tags: ["earthquake", "house_or_townhouse"], reviewedAt: UNREVIEWED,
+    notes: "Shown in earthquake-risk ZIPs for houses and townhouses (the questionnaire does not ask whether you own or rent). Range includes typical installation (estimate from consumer sites).",
+  },
+  {
+    id: "leak-shutoff-valve", stage: "w2", category: "Water", name: "Smart water-leak shutoff valve (professionally installed)",
+    spec: "A valve on your main water line that shuts the water off when its sensors detect a leak, installed by a licensed plumber. If you own your home (renters: ask your landlord)",
+    models: ["Any smart water shutoff valve"], priceLow: 400, priceHigh: 1000, tier: 3, phase: 3, priority: 21,
+    qty: 1, tags: ["house_or_townhouse"], reviewedAt: UNREVIEWED,
+    notes: "Houses and townhouses only (the questionnaire does not ask whether you own or rent). Range includes typical installation; not reviewed.",
+  },
+  {
+    id: "ups-router", stage: "w2", category: "Power", name: "Small battery backup (UPS) for the modem and router",
+    spec: "A small uninterruptible power supply that keeps your modem and router on through a short outage. Check that its rating covers the modem and router together (their labels list the watts)",
+    models: ["Any small UPS for a modem and router"], priceLow: 60, priceHigh: 150, tier: 2, phase: 3, priority: 22,
+    qty: 1, tags: [], reviewedAt: UNREVIEWED,
+    notes: "For a modem and router only. Not a generator and not for medical devices.",
   },
 ];
 

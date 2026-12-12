@@ -879,7 +879,7 @@
             },
             {
               "id": "d90-22",
-              "text": "Buy your Phase 3 upgrades: 17 items, about $1,100–$2,600.",
+              "text": "Buy your Phase 3 upgrades: 18 items, about $1,100–$2,800.",
               "buy": [
                 "power-station-house",
                 "gmrs",
@@ -897,7 +897,8 @@
                 "phone-cables",
                 "fire-starter",
                 "reference-booklet",
-                "mess-kit"
+                "mess-kit",
+                "ups-router"
               ],
               "see": {
                 "label": "Open your shopping list",
@@ -1427,7 +1428,8 @@
         {
           "type": "help",
           "buy": [
-            "radio"
+            "radio",
+            "seismic-gas-valve"
           ],
           "links": [
             {
@@ -1707,7 +1709,8 @@
             "bleach",
             "filter-gravity",
             "filter-gravity-bag",
-            "filter-basic"
+            "filter-basic",
+            "leak-shutoff-valve"
           ],
           "links": [
             {
@@ -1985,6 +1988,7 @@
             "power-station",
             "power-station-small",
             "generator-standby",
+            "battery-whole-home",
             "gen-cord",
             "gas-cans",
             "propane-20",
@@ -2694,7 +2698,9 @@
             "docs-pouch",
             "whistle",
             "phone-cables",
-            "paper-maps"
+            "paper-maps",
+            "starlink-mini",
+            "ups-router"
           ],
           "links": [
             {
@@ -3491,7 +3497,7 @@
               "itemId": "vehicle-kit",
               "name": "Vehicle emergency kit",
               "category": "Evacuation",
-              "spec": "Lithium jump starter, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
+              "spec": "Lithium jump starter with a built-in USB power bank, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
               "models": [
                 "NOCO Boost GB40",
                 "AstroAI tire inflator"
@@ -3876,9 +3882,9 @@
       "id": "budget",
       "number": 20,
       "title": "Cost by phase",
-      "summary": "At the Standard spending level, the whole list is gear $4,700–$10,100 + food and supplies about $1,700. Phase 1 buys life safety first.",
+      "summary": "At the Standard spending level, the whole list is gear $4,800–$10,200 + food and supplies about $1,700. Phase 1 buys life safety first.",
       "key": {
-        "value": "$4,700–$10,100",
+        "value": "$4,800–$10,200",
         "label": "gear, plus food and supplies about $1,700"
       },
       "blocks": [
@@ -4258,15 +4264,21 @@
               ""
             ],
             [
+              "  Small battery backup (UPS) for the modem and router",
+              "",
+              "$60–$200",
+              ""
+            ],
+            [
               "  Phase 3 subtotal",
               "",
-              "~$1,800",
+              "~$1,900",
               ""
             ],
             [
               "Total",
               "",
-              "gear $4,700–$10,100 + food and supplies about $1,700",
+              "gear $4,800–$10,200 + food and supplies about $1,700",
               ""
             ],
             [
@@ -4289,7 +4301,7 @@
           "type": "callout",
           "tone": "info",
           "title": "What to cut first",
-          "text": "If money is tight, delay mess kit or paper plates, cups and utensils, printed emergency reference booklet, paper and pencil, waterproof matches or lighter. Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.",
+          "text": "If money is tight, delay small battery backup (UPS) for the modem and router, mess kit or paper plates, cups and utensils, printed emergency reference booklet, paper and pencil. Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.",
           "kind": "know"
         },
         {
@@ -4311,7 +4323,7 @@
       "title": "Recommended gear",
       "summary": "Buy to the spec, not the brand. The example models are just a starting point for comparing.",
       "key": {
-        "value": "51",
+        "value": "52",
         "label": "items"
       },
       "blocks": [
@@ -5129,7 +5141,7 @@
               "itemId": "vehicle-kit",
               "name": "Vehicle emergency kit",
               "category": "Evacuation",
-              "spec": "Lithium jump starter, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
+              "spec": "Lithium jump starter with a built-in USB power bank, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
               "models": [
                 "NOCO Boost GB40",
                 "AstroAI tire inflator"
@@ -5294,6 +5306,20 @@
               "buyable": true,
               "emailSafe": false,
               "later": false
+            },
+            {
+              "itemId": "ups-router",
+              "name": "Small battery backup (UPS) for the modem and router",
+              "category": "Power",
+              "spec": "A small uninterruptible power supply that keeps your modem and router on through a short outage. Check that its rating covers the modem and router together (their labels list the watts)",
+              "models": [
+                "Any small UPS for a modem and router"
+              ],
+              "price": "Typical $60–$200 each",
+              "qty": "",
+              "buyable": true,
+              "emailSafe": false,
+              "later": false
             }
           ],
           "kind": "have"
@@ -5374,8 +5400,8 @@
   "overview": {
     "budget": {
       "label": "Standard",
-      "totalLow": 6390,
-      "totalHigh": 11738,
+      "totalLow": 6450,
+      "totalHigh": 11888,
       "suppliesCost": 1680
     },
     "stats": [
@@ -5968,6 +5994,17 @@
         "phase": 3,
         "low": 40,
         "high": 100,
+        "later": false
+      },
+      {
+        "itemId": "ups-router",
+        "name": "Small battery backup (UPS) for the modem and router",
+        "qty": 1,
+        "need": 1,
+        "have": 0,
+        "phase": 3,
+        "low": 60,
+        "high": 150,
         "later": false
       }
     ],
@@ -7652,7 +7689,8 @@
                 {
                   "type": "help",
                   "buy": [
-                    "radio"
+                    "radio",
+                    "seismic-gas-valve"
                   ],
                   "links": [
                     {
@@ -7921,7 +7959,8 @@
                     "bleach",
                     "filter-gravity",
                     "filter-gravity-bag",
-                    "filter-basic"
+                    "filter-basic",
+                    "leak-shutoff-valve"
                   ],
                   "links": [
                     {
@@ -8126,6 +8165,7 @@
                     "power-station",
                     "power-station-small",
                     "generator-standby",
+                    "battery-whole-home",
                     "gen-cord",
                     "gas-cans",
                     "propane-20",
@@ -8816,7 +8856,9 @@
                     "docs-pouch",
                     "whistle",
                     "phone-cables",
-                    "paper-maps"
+                    "paper-maps",
+                    "starlink-mini",
+                    "ups-router"
                   ],
                   "links": [
                     {
@@ -9578,7 +9620,7 @@
                       "itemId": "vehicle-kit",
                       "name": "Vehicle emergency kit",
                       "category": "Evacuation",
-                      "spec": "Lithium jump starter, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
+                      "spec": "Lithium jump starter with a built-in USB power bank, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
                       "models": [
                         "NOCO Boost GB40",
                         "AstroAI tire inflator"
@@ -10713,7 +10755,7 @@
                       "itemId": "vehicle-kit",
                       "name": "Vehicle emergency kit",
                       "category": "Evacuation",
-                      "spec": "Lithium jump starter, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
+                      "spec": "Lithium jump starter with a built-in USB power bank, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
                       "models": [
                         "NOCO Boost GB40",
                         "AstroAI tire inflator"
@@ -11386,10 +11428,21 @@
             "low": 40,
             "high": 100,
             "later": false
+          },
+          {
+            "itemId": "ups-router",
+            "name": "Small battery backup (UPS) for the modem and router",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 60,
+            "high": 150,
+            "later": false
           }
         ],
-        "totalLow": 4774,
-        "totalHigh": 9937,
+        "totalLow": 4834,
+        "totalHigh": 10087,
         "suppliesCost": 359,
         "print": {
           "subtitle": "4 people · Long Island · 2 weeks · Standard spending",
@@ -12240,7 +12293,7 @@
                     },
                     {
                       "id": "d90-20",
-                      "text": "Buy your Phase 3 upgrades: 16 items, about $1,000–$2,600.",
+                      "text": "Buy your Phase 3 upgrades: 17 items, about $1,100–$2,700.",
                       "buy": [
                         "power-station-house",
                         "gmrs",
@@ -12257,7 +12310,8 @@
                         "phone-cables",
                         "fire-starter",
                         "reference-booklet",
-                        "mess-kit"
+                        "mess-kit",
+                        "ups-router"
                       ],
                       "see": {
                         "label": "Open your shopping list",
@@ -12773,7 +12827,8 @@
                 {
                   "type": "help",
                   "buy": [
-                    "radio"
+                    "radio",
+                    "seismic-gas-valve"
                   ],
                   "links": [
                     {
@@ -13042,7 +13097,8 @@
                     "bleach",
                     "filter-gravity",
                     "filter-gravity-bag",
-                    "filter-basic"
+                    "filter-basic",
+                    "leak-shutoff-valve"
                   ],
                   "links": [
                     {
@@ -13319,6 +13375,7 @@
                     "power-station",
                     "power-station-small",
                     "generator-standby",
+                    "battery-whole-home",
                     "gen-cord",
                     "gas-cans",
                     "propane-20",
@@ -14013,7 +14070,9 @@
                     "docs-pouch",
                     "whistle",
                     "phone-cables",
-                    "paper-maps"
+                    "paper-maps",
+                    "starlink-mini",
+                    "ups-router"
                   ],
                   "links": [
                     {
@@ -14802,7 +14861,7 @@
                       "itemId": "vehicle-kit",
                       "name": "Vehicle emergency kit",
                       "category": "Evacuation",
-                      "spec": "Lithium jump starter, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
+                      "spec": "Lithium jump starter with a built-in USB power bank, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
                       "models": [
                         "NOCO Boost GB40",
                         "AstroAI tire inflator"
@@ -15179,9 +15238,9 @@
               "id": "budget",
               "number": 20,
               "title": "Cost by phase",
-              "summary": "At the Standard spending level, the whole list is gear $4,400–$9,600 + food and supplies about $400. Phase 1 buys life safety first.",
+              "summary": "At the Standard spending level, the whole list is gear $4,500–$9,700 + food and supplies about $400. Phase 1 buys life safety first.",
               "key": {
-                "value": "$4,400–$9,600",
+                "value": "$4,500–$9,700",
                 "label": "gear, plus food and supplies about $400"
               },
               "blocks": [
@@ -15543,15 +15602,21 @@
                       ""
                     ],
                     [
+                      "  Small battery backup (UPS) for the modem and router",
+                      "",
+                      "$60–$200",
+                      ""
+                    ],
+                    [
                       "  Phase 3 subtotal",
                       "",
-                      "~$1,800",
+                      "~$1,900",
                       ""
                     ],
                     [
                       "Total",
                       "",
-                      "gear $4,400–$9,600 + food and supplies about $400",
+                      "gear $4,500–$9,700 + food and supplies about $400",
                       ""
                     ]
                   ],
@@ -15568,7 +15633,7 @@
                   "type": "callout",
                   "tone": "info",
                   "title": "What to cut first",
-                  "text": "If money is tight, delay mess kit or paper plates, cups and utensils, printed emergency reference booklet, paper and pencil, waterproof matches or lighter. Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.",
+                  "text": "If money is tight, delay small battery backup (UPS) for the modem and router, mess kit or paper plates, cups and utensils, printed emergency reference booklet, paper and pencil. Never cut CO alarms, stored water, or your heat plan. Buy food a little at a time with each grocery trip.",
                   "kind": "know"
                 },
                 {
@@ -15590,7 +15655,7 @@
               "title": "Recommended gear",
               "summary": "Buy to the spec, not the brand. The example models are just a starting point for comparing.",
               "key": {
-                "value": "49",
+                "value": "50",
                 "label": "items"
               },
               "blocks": [
@@ -16319,7 +16384,7 @@
                       "itemId": "vehicle-kit",
                       "name": "Vehicle emergency kit",
                       "category": "Evacuation",
-                      "spec": "Lithium jump starter, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
+                      "spec": "Lithium jump starter with a built-in USB power bank, 12 V tire inflator, tow strap, reflective triangles, paper road atlas",
                       "models": [
                         "NOCO Boost GB40",
                         "AstroAI tire inflator"
@@ -16473,6 +16538,20 @@
                       ],
                       "price": "Typical $10–$30 each",
                       "qty": "× 4",
+                      "buyable": true,
+                      "emailSafe": false,
+                      "later": false
+                    },
+                    {
+                      "itemId": "ups-router",
+                      "name": "Small battery backup (UPS) for the modem and router",
+                      "category": "Power",
+                      "spec": "A small uninterruptible power supply that keeps your modem and router on through a short outage. Check that its rating covers the modem and router together (their labels list the watts)",
+                      "models": [
+                        "Any small UPS for a modem and router"
+                      ],
+                      "price": "Typical $60–$200 each",
+                      "qty": "",
                       "buyable": true,
                       "emailSafe": false,
                       "later": false
@@ -17118,10 +17197,21 @@
             "low": 40,
             "high": 100,
             "later": false
+          },
+          {
+            "itemId": "ups-router",
+            "name": "Small battery backup (UPS) for the modem and router",
+            "qty": 1,
+            "need": 1,
+            "have": 0,
+            "phase": 3,
+            "low": 60,
+            "high": 150,
+            "later": false
           }
         ],
-        "totalLow": 6390,
-        "totalHigh": 11738,
+        "totalLow": 6450,
+        "totalHigh": 11888,
         "suppliesCost": 1680
       }
     ],

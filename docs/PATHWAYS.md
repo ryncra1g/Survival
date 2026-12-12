@@ -243,6 +243,17 @@ Eight items with no new question or answer. Seven apply to every household (smok
 
 Four steps in the "this month" list, with no product and no Buy button. Three apply to every household: check satellite texting and try its demo, download offline maps and keep a paper map (in the car when the household has a vehicle, otherwise in the go-bag), and keep printed copies of the plan, fridge checklist and Ready.gov / Red Cross guides. The fourth shows only when a vehicle is an EV (`vehicleFuels` includes "ev"; a plug-in hybrid does not get it): use the vehicle to power a home or devices only as the owner's manual allows, and for a home only through a bidirectional charger with a transfer or isolation system installed by a licensed electrician, followed by the existing never-back-feed rule (`NEVER_BACKFEED`, the first sentence of `TRANSFER_RULE`). `tests/steps.test.ts` requires each step to carry help (a link or a Buy option).
 
+## PR O: premium and professionally installed items
+
+Six standalone items (no slot; no new slot, and no non-product levels), each shown only from its budget tier up (`tests/premium.test.ts`). A household that ticks "I have this" is never offered it again.
+
+- **Backup satellite internet** (`starlink-mini`) and **mesh text radios** (`mesh-radios`): premium, tier 3 and up, no other gate. The monthly plan is in the item's notes (owner only). The Neighbors section keeps its "no gear to buy" rule, so the optional link to the radios from Neighbors is a plain link to the shop, added with the shop (PR Q). No affiliate program is known, so the Buy button is a plain search with no commission.
+- **Whole-home battery backup, professionally installed** (`battery-whole-home`): tier 4, houses and townhouses only, with `!owns_generator`, `!owns_standby` (new tag: the household owns a standby generator) and `!recommend_generator`. Solar owners are allowed on purpose (owner decision). It is not inside the generator slot because a slot holds one item per level and the premium level is the standby generator; instead it is never shown to a household the plan already recommends a generator, so the plan never sells two whole-home backup systems. Excludes gas cans, generator cord, propane and the inlet and interlock.
+- **Automatic seismic gas shutoff valve** (`seismic-gas-valve`): the `earthquake` tag (moderate or higher ZIP risk) and `house_or_townhouse`; the spec says "If you own your home (renters: ask your landlord)" and "Only the utility turns gas back on".
+- **Smart water-leak shutoff valve** (`leak-shutoff-valve`): houses and townhouses; same owner wording.
+- **Small UPS for the modem and router** (`ups-router`): tier 2 and up; not a generator and not for medical devices.
+- **Jump starter with a built-in power bank**: not a new item. The two vehicle kits that already list a jump starter now say "with a built-in USB power bank".
+
 ## Prices and totals (owner decisions, 2026-11-30)
 
 - Every price and total is shown rounded: the nearest $100, or the nearest $10 under $100 ("under $10" for tiny prices). Display only (`roundPrice`, `usd`, `usdRange` in `lib/plan/format.ts`); the engine's values stay exact. Cash on hand is advice, not a price, so it stays exact (`usdExact`).

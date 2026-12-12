@@ -112,15 +112,15 @@ export function sectionHelp(id: string, p: ZipProfile): { buy: string[]; links: 
   switch (id) {
     case "priorities": return { buy: [], links: [HOWTO.plan, HOWTO.lowCost] };
     case "day0": return { buy: ["tub-bladder", "power-bank", "radio", "lights", "batteries", "smoke-alarm"], links: [HOWTO.powerOutages, alertLink(p), HOWTO.smokeAlarms] };
-    case "hazards": return { buy: ["radio"], links: [HOWTO.hazards, ...(evacZoneLink(p) ? [evacZoneLink(p)!] : []), ...(atLeast(p.flood, "moderate") ? [FEMA_FLOOD_MAP] : [])] };
-    case "water": return { buy: [...WATER, "tub-bladder", "bleach", ...FILTERS], links: [HOWTO.waterSafety] };
+    case "hazards": return { buy: ["radio", "seismic-gas-valve"], links: [HOWTO.hazards, ...(evacZoneLink(p) ? [evacZoneLink(p)!] : []), ...(atLeast(p.flood, "moderate") ? [FEMA_FLOOD_MAP] : [])] };
+    case "water": return { buy: [...WATER, "tub-bladder", "bleach", ...FILTERS, "leak-shutoff-valve"], links: [HOWTO.waterSafety] };
     case "food": return { buy: ["storage-kit", "food-freeze-dried", "coolers", "thermometers", "mess-kit"], links: [HOWTO.foodSafety, HOWTO.outageHealth], note: "Rice, beans, oats, pasta, oil and canned goods are cheapest at a grocery store or warehouse club." };
     case "cooking": return { buy: ["camp-stove", "propane-1lb", "propane-20"], links: [HOWTO.co] };
     case "sanitation": return { buy: ["toilet-kit", "bleach"], links: [HOWTO.kit], note: "Toilet paper, trash bags, soap and wipes: any grocery or warehouse store." };
     case "firstaid": return { buy: ["first-aid", "reference-booklet"], links: [HOWTO.firstAidClass, HOWTO.olderAdults] };
     case "heat": return { buy: ["buddy-heater", "propane-1lb", "sleep-system", "pipe-insulation", "firewood", "fans-cooling"], links: [...hazardLinks, HOWTO.co] };
-    case "power": return { buy: [...GENS, "generator-standby", "gen-cord", "gas-cans", "propane-20", "inlet-interlock", "solar-panel", "well-switch", "med-battery"], links: [HOWTO.powerOutages, HOWTO.co] };
-    case "comms": return { buy: ["radio", "frs-radios", "gmrs", "sat-messenger", "power-bank", "docs-pouch", "whistle", "phone-cables", "paper-maps"], links: [alertLink(p), HOWTO.plan] };
+    case "power": return { buy: [...GENS, "generator-standby", "battery-whole-home", "gen-cord", "gas-cans", "propane-20", "inlet-interlock", "solar-panel", "well-switch", "med-battery"], links: [HOWTO.powerOutages, HOWTO.co] };
+    case "comms": return { buy: ["radio", "frs-radios", "gmrs", "sat-messenger", "power-bank", "docs-pouch", "whistle", "phone-cables", "paper-maps", "starlink-mini", "ups-router"], links: [alertLink(p), HOWTO.plan] };
     case "neighbors": return { buy: [], links: [HOWTO.olderAdults, HOWTO.plan] };
     case "skills": return { buy: [], links: [HOWTO.firstAidClass, HOWTO.safetySkills, HOWTO.extinguisher, HOWTO.gasLeak] };
     case "security": return { buy: ["lights", "frs-radios"], links: [HOWTO.plan] };
