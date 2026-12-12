@@ -9,8 +9,8 @@ One path: **Vercel (Pro plan, needed for commercial use) + Supabase + Resend + C
 
 ## 1. Supabase
 1. Create the project. Run the files in `supabase/migrations/` **in this order** (the CI job `store-postgres` applies the same list on a local Postgres):
-   `0001_init`, `0002_anonymous_start`, `0003_optional_email`, `0004_plan_checks`, `0005_plan_consent`, `0006_plan_inventory`, `0007_user_places`, `0008_reminder_prefs`, `0009_catalog_fields`, `0010_click_counts`, `0011_plan_version`.
-2. **(owner)** Apply `0011_plan_version.sql` before launch: the live plan's "I have this" saves use its `version` column. The build does not apply migrations.
+   `0001_init`, `0002_anonymous_start`, `0003_optional_email`, `0004_plan_checks`, `0005_plan_consent`, `0006_plan_inventory`, `0007_user_places`, `0008_reminder_prefs`, `0009_catalog_fields`, `0010_click_counts`, `0011_plan_version`, `0012_last_used_at`.
+2. **(owner)** Apply `0011_plan_version.sql` and `0012_last_used_at.sql` before launch: the live plan's "I have this" saves use the `version` column, and the 30-day deletion reads `last_used_at`. The build does not apply migrations.
 3. Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (server only; never `NEXT_PUBLIC_`).
 4. With those set, run `npm run seed` once. Re-run it after any release that changes catalog items or stage tags (it also writes the stage tags and the window item into an existing catalog). Items added to the seed are not in a live catalog until you do.
 

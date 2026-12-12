@@ -61,6 +61,13 @@ export function storeContract(name: string, load: () => Promise<Store>) {
       const q2 = (await s.getQuestionnaire(q.id))!;
       expect(q2).toStrictEqual({ ...q, answers: answers2, complete: true, user_id: u.id, updated_at: q2.updated_at });
       expect(Date.parse(q2.updated_at)).toBeGreaterThan(Date.parse(q.updated_at));
+      expect(q2.last_used_at).toBe(q.last_used_at); // changing answers is not "using" the plan
+      expect(Date.parse(q.last_used_at)).not.toBeNaN();
+      // touch writes last_used_at only (and at most once an hour: a fresh row is not rewritten)
+      await s.touchQuestionnaire(q.id);
+      const q3 = (await s.getQuestionnaire(q.id))!;
+      expect(q3.updated_at).toBe(q2.updated_at);
+      expect(q3.last_used_at).toBe(q2.last_used_at);
       expect((await s.listQuestionnaires(u.id)).find((x) => x.id === q.id)).toStrictEqual(q2);
       expect(await s.getQuestionnaire(NO_ID)).toBeNull();
     });

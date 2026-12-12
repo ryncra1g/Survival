@@ -225,7 +225,7 @@ describe("D2 tiers: the 30-day cleanup", () => {
     // Age both by 31 days.
     const file = path.join(process.env.READYPLAN_DATA_DIR!, "db.json");
     const db = JSON.parse(fs.readFileSync(file, "utf8"));
-    for (const q of db.questionnaires) if (q.id === kept.id || q.id === old.id) q.updated_at = new Date(Date.now() - 31 * 86_400_000).toISOString();
+    for (const q of db.questionnaires) if (q.id === kept.id || q.id === old.id) q.updated_at = q.last_used_at = new Date(Date.now() - 31 * 86_400_000).toISOString();
     fs.writeFileSync(file, JSON.stringify(db));
     await fileStore.deleteStaleAnonQuestionnaires(30);
     expect(await fileStore.getQuestionnaire(old.id)).toBeNull();

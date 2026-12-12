@@ -8,6 +8,7 @@ import { newId, seal, unseal, type Sealed } from "../crypto";
 import { canonicalCatalogOrder } from "@/lib/catalog/order";
 import type { EmailEventRow, PlanRow, QuestionnaireRow, RuleConstantsRow, Stats, Store, TokenRow, UserRow } from "./types";
 import { AI_COPY_EVENT } from "./types";
+import { lastUseMs } from "./lastUse";
 import { DEFAULT_REMINDER_PREFS, type Inventory, type Place, type ReminderPrefs } from "@/lib/accountData";
 
 /**
@@ -69,7 +70,7 @@ function tx<T>(fn: (db: DB) => T): T {
 
 const qOut = (q: StoredQ): QuestionnaireRow => {
   const { answers_json, ...rest } = q;
-  return { ...rest, answers: unseal(answers_json) };
+  return { ...rest, last_used_at: q.last_used_at ?? q.updated_at, answers: unseal(answers_json) }; // an older row has no last_used_at
 };
 const pOut = (p: StoredP): PlanRow => {
   const { computed_quantities_json, plan_json, consent_json, inventory_json, ...rest } = p;
@@ -125,7 +126,7 @@ export const fileStore: Store = {
   async createQuestionnaire(q) {
     return tx((db) => {
       const { answers, ...rest } = q;
-      const row: StoredQ = { ...rest, answers_json: seal(answers), id: newId(), created_at: now(), updated_at: now() };
+      const row: StoredQ = { ...rest, answers_json: seal(answers), id: newId(), created_at: now(), updated_at: now(), last_used_at: now() };
       db.questionnaires.push(row);
       return qOut(row);
     });
@@ -146,18 +147,18 @@ export const fileStore: Store = {
   },
   async touchQuestionnaire(id) {
     const q = load().questionnaires.find((x) => x.id === id);
-    if (!q || Date.now() - Date.parse(q.updated_at) < TOUCH_MIN_MS) return;
+    if (!q || Date.now() - Date.parse(q.last_used_at ?? q.updated_at) < TOUCH_MIN_MS) return;
     tx((db) => {
       const row = db.questionnaires.find((x) => x.id === id);
-      if (row) row.updated_at = now();
+      if (row) row.last_used_at = now();
     });
   },
   async deleteStaleAnonQuestionnaires(days) {
     return tx((db) => {
       const cutoff = Date.now() - days * 86_400_000;
       const before = db.questionnaires.length;
-      // Strictly older than the cutoff, like the Supabase store's .lt("updated_at", cutoff).
-      const gone = new Set(db.questionnaires.filter((q) => !q.user_id && Date.parse(q.updated_at) < cutoff).map((q) => q.id));
+      // Strictly older than the cutoff on both dates (the later of updated_at and last_used_at), like the Supabase store's two .lt() filters.
+      const gone = new Set(db.questionnaires.filter((q) => !q.user_id && lastUseMs(q) < cutoff).map((q) => q.id));
       db.questionnaires = db.questionnaires.filter((q) => !gone.has(q.id));
       db.plans = db.plans.filter((p) => !gone.has(p.questionnaire_id));
       return before - db.questionnaires.length;

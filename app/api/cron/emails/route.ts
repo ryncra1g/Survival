@@ -9,6 +9,7 @@ import type { ComputedPlan } from "@/lib/rules/engine";
 import { env } from "@/lib/server/env";
 import { metaFor, sendEmail } from "@/lib/server/mailer";
 import { store } from "@/lib/server/store";
+import { lastUseMs } from "@/lib/server/store/lastUse";
 import { atLeast } from "@/lib/zip/profile";
 
 export const maxDuration = 300;
@@ -33,7 +34,7 @@ export async function GET(req: Request) {
     if (!user.double_opt_in_at) {
       const lastUse = Math.max(
         Date.parse(user.created_at),
-        ...(await store.listQuestionnaires(user.id)).map((q) => Date.parse(q.updated_at)),
+        ...(await store.listQuestionnaires(user.id)).map((q) => lastUseMs(q)),
         ...(await store.listPlans(user.id)).map((p) => Date.parse(p.created_at)),
       );
       // (A record with a date that cannot be read is never purged by mistake.)

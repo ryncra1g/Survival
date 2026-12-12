@@ -32,11 +32,11 @@ let encodeSession: (s: { uid: string; nonce: string; scope: "anon" | "draft" | "
 let loadPlanFor: typeof import("@/lib/server/access").loadPlanFor;
 let built: Awaited<ReturnType<typeof import("./helpers/build").buildPlan>>;
 
-/** Pretend the questionnaire was last written `days` ago. */
-function age(qid: string, days: number) {
+/** Pretend the questionnaire was last changed AND last used `days` ago (old rows have no last_used_at; both move back). */
+function age(qid: string, days: number, which: ("updated_at" | "last_used_at")[] = ["updated_at", "last_used_at"]) {
   const file = path.join(DIR, "db.json");
   const db = JSON.parse(fs.readFileSync(file, "utf8"));
-  for (const q of db.questionnaires) if (q.id === qid) q.updated_at = new Date(Date.now() - days * DAY).toISOString();
+  for (const q of db.questionnaires) if (q.id === qid) for (const k of which) q[k] = new Date(Date.now() - days * DAY).toISOString();
   fs.writeFileSync(file, JSON.stringify(db));
 }
 async function anonPlan(nonce: string) {
@@ -66,7 +66,8 @@ describe("30-day deletion counts from last use", () => {
     age(q.id, 29);
     await loadPlanFor({ ...session, exp: Date.now() + 3600_000 }, p.id);
     const after = (await store.getQuestionnaire(q.id))!;
-    expect(Date.now() - Date.parse(after.updated_at)).toBeLessThan(DAY);
+    expect(Date.now() - Date.parse(after.last_used_at)).toBeLessThan(DAY);
+    expect(Date.now() - Date.parse(after.updated_at)).toBeGreaterThan(28 * DAY); // answers were not changed
     await store.deleteStaleAnonQuestionnaires(1); // anything older than a day goes: this one must stay
     expect(await store.getQuestionnaire(q.id)).not.toBeNull();
   });
@@ -91,7 +92,7 @@ describe("30-day deletion counts from last use", () => {
       age(q.id, 29);
       await use(p.id);
       const after = (await store.getQuestionnaire(q.id))!;
-      expect(Date.now() - Date.parse(after.updated_at), label).toBeLessThan(DAY);
+      expect(Date.now() - Date.parse(after.last_used_at), label).toBeLessThan(DAY);
     }
   });
 
@@ -101,15 +102,15 @@ describe("30-day deletion counts from last use", () => {
     expect(await loadPlanFor({ uid: "", nonce: "someone-else", scope: "anon", exp: Date.now() + 3600_000 }, p.id)).toBeNull();
     expect(await loadPlanFor(null, p.id)).toBeNull();
     const after = (await store.getQuestionnaire(q.id))!;
-    expect(Date.now() - Date.parse(after.updated_at)).toBeGreaterThan(28 * DAY);
+    expect(Date.now() - Date.parse(after.last_used_at)).toBeGreaterThan(28 * DAY);
   });
 
   it("the clock is written at most once an hour", async () => {
     const { q, p, session } = await anonPlan("n-throttle");
     await loadPlanFor(session, p.id);
-    const first = (await store.getQuestionnaire(q.id))!.updated_at;
+    const first = (await store.getQuestionnaire(q.id))!.last_used_at;
     await loadPlanFor(session, p.id);
-    expect((await store.getQuestionnaire(q.id))!.updated_at).toBe(first);
+    expect((await store.getQuestionnaire(q.id))!.last_used_at).toBe(first);
   });
 
   it("the cron job keeps an unconfirmed email's plan that was used on day 29, and deletes one that wasn't", async () => {
@@ -128,7 +129,7 @@ describe("30-day deletion counts from last use", () => {
     const db = JSON.parse(fs.readFileSync(file, "utf8"));
     for (const u of db.users) if (u.id === used.id || u.id === idle.id) u.created_at = new Date(Date.now() - 31 * DAY).toISOString();
     for (const p of db.plans) if (p.id === plans.used.p || p.id === plans.idle.p) p.created_at = new Date(Date.now() - 31 * DAY).toISOString();
-    for (const q of db.questionnaires) if (q.id === plans.idle.q) q.updated_at = new Date(Date.now() - 31 * DAY).toISOString();
+    for (const q of db.questionnaires) if (q.id === plans.idle.q) q.updated_at = q.last_used_at = new Date(Date.now() - 31 * DAY).toISOString();
     fs.writeFileSync(file, JSON.stringify(db));
     expect(await loadPlanFor({ uid: "", nonce: plans.used.nonce, scope: "anon", exp: Date.now() + 3600_000 }, plans.used.p)).not.toBeNull();
     expect((await cronGet()).status).toBe(200);
@@ -163,5 +164,52 @@ describe("the last-used write never fails a plan read", () => {
     } finally {
       get.mockRestore();
     }
+  });
+});
+
+describe("last_used_at is its own column", () => {
+  it("opening an older plan does not change which questionnaire is the latest (signed-in edit flow)", async () => {
+    const user = await store.createUser({ email: "latest@example.com", consent_at: new Date().toISOString(), double_opt_in_at: new Date().toISOString(), unsubscribed_at: null, followups_opt_in: false });
+    const mk = async (nonce: string) => {
+      const q = await store.createQuestionnaire({ user_id: user.id, session_nonce: nonce, answers: {}, complete: true, version: 2 });
+      const p = await store.createPlan({ questionnaire_id: q.id, user_id: user.id, computed_quantities: built.computed, plan: built.document, pdf_url: null, emailed_at: null, writer: "template", consent: null });
+      return { q, p };
+    };
+    const older = await mk("n-older");
+    const newer = await mk("n-newer");
+    age(older.q.id, 10);
+    age(newer.q.id, 2);
+    const latest = async () => (await store.listQuestionnaires(user.id)).sort((a, b) => b.updated_at.localeCompare(a.updated_at))[0].id;
+    expect(await latest()).toBe(newer.q.id);
+    await loadPlanFor({ uid: user.id, nonce: "n-older", scope: "full", exp: Date.now() + 3600_000 }, older.p.id); // open the OLDER plan
+    expect(Date.now() - Date.parse((await store.getQuestionnaire(older.q.id))!.last_used_at)).toBeLessThan(DAY); // it was recorded as used
+    expect(await latest()).toBe(newer.q.id); // ...but is still not the latest
+  });
+
+  it("a questionnaire changed recently but not opened stays; one opened recently but not changed stays; neither goes", async () => {
+    const mk = async (nonce: string) => (await anonPlan(nonce)).q;
+    const changed = await mk("n-changed"), opened = await mk("n-opened2"), idle = await mk("n-idle");
+    age(changed.id, 31, ["last_used_at"]); // answers changed just now
+    age(opened.id, 31, ["updated_at"]); // opened just now
+    age(idle.id, 31);
+    await store.deleteStaleAnonQuestionnaires(30);
+    expect(await store.getQuestionnaire(changed.id)).not.toBeNull();
+    expect(await store.getQuestionnaire(opened.id)).not.toBeNull();
+    expect(await store.getQuestionnaire(idle.id)).toBeNull();
+  });
+
+  it("an older row with no last_used_at counts as its updated_at", async () => {
+    const { lastUseMs } = await import("@/lib/server/store/lastUse");
+    const iso = new Date(Date.now() - 5 * DAY).toISOString();
+    expect(lastUseMs({ updated_at: iso })).toBe(Date.parse(iso));
+    expect(lastUseMs({ updated_at: iso, last_used_at: null })).toBe(Date.parse(iso));
+    expect(lastUseMs({ updated_at: iso, last_used_at: new Date(Date.now() - DAY).toISOString() })).toBeGreaterThan(Date.parse(iso));
+    expect(Number.isNaN(lastUseMs({ updated_at: "not a date" }))).toBe(true);
+    const { q } = await anonPlan("n-legacy");
+    const file = path.join(DIR, "db.json");
+    const db = JSON.parse(fs.readFileSync(file, "utf8"));
+    for (const row of db.questionnaires) if (row.id === q.id) { delete row.last_used_at; row.updated_at = iso; }
+    fs.writeFileSync(file, JSON.stringify(db));
+    expect((await store.getQuestionnaire(q.id))!.last_used_at).toBe(iso);
   });
 });
