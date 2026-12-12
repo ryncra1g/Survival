@@ -23,7 +23,10 @@ export interface QuestionnaireRow {
   complete: boolean;
   version: number;
   created_at: string;
+  /** Answers last changed. The edit flow picks the "latest" questionnaire by this; opening a plan does not move it. */
   updated_at: string;
+  /** The plan was last opened or used (migration 0012). With updated_at it sets the 30-day deletion: the later of the two counts. */
+  last_used_at: string;
 }
 
 export interface PlanRow {
@@ -97,12 +100,13 @@ export interface Store {
   /** GDPR/CCPA delete: user + all questionnaires, plans, tokens, events. */
   deleteUserCascade(id: string): Promise<void>;
 
-  createQuestionnaire(q: Omit<QuestionnaireRow, "id" | "created_at" | "updated_at">): Promise<QuestionnaireRow>;
+  createQuestionnaire(q: Omit<QuestionnaireRow, "id" | "created_at" | "updated_at" | "last_used_at">): Promise<QuestionnaireRow>;
   getQuestionnaire(id: string): Promise<QuestionnaireRow | null>;
   updateQuestionnaire(id: string, patch: Partial<Pick<QuestionnaireRow, "answers" | "complete" | "user_id">>): Promise<void>;
   /**
    * Records that the plan built from this questionnaire was used (opened, checked off, edited), which restarts the
-   * 30-day clock for plans with no confirmed email. Writes at most once an hour per questionnaire.
+   * 30-day clock for plans with no confirmed email. Writes last_used_at only (never updated_at, so "latest" is unaffected),
+   * at most once an hour per questionnaire.
    */
   touchQuestionnaire(id: string): Promise<void>;
   /** Privacy: remove questionnaires (and their plans) never linked to an email after N days. Returns count. */

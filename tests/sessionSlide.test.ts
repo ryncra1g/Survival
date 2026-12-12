@@ -109,14 +109,14 @@ describe("the hard limits stay", () => {
     const built = await buildPlan();
     const p = await store.createPlan({ questionnaire_id: q.id, user_id: null, computed_quantities: built.computed, plan: built.document, pdf_url: null, emailed_at: null, writer: "template", consent: null });
     const before = jar.get("rp_session");
-    const qBefore = (await store.getQuestionnaire(q.id))!.updated_at;
+    const qBefore = (await store.getQuestionnaire(q.id))!.last_used_at;
     at(29);
     sets = 0;
     expect(await loadPlanFor(current(), p.id)).toBeNull(); // not this browser's plan
     expect(await loadPlanFor(null, p.id)).toBeNull();
     expect(sets).toBe(0);
     expect(jar.get("rp_session")).toBe(before);
-    expect((await store.getQuestionnaire(q.id))!.updated_at).toBe(qBefore); // and the server clock didn't move
+    expect((await store.getQuestionnaire(q.id))!.last_used_at).toBe(qBefore); // and the server clock didn't move
   });
 
   it("signed-in (full) sessions do not slide", async () => {
