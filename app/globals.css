@@ -152,3 +152,6 @@ table, .tabular { font-variant-numeric: tabular-nums; }
 @keyframes wm-fill { 0%, 40% { opacity: 0 } 55%, 88% { opacity: 1 } 100% { opacity: 0 } }
 @keyframes wm-check { 0%, 50% { stroke-dashoffset: 1; opacity: 1 } 70%, 88% { stroke-dashoffset: 0; opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 0 } }
 @keyframes wm-ring { 0%, 100% { opacity: 0.85 } 50% { opacity: 1 } }
+
+/* "Essentials only" (components/EssentialsToggle.tsx): hides the rows marked data-ess="no". A view only; counts and totals do not change. */
+html[data-essentials="on"] [data-ess="no"] { display: none; }

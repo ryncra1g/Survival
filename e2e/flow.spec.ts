@@ -226,7 +226,7 @@ test("phone: no sign-up → plan → optional email → confirm → email + PDFs
   // the shorter lists are views: marking what you have is done on the plan's own list
   if (!(await page.locator("#shopping").evaluate((e) => (e as HTMLDetailsElement).open))) await page.getByTestId("plan-overview").getByText("Shopping list").click();
   await expect(page.getByTestId("view-only")).toBeVisible();
-  await expect(page.locator("#shopping").getByRole("checkbox").first()).toBeDisabled();
+  await expect(page.locator("#shopping").getByTestId("gear-row").first().getByRole("checkbox")).toBeDisabled();
   // the list you chose (3 days) is saved with the plan, so the PDF, fridge sheet and email use it, and it survives a reload
   await stageSaved;
   await page.reload();

@@ -108,6 +108,8 @@ export const BlockSchema = z.discriminatedUnion("type", [
         slotNote: z.string().optional(),
         /** An optional extra: shown below the required parts, never counted in a total, a progress count or a card's summary. */
         optional: z.boolean().optional(),
+        /** A must-have, for the "Essentials only" view (a display filter only). */
+        ess: z.boolean().optional(),
         /** False for Amazon links (not allowed in email/PDF); emails link back to the plan page instead. */
         emailSafe: z.boolean().default(false),
         later: z.boolean(),
@@ -141,6 +143,8 @@ export const GearLineSchema = z.object({
     /** What the plan needs of this line, and how many the household already has. qty is what is left to buy. */
     need: z.number().optional(),
     have: z.number().optional(),
+    /** A must-have (lib/catalog/essentials.ts): only used by the "Essentials only" view, never by a count or total. */
+    ess: z.boolean().optional(),
 });
 
 /** Dashboard data: headline numbers with their math, and the gear list with costs. Every number comes from the rules engine. */

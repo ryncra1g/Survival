@@ -1,3 +1,4 @@
+import { isEssential } from "@/lib/catalog/essentials";
 import { BIKE_TEXT } from "./bikeText";
 import { LEAVE_TEXT, PLACE_LABEL } from "./leaveText";
 import { GAP_TEXT } from "./gapText";
@@ -296,7 +297,7 @@ export function optionalLines(cp: Pick<ComputedPlan, "budget">) {
 }
 
 export function gearLines(cp: Pick<ComputedPlan, "budget">) {
-  return [...cp.budget.picks, ...cp.budget.deferred].map((p) => ({ itemId: p.item.id, name: p.item.name, qty: p.qty, need: p.need ?? p.qty, have: p.have ?? 0, phase: p.phase, low: p.low, high: p.high, later: p.status === "deferred" }));
+  return [...cp.budget.picks, ...cp.budget.deferred].map((p) => ({ ...(isEssential(p.item) ? { ess: true as const } : {}), itemId: p.item.id, name: p.item.name, qty: p.qty, need: p.need ?? p.qty, have: p.have ?? 0, phase: p.phase, low: p.low, high: p.high, later: p.status === "deferred" }));
 }
 
 export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
@@ -352,6 +353,7 @@ export function buildDraft(cp: ComputedPlan, c: RuleConstants): PlanDraft {
       buyable: isBuyable(p),
       emailSafe: emailSafeBuyUrl(p.item, c.affiliate.amazonTag),
       ...(p.optional ? { optional: true } : {}),
+      ...(isEssential(p.item) ? { ess: true } : {}),
       group: p.item.group,
       levels: compact ? undefined : levelsFor(p.item.group),
       ...(unavailableByGroup.get(p.item.group ?? "") ? { slotNote: slotNote(unavailableByGroup.get(p.item.group ?? "")!) } : {}),

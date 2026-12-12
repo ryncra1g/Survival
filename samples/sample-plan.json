@@ -288,6 +288,7 @@
               "qty": "× 4",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -300,6 +301,7 @@
               "qty": "× 8",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "group": "water",
               "later": false
             },
@@ -313,6 +315,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -325,6 +328,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -337,6 +341,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -349,6 +354,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "group": "filter",
               "later": false
             },
@@ -362,6 +368,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -374,6 +381,7 @@
               "qty": "× 4",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -386,6 +394,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -398,6 +407,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -410,6 +420,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -422,6 +433,7 @@
               "qty": "× 2",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -434,6 +446,7 @@
               "qty": "× 3",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -446,6 +459,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -458,6 +472,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -470,6 +485,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -482,6 +498,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -494,6 +511,7 @@
               "qty": "× 4",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -506,6 +524,7 @@
               "qty": "× 4",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -518,6 +537,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -530,6 +550,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             }
           ],
@@ -4505,6 +4526,7 @@
               "qty": "× 4",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4520,6 +4542,7 @@
               "qty": "× 8",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "group": "water",
               "levels": [
                 {
@@ -4562,6 +4585,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4576,6 +4600,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4590,6 +4615,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4605,6 +4631,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "group": "filter",
               "levels": [
                 {
@@ -4646,6 +4673,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4661,6 +4689,7 @@
               "qty": "× 4",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4675,6 +4704,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4690,6 +4720,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4705,6 +4736,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4720,6 +4752,7 @@
               "qty": "× 2",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4735,6 +4768,7 @@
               "qty": "× 3",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4749,6 +4783,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4764,6 +4799,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4779,6 +4815,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4793,6 +4830,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4808,6 +4846,7 @@
               "qty": "× 4",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4822,6 +4861,7 @@
               "qty": "× 4",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4836,6 +4876,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -4850,6 +4891,7 @@
               "qty": "",
               "buyable": true,
               "emailSafe": false,
+              "ess": true,
               "later": false
             },
             {
@@ -5913,6 +5955,7 @@
     ],
     "gear": [
       {
+        "ess": true,
         "itemId": "co-alarm",
         "name": "Carbon monoxide alarm",
         "qty": 4,
@@ -5924,6 +5967,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "water-jug",
         "name": "7-gallon water container",
         "qty": 8,
@@ -5935,6 +5979,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "first-aid",
         "name": "First aid kit",
         "qty": 1,
@@ -5946,6 +5991,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "smoke-alarm",
         "name": "Smoke alarms",
         "qty": 1,
@@ -5957,6 +6003,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "tub-bladder",
         "name": "Bathtub water bladder",
         "qty": 1,
@@ -5968,6 +6015,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "filter-gravity-bag",
         "name": "Gravity bag filter",
         "qty": 1,
@@ -5979,6 +6027,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "bleach",
         "name": "Unscented household bleach",
         "qty": 1,
@@ -5990,6 +6039,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "headlamps",
         "name": "Headlamps",
         "qty": 4,
@@ -6001,6 +6051,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "lanterns",
         "name": "LED lantern",
         "qty": 1,
@@ -6012,6 +6063,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "batteries",
         "name": "AA/AAA battery stock",
         "qty": 1,
@@ -6023,6 +6075,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "radio",
         "name": "NOAA weather radio",
         "qty": 1,
@@ -6034,6 +6087,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "power-bank",
         "name": "USB power bank",
         "qty": 2,
@@ -6045,6 +6099,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "extinguisher",
         "name": "Fire extinguisher",
         "qty": 3,
@@ -6056,6 +6111,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "thermometers",
         "name": "Fridge/freezer thermometers",
         "qty": 1,
@@ -6067,6 +6123,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "home-kit-tote",
         "name": "Home kit tote (3-day kit)",
         "qty": 1,
@@ -6078,6 +6135,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "buddy-heater",
         "name": "Indoor-rated portable propane heater",
         "qty": 1,
@@ -6089,6 +6147,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "propane-1lb",
         "name": "1-lb propane cylinders (heater fuel)",
         "qty": 1,
@@ -6100,6 +6159,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "sleep-system",
         "name": "Cold-rated sleeping bags",
         "qty": 4,
@@ -6111,6 +6171,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "whistle",
         "name": "Emergency whistle",
         "qty": 4,
@@ -6122,6 +6183,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "pipe-sleeves",
         "name": "Foam pipe sleeves",
         "qty": 1,
@@ -6133,6 +6195,7 @@
         "later": false
       },
       {
+        "ess": true,
         "itemId": "faucet-covers",
         "name": "Outdoor faucet covers",
         "qty": 1,
@@ -6748,6 +6811,7 @@
         "days": 3,
         "gear": [
           {
+            "ess": true,
             "itemId": "co-alarm",
             "name": "Carbon monoxide alarm",
             "qty": 4,
@@ -6759,6 +6823,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "water-jug",
             "name": "7-gallon water container",
             "qty": 2,
@@ -6770,6 +6835,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "first-aid",
             "name": "First aid kit",
             "qty": 1,
@@ -6781,6 +6847,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "smoke-alarm",
             "name": "Smoke alarms",
             "qty": 1,
@@ -6792,6 +6859,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "tub-bladder",
             "name": "Bathtub water bladder",
             "qty": 1,
@@ -6803,6 +6871,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "bleach",
             "name": "Unscented household bleach",
             "qty": 1,
@@ -6814,6 +6883,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "headlamps",
             "name": "Headlamps",
             "qty": 4,
@@ -6825,6 +6895,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "lanterns",
             "name": "LED lantern",
             "qty": 1,
@@ -6836,6 +6907,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "batteries",
             "name": "AA/AAA battery stock",
             "qty": 1,
@@ -6847,6 +6919,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "radio",
             "name": "NOAA weather radio",
             "qty": 1,
@@ -6858,6 +6931,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "power-bank",
             "name": "USB power bank",
             "qty": 2,
@@ -6869,6 +6943,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "extinguisher",
             "name": "Fire extinguisher",
             "qty": 3,
@@ -6880,6 +6955,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "thermometers",
             "name": "Fridge/freezer thermometers",
             "qty": 1,
@@ -6891,6 +6967,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "home-kit-tote",
             "name": "Home kit tote (3-day kit)",
             "qty": 1,
@@ -6902,6 +6979,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "buddy-heater",
             "name": "Indoor-rated portable propane heater",
             "qty": 1,
@@ -6913,6 +6991,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "propane-1lb",
             "name": "1-lb propane cylinders (heater fuel)",
             "qty": 1,
@@ -6924,6 +7003,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "sleep-system",
             "name": "Cold-rated sleeping bags",
             "qty": 4,
@@ -6935,6 +7015,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "whistle",
             "name": "Emergency whistle",
             "qty": 4,
@@ -6946,6 +7027,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "pipe-sleeves",
             "name": "Foam pipe sleeves",
             "qty": 1,
@@ -6957,6 +7039,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "faucet-covers",
             "name": "Outdoor faucet covers",
             "qty": 1,
@@ -7556,6 +7639,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7568,6 +7652,7 @@
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "group": "water",
                       "later": false
                     },
@@ -7581,6 +7666,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7593,6 +7679,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7605,6 +7692,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7617,6 +7705,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7629,6 +7718,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7641,6 +7731,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7653,6 +7744,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7665,6 +7757,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7677,6 +7770,7 @@
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7689,6 +7783,7 @@
                       "qty": "× 3",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7701,6 +7796,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7713,6 +7809,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7725,6 +7822,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7737,6 +7835,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7749,6 +7848,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7761,6 +7861,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7773,6 +7874,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -7785,6 +7887,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     }
                   ],
@@ -11227,6 +11330,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11242,6 +11346,7 @@
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "group": "water",
                       "levels": [
                         {
@@ -11284,6 +11389,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11298,6 +11404,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11312,6 +11419,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11326,6 +11434,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11341,6 +11450,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11355,6 +11465,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11370,6 +11481,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11385,6 +11497,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11400,6 +11513,7 @@
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11415,6 +11529,7 @@
                       "qty": "× 3",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11429,6 +11544,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11444,6 +11560,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11459,6 +11576,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11473,6 +11591,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11488,6 +11607,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11502,6 +11622,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11516,6 +11637,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -11530,6 +11652,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -12008,6 +12131,7 @@
         "days": 14,
         "gear": [
           {
+            "ess": true,
             "itemId": "co-alarm",
             "name": "Carbon monoxide alarm",
             "qty": 4,
@@ -12019,6 +12143,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "water-jug",
             "name": "7-gallon water container",
             "qty": 8,
@@ -12030,6 +12155,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "first-aid",
             "name": "First aid kit",
             "qty": 1,
@@ -12041,6 +12167,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "smoke-alarm",
             "name": "Smoke alarms",
             "qty": 1,
@@ -12052,6 +12179,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "tub-bladder",
             "name": "Bathtub water bladder",
             "qty": 1,
@@ -12063,6 +12191,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "bleach",
             "name": "Unscented household bleach",
             "qty": 1,
@@ -12074,6 +12203,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "filter-basic",
             "name": "Hollow-fiber water filter",
             "qty": 1,
@@ -12085,6 +12215,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "headlamps",
             "name": "Headlamps",
             "qty": 4,
@@ -12096,6 +12227,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "lanterns",
             "name": "LED lantern",
             "qty": 1,
@@ -12107,6 +12239,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "batteries",
             "name": "AA/AAA battery stock",
             "qty": 1,
@@ -12118,6 +12251,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "radio",
             "name": "NOAA weather radio",
             "qty": 1,
@@ -12129,6 +12263,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "power-bank",
             "name": "USB power bank",
             "qty": 2,
@@ -12140,6 +12275,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "extinguisher",
             "name": "Fire extinguisher",
             "qty": 3,
@@ -12151,6 +12287,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "thermometers",
             "name": "Fridge/freezer thermometers",
             "qty": 1,
@@ -12162,6 +12299,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "home-kit-tote",
             "name": "Home kit tote (3-day kit)",
             "qty": 1,
@@ -12173,6 +12311,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "buddy-heater",
             "name": "Indoor-rated portable propane heater",
             "qty": 1,
@@ -12184,6 +12323,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "propane-1lb",
             "name": "1-lb propane cylinders (heater fuel)",
             "qty": 1,
@@ -12195,6 +12335,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "sleep-system",
             "name": "Cold-rated sleeping bags",
             "qty": 4,
@@ -12206,6 +12347,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "whistle",
             "name": "Emergency whistle",
             "qty": 4,
@@ -12217,6 +12359,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "pipe-sleeves",
             "name": "Foam pipe sleeves",
             "qty": 1,
@@ -12228,6 +12371,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "faucet-covers",
             "name": "Outdoor faucet covers",
             "qty": 1,
@@ -13099,6 +13243,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13111,6 +13256,7 @@
                       "qty": "× 8",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "group": "water",
                       "later": false
                     },
@@ -13124,6 +13270,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13136,6 +13283,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13148,6 +13296,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13160,6 +13309,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13172,6 +13322,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "group": "filter",
                       "later": false
                     },
@@ -13185,6 +13336,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13197,6 +13349,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13209,6 +13362,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13221,6 +13375,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13233,6 +13388,7 @@
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13245,6 +13401,7 @@
                       "qty": "× 3",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13257,6 +13414,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13269,6 +13427,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13281,6 +13440,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13293,6 +13453,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13305,6 +13466,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13317,6 +13479,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13329,6 +13492,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -13341,6 +13505,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     }
                   ],
@@ -17181,6 +17346,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17196,6 +17362,7 @@
                       "qty": "× 8",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "group": "water",
                       "levels": [
                         {
@@ -17238,6 +17405,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17252,6 +17420,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17266,6 +17435,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17280,6 +17450,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17295,6 +17466,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "group": "filter",
                       "later": false
                     },
@@ -17311,6 +17483,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17325,6 +17498,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17340,6 +17514,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17355,6 +17530,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17370,6 +17546,7 @@
                       "qty": "× 2",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17385,6 +17562,7 @@
                       "qty": "× 3",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17399,6 +17577,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17414,6 +17593,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17429,6 +17609,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17443,6 +17624,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17458,6 +17640,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17472,6 +17655,7 @@
                       "qty": "× 4",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17486,6 +17670,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -17500,6 +17685,7 @@
                       "qty": "",
                       "buyable": true,
                       "emailSafe": false,
+                      "ess": true,
                       "later": false
                     },
                     {
@@ -18418,6 +18604,7 @@
         "days": 90,
         "gear": [
           {
+            "ess": true,
             "itemId": "co-alarm",
             "name": "Carbon monoxide alarm",
             "qty": 4,
@@ -18429,6 +18616,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "water-jug",
             "name": "7-gallon water container",
             "qty": 8,
@@ -18440,6 +18628,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "first-aid",
             "name": "First aid kit",
             "qty": 1,
@@ -18451,6 +18640,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "smoke-alarm",
             "name": "Smoke alarms",
             "qty": 1,
@@ -18462,6 +18652,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "tub-bladder",
             "name": "Bathtub water bladder",
             "qty": 1,
@@ -18473,6 +18664,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "filter-gravity-bag",
             "name": "Gravity bag filter",
             "qty": 1,
@@ -18484,6 +18676,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "bleach",
             "name": "Unscented household bleach",
             "qty": 1,
@@ -18495,6 +18688,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "headlamps",
             "name": "Headlamps",
             "qty": 4,
@@ -18506,6 +18700,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "lanterns",
             "name": "LED lantern",
             "qty": 1,
@@ -18517,6 +18712,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "batteries",
             "name": "AA/AAA battery stock",
             "qty": 1,
@@ -18528,6 +18724,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "radio",
             "name": "NOAA weather radio",
             "qty": 1,
@@ -18539,6 +18736,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "power-bank",
             "name": "USB power bank",
             "qty": 2,
@@ -18550,6 +18748,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "extinguisher",
             "name": "Fire extinguisher",
             "qty": 3,
@@ -18561,6 +18760,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "thermometers",
             "name": "Fridge/freezer thermometers",
             "qty": 1,
@@ -18572,6 +18772,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "home-kit-tote",
             "name": "Home kit tote (3-day kit)",
             "qty": 1,
@@ -18583,6 +18784,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "buddy-heater",
             "name": "Indoor-rated portable propane heater",
             "qty": 1,
@@ -18594,6 +18796,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "propane-1lb",
             "name": "1-lb propane cylinders (heater fuel)",
             "qty": 1,
@@ -18605,6 +18808,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "sleep-system",
             "name": "Cold-rated sleeping bags",
             "qty": 4,
@@ -18616,6 +18820,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "whistle",
             "name": "Emergency whistle",
             "qty": 4,
@@ -18627,6 +18832,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "pipe-sleeves",
             "name": "Foam pipe sleeves",
             "qty": 1,
@@ -18638,6 +18844,7 @@
             "later": false
           },
           {
+            "ess": true,
             "itemId": "faucet-covers",
             "name": "Outdoor faucet covers",
             "qty": 1,

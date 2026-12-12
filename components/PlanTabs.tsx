@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import Link from "next/link";
 import { CHAPTER_ICON, Icon } from "./Icon";
 
 type NavChapter = { id: string; title: string; short: string; sections: { id: string; title: string }[] };
@@ -105,7 +106,8 @@ export function PlanTabs({ chapters, panels, header }: { chapters: NavChapter[];
         data-testid="plan-nav"
         className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] md:sticky md:inset-x-auto md:bottom-auto md:top-0 md:-mx-4 md:border-b md:border-t-0 md:px-4 md:py-2 md:pb-2"
       >
-        <div role="tablist" aria-label="Plan sections" className="mx-auto grid max-w-3xl grid-cols-5 md:flex md:gap-1 md:rounded-xl md:border md:border-line md:bg-surface md:p-1">
+        <div className="mx-auto flex max-w-3xl md:gap-1 md:rounded-xl md:border md:border-line md:bg-surface md:p-1">
+        <div role="tablist" aria-label="Plan sections" className="grid flex-[5] grid-cols-5 md:flex md:flex-[5] md:gap-1">
           {chapters.map((c, i) => {
             const on = c.id === active;
             return (
@@ -132,6 +134,12 @@ export function PlanTabs({ chapters, panels, header }: { chapters: NavChapter[];
               </button>
             );
           })}
+        </div>
+        {/* The Store is its own set of pages (/shop), so it is a link beside the tabs, not a tab of this page. */}
+        <Link href="/shop" data-testid="store-tab" className="relative flex min-h-[56px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap px-1 text-xs font-medium leading-tight text-ink md:min-h-[44px] md:flex-row md:gap-2 md:rounded-lg md:px-3 md:text-sm">
+          <Icon name="store" className="size-6 md:size-5" />
+          <span>Store</span>
+        </Link>
         </div>
       </nav>
       {header && <div className="mt-4">{header}</div>}

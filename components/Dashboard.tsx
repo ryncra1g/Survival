@@ -11,6 +11,7 @@ import { Chevron } from "./Chevron";
 import { Notice } from "./Notice";
 import { ReadyMark } from "./Illustration";
 import { KitCard } from "./KitCard";
+import { EssentialsToggle } from "./EssentialsToggle";
 import { legacyParents, OPTIONAL_HEADING, ROW_NOTES } from "@/lib/catalog/kits";
 import { groupByKit } from "@/lib/catalog/kitGroups";
 import { BuyNote, StepExtras, type StepView } from "./StepExtras";
@@ -374,6 +375,7 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
             <Chevron />
           </summary>
           <div className="px-4 pb-4">
+            <EssentialsToggle />
             <p className="text-sm text-muted">Check off what you already have. It comes off your total and its Buy buttons disappear.</p>
             {lv.enabled && !editable && horizon && <p className="mt-1 text-sm text-muted" data-testid="view-only">This is the {stage?.label} list. To mark what you have, switch to the {horizon.label} list.</p>}
             {/* Item 3: beside the Buy buttons. */}
@@ -391,7 +393,7 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
                       const have = isHave(g.itemId);
                       const opt = !!g.optional;
                       return (
-                        <li key={g.itemId} className={opt ? "g-row opacity-70" : "g-row"} data-testid={opt ? "gear-row-optional" : "gear-row"}>
+                        <li key={g.itemId} className={opt ? "g-row opacity-70" : "g-row"} data-testid={opt ? "gear-row-optional" : "gear-row"} data-ess={g.ess ? undefined : "no"}>
                           <label className="g-lab">
                             <input type="checkbox" className="g-cb" checked={have} disabled={lv.enabled && !editable} onChange={() => setHave(g.itemId, !have)} aria-label={`I have: ${g.name}`} />
                             <span className={`min-w-0 ${have ? "text-muted line-through" : ""}`}>
@@ -419,7 +421,7 @@ export function PlanOverview({ overview, buyHref, affiliate = false, planId = ""
                       const lo = need.reduce((t, g) => t + g.low, 0), hi = need.reduce((t, g) => t + g.high, 0);
                       const summary = `${req.length} items · ${req.length - need.length} you have${need.length ? ` · about ${usdRange(lo, hi)} for the rest` : ""}`;
                       return (
-                        <li key={grp.kit.id} className="py-2" data-testid="kit-row">
+                        <li key={grp.kit.id} className="py-2" data-testid="kit-row" data-ess={grp.rows.some((r) => r.ess) ? undefined : "no"}>
                           <KitCard name={grp.kit.name} why={grp.kit.why} summary={summary} allOwned={need.length === 0}>
                             <ul className="divide-y divide-line">{req.map((g) => row(g))}</ul>
                             {opts.length > 0 && (
